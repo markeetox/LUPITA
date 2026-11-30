@@ -230,3 +230,14 @@ The species require distinct geometry families: river connectivity, estuarine nu
 A South Florida habitat pilot should begin with purpose-defined reef/hardbottom and seagrass geometries for a selected species (White Grunt or Lane Snapper are candidates), not with generic inlet buffers. The FWC map can inform broad mapped coverage but does not itself validate each point as a reef or grass habitat site.
 
 No site or profile changes made. The longitude filter correction remains separate and pending explicit approval.
+
+
+## First pilot selection | White Grunt | 2026-11-30
+
+Selected White Grunt as the first South Florida habitat-model pilot. Design: [WHITE_GRUNT_SOUTH_FLORIDA_PILOT_DESIGN_2026-11-30.md](WHITE_GRUNT_SOUTH_FLORIDA_PILOT_DESIGN_2026-11-30.md).
+
+Rationale: direct Florida habitat evidence for adult reef/hardbottom use, juvenile inshore seagrass use, daytime reef aggregation, nocturnal feeding movements over adjacent soft bottom, and a Florida May–June spawning peak aligns with the existing FWC Unified Reef Map v2.2 footprint. The design keeps life-stage and behavioral states separate and treats the map as broad habitat context, not species occupancy.
+
+No factor values or settings are proposed. A misleading current SST reason template (“preferred thermal range”) is flagged because the profile's own notes say the ideal interval is not a locally validated optimum. Existing generic timing weights and placeholder site factors are excluded.
+
+Next: inventory actual FWC habitat/reef feature geometries and metadata, then find independent occurrence/effort data for validation. No production behavior changed.
