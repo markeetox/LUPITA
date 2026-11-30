@@ -590,3 +590,14 @@ Code references: [pipeline/sites.py](../blob/main/pipeline/sites.py), [pipeline/
 
 
 Additional implementation constraint confirmed from `pipeline/sites.py` and `pipeline/species_validator.py`: simply setting a sole active SST factor to `active=false` is not a safe mitigation. The site scorer then has no factor to evaluate and returns no score; the validator reports `no_active_weight`. Any decision to stop relying on a provisional SST gate therefore needs an explicit model-scope/availability treatment or a rebuild with independently supported factors. Do not flip active/gate/required flags as a standalone fix.
+
+
+## 2026-11-30 | Owner approved rebuild of 20 named-site models before expansion
+
+Created [NAMED_SITE_20_MODEL_REBUILD_PLAN_2026-11-30.md](NAMED_SITE_20_MODEL_REBUILD_PLAN_2026-11-30.md), commit [f8ea101](https://github.com/markeetox/LUPITA/commit/f8ea101c268adfa0be37c6cac5cdf4c230c1aff9). Updated `PROJECT_STATUS.md` to make this the active development priority.
+
+Verified all 20 profiles are currently inlet-only, one-factor site pilots using active `sst_c` with weight 0.35, `gate=true`, and `required=true`. Audited `pipeline/sites.py`, `pipeline/scoring.py`, `pipeline/layers.py`, `data/parameters.json`, and `config/places.json`. The site scorer currently supports SST, tide, light, calendar season, and a structure shortcut that returns site catalog kind. The distance-to-inlet site function is a placeholder constant and cannot be used. Broader pipeline layers include bathymetry, slope/curvature, mapped habitat/structure, and currents, but the site scorer does not sample them yet.
+
+Initial public-source research identified species-specific dimensions for Atlantic croaker (substrate, salinity, depth, seasonal movement), blacktip shark (life-stage-specific nursery conditions), bull shark (salinity/freshwater inflow and shallow habitat), ladyfish (brackish channels/current/eddy habitat), lane snapper (reef/grass/structure and spawning season), scup (structure/depth/seasonal migration), Spanish mackerel (seasonal migration/open water/reef/grass), spotted seatrout (grass/sand, seasonal depth, spawning timing, tide/light context), summer flounder (bottom substrate/depth/seasonal migration), tautog (reef/wreck/rock structure and seasonal movement), tripletail (floating-object association), weakfish (eelgrass edges and seasonal migration), and winter flounder (soft substrate and seasonal inshore spawning). Sources and limitations are recorded in the plan. These are research hypotheses, not activated scoring factors.
+
+No species factors, numerical ranges, ideal bands, weights, gates, required/active flags, scoring, confidence, ingestion, or production data were changed. No new workflow was dispatched. Next step: complete source matrices for the remaining species, then measure layer availability and spatial resolution at each named site before implementing factor sampling.
