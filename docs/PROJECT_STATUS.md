@@ -801,3 +801,18 @@ Found NOAA NCEI's consolidated `CRCP_Reef_Fish_Surveys_Florida` ERDDAP table:
 The ERDDAP metadata page is accessible, but the constrained row query was not accessible from this environment. No White Grunt-specific row counts or coordinates were extracted. This is now the preferred candidate for a reproducible row-level validation extraction, ahead of separately downloading the 2016/2021 files.
 
 No profile or production behavior changed.
+
+
+## White Grunt juvenile-stage and seagrass sources audited | 2026-11-30
+
+Expanded [WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md](WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md), commit [42ba540](https://github.com/markeetox/LUPITA/commit/42ba540b5e8a174f5f84d4c65995b5c25056eafc), and pilot design, commit [8932f11](https://github.com/markeetox/LUPITA/commit/8932f11fe1cbd7cff02f26cc1e71a949d56cd356).
+
+New findings:
+- NOAA's 2007 Florida Bay juvenile fish report summarizes 1,606 White Grunt collected by otter trawl in Florida Bay basins during 1984–2001; most were juvenile stages, with strong basin/stratum differences. These are historical regional summaries, not current site-level Biscayne observations.
+- The same report summarizes Lindeman (1997) Biscayne Bay habitat use: recently settled fish use attached/detached seagrass and macroalgae, invertebrate assemblages, and sedimentary habitats; 15–50 mm SL juveniles additionally use exposed hardbottom and mangrove prop roots; >50 mm SL juveniles use mangrove prop roots and invertebrate assemblages and were absent from attached seagrass/macroalgae in that study.
+- FWC statewide seagrass MapServer layer 15 is public polygon data with source date/metadata attributes and continuous/patchy categories. Component source dates range 1987–2025; compilation is complete as of August 2026 data available to FWRI. Not all areas are mapped, and the dataset is not appropriate for time-series comparison or navigation.
+- FWC FIM is a strong candidate for juvenile fish data (monthly stratified-random estuary surveys, ~10,000 net deployments/year, species/length/count/location/water quality/habitat metrics), but SEACAR Program 69 requires request-based access and valid email/organization/purpose. The current SECOORA subset is Sarasota Bay only. No request/contact was made.
+
+Juvenile model scope refined into at least three distinct length-stage habitat states: recently settled, 15–50 mm SL, and >50 mm SL. A single seagrass factor cannot represent all juvenile stages.
+
+**Adult reef/hardbottom remains the first pilot.** Juvenile nursery remains separate and deferred until accessible South Florida survey data and stage-specific validation are available. No production or profile changes.
