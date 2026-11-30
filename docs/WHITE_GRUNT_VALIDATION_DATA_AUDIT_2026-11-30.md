@@ -49,6 +49,21 @@ Source: NOAA InPort item 8585: https://www.fisheries.noaa.gov/inport/item/8585
 
 The NOAA RVC analysis download landing page was identified, but timed out during this review. No event-level data were extracted from that endpoint.
 
+### Consolidated NOAA ERDDAP reef-fish survey table (2014–2024)
+
+The NOAA NCEI ERDDAP dataset `CRCP_Reef_Fish_Surveys_Florida` is an especially promising row-level source. Its current metadata page reports:
+- observation period **2014-05-06 through 2024-11-26**;
+- geographic extent **24.4306–27.18972° N, 83.10363–79.9938° W**, covering the Florida Reef Tract survey footprint from Dry Tortugas through Miami to north of Martin County;
+- point records with survey date/time, latitude/longitude, depth, habitat code and description, rugosity, subregion, species code, scientific/common name, fish length, count, time seen, region, and protection status;
+- `STATION_NR` values 1–2, consistent with the two SSUs per PSU design;
+- `NUM` has a reported range including zero, and the parent NOAA RVC metadata describes analysis-ready products as adding zeros at surveyed SSUs.
+
+The consolidated ERDDAP page loads and exposes the full variable schema and data extent. However, its constrained row-query endpoint was not accessible from this review environment, so White Grunt-specific row counts, sample-unit counts, date distribution, and coordinates remain unextracted. The page does confirm that the dataset contains a `SCIENTIFIC_NAME` field, so the official species code can be verified from records rather than inferred from the code-generation convention.
+
+Source:
+- NOAA NCEI ERDDAP: https://www.ncei.noaa.gov/erddap/tabledap/CRCP_Reef_Fish_Surveys_Florida.html
+- NOAA InPort dataset record: https://www.fisheries.noaa.gov/inport/item/69160
+
 ### 2016 SEFCRI analysis-ready data
 
 NOAA NCEI accession 0169400 includes a public **18 MB** `SEFCRI_2016_AnalysisReady.csv` file for southeast Florida. Its metadata describes:
