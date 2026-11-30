@@ -653,3 +653,13 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MA
 - Tripletail: the defining habitat cue is floating objects. Juveniles associate with Sargassum/drift algae; adults associate with buoys, markers, pilings, jetties, and wrecks. LUPITA has no floating-object/Sargassum availability layer. The FWC benthic map and current site-kind field are not valid substitutes. Larval temperature conditions do not validate adult SST preferences. Keep the current factor provisional.
 
 No factors, ranges, weights, gates, timing rules, scoring, or production outputs changed. Next matrix batch: Bluefish and False Albacore. The longitude-filter defect remains unresolved and the 52 affected published rows remain excluded from calibration.
+
+
+## Bluefish and False Albacore evidence matrices completed | 2026-11-30
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [b22d487](https://github.com/markeetox/LUPITA/commit/b22d4876539313f9fdf386031cba7ed2abce7b55). Detailed claim-level matrices now cover 12/20 species.
+
+- Bluefish: Atlantic seasonal movement is temperature/photoperiod-linked; Florida east-coast presence is strongest in winter for the northeast Atlantic stock. Adults and juveniles are mobile and follow prey schools; juvenile estuarine habitat differs from adult offshore/inshore use. The current SST interval is broad occurrence context, not a local South Florida optimum. Timing weights remain `angler_lore`.
+- False Albacore is Little Tunny (*Euthynnus alletteratus*), not Albacore Tuna. It is a mobile, size-schooling coastal-pelagic fish. The Gulf 24–28°C evidence is a spawning window, not an adult year-round habitat optimum. Western Atlantic life-history data are limited, and there is no stock assessment. Prey-school availability is a major missing input; current FishBase-derived SST factor remains provisional.
+
+No profile settings, factors, ranges, weights, gates, timing rules, scoring, or production outputs changed. Next matrix batch: Summer Flounder and Winter Flounder. The longitude-filter defect remains unresolved and the 52 affected published rows remain excluded from calibration.
