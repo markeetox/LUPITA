@@ -69,7 +69,12 @@ def _safe_unique(rows: list[dict], column: str) -> list[str]:
 
 
 def _numeric_range(rows: list[dict], column: str) -> dict | None:
-    values = [\n        value for row in rows\n        if (value := _number(row.get(column))) is not None\n        and not (column == "length_fish" and value == -9)\n    ]\n    if not values:
+    values = [
+        value for row in rows
+        if (value := _number(row.get(column))) is not None
+        and not (column == "length_fish" and value == -9)
+    ]
+    if not values:
         return None
     return {"min": min(values), "max": max(values)}
 
