@@ -289,7 +289,50 @@ The current profile has `lat_range: [20, 44]`, `lon_range: [-100, -50]`, `site_k
 
 **Disposition:** False Albacore/Little Tunny is a mobile coastal-pelagic schooling species, not an inlet-resident species. Its current SST factor remains provisional, and its most important missing context is prey-school availability. Separate seasonal coastal movement from offshore spawning; do not treat the Gulf spawning thermal window as an adult year-round optimum. No factor settings changed.
 
-## 13. Actual data-layer and scorer compatibility audit
+## 13. Summer Flounder (*Paralichthys dentatus*)
+
+### Claim-level evidence matrix
+
+| Claim | Evidence and source | Evidence class | Modeling implication |
+|---|---|---|---|
+| Summer flounder range from Nova Scotia to the east coast of Florida, but are most abundant in the Mid-Atlantic from Cape Cod to Cape Fear. FWC explicitly describes the species as Atlantic-only and not present in the Gulf of Mexico. | NOAA Fisheries science page; FWC species profile; ASMFC species page. https://www.fisheries.noaa.gov/species/summer-flounder/science ; https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/summer-flounder/ ; https://asmfc.org/species/summer-flounder/ | Direct/strong range and regional abundance | The current longitude envelope includes Gulf waters even though FWC says the species is not in the Gulf. Model geography must be Atlantic-specific. |
+| Adults migrate inshore in late spring/summer and offshore in fall/winter; winter/early spring adults occur along the outer continental shelf. Timing varies by latitude, with southern fish migrating later than northern fish. | NOAA Fisheries; ASMFC summer flounder habitat fact sheet. https://www.fisheries.noaa.gov/species/summer-flounder/science ; https://www.asmfc.org/files/Habitat/SpeciesFactsheets/SummerFlounder.pdf | Direct/strong seasonal movement | Seasonal position and depth are coupled. One static inlet score cannot represent inshore summer habitat and offshore winter habitat. |
+| Spawning occurs offshore in fall/early winter, with October/November peaks in NOAA's general summary; in the South Atlantic Bight, SCDNR reports November–February spawning. Larvae move shoreward and enter estuaries during winter/spring. | NOAA Fisheries; SCDNR; ASMFC. https://www.fisheries.noaa.gov/species/summer-flounder/science ; https://www.dnr.sc.gov/marine/species/summerflounder.html ; https://asmfc.org/species/summer-flounder/ | Direct/strong, with latitude-specific seasonal differences | Preserve regional spawning windows. Calendar month may represent spawning/larval migration only when the region is specified. |
+| Juveniles use marsh creeks, seagrass beds, mud flats, and open bays; adults spend most of their lives on/near the seafloor, commonly over sand, and also use sand flats, marsh creeks, and seagrass. | NOAA Fisheries; ASMFC Amendment 21 habitat synthesis. https://www.fisheries.noaa.gov/species/summer-flounder/science ; https://archive.asmfc.org/uploads/file/63e3b15cSummerFlounder_Amnemdment21_CommercialIssues_2019.pdf | Direct/strong habitat association | Separate juvenile nursery from adult benthic habitat. The FWC South Florida map does not cover this species' Mid-Atlantic center of abundance; north-region habitat data are needed. |
+| Juvenile habitat use includes sand, shell, oyster bars, mud, silt/clay transitions, and vegetation; adult preference is generally sandy habitat but can include mixed mud/sand and seagrass. | ASMFC Amendment 21 habitat synthesis; SCDNR. https://archive.asmfc.org/uploads/file/63e3b15cSummerFlounder_Amnemdment21_CommercialIssues_2019.pdf ; https://www.dnr.sc.gov/marine/species/summerflounder.html | Direct/strong | A generic `soft_bottom` or `hard_bottom` label is too coarse to capture the substrate distinctions and life-stage differences. |
+| Summer flounder are demersal ambush predators; their camouflage and bottom-dwelling behavior make substrate and prey context important. | NOAA Fisheries and FWC profiles. https://www.fisheries.noaa.gov/species/summer-flounder/science ; https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/summer-flounder/ | Direct/strong behavioral context | Prey is not measured by current layers. Coarse ETOPO cannot resolve local sand pockets or fine-scale bottom transitions. |
+| Current profile's SST factor is based on seasonal occupancy observations, not a locally calibrated preference or catch curve. | Current `data/species/summer-flounder.json` notes and NOAA/ASMFC sources. | Partial/context only | Keep current SST gate provisional for the rebuild. Offshore winter temperature and inshore summer temperature must not be collapsed into one ideal interval. |
+| Current timing weights are marked `angler_lore` and cite a generic NOAA homepage. | Current `data/species/summer-flounder.json` timing block. | Unsupported for scoring | Do not carry generic light/tide/front weights into the evidence-based model. |
+
+### Current profile and site-fit finding
+
+The current profile has `lat_range: [30, 44]`, `lon_range: [-100, -50]`, `site_kinds: ["inlet"]`, and one active required/gating SST factor (`range: [8, 26]`, `ideal: [14, 22]`, `value_status: partly_sourced`). The longitude envelope includes Gulf waters despite FWC's explicit statement that Summer Flounder are not found in the Gulf. The latest published output contained six sites, four outside the configured longitude range; only two remained inside the configured longitude range, with no FWC habitat coverage.
+
+**Disposition:** Summer Flounder is a Mid-Atlantic/Atlantic shelf model, not a South Florida or Gulf model. It needs adult seasonal offshore/inshore movement and juvenile estuarine nursery context. Do not treat the current inlet-only sites or SST ideal as a validated habitat model. No settings changed.
+
+---
+
+## 14. Winter Flounder (*Pseudopleuronectes americanus*)
+
+### Claim-level evidence matrix
+
+| Claim | Evidence and source | Evidence class | Modeling implication |
+|---|---|---|---|
+| NOAA describes the U.S. range as Gulf of St. Lawrence to North Carolina, with greatest abundance north of Delaware Bay. ASMFC's broader species page describes the range as Nova Scotia to Florida, with highest concentrations from New England to New Jersey and smaller populations to Chesapeake Bay. | NOAA Fisheries Winter Flounder page; ASMFC species page. https://www.fisheries.noaa.gov/species/winter-flounder ; https://asmfc.org/species/winter-flounder/ | Direct/strong, with a documented difference in range framing | Preserve the source-specific range definitions. Do not infer meaningful South Florida abundance from the broadest range summary. |
+| Winter flounder are managed as three U.S. stocks: Gulf of Maine, Georges Bank, and Southern New England/Mid-Atlantic. | ASMFC Winter Flounder species page. https://asmfc.org/species/winter-flounder/ | Direct/strong management structure | Stock and region must be explicit. A single temperature or seasonal model across all three stocks is not justified. |
+| Adults move into estuaries in autumn before spawning, spawn in shallow inshore waters during winter/spring, and move to deeper/cooler estuary areas or offshore after spawning in late spring/summer. Northern stocks can show a reverse seasonal depth pattern. | ASMFC species page and 2023 board materials; NOAA Fisheries. https://asmfc.org/species/winter-flounder/ ; https://www.asmfc.org/files/Meetings/2023WinterMeeting/WinterFlounderBoard_Feb2023.pdf ; https://www.fisheries.noaa.gov/species/winter-flounder | Direct/strong seasonal movement, stock/latitude dependent | Model spawning migration separately from post-spawn summer habitat. A single seasonal calendar across stocks will obscure the north/south differences. |
+| Females deposit adhesive demersal eggs on sandy bottoms and algal mats, generally at night; larvae occur in upper estuaries early in spring and move lower in the estuary later. Nursery habitat includes saltwater coves, coastal salt ponds, estuaries, and protected embayments. | NOAA Fisheries; ASMFC species page. https://www.fisheries.noaa.gov/species/winter-flounder ; https://asmfc.org/species/winter-flounder/ | Direct/strong reproductive and nursery evidence | Spawning substrate and estuarine nursery are relevant, but they require detailed benthic and estuary geometry, not just inlet point locations. |
+| Adults use muddy sand, clean sand, clay, pebbly, and gravelly bottom and may bury most of the body in sediment. Juveniles use sand or sand-silt bottoms. | NOAA Fisheries. https://www.fisheries.noaa.gov/species/winter-flounder | Direct/strong | The FWC South Florida benthic map is outside the species' core range and does not resolve the full northern substrate classes. |
+| Winter flounder are cold-water adapted. NOAA's educational summary describes preferred living/spawning temperatures around 32–50°F (0–10°C), while the current profile notes an adult preferred habitat around 12–15°C from a different NOAA/NEFSC source. | NOAA Fisheries cold-water feature; current profile's cited NOAA/NEFSC source. https://www.fisheries.noaa.gov/feature-story/cold-water-good-sole ; https://repository.library.noaa.gov/view/noaa/20209/noaa_20209_DS1.pdf | Source-specific thermal descriptions that do not align into one universal interval | Do not select one numeric optimum by averaging sources. Retain life stage, stock, season, and measurement context and validate before setting a gate. |
+| Winter flounder feed during daylight, using sight to locate small benthic invertebrates, shrimp, clams, and worms. | NOAA Fisheries species profile. https://www.fisheries.noaa.gov/species/winter-flounder | Direct/strong feeding behavior | This supports daytime feeding context, not a generic tide or front preference. Current timing weights remain unsupported. |
+
+### Current profile and site-fit finding
+
+The current profile has `lat_range: [37, 50]`, `lon_range: [-100, -50]`, `site_kinds: ["inlet"]`, and one active required/gating SST factor (`range: [1, 20]`, `ideal: [6, 15]`, `value_status: partly_sourced`). The latest published output had four sites, three outside the configured longitude range, leaving only one in-range site. The profile's broad longitude rectangle also does not encode the Northwest Atlantic-only geography.
+
+**Disposition:** Winter Flounder is a cold-water Northwest Atlantic model, not a South Florida candidate. It requires stock-specific northern estuary and offshore geography, with seasonal spawning and post-spawn movement. The current named-site catalog does not provide enough in-range northern site coverage, and the temperature sources need reconciliation by stock/life stage before the gate can be retained. No settings changed.
+
+## 15. Actual data-layer and scorer compatibility audit
 
 This section distinguishes data being loaded or displayed from data being evaluated by the named-site score.
 
@@ -364,6 +407,15 @@ This section distinguishes data being loaded or displayed from data being evalua
 - FWC, Tampa Bay Spotted Seatrout spawning habitat mapping: https://myfwc.com/research/saltwater/fish/spotted-seatrout/mapping/
 - NOAA, *Juvenile and Small Resident Fishes of Florida Bay*: https://repository.library.noaa.gov/view/noaa/3510/noaa_3510_DS1.pdf
 - FWC, Spotted Seatrout management regions and life-history summary: https://myfwc.com/fishing/saltwater/recreational/spotted-seatrout/
+- NOAA Fisheries, Summer Flounder science: https://www.fisheries.noaa.gov/species/summer-flounder/science
+- FWC, Summer Flounder species profile: https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/summer-flounder/
+- ASMFC, Summer Flounder species page: https://asmfc.org/species/summer-flounder/
+- ASMFC, Summer Flounder habitat fact sheet: https://www.asmfc.org/files/Habitat/SpeciesFactsheets/SummerFlounder.pdf
+- SCDNR, Summer Flounder species account: https://www.dnr.sc.gov/marine/species/summerflounder.html
+- NOAA Fisheries, Winter Flounder species profile: https://www.fisheries.noaa.gov/species/winter-flounder
+- ASMFC, Winter Flounder species page: https://asmfc.org/species/winter-flounder/
+- ASMFC, Winter Flounder Board February 2023 materials: https://www.asmfc.org/files/Meetings/2023WinterMeeting/WinterFlounderBoard_Feb2023.pdf
+- NOAA Fisheries, *Cold Water, Good for the Sole*: https://www.fisheries.noaa.gov/feature-story/cold-water-good-sole
 - FWC, Bluefish species profile: https://myfwc.com/wildlifehabitats/profiles/saltwater/bluefish/
 - ASMFC, Bluefish habitat fact sheet: https://www.asmfc.org/files/Habitat/SpeciesFactsheets/Bluefish.pdf
 - ASMFC, Bluefish species page: https://asmfc.org/species/bluefish/
