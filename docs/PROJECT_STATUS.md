@@ -643,3 +643,13 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MA
 - Spotted Seatrout is a strong South Florida candidate for a habitat-aware estuary model once site geometry and FWC map coverage are suitable. Its current inlet-only site set does not represent grass flats, tidal creeks, or channels.
 
 No factors, numeric intervals, weights, gates, timing rules, scorer behavior, or production outputs changed. Next matrix batch: Spinner Shark and Tripletail. The longitude filter defect remains unresolved; affected published rows are excluded from model calibration.
+
+
+## Spinner Shark and Tripletail evidence matrices completed | 2026-11-30
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [d07c715](https://github.com/markeetox/LUPITA/commit/d07c715ca158ccc9246aa6ca4419bcbc44ec78c3). Detailed claim-level matrices now cover 10/20 species.
+
+- Spinner Shark: Florida sources document spring/summer inshore movement and pupping, with specific nursery evidence at Apalachicola Bay and Cape Canaveral–Cocoa Beach. Those are location-specific nurseries; NOAA notes the primary Florida pupping grounds are not fully defined. Small nursery observations do not validate the current adult SST ideal. Timing weights remain `angler_lore`.
+- Tripletail: the defining habitat cue is floating objects. Juveniles associate with Sargassum/drift algae; adults associate with buoys, markers, pilings, jetties, and wrecks. LUPITA has no floating-object/Sargassum availability layer. The FWC benthic map and current site-kind field are not valid substitutes. Larval temperature conditions do not validate adult SST preferences. Keep the current factor provisional.
+
+No factors, ranges, weights, gates, timing rules, scoring, or production outputs changed. Next matrix batch: Bluefish and False Albacore. The longitude-filter defect remains unresolved and the 52 affected published rows remain excluded from calibration.
