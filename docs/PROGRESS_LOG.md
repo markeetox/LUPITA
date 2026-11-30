@@ -556,3 +556,22 @@ Detailed audit and limitations added to docs/FLORIDA_SOUTHERN_FLOUNDER_PUBLIC_DA
 - Cross-network matching exists, but the public sources reviewed do not provide open tag-level queries for all Southern Flounder IDs against Florida receivers. No outreach, membership request, or data-access form submitted due to public-source-only/no-outreach constraint.
 - Public evidence documents one SC-tagged fish at Gray's Reef, GA, but no Florida detection for that individual or another identified Southern Flounder tag. This is an access/evidence limitation, not proof of absence. No restricted data accessed, no raw files downloaded, no Florida points or model changes.
 
+
+
+## 2026-11-29 | Named-site SST profile metadata and validator audit reconciled
+
+The handoff step to update 20 named-site SST profiles was already completed on `main` on 2026-11-16. First 10 profile metadata updates: [ce5fbcd](https://github.com/markeetox/LUPITA/commit/ce5fbcdcea4892b8f7056fea165908db3cb52903); remaining 10: [85070d8](https://github.com/markeetox/LUPITA/commit/85070d8d4c6d65fe88dfeaf9a8d509cdd994c4b5). The evidence report includes the owner-approved classification and a second source pass for Spot, Weakfish, and White grunt: [NAMED_SITE_SST_EVIDENCE_REVIEW_2026-11-16.md](NAMED_SITE_SST_EVIDENCE_REVIEW_2026-11-16.md).
+
+Verified all 20 current JSON profiles directly from `main`:
+- 1 `sourced`: Spanish mackerel.
+- 14 `partly_sourced`: Atlantic croaker, blacktip shark, bluefish, bull shark, ladyfish, lane snapper, scup, spot, spotted seatrout, striped bass, summer flounder, weakfish, white grunt, winter flounder.
+- 5 `provisional`: American shad, false albacore, spinner shark, tautog, tripletail.
+- Every profile retains one active `sst_c` factor, original numeric range/ideal interval, weight 0.35, `gate=true`, and `required=true`. All 20 have species-specific factor and profile source lists plus explanatory `value_notes`.
+
+CI and validator:
+- Python tests succeeded for profile-update commits [43948363786](https://github.com/markeetox/LUPITA/actions/runs/43948363786) and [43948441071](https://github.com/markeetox/LUPITA/actions/runs/43948441071).
+- Final validation [43952010312](https://github.com/markeetox/LUPITA/actions/runs/43952010312) succeeded and produced audit artifact ID `14269085094`.
+- Audit: 130/130 profiles parsed and structurally valid; zero parse errors, zero model-compatibility issues, zero validator errors. Catalog totals: 568 warnings, 123 info findings, 23 temperature-only site pilots, 64 elevated active-evidence profiles, and active uncertain weight total 37.4.
+- All 20 named-site SST profiles are classified `NEEDS MODEL REBUILD` because each is a single-factor temperature-only site model. The five provisional factors are active gates/required inputs and each carries 0.35 active uncertain weight. The 14 partly-sourced factors are partial evidence, not validated optima. Spanish mackerel is the only documented SST factor in this set.
+
+No ranges, ideal intervals, weights, gates, required flags, factor activation, scoring, confidence, ingestion, or production behavior changed. No new workflow was dispatched in this review. The next owner decision is whether to review the five provisional active gates and model-scope limitations; do not change runtime behavior without explicit approval.
