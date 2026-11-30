@@ -134,3 +134,19 @@ FWC's public statewide seagrass polygon service (layer 15) provides continuous/p
 FWC FIM could provide the missing estuarine juvenile survey data: monthly stratified-random estuary sampling, roughly 10,000 net deployments/year, with species, length/count, coordinates, salinity, temperature, depth, bottom type, SAV, and shore type. But SEACAR Program 69 says data access is by request and requires a valid email/organization/purpose. The exposed SECOORA subset is Sarasota Bay only. No request was initiated, consistent with the no-outreach preference.
 
 **Pilot boundary remains:** adult reef/hardbottom model first using NOAA RVC/NCRMP data; juvenile model remains separate and deferred until suitable South Florida survey data are accessible and its stage-specific habitat states can be validated.
+
+
+## Research-only RVC extraction utility added | 2026-11-30
+
+Added `scripts/audit_white_grunt_rvc.py` with regression tests in `tests/test_white_grunt_rvc.py`. It queries NOAA NCEI's `CRCP_Reef_Fish_Surveys_Florida` table by scientific name, region, and year, then writes a local raw subset CSV and a JSON audit summary. It is not connected to production scoring and does not commit raw observations.
+
+The script defaults to `Haemulon plumierii`, SEFCRI, 2014–2024; an alternate scientific-name argument supports the older `Haemulon plumieri` spelling if needed. It summarizes station counts, zero-only station groups, positive station groups, habitat types, depth, lengths, and coordinates. Zero-only groups remain candidate non-detections until the full station universe and source zero semantics are verified. The `-9` length sentinel is excluded from length ranges and counted separately.
+
+Validation: full Python suite and species audit passed in [workflow run 46422372523](https://github.com/markeetox/LUPITA/actions/runs/46422372523), **346 passed, 115 warnings**.
+
+To run when network access is available:
+```bash
+python scripts/audit_white_grunt_rvc.py --region SEFCRI --start-year 2014 --end-year 2024
+```
+
+The actual NOAA rows have not yet been downloaded or analyzed. This is an extraction utility, not a claim that White Grunt row counts or station coverage are already known.
