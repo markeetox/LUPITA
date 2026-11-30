@@ -644,3 +644,20 @@ Added [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MATRI
 - `distance_to_inlet_value()` remains a constant placeholder; do not use it.
 
 No profile values, factors, weights, ranges, gates, active/required flags, scorer behavior, production outputs, or raw data were changed. Next: produce per-site source coverage/resolution diagnostics before writing any new spatial sampler.
+
+
+## 2026-11-30 | Audited latest published data snapshot for all 20 named-site profiles
+
+Read the `data` branch's 20 species prediction JSON files from export commit `d91052bdb7ffde5deb0c0b70bca47585649da431`, deployed from main SHA `e998d586618b7a8c9f6736a16cef247a68050496`. Source run: [46326192547](https://github.com/markeetox/LUPITA/actions/runs/46326192547). Snapshot generation time: 2026-11-29 23:59:34 UTC.
+
+Added [NAMED_SITE_20_LAYER_COVERAGE_SNAPSHOT_2026-11-30.md](NAMED_SITE_20_LAYER_COVERAGE_SNAPSHOT_2026-11-30.md), commit [67c289b](https://github.com/markeetox/LUPITA/commit/67c289ba741ea5193e1750bed5780c786376e0eb).
+
+- All 20 profiles had prediction output; every returned site had one active factor and Low confidence.
+- `environmental_data_coverage: 1.0` is not full ecosystem coverage. It reflects that the only active factor, SST, was available.
+- Across the 20 outputs, 18 unique named-site points appeared. FWC benthic habitat was mapped in 8 site buffers and unknown in 10.
+- Mapped buffer coverage: Government Cut 93%, Haulover 91%, Port Everglades 48%, Hillsboro 46%, Bear Cut 90%, Boca Raton 63%, Boynton 33%, Lake Worth 53%. Top-class percentages are composition among mapped categories; mapped coverage is a separate denominator.
+- NDBC buoy SST inputs include long site distances: Golden Gate 30.62 km, Humboldt Bay 30.34 km, Hillsboro 28.85 km, Boca Raton 30.70 km, and Lake Worth 18.13 km. The nearest source may be a regional buoy rather than a site-local reading.
+- MUR SST timestamp was 2026-11-28 09:00 UTC; at snapshot generation it was about 39 hours old and flagged delayed against the 36-hour warning threshold. NDBC freshness is unconfigured.
+- FWC habitat is descriptive output only; it is not used by `score_site`. Unmapped buffers remain unknown, never negative habitat evidence.
+
+No profile or production data changed. Next: design and test a site-layer sampling interface, initially exposing FWC habitat coverage and composition as shadow diagnostics. Do not activate a habitat score until site geometry, model scope, and independent validation are addressed.
