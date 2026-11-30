@@ -735,3 +735,19 @@ It does not substitute a nearest cell when the buffer contains no grid centers, 
 The existing FWC polygon sampler remains the current habitat summary source: 250 m sample grid with 4x sub-sampling, static FWC v2.2 release metadata, and explicit unmapped-as-unknown semantics. It is not yet wired into a model factor.
 
 The longitude filter defect remains unchanged pending explicit approval. No species factors, numeric ranges, gates, weights, scoring, ingestion, or production outputs changed.
+
+
+## Named-site geometry audit completed | 2026-11-30
+
+Added [NAMED_SITE_20_SITE_GEOMETRY_MATRIX_2026-11-30.md](NAMED_SITE_20_SITE_GEOMETRY_MATRIX_2026-11-30.md), commit [a43491b](https://github.com/markeetox/LUPITA/commit/a43491bc2646faab37ffa45a06e9c095b56e821e).
+
+Read-only audit of `config/places.json` and all 20 profiles found:
+- Every profile is `model: "sites"`, `site_kinds: ["inlet"]`, and `lon_range: [-100, -50]`.
+- Catalog has 26 approximate point buffers: 8 South Florida inlet-kind points, 4 cuts, 3 flats, 1 channel/bridge point, and 10 non-South-Florida inlet points.
+- Catalog documentation says positions are approximate, intended for orientation/snook sites, and not for navigation.
+- The 4 cuts, 3 flats, and 1 channel/bridge point are currently excluded from all 20 models because every profile allows only `inlet`.
+- The 20 species need at least seven non-interchangeable geometry families: river connectivity, estuarine nursery, shallow benthic flats, reef/hardbottom, coastal pelagic/shelf, floating surface structure, and northern regional habitats.
+
+The new matrix specifies the required geometry and current catalog fit for each species. It confirms that the current inlet points are proxies, not validated biological habitat boundaries. No profile or site catalog values were changed.
+
+Next: design a small, verified South Florida pilot geometry set before wiring habitat factors. Candidate pilot species are White Grunt and Lane Snapper, but both need reef/hardbottom and seagrass site geometries rather than generic inlet circles. The longitude eligibility defect remains separate and unmodified pending explicit approval.
