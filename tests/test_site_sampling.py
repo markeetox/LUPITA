@@ -16,7 +16,7 @@ def _grid():
 
 def test_site_grid_sample_reports_coverage_statistics_and_provenance():
     values, lats, lons = _grid()
-    site = {"name": "Test Inlet", "lat": 25.01, "lon": -80.01, "radius_km": 1.2}
+    site = {"name": "Test Inlet", "lat": 25.01, "lon": -80.01, "radius_km": 1.7}
     source = {
         "dataset": "example-grid",
         "timestamp": "2026-11-30T00:00:00Z",
