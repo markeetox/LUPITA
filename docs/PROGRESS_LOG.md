@@ -711,3 +711,23 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MA
 - Existing bull-shark factor blends adult/subadult and juvenile evidence; these life stages require separate model scopes. Salinity/freshwater inflow are not currently available to the named-site scorer.
 
 Detailed matrices now cover 6/20 species. No profile factor settings, numeric ranges, gates, timing weights, scoring, or production output changed. Next batch: Spanish Mackerel and Spotted Seatrout.
+
+
+## 2026-11-30 | Spanish Mackerel and Spotted Seatrout claim-level matrices completed
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [e2c3c4e](https://github.com/markeetox/LUPITA/commit/e2c3c4ee9b1d1eed7e5ca747f1c23c27402c387d).
+
+**Spanish Mackerel**
+- FWC and ASMFC describe a fast, schooling, open-water species that also uses deeper grass beds, reefs, and estuaries.
+- Atlantic and Gulf populations are distinct. Atlantic fish migrate north in spring and return to Florida in fall/winter; Florida spawning is reported July–September. Gulf movement differs.
+- ASMFC supports a broad adult thermal association around 21–27°C and rare occurrence below 18°C, consistent with the current SST band as a species-level association, but not a local South Florida catch-response curve.
+- Baitfish aggregation is important but not measured by current layers. Current dusk/tide/front timing weights remain unsupported `angler_lore`.
+
+**Spotted Seatrout**
+- FWC, Florida Museum, and ASMFC describe estuary-limited life history, seagrass/sand use, shallow nursery areas, and adult use of grass beds, creek mouths, oyster/live bottom, and nearby structures.
+- Florida spawning season varies by region. FWC and Florida Museum describe inshore March–November generally, Florida Bay March–October with spring/late-summer peaks, and Gulf coast Florida peaks in June–August.
+- FWC Tampa Bay spawning mapping (2003–2005) found aggregation sounds across several habitat types but most often at seagrass sites; proximity to shoreline, shallow depth, and high dissolved oxygen were associated. Do not generalize these as universal numeric thresholds.
+- Florida Bay spawning temperature observations differ from broader regional accounts; preserve study region and measurement context. Current SST ideal is not a universal spawning optimum.
+- Current timing weights are `angler_lore`, while night spawning evidence applies specifically to spawning behavior.
+
+Detailed matrices now cover 8/20 species. No profile factors, ranges, gates, weights, timing rules, scoring, or production outputs changed. Next batch: Spinner Shark and Tripletail.
