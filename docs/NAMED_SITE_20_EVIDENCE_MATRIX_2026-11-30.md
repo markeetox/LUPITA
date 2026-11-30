@@ -201,7 +201,51 @@ The existing catalog includes South Florida inlets but not the grass flats, tida
 
 **Disposition:** Spotted Seatrout is a strong South Florida candidate for a habitat-aware estuary model. Separate juvenile nursery, adult seasonal habitat, and spawning contexts. Use local estuary evidence where available; do not turn the FWC Tampa Bay spawning pattern or Florida Bay temperature observations into universal thresholds. No factors or settings changed.
 
-## 9. Actual data-layer and scorer compatibility audit
+## 9. Spinner Shark (*Carcharhinus brevipinna*)
+
+### Claim-level evidence matrix
+
+| Claim | Evidence and source | Evidence class | Modeling implication |
+|---|---|---|---|
+| Spinner sharks occupy inshore and offshore waters over continental/insular shelves, from the surface to about 100 m, and are highly migratory along Florida and Louisiana coasts and in the Gulf. | Florida Museum Spinner Shark profile. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spinner-shark/ | Direct/strong species-level habitat and movement context | One fixed inlet point is not a complete representation of this mobile coastal/offshore species. |
+| Adults move inshore in spring/summer to reproduce and feed; pups are born at inshore locations during summer and move into shallow estuarine waters. | Florida Museum profile; NOAA HMS Essential Fish Habitat Amendment 1. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spinner-shark/ ; https://media.fisheries.noaa.gov/dam-migration/a1-hms-feis.pdf | Direct/strong seasonal and life-stage context | Separate adult seasonal movement from juvenile nursery habitat. |
+| Florida nursery evidence includes Apalachicola Bay, where adults enter in late May/early June and YOY are present by late June through fall; another documented nursery area lies in shallow inshore waters between Cape Canaveral and Cocoa Beach. | NOAA HMS EFH Amendment 1, citing Florida nursery studies. https://media.fisheries.noaa.gov/dam-migration/a1-hms-feis.pdf ; Aubrey & Snelson (2007), *Early Life History of the Spinner Shark in a Florida Nursery*. https://fisheries.org/docs/books/54050P/12.pdf | Direct/strong for those named Florida nurseries | The named-site catalog needs actual nursery-area geometries to model these locations. Do not assume every inlet is equivalent to these documented nursery areas. |
+| Young spinner sharks may follow tides into lower portions of bays but avoid low-salinity water; FWC describes juveniles following tides into lower bays and a preference for higher salinities. | FWC Spinner Shark profile; Florida Museum profile. https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/ ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spinner-shark/ | Direct/strong descriptive evidence | Tidal movement and salinity context may matter for juveniles, but the scorer has no salinity layer. Do not convert tidal stage alone into a salinity proxy. |
+| NOAA's Florida nursery synthesis reports young spinner sharks in west Florida at 21.9–30.1°C, salinity 21–36, and DO 3.5–5.0; the Cape Canaveral/Cocoa Beach nursery study reported shallow sandy areas with SST 24.5–30.5°C and mean salinity 36. | NOAA HMS EFH Amendment 1. https://media.fisheries.noaa.gov/dam-migration/a1-hms-feis.pdf | Direct observations from specific nursery systems; not a species-wide preference curve | These are small, nursery-specific field observations. They do not validate the current adult/named-site SST ideal or a universal salinity threshold. |
+| The primary Florida pupping grounds are not fully defined; the cited EFH review describes the Apalachicola and central east coast areas as known nursery locations but does not claim they are exhaustive. | NOAA HMS EFH Amendment 1. https://media.fisheries.noaa.gov/dam-migration/a1-hms-feis.pdf | Direct statement of evidence limitation | Do not draw hard nursery boundaries from the known examples alone. |
+| Spinner sharks feed on small pelagic fishes and may form feeding aggregations around schools of prey. | Florida Museum profile. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spinner-shark/ | Direct feeding context | Prey schools are not directly measured by current layers. Chlorophyll and currents are not substitutes for prey observations. |
+| Current timing weights are marked `angler_lore` and cite a generic NOAA homepage. | Current `data/species/spinner-shark.json` timing block. | Unsupported for scoring | Do not retain generic light/tide/front weights without claim-specific support. |
+
+### Current profile and site-fit finding
+
+The current profile has `lat_range: [18, 36]`, `lon_range: [-100, -50]`, `site_kinds: ["inlet"]`, and one active required/gating SST factor (`range: [18, 32]`, `ideal: [22, 30]`, `value_status: provisional`). Its notes correctly state that the cited nursery observations are too small and stage-specific to validate a broad adult SST ideal. The timing block is `angler_lore`.
+
+**Disposition:** Spinner Shark requires separate adult migration and juvenile nursery contexts. The known Florida nursery locations are specific, and the source literature explicitly notes that the full pupping geography is not resolved. Keep the current factor provisional and do not calibrate an adult SST gate from nursery observations. No settings changed.
+
+---
+
+## 10. Tripletail (*Lobotes surinamensis*)
+
+### Claim-level evidence matrix
+
+| Claim | Evidence and source | Evidence class | Modeling implication |
+|---|---|---|---|
+| Tripletail occur in bays, estuaries, inlets, and offshore waters, with strong association to floating objects such as buoys and channel markers. | FWC Tripletail species profile. https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/ | Direct/strong Florida species-account evidence | Floating-object association is a core detection/habitat cue. The current site catalog's `kind` field and FWC benthic map do not represent floating objects. |
+| Adults are often associated with buoys, pilings, jetties, wrecks, channel markers, and other structure; juveniles associate with floating Sargassum and other drift algae. | Florida Museum Tripletail profile; NOAA/Gulf Coast Fisheries Research paper. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/ ; https://repository.library.noaa.gov/view/noaa/35215/noaa_35215_DS1.pdf | Direct/strong life-stage habitat association | Adult fixed structure and juvenile floating macroalgae are different factor classes. Artificial reef points do not represent all buoys or drifting Sargassum. |
+| Florida presence is strongest in spring, summer, and fall; Gulf adults are commonly present from April to early October and move south as waters cool. | FWC; Florida Museum; NOAA Fisheries/Gulf Coast sources. https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/ ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/ ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1994/921/ditty.pdf | Direct/strong seasonal context, with regional variation | Seasonal presence should be distinct from habitat suitability. The Florida seasonal window should not be treated as a fixed annual rule for all regions. |
+| Spawning occurs primarily in summer, with July/August peaks; larvae are reported offshore in water warmer than about 28.8°C, salinity above 30.3, and depth greater than about 70 m. | Florida Museum Tripletail profile. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/ | Direct/strong for larval/spawning context; not adult thermal preference | Larval conditions cannot validate the current adult year-round SST range or ideal interval. Keep spawning and adult surface-object association separate. |
+| Juvenile and adult tripletail are not abundant at a particular location and may be solitary; adult association with floating objects makes them conspicuous to anglers. | Florida Museum profile; NOAA/Gulf Coast Fisheries Research paper. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/ ; https://repository.library.noaa.gov/view/noaa/35215/noaa_35215_DS1.pdf | Direct/strong behavioral context | A buoy sighting is a useful observational cue, but absence from a fixed site at a given time does not imply unsuitable habitat. |
+| Current profile uses provisional SST range 20–32°C and ideal 24–30°C, based partly on larval temperature observations. | Current `data/species/tripletail.json` factor notes; Florida Museum profile. | Context only for adult scoring | Larval thermal occurrence is not an adult year-round preference curve. Keep the factor provisional until adult-stage evidence and validation are available. |
+| No current configured layer represents floating Sargassum, drifting debris, buoy/channel-marker inventory, or time-varying floating-object presence. | Current `pipeline/layers.py`, `pipeline/sites.py`, and layer configuration audit. | Unsupported by current system | This is the main missing input. Do not substitute mapped reef/hardbottom, generic structure, or site kind for floating-object availability. |
+| Current timing weights are marked `angler_lore` and cite a generic NOAA homepage. | Current `data/species/tripletail.json` timing block. | Unsupported for scoring | Do not activate generic light/tide/front weights. Surface visibility and floating-object association are not equivalent to a dusk or tide preference. |
+
+### Current profile and site-fit finding
+
+The current profile has `lat_range: [18, 36]`, `lon_range: [-100, -50]`, `site_kinds: ["inlet"]`, and one active required/gating SST factor (`range: [20, 32]`, `ideal: [24, 30]`, `value_status: provisional`). The current timing block is `angler_lore`.
+
+**Disposition:** Tripletail is not a conventional inlet/bottom-habitat model. Its defining habitat inputs are floating Sargassum for juveniles and floating/fixed surface structures for adults. Those inputs are not present in LUPITA today. Keep the current SST factor provisional and do not use bottom reef or site-kind data as a substitute. No settings changed.
+
+## 11. Actual data-layer and scorer compatibility audit
 
 This section distinguishes data being loaded or displayed from data being evaluated by the named-site score.
 
@@ -276,4 +320,12 @@ This section distinguishes data being loaded or displayed from data being evalua
 - FWC, Tampa Bay Spotted Seatrout spawning habitat mapping: https://myfwc.com/research/saltwater/fish/spotted-seatrout/mapping/
 - NOAA, *Juvenile and Small Resident Fishes of Florida Bay*: https://repository.library.noaa.gov/view/noaa/3510/noaa_3510_DS1.pdf
 - FWC, Spotted Seatrout management regions and life-history summary: https://myfwc.com/fishing/saltwater/recreational/spotted-seatrout/
+- FWC, Spinner Shark species profile: https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/
+- Florida Museum, Spinner Shark species profile: https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spinner-shark/
+- NOAA, Consolidated HMS Fishery Management Plan Amendment 1, spinner shark essential fish habitat: https://media.fisheries.noaa.gov/dam-migration/a1-hms-feis.pdf
+- Aubrey & Snelson (2007), *Early Life History of the Spinner Shark in a Florida Nursery*: https://fisheries.org/docs/books/54050P/12.pdf
+- FWC, Tripletail species profile: https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/
+- Florida Museum, Tripletail species profile: https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/
+- Brown-Peterson & Franks (2001), Gulf of Mexico tripletail habitat: https://repository.library.noaa.gov/view/noaa/35215/noaa_35215_DS1.pdf
+- NOAA Fisheries, Tripletail habitat/life history discussion: https://repository.library.noaa.gov/view/noaa/67036/noaa_67036_DS2.pdf
 
