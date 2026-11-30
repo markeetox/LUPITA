@@ -31,13 +31,13 @@ def test_summary_aggregates_station_counts_and_keeps_zero_semantics_cautious():
             "PRIMARY_SAMPLE_UNIT": "A", "STATION_NR": "1", "Date_UTC": "2021-06-01",
             "REGION": "SEFCRI", "NUM": "2", "YEAR": "2021", "DEPTH": "8.0",
             "latitude": "26.0", "longitude": "-80.1", "SCIENTIFIC_NAME": "Haemulon plumierii",
-            "SPECIES_CD": "HAEPLUM", "HABITAT_TYPE": "Reef", "length_fish": "-9", "length_fish": "10",
+            "SPECIES_CD": "HAEPLUM", "HABITAT_TYPE": "Reef", "length_fish": "10",
         },
         {
             "PRIMARY_SAMPLE_UNIT": "A", "STATION_NR": "1", "Date_UTC": "2021-06-01",
             "REGION": "SEFCRI", "NUM": "1", "YEAR": "2021", "DEPTH": "8.0",
             "latitude": "26.0", "longitude": "-80.1", "SCIENTIFIC_NAME": "Haemulon plumierii",
-            "SPECIES_CD": "HAEPLUM", "HABITAT_TYPE": "Reef",
+            "SPECIES_CD": "HAEPLUM", "HABITAT_TYPE": "Reef", "length_fish": "-9",
         },
         {
             "PRIMARY_SAMPLE_UNIT": "B", "STATION_NR": "1", "Date_UTC": "2021-06-02",
