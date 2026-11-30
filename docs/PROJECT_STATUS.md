@@ -621,3 +621,14 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MA
 - Neither matrix approves a new factor or numerical curve. Existing factor values and production behavior remain unchanged.
 
 The next evidence batch should prioritize Blacktip Shark and Bull Shark (life-stage-specific Florida nursery evidence), then continue the remaining species. The longitude-filter defect remains unresolved and blocks use of the affected published rows for model calibration.
+
+
+## Blacktip Shark and Bull Shark evidence matrices completed | 2026-11-30
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [294a6e5](https://github.com/markeetox/LUPITA/commit/294a6e5284ff6a2c8d70b53fc5000ae3189aacc4). Detailed claim-level matrices now cover 6/20 species: Striped Bass, White Grunt, American Shad, Atlantic Croaker, Blacktip Shark, and Bull Shark.
+
+- Blacktip Shark: FWC describes spring/early-summer pupping in shallow bays and juvenile use of barrier-island, salt-marsh, and estuarine habitats, with southward/deeper winter migration. NOAA GULFSPAN 2022 provides field observations but only nine blacktips across a broad northern Gulf survey; too small and geographically mismatched for a South Florida response curve. Existing timing weights remain `angler_lore`.
+- Bull Shark: strongest local adult/subadult evidence is the Biscayne Bay telemetry study (16 analyzed sharks), with mature-female residency highest in the cooler dry season and lower in the warmer wet season; the relationship to SST differs among regions, and the Florida Keys may act as a corridor. Juvenile Caloosahatchee studies show salinity/freshwater inflow and life-stage-specific estuary use; Shark River telemetry documents ontogenetic shifts and individual variation. These are distinct models, not one universal thermal band.
+- The current bull-shark factor cites both adult/subadult and juvenile evidence; those life stages cannot be pooled into one calibrated factor. Juvenile salinity/freshwater inputs are not currently available to the site scorer.
+
+No factors, numeric intervals, weights, gates, required/active flags, timing rules, scorer behavior, or production outputs changed. Next matrix batch: Spanish Mackerel and Spotted Seatrout, then continue the remaining cohort. The longitude filter defect remains unresolved and blocks calibration from the affected published rows.
