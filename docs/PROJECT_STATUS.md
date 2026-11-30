@@ -632,3 +632,14 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MA
 - The current bull-shark factor cites both adult/subadult and juvenile evidence; those life stages cannot be pooled into one calibrated factor. Juvenile salinity/freshwater inputs are not currently available to the site scorer.
 
 No factors, numeric intervals, weights, gates, required/active flags, timing rules, scorer behavior, or production outputs changed. Next matrix batch: Spanish Mackerel and Spotted Seatrout, then continue the remaining cohort. The longitude filter defect remains unresolved and blocks calibration from the affected published rows.
+
+
+## Spanish Mackerel and Spotted Seatrout evidence matrices completed | 2026-11-30
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [e2c3c4e](https://github.com/markeetox/LUPITA/commit/e2c3c4ee9b1d1eed7e5ca747f1c23c27402c387d). Detailed claim-level matrices now cover 8/20 species.
+
+- Spanish Mackerel: current SST interval has species-specific support as a broad thermal association, but Atlantic and Gulf populations are distinct and migrate differently. Current one-profile range spans both stocks. Open-water schooling and bait aggregation are not represented by inlet points or current layers. Timing weights remain `angler_lore`.
+- Spotted Seatrout: strong Florida evidence supports estuary-limited use, seagrass/sand habitat, shallow nursery areas, seasonal depth shifts, and regional spawning windows. Tampa Bay acoustic spawning research identifies seagrass, shallow depth, shoreline proximity, and dissolved oxygen as correlates, but that study is not a universal threshold set. Florida Bay temperature findings are local and differ from some broader source summaries.
+- Spotted Seatrout is a strong South Florida candidate for a habitat-aware estuary model once site geometry and FWC map coverage are suitable. Its current inlet-only site set does not represent grass flats, tidal creeks, or channels.
+
+No factors, numeric intervals, weights, gates, timing rules, scorer behavior, or production outputs changed. Next matrix batch: Spinner Shark and Tripletail. The longitude filter defect remains unresolved; affected published rows are excluded from model calibration.
