@@ -769,3 +769,21 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDEN
 - The current SST factor relies on a FishBase model-derived estimate and remains provisional; prey-school availability is a major missing layer. Timing weights remain `angler_lore`.
 
 Detailed matrices now cover 12/20 species. No profile settings, factors, ranges, weights, gates, timing rules, scoring, or production outputs changed. Next batch: Summer Flounder and Winter Flounder.
+
+
+## 2026-11-30 | Summer Flounder and Winter Flounder claim-level matrices completed
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [e95bef8](https://github.com/markeetox/LUPITA/commit/e95bef82df3dcd266eeed71d89d9bccd543cb318).
+
+**Summer Flounder**
+- NOAA, FWC, and ASMFC describe a Nova Scotia-to-east-Florida Atlantic range, with abundance centered in the Mid-Atlantic; FWC explicitly says not in the Gulf.
+- Adults move inshore in late spring/summer and offshore in fall/winter; spawning is offshore in fall/winter with latitude-specific timing. Juveniles use marsh creeks, seagrass, mudflats, and open bays; adults are demersal and mainly use sandy/mixed bottom.
+- Current profile's longitude envelope spans the Gulf despite FWC's Atlantic-only range. Current inlet-only site geometry and SST band do not represent a validated benthic habitat model.
+
+**Winter Flounder**
+- NOAA describes the Northwest Atlantic range to North Carolina, with highest abundance north of Delaware Bay; ASMFC's broader summary extends the range farther south but notes highest concentrations in New England/Mid-Atlantic. Keep this source difference visible.
+- Three stocks are managed (Gulf of Maine, Georges Bank, Southern New England/Mid-Atlantic). Seasonal movements and spawning timing vary by stock/latitude.
+- Adults spawn in shallow inshore areas during winter/spring and use estuaries/soft sediments; adults and juveniles use multiple sand/mud/clay/pebble substrates. NOAA sources differ on thermal preference context; do not average into a universal optimum.
+- Latest published output had four sites, three outside configured longitude range, leaving one in-range site. The current site catalog does not provide enough northern candidate coverage for a meaningful model.
+
+Detailed matrices now cover 14/20 species. No profile factor settings, numeric ranges, gates, weights, timing rules, scoring, or production outputs changed. Next batch: Ladyfish and Lane Snapper.
