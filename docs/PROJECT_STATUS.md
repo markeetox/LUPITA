@@ -663,3 +663,14 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MA
 - False Albacore is Little Tunny (*Euthynnus alletteratus*), not Albacore Tuna. It is a mobile, size-schooling coastal-pelagic fish. The Gulf 24–28°C evidence is a spawning window, not an adult year-round habitat optimum. Western Atlantic life-history data are limited, and there is no stock assessment. Prey-school availability is a major missing input; current FishBase-derived SST factor remains provisional.
 
 No profile settings, factors, ranges, weights, gates, timing rules, scoring, or production outputs changed. Next matrix batch: Summer Flounder and Winter Flounder. The longitude-filter defect remains unresolved and the 52 affected published rows remain excluded from calibration.
+
+
+## Summer Flounder and Winter Flounder evidence matrices completed | 2026-11-30
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [e95bef8](https://github.com/markeetox/LUPITA/commit/e95bef82df3dcd266eeed71d89d9bccd543cb318). Detailed claim-level matrices now cover 14/20 species.
+
+- Summer Flounder: Atlantic-only according to FWC, range Nova Scotia to east Florida, most abundant Mid-Atlantic. Adults move inshore in warm months and offshore in fall/winter; juveniles use marsh creeks, seagrass, mud flats, and bays. The current profile longitude envelope incorrectly spans Gulf waters; the current inlet-only sites do not represent the species' benthic habitat. The SST factor is seasonal occupancy context, not a calibrated optimum.
+- Winter Flounder: cold-water Northwest Atlantic species, most common north of Delaware Bay, with three managed stocks. Seasonal spawning/estuary movements and thermal patterns differ by stock and latitude. The current profile's latest published output had only one site within its configured longitude range, and its broad geographic rectangle does not encode the Northwest Atlantic. Not a South Florida model candidate.
+- Both current timing blocks remain `angler_lore`; no factor settings changed.
+
+No profiles, factor ranges, gates, weights, scoring, or production outputs changed. Next matrix batch: Ladyfish and Lane Snapper, then Scup and Spot, followed by Tautog and Weakfish.
