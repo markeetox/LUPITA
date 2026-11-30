@@ -2,17 +2,19 @@
 
 This script writes local CSV/JSON diagnostics only. It does not publish raw
 observations, alter species profiles, or feed the production scoring pipeline.
+It uses only the Python standard library.
 """
 from __future__ import annotations
 
 import argparse
+import csv
+import io
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import urlopen
-
-import pandas as pd
 
 
 BASE_URL = "https://www.ncei.noaa.gov/erddap/tabledap/CRCP_Reef_Fish_Surveys_Florida"
@@ -53,99 +55,122 @@ def build_query_url(
     return f"{BASE_URL}.csv?{query}"
 
 
-def _safe_unique(frame: pd.DataFrame, column: str) -> list:
-    if column not in frame:
-        return []
-    values = frame[column].dropna().astype(str).unique().tolist()
+def _number(value):
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) else None
+
+
+def _safe_unique(rows: list[dict], column: str) -> list[str]:
+    values = {str(row[column]) for row in rows if row.get(column) not in (None, "")}
     return sorted(values)
 
 
-def summarize_rows(frame: pd.DataFrame, *, query: dict | None = None) -> dict:
+def _numeric_range(rows: list[dict], column: str) -> dict | None:
+    values = [value for row in rows if (value := _number(row.get(column))) is not None]
+    if not values:
+        return None
+    return {"min": min(values), "max": max(values)}
+
+
+def summarize_rows(rows: list[dict], *, query: dict | None = None) -> dict:
     """Summarize station support without inventing non-detections."""
-    if frame.empty:
+    if not rows:
         raise ValueError("No rows returned; do not interpret this as species absence")
 
-    data = frame.copy()
-    if "NUM" not in data:
-        raise ValueError("ERDDAP response is missing required NUM field")
-    data["NUM"] = pd.to_numeric(data["NUM"], errors="coerce")
-    valid_num = data["NUM"].notna() & (data["NUM"] >= 0)
-    invalid_num_rows = int((~valid_num).sum())
-    data = data.loc[valid_num].copy()
+    valid_rows = []
+    invalid_num_rows = 0
+    for row in rows:
+        number = _number(row.get("NUM"))
+        if number is None or number < 0:
+            invalid_num_rows += 1
+            continue
+        normalized = dict(row)
+        normalized["_NUM"] = number
+        valid_rows.append(normalized)
+    if not valid_rows:
+        raise ValueError("No valid NUM values returned; survey support is unknown")
 
     station_keys = [
         key for key in ("PRIMARY_SAMPLE_UNIT", "STATION_NR", "Date_UTC", "REGION")
-        if key in data.columns
+        if key in valid_rows[0]
     ]
-    if not station_keys:
+    if not station_keys or not any(row.get(key) not in (None, "") for row in valid_rows for key in station_keys):
         raise ValueError("No station identifier fields returned; cannot assess survey effort")
 
-    stations = (
-        data.groupby(station_keys, dropna=False)
-        .agg(total_num=("NUM", "sum"), row_count=("NUM", "size"))
-        .reset_index()
-    )
-    station_total = len(stations)
-    positive_stations = int((stations["total_num"] > 0).sum())
-    zero_only_stations = int((stations["total_num"] == 0).sum())
+    station_totals = {}
+    for row in valid_rows:
+        key = tuple(row.get(field) for field in station_keys)
+        station_totals[key] = station_totals.get(key, 0.0) + row["_NUM"]
 
+    station_count = len(station_totals)
+    positive_stations = sum(total > 0 for total in station_totals.values())
+    zero_only_stations = sum(total == 0 for total in station_totals.values())
+    total_individuals = sum(row["_NUM"] for row in valid_rows)
     result = {
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
         "query": query or {},
-        "row_count": int(len(data)),
-        "station_count": station_total,
+        "row_count": len(valid_rows),
+        "station_count": station_count,
         "positive_station_count": positive_stations,
         "zero_only_station_count": zero_only_stations,
         "station_zero_semantics": (
             "Candidate surveyed non-detections only. Verify the ERDDAP station universe "
             "and source zero-row semantics before using zero-only stations as absences."
         ),
-        "num_zero_row_count": int((data["NUM"] == 0).sum()),
-        "num_positive_row_count": int((data["NUM"] > 0).sum()),
-        "total_individuals": int(data["NUM"].sum()),
+        "num_zero_row_count": sum(row["_NUM"] == 0 for row in valid_rows),
+        "num_positive_row_count": sum(row["_NUM"] > 0 for row in valid_rows),
+        "total_individuals": int(total_individuals) if total_individuals.is_integer() else total_individuals,
         "invalid_num_rows_excluded": invalid_num_rows,
-        "scientific_names": _safe_unique(data, "SCIENTIFIC_NAME"),
-        "common_names": _safe_unique(data, "COMMON_NAME"),
-        "species_codes": _safe_unique(data, "SPECIES_CD"),
-        "regions": _safe_unique(data, "REGION"),
-        "habitat_types": _safe_unique(data, "HABITAT_TYPE"),
-        "subregions": _safe_unique(data, "SUB_REGION_NAME"),
+        "scientific_names": _safe_unique(valid_rows, "SCIENTIFIC_NAME"),
+        "common_names": _safe_unique(valid_rows, "COMMON_NAME"),
+        "species_codes": _safe_unique(valid_rows, "SPECIES_CD"),
+        "regions": _safe_unique(valid_rows, "REGION"),
+        "habitat_types": _safe_unique(valid_rows, "HABITAT_TYPE"),
+        "subregions": _safe_unique(valid_rows, "SUB_REGION_NAME"),
     }
 
     for field in ("YEAR", "DEPTH", "length_fish", "latitude", "longitude", "NUM"):
-        if field in data:
-            values = pd.to_numeric(data[field], errors="coerce").dropna()
-            if len(values):
-                result[f"{field.lower()}_min"] = float(values.min())
-                result[f"{field.lower()}_max"] = float(values.max())
+        value_range = _numeric_range(valid_rows, field)
+        if value_range is not None:
+            result[f"{field.lower()}_range"] = value_range
 
-    if "YEAR" in data:
-        result["years"] = sorted(
-            int(value) for value in pd.to_numeric(data["YEAR"], errors="coerce").dropna().unique()
-        )
+    result["years"] = sorted(
+        {int(value) for row in valid_rows if (value := _number(row.get("YEAR"))) is not None}
+    )
 
-    if "HABITAT_TYPE" in data:
-        habitat = (
-            data.groupby("HABITAT_TYPE", dropna=False)
-            .agg(rows=("NUM", "size"), total_num=("NUM", "sum"))
-            .reset_index()
-        )
-        result["habitat_summary"] = [
-            {
-                "habitat_type": None if pd.isna(row["HABITAT_TYPE"]) else str(row["HABITAT_TYPE"]),
-                "rows": int(row["rows"]),
-                "total_num": int(row["total_num"]),
-            }
-            for _, row in habitat.iterrows()
-        ]
-
+    habitat_totals = {}
+    for row in valid_rows:
+        habitat = row.get("HABITAT_TYPE") or "unknown"
+        entry = habitat_totals.setdefault(habitat, {"rows": 0, "total_num": 0.0})
+        entry["rows"] += 1
+        entry["total_num"] += row["_NUM"]
+    result["habitat_summary"] = [
+        {
+            "habitat_type": habitat,
+            "rows": entry["rows"],
+            "total_num": int(entry["total_num"]) if entry["total_num"].is_integer() else entry["total_num"],
+        }
+        for habitat, entry in sorted(habitat_totals.items())
+    ]
     return result
 
 
-def download_csv(url: str) -> pd.DataFrame:
+def download_csv(url: str) -> list[dict]:
     """Download one constrained ERDDAP CSV response."""
     with urlopen(url, timeout=120) as response:
-        return pd.read_csv(response)
+        payload = response.read().decode("utf-8-sig")
+    return list(csv.DictReader(io.StringIO(payload)))
+
+
+def write_csv(path: Path, rows: list[dict]) -> None:
+    fieldnames = list(rows[0].keys())
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def main() -> int:
@@ -164,7 +189,7 @@ def main() -> int:
         names.append(args.alternate_scientific_name)
 
     last_error = None
-    frame = pd.DataFrame()
+    rows = []
     used_name = None
     for name in names:
         url = build_query_url(
@@ -175,14 +200,14 @@ def main() -> int:
         )
         try:
             candidate = download_csv(url)
-        except Exception as exc:  # network/server failures are surfaced in the summary
+        except Exception as exc:
             last_error = str(exc)
             continue
-        if not candidate.empty:
-            frame, used_name = candidate, name
+        if candidate:
+            rows, used_name = candidate, name
             break
 
-    if frame.empty:
+    if not rows:
         raise RuntimeError(
             "No rows retrieved for requested scientific name(s). "
             f"Last network/query error: {last_error or 'empty ERDDAP response'}"
@@ -196,10 +221,10 @@ def main() -> int:
         "end_year": args.end_year,
         "source_url": BASE_URL + ".html",
     }
-    summary = summarize_rows(frame, query=query)
+    summary = summarize_rows(rows, query=query)
     csv_path = args.output_dir / "white_grunt_rvc_rows.csv"
     json_path = args.output_dir / "white_grunt_rvc_summary.json"
-    frame.to_csv(csv_path, index=False)
+    write_csv(csv_path, rows)
     json_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "rows_path": str(csv_path),
