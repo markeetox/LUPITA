@@ -816,3 +816,21 @@ New findings:
 Juvenile model scope refined into at least three distinct length-stage habitat states: recently settled, 15–50 mm SL, and >50 mm SL. A single seagrass factor cannot represent all juvenile stages.
 
 **Adult reef/hardbottom remains the first pilot.** Juvenile nursery remains separate and deferred until accessible South Florida survey data and stage-specific validation are available. No production or profile changes.
+
+
+## White Grunt RVC extraction utility implemented | 2026-11-30
+
+Added:
+- `scripts/audit_white_grunt_rvc.py` (commits [162175f](https://github.com/markeetox/LUPITA/commit/162175ff1761fedb5e9a9d4e34c739e680871497), [3cdc196](https://github.com/markeetox/LUPITA/commit/3cdc196b2455b87f62f1575c1c8354f90b8253f3), [94ebf95](https://github.com/markeetox/LUPITA/commit/94ebf9502bb17347855942b9fb69ec33695fe65f), [b19ce17](https://github.com/markeetox/LUPITA/commit/b19ce1743acf803f5e2d2098e62c0b98fe21f1ab)).
+- `tests/test_white_grunt_rvc.py` (commits [ad60bd9](https://github.com/markeetox/LUPITA/commit/ad60bd9ef2f81d93532914c4f8033841aac368de), [0517585](https://github.com/markeetox/LUPITA/commit/05175853f7cb44d3303c361a48e5e1b01c5a4ae9), [feed170](https://github.com/markeetox/LUPITA/commit/feed170a28ee5c1394325eb213cc970a95714e7f), [559e6ed](https://github.com/markeetox/LUPITA/commit/559e6ed7b9eda48ac2d4eb547b3c41c66538bb62)).
+
+The extractor queries NOAA NCEI's consolidated ERDDAP table by scientific name, region, and year; writes a local CSV subset and JSON diagnostic summary; and is not connected to production scoring. It defaults to `Haemulon plumierii`, region `SEFCRI`, years 2014–2024, with optional alternate scientific-name spelling. It reports station groups, positive/zero-only station groups, habitat, depth, length, and coordinate ranges. It does not infer absence from missing rows; zero-only groups remain provisional until the station universe is verified. The `-9` missing-length sentinel is excluded from length ranges and counted separately.
+
+Validation passed: [workflow run 46422372523](https://github.com/markeetox/LUPITA/actions/runs/46422372523), **346 passed, 115 warnings**, and species audit succeeded.
+
+Run when network access is available:
+```bash
+python scripts/audit_white_grunt_rvc.py --region SEFCRI --start-year 2014 --end-year 2024
+```
+
+No raw fish observations have been downloaded or committed. Row-level counts, stations, species code, and zero semantics remain unverified. No production factors, scores, or profiles changed.
