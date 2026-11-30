@@ -200,3 +200,22 @@ Next phase:
 5. Design factors and validate against independent observations/holdouts before any activation or numeric calibration.
 
 No species settings or production behavior changed during the evidence phase.
+
+
+## Non-scoring sampler implementation update | 2026-11-30
+
+Implemented `pipeline/site_sampling.py` with unit coverage in `tests/test_site_sampling.py`. The helper samples grid-cell centers within a site's circular buffer and reports counts, valid coverage, min/p10/median/p90/max, nearest valid-cell distance, aligned-grid spacing, and caller-provided source provenance (dataset, timestamp, native resolution, vertical layer). It never substitutes a nearest cell, imputes missing data, or scores suitability. Unknown remains unknown.
+
+Full Python suite and species audit passed in [workflow run 46420320681](https://github.com/markeetox/LUPITA/actions/runs/46420320681): 341 passed, 115 warnings.
+
+Important resolution distinction for future adapters:
+- The environmental pipeline resamples several source products to the SST common grid. The resulting coordinate spacing is not the source's native resolution.
+- Configured NOAA HF Radar is described as 2 km, but its current vectors are resampled to the SST grid before downstream use.
+- The altimetry fallback is described as 25 km.
+- Chlorophyll is described as 4 km before its configured stride-5 request; the aligned grid does not restore the original detail.
+- ETOPO 2022 15-arc-second data is requested at stride 15, approximately 3.75 arc-minutes, and the configuration explicitly warns that it is not reef-scale or shallow-flat bathymetry.
+- FWC Unified Reef Map site summaries are separately sampled at 250 m with 4x sub-sampling, and its January 2025 release contains component datasets with varying source dates.
+
+These source-resolution notes come from `config/sources.json`. The diagnostic adapter must report native source resolution and aligned-grid spacing as separate fields; never claim that resampling created finer environmental information.
+
+The sampler is not yet wired to scoring or production outputs. Next: build source-specific adapters and a reproducible site-by-layer diagnostic report; then resolve candidate site geometries and validation. The longitude filter defect remains untouched pending explicit approval.
