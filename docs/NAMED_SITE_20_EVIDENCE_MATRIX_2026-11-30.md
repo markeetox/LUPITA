@@ -492,7 +492,7 @@ This section distinguishes data being loaded or displayed from data being evalua
 - `distance_to_inlet_value()` returns a constant 0.0 placeholder and must not be used as a biological measurement.
 - `habitat.sample_site_habitat()` explicitly treats unmapped portions as unknown, not absent. Preserve this behavior in any future factor sampler.
 
-## 6. Implementation decisions from this audit
+## 22. Implementation decisions from this audit
 
 1. **Do not add factors yet.** The two completed matrices clarify biology, but the site scorer and current site catalog still impose major compatibility limits.
 2. **White Grunt is a plausible South Florida habitat-model candidate** once the intended site geometries include reef/hardbottom and seagrass/nursery areas and the existing FWC map coverage is measured per site.
