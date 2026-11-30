@@ -587,3 +587,6 @@ Inspected `pipeline/sites.py` and `pipeline/scoring.py` after reconciling the 20
 Therefore the five provisional SST factors in the 20-profile set are not merely marked uncertain: they remain active operational gates. This is especially important because all 20 named-site models have only one active factor. No gate, required flag, active flag, numeric range, ideal interval, weight, or runtime behavior was changed. Next owner decision: review whether any provisional SST gate should remain active while evidence is incomplete, and separately plan the missing biological dimensions needed to move beyond temperature-only pilots.
 
 Code references: [pipeline/sites.py](../blob/main/pipeline/sites.py), [pipeline/scoring.py](../blob/main/pipeline/scoring.py), [pipeline/species_validator.py](../blob/main/pipeline/species_validator.py).
+
+
+Additional implementation constraint confirmed from `pipeline/sites.py` and `pipeline/species_validator.py`: simply setting a sole active SST factor to `active=false` is not a safe mitigation. The site scorer then has no factor to evaluate and returns no score; the validator reports `no_active_weight`. Any decision to stop relying on a provisional SST gate therefore needs an explicit model-scope/availability treatment or a rebuild with independently supported factors. Do not flip active/gate/required flags as a standalone fix.
