@@ -1,0 +1,98 @@
+# White Grunt South Florida pilot model design
+
+**Design date:** 2026-11-30  
+**Status:** Research/design only. Not activated.  
+**Scope:** South Florida adult and juvenile habitat use; not a North America-wide model.
+
+## Why White Grunt is the first pilot
+
+White Grunt has unusually good alignment between the available South Florida habitat source and the species' documented local ecology:
+
+- Florida Museum describes adults schooling over coral reefs and hardbottom, with juvenile use of inshore seagrass beds.
+- NOAA's South Atlantic Essential Fish Habitat amendment describes reef/hardbottom, grass flats, and mangrove habitat for juveniles and adults.
+- Florida Museum reports a Florida May–June spawning peak and nocturnal movement from reef refuge to nearby sandy, muddy, or grassy feeding areas.
+- The FWC Unified Reef Map v2.2 covers the Florida reef tract from Martin County through the Florida Keys to the Dry Tortugas and maps broad benthic classes including Coral Reef and Hardbottom, Seagrass, Unconsolidated Sediment, Artificial, and Dredged/Excavated.
+
+Sources:
+- Florida Museum, White Grunt: https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/white-grunt/
+- NOAA South Atlantic EFH amendment: https://repository.library.noaa.gov/view/noaa/21149/noaa_21149_DS1.pdf
+- Florida Museum, South Florida seagrass habitat: https://www.floridamuseum.ufl.edu/southflorida/habitats/seagrasses/life/
+- FWC Unified Reef Map v2.2 Level 0 service metadata: https://gis.myfwc.com/hosting/rest/services/Projects_FWC/UnifiedReefMapProject_v2_2/MapServer/10?f=pjson
+- Existing LUPITA layer documentation: [benthic-habitat-data.md](benthic-habitat-data.md), [site-habitat-sampling.md](site-habitat-sampling.md)
+
+## Model scope and ecological states
+
+Do not collapse all life stages and behaviors into one habitat score.
+
+| Ecological state | Evidence-backed habitat use | Candidate spatial representation | What it must not imply |
+|---|---|---|---|
+| Juvenile nursery | Inshore seagrass and shallow protected habitat | Verified seagrass polygons and adjacent shallow-water context | Seagrass mapped somewhere in a broad inlet buffer does not prove juvenile occupancy |
+| Adult daytime refuge/aggregation | Coral reef and hardbottom; commonly shallow coastal reef habitat | Verified natural reef/hardbottom polygons; artificial reef features kept separately | A catalog point labelled `inlet` is not a reef |
+| Adult nocturnal feeding | Adults leave reef areas after sunset and feed over nearby sand, mud, or grass | Adjacent soft-bottom/seagrass polygons linked spatially to a verified reef feature | Night feeding does not make reef habitat unsuitable or imply all nearby bottom is used |
+| Florida spawning context | Florida Museum reports May–June peaks; broader South Atlantic evidence allows regional variation | Calendar context attached to region and life stage | Spawning month is not general presence, abundance, or catch probability |
+
+## Candidate factor and data-readiness matrix
+
+| Candidate input | Evidence status | Existing LUPITA data | Readiness | Decision |
+|---|---|---|---|---|
+| Adult hardbottom/reef cover | Direct/strong habitat association | FWC Unified Reef Map v2.2 Level 0; separate FWC artificial reef and reef/hardbottom layers | Broad habitat classes exist, but site geometry and per-polygon provenance/scale must be checked | First habitat diagnostic candidate; no score yet |
+| Juvenile seagrass cover | Direct/strong habitat association | FWC Unified Reef Map v2.2 Level 0; other South Florida seagrass research layers may be available | Map coverage and classification scale vary; nursery use is not proven by polygon presence alone | Separate juvenile diagnostic; no score yet |
+| Soft-bottom adjacency | Direct/strong nocturnal feeding context | FWC Unconsolidated Sediment class | Level 0 cannot distinguish sand from mud and cannot identify prey | Context only until finer substrate data exists |
+| Depth / bottom relief | Direct/strong broad adult habitat depth context (commonly to about 24 m; occasional records deeper) | ETOPO 2022 decimated by stride 15 and resampled to SST grid | Too coarse for reef-scale depth, ledges, or relief | Do not use as a reef-scale factor; seek local high-resolution bathymetry |
+| SST | Partial/context only | MUR SST plus NDBC buoy fallback | Source distance/freshness vary; surface SST is not bottom temperature | Preserve current factor only as a legacy baseline during shadow research; do not call the configured ideal a validated local optimum |
+| Florida spawning season | Direct/strong seasonal context | Calendar month lookup is supported by site scorer | Month is available, but regional/life-stage semantics need explicit metadata | Diagnostic context only; no weight or gate |
+| Diel behavior | Direct/strong behavioral description | Astronomical sunrise/sunset calculation exists | Can identify day/night phase, but not the movement between reef and feeding grounds | Context only; not a reef exclusion or universal bite-time score |
+| Tide stage | No species-specific evidence sufficient for a factor in this review | NOAA CO-OPS tide prediction function exists | Data availability is not biological justification | Exclude from pilot model design |
+| Generic front/light/tide weights | Unsupported in current profile | Existing timing block is labelled `angler_lore` | Generic NOAA homepage citation does not support the configured weights | Do not carry forward |
+
+## Existing profile hazards to resolve before any activation
+
+The current `data/species/white-grunt.json` has one active required/gating factor:
+- `sst_c` range [18, 31] °C
+- ideal [22, 29] °C
+- weight 0.35
+- `value_status: partly_sourced`
+
+The notes explicitly say the ideal is partly based on a FishBase distribution-model association and is not a local South Florida catch-response or controlled physiological preference curve. However, the current `reason_template` calls it the “preferred thermal range.” That wording overstates the evidence and must be corrected before any future user-facing activation; it is not changed in this design-only step.
+
+The current timing block is `angler_lore`, with generic light/tide/front weights and a generic NOAA homepage citation. These weights are not supported by the species-specific evidence reviewed here and must not be carried into the rebuilt model.
+
+The site scorer's `structure_type` value is the configured site's `kind` (for example, `inlet`), not measured reef or substrate. `distance_to_inlet` in the site scorer is a placeholder constant. Neither is a usable White Grunt habitat factor.
+
+## Geometry requirements
+
+The existing catalog's approximate point/radius buffers are not sufficient. The pilot geometry set must be built from independently sourced features and retain:
+- stable source feature ID;
+- source organization, layer/service, URL, and retrieval date;
+- original classification and classification level;
+- source map date/scale or explicit unknown;
+- geometry type and CRS;
+- whether the feature is natural reef, artificial reef, seagrass, unconsolidated sediment, or another class;
+- mapped coverage and unknown areas;
+- spatial relationship to nearby features (for example, reef adjacent to feeding habitat) without inferring fish movement from proximity alone.
+
+Do not dissolve unlike habitat classes into one “good habitat” polygon. Keep natural and artificial reef separate. Keep continuous and patchy seagrass distinctions where the source supports them. The FWC Level 0 map is intentionally broad and its component maps have different source dates, mapping scales, and survey methods.
+
+## Validation requirements
+
+Habitat mapping is not species occurrence data. Before a factor can be activated:
+1. Identify independent, georeferenced White Grunt observations with date, method, life stage/size where possible, and source/ID confidence.
+2. Separate presence records from survey effort and non-detections. Positive-only records cannot establish absence.
+3. Avoid training and validating on the same habitat polygons or source dataset.
+4. Hold out sites, dates, or survey campaigns for independent evaluation.
+5. Compare adult reef association and juvenile seagrass association separately.
+6. Report sample size, spatial/temporal coverage, uncertainty, and missing-data coverage.
+7. Do not label any score as probability of catch.
+
+No numeric weights, suitability curves, thresholds, gates, active flags, or scoring logic are proposed in this document.
+
+## Next implementation steps
+
+1. Build a research-only inventory of FWC natural reef/hardbottom, artificial reef, seagrass, and sediment features inside the South Florida pilot region. Preserve source IDs and original attributes.
+2. Audit source map scale/date and geometry quality; identify overlap, gaps, and mixed-source uncertainty.
+3. Define a small adult reef/hardbottom feature set and a separate juvenile seagrass feature set. Do not use inlet circles as substitutes.
+4. Run the non-scoring site sampler and current FWC polygon summaries against these geometries.
+5. Locate an independent occurrence/effort dataset for White Grunt before proposing a score.
+6. Only after validation design is reviewed should factor configuration changes be considered.
+
+No production profile, site catalog, score, gate, weight, ingestion, or published output was changed.
