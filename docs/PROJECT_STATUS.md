@@ -711,3 +711,27 @@ Completed the remaining Tautog and Weakfish matrices in [NAMED_SITE_20_EVIDENCE_
 5. Only then design species-specific factors and holdout validation. Keep all current profile values and production scoring unchanged.
 
 No production code, factor settings, scoring, ingestion, or published output changed during the evidence phase.
+
+
+## Non-scoring site-layer sampler added | 2026-11-30
+
+Added `pipeline/site_sampling.py` and `tests/test_site_sampling.py`:
+- Commit `2fb2a30`: diagnostic sampler implementation.
+- Commit `b5b102a`: initial regression tests.
+- Commit `5849b73`: corrected site-buffer test radius after the first full-suite run exposed a mistaken expected cell count.
+- Commit `1a2b169`: corrected nearest-valid-cell test expectation because the center cell is intentionally NaN.
+- Full Python test workflow passed: [run 46420320681](https://github.com/markeetox/LUPITA/actions/runs/46420320681), **341 passed, 115 warnings**. Species profile audit also completed successfully.
+
+The new helper is deliberately not connected to scoring or prediction output. It samples only grid-cell centers inside a named site's circular radius and returns:
+- total, valid, and unknown cell counts plus valid coverage;
+- min, p10, median, p90, and max for available values;
+- nearest valid-cell distance;
+- aligned-grid spacing separately from caller-supplied native source resolution;
+- caller-supplied source dataset, timestamp, and vertical-layer provenance;
+- explicit unknown reasons when the layer/grid is unavailable, no cells fall inside the buffer, or no valid cells exist.
+
+It does not substitute a nearest cell when the buffer contains no grid centers, does not fill missing values, and does not generate a suitability score. Missing remains unknown. This is a development diagnostic primitive only; actual layer adapters and a reproducible per-site report are still needed.
+
+The existing FWC polygon sampler remains the current habitat summary source: 250 m sample grid with 4x sub-sampling, static FWC v2.2 release metadata, and explicit unmapped-as-unknown semantics. It is not yet wired into a model factor.
+
+The longitude filter defect remains unchanged pending explicit approval. No species factors, numeric ranges, gates, weights, scoring, ingestion, or production outputs changed.
