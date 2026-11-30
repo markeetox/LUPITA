@@ -110,3 +110,10 @@ The separate [White Grunt validation-data audit](WHITE_GRUNT_VALIDATION_DATA_AUD
 **Pilot scope is now explicitly adult reef/hardbottom first.** The juvenile seagrass nursery model remains a separate future state and is not eligible for factor activation until suitable South Florida nursery observations are found. The 2021 dataset is a promising temporal holdout if earlier observations are used for development, but it shares the NCRMP/RVC survey family and is not a fully independent survey method.
 
 The 2016/2021 CSVs were identified but not downloaded or ingested in this environment. Row-level sample counts, species-code values, zero records, and coordinates remain unverified. No production files or settings changed.
+
+
+### Preferred row-level validation source
+
+NOAA NCEI's consolidated `CRCP_Reef_Fish_Surveys_Florida` ERDDAP table covers 2014-2024 and exposes actual station coordinates, survey date, depth, habitat, rugosity, subregion, species name/code, length, counts, time seen, and region. It is the preferred candidate for adult reef model validation and for joining observed fish to contemporaneous habitat. Its metadata is accessible, but constrained data extraction is still pending; no White Grunt row-level counts or coordinates have been inspected.
+
+The 2016 and 2021 NCEI files remain alternate/archival sources. Do not treat them as independent of the consolidated ERDDAP dataset if they overlap in source records.
