@@ -961,3 +961,19 @@ Expanded [WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md](docs/WHITE_GRUNT_VALI
 - FWC FIM Program 69 is potentially valuable for local juvenile observations (monthly stratified random sampling, roughly 10,000 net deployments/year, fish lengths/counts/coordinates, salinity/temp/depth, bottom/SAV/shoreline habitat), but its data access is request-based and requires email/organization/purpose. No request was made; current SECOORA subset is Sarasota Bay only.
 
 The juvenile model must be separated into at least three length-stage states, not one generic seagrass factor. Adult reef/hardbottom remains the first pilot. No production changes.
+
+
+## 2026-11-30 | White Grunt RVC extraction utility implemented and tested
+
+Added `scripts/audit_white_grunt_rvc.py` and `tests/test_white_grunt_rvc.py`. The script uses Python standard library only, queries NOAA NCEI's consolidated `CRCP_Reef_Fish_Surveys_Florida` ERDDAP table for one scientific name/region/year range, and writes local CSV plus JSON summary. It is not connected to scoring and does not commit raw fish records.
+
+Default query: `Haemulon plumierii`, `SEFCRI`, 2014–2024. Supports an alternate scientific-name spelling. Summary includes rows, station groups, positive/zero-only groups, habitat types, depth/length/coordinate ranges, and species codes. It excludes the `-9` missing-length sentinel from length ranges and counts it separately. Zero-only station groups remain candidates only until the complete station universe and zero semantics are verified.
+
+The first test iterations exposed environment and test-fixture issues (pandas was not installed in CI; the script was converted to standard-library CSV handling; a literal-newline typo and duplicate fixture key were corrected). Final full test and species audit passed: [run 46422372523](https://github.com/markeetox/LUPITA/actions/runs/46422372523), **346 passed, 115 warnings**.
+
+Run when network access is available:
+```bash
+python scripts/audit_white_grunt_rvc.py --region SEFCRI --start-year 2014 --end-year 2024
+```
+
+The NOAA data rows are still not downloaded or inspected. No raw data or production profile changes.
