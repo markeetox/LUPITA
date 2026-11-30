@@ -245,7 +245,51 @@ The current profile has `lat_range: [18, 36]`, `lon_range: [-100, -50]`, `site_k
 
 **Disposition:** Tripletail is not a conventional inlet/bottom-habitat model. Its defining habitat inputs are floating Sargassum for juveniles and floating/fixed surface structures for adults. Those inputs are not present in LUPITA today. Keep the current SST factor provisional and do not use bottom reef or site-kind data as a substitute. No settings changed.
 
-## 11. Actual data-layer and scorer compatibility audit
+## 11. Bluefish (*Pomatomus saltatrix*)
+
+### Claim-level evidence matrix
+
+| Claim | Evidence and source | Evidence class | Modeling implication |
+|---|---|---|---|
+| Bluefish are migratory, oceanic predators that move north in spring/summer as water warms and south in autumn/winter toward the South Atlantic Bight. | ASMFC Bluefish habitat fact sheet and species page. https://www.asmfc.org/files/Habitat/SpeciesFactsheets/Bluefish.pdf ; https://asmfc.org/species/bluefish/ | Direct/strong Atlantic seasonal movement evidence | A season- and region-specific movement context is more appropriate than a fixed inlet suitability surface. |
+| Bluefish form schools of similar-sized fish that can cover very large areas and follow prey schools. | ASMFC species page and habitat fact sheet. https://asmfc.org/species/bluefish/ ; https://www.asmfc.org/files/Habitat/SpeciesFactsheets/Bluefish.pdf | Direct/strong behavior | The current site-point model cannot resolve a mobile school. Prey availability is important but not directly measured. |
+| Bluefish spawn offshore from Massachusetts through Florida; spring, summer, and fall spawning cohorts have been described. Eggs are pelagic and larvae occur in oceanic/shelf waters before juveniles move into estuarine and nearshore habitats. | ASMFC habitat fact sheet; ASMFC 2021 Amendment 2. https://www.asmfc.org/files/Habitat/SpeciesFactsheets/Bluefish.pdf ; https://asmfc.org/uploads/file/63d82e4dBluefishAmendment2_Aug2021.pdf | Direct/strong life-history evidence | Separate pelagic spawning/early life stages from juvenile estuarine use and adult coastal migration. |
+| Juveniles use estuaries and nearshore shelf habitats; reported juvenile substrate includes sand, mud, silt, clay, eelgrass, marsh cordgrass, and other vegetation. Juveniles are less common in the South Atlantic Bight than in the Mid-Atlantic. | ASMFC habitat fact sheet. https://www.asmfc.org/files/Habitat/SpeciesFactsheets/Bluefish.pdf | Direct/strong habitat description | Broad FWC soft-bottom/seagrass categories may provide context but cannot distinguish juvenile nursery use from adult schools. Regional abundance differs. |
+| Adults and juveniles are generally found in Atlantic waters shallower than 20 m; adults use inshore and offshore areas. Adults are not found in the Mid-Atlantic Bight when temperatures drop below about 14–16°C. | ASMFC habitat fact sheet. https://www.asmfc.org/files/Habitat/SpeciesFactsheets/Bluefish.pdf | Direct/strong for the described Atlantic region | The 14–16°C threshold is a regional migration/distribution observation, not a universal South Florida catch optimum. Current 18–25°C ideal is not calibrated by this source. |
+| FWC reports young bluefish inshore during spring/summer, moving offshore with adults in fall/winter, and a strong northeast Atlantic stock migration to Florida's east coast in winter. | FWC Bluefish species profile. https://myfwc.com/wildlifehabitats/profiles/saltwater/bluefish/ | Direct/strong Florida seasonal context | Florida east-coast sites may be relevant seasonally, but this does not establish year-round local residency or abundance at every inlet. |
+| Older NOAA EFH material notes bluefish are rare between southern Florida and northern South America, despite a broad western Atlantic range. | NOAA Bluefish Essential Fish Habitat source document. https://repository.library.noaa.gov/view/noaa/22659 | Direct/strong range caveat from source; older synthesis | Do not interpret the species' broad range as uniform occurrence. South Florida site relevance should be seasonal and validated against local records. |
+| Current timing weights are marked `angler_lore` and cite a generic NOAA homepage. | Current `data/species/bluefish.json` timing block. | Unsupported for scoring | Generic dusk/tide/front weights should not be activated without species-specific evidence. |
+
+### Current profile and site-fit finding
+
+The current profile has `lat_range: [24, 45]`, `lon_range: [-100, -50]`, `site_kinds: ["inlet"]`, and one active required/gating SST factor (`range: [12, 28]`, `ideal: [18, 25]`, `value_status: partly_sourced`). The factor notes correctly distinguish broad thermal occurrence from a locally calibrated South Florida preference. The timing block is `angler_lore`.
+
+**Disposition:** Bluefish should be modeled as a mobile Atlantic coastal/oceanic species with seasonal Florida presence and separate juvenile estuarine use. A South Florida inlet prediction is most defensible as a seasonal corridor/feeding context, not a year-round resident habitat model. Do not infer local abundance from the broad geographic range. No factor settings changed.
+
+---
+
+## 12. False Albacore / Little Tunny (*Euthynnus alletteratus*)
+
+### Claim-level evidence matrix
+
+| Claim | Evidence and source | Evidence class | Modeling implication |
+|---|---|---|---|
+| “False albacore” in this profile is Little Tunny (*Euthynnus alletteratus*), not Albacore Tuna. It occurs in tropical-to-temperate Atlantic, Gulf, and Caribbean waters and schools by size. | NC DEQ False Albacore information paper; Florida Museum Little Tunny profile. https://www.deq.nc.gov/marine-fisheries/marine-fisheries-commission/february-2023/false-albacore-information-paper/open ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/little-tunny/ | Direct/strong taxonomy and distribution | Keep the scientific name attached to every source and dataset crosswalk to avoid mixing records for true albacore. |
+| False albacore migrate north in spring and south in fall/winter; adult schools occupy coastal/neritic and open-water habitats, often by size. | NC DEQ species profile and 2023 information paper; Florida Museum. https://www.deq.nc.gov/about/divisions/marine-fisheries/public-information-and-education/species-profiles/false-albacore ; https://www.deq.nc.gov/marine-fisheries/marine-fisheries-commission/february-2023/false-albacore-information-paper/open ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/little-tunny/ | Direct/strong broad seasonal behavior | Mobile schooling and coastal migration are central. A fixed inlet point is not the fish's core habitat and may only intersect passing schools. |
+| False albacore feed on schooling fish such as herring, sardines, and scads, as well as squid and crustaceans; active schools can create visible surface feeding. | NC DEQ species profile; Florida Museum. https://www.deq.nc.gov/about/divisions/marine-fisheries/public-information-and-education/species-profiles/false-albacore ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/little-tunny/ | Direct feeding behavior | Prey aggregation is a major missing context. Chlorophyll or surface-current layers are not direct measurements of bait schools. |
+| Spawning occurs offshore and is seasonal; NC DEQ describes waters deeper than 100 ft, while Florida Museum describes offshore spawning and water temperatures of at least 25°C. ASMFC 2023 material describes multiple spring/summer spawning events and a Gulf thermal window of 24–28°C, with regional peak months varying. | NC DEQ; Florida Museum; ASMFC 2023 supplemental material. https://www.deq.nc.gov/about/divisions/marine-fisheries/public-information-and-education/species-profiles/false-albacore ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/little-tunny/ ; https://asmfc.org/wp-content/uploads/2025/01/2023SpringMtgSupplementalMaterials.pdf | Direct/strong spawning context, but region and source definitions vary | The 24–28°C window is reproductive context for Gulf spawning, not a year-round adult habitat optimum. Do not use it as a universal SST factor. |
+| NC DEQ notes that western Atlantic life-history research is limited and no stock assessment is available to establish stock status. | NC DEQ False Albacore information paper, February 2023; NC DEQ species management page. https://www.deq.nc.gov/marine-fisheries/marine-fisheries-commission/february-2023/false-albacore-information-paper/open ; https://www.deq.nc.gov/about/divisions/marine-fisheries/managing-fisheries/fishery-management-plans/false-albacore-little-tunny | Direct/strong statement of knowledge gap | Avoid overconfident regional abundance, migration, or habitat preference curves. Fishery landings are not equivalent to site-level occurrence or effort-standardized abundance. |
+| NC DEQ reports spawning offshore in water deeper than 100 ft; Florida Museum's larval/spawning account gives a temperature threshold but does not establish a coastal inlet nursery. | NC DEQ and Florida Museum profiles. | Direct/strong life-stage context | Current inlet-only sites are not spawning habitat proxies. Offshore spawning context requires deeper shelf locations and stage-specific validation. |
+| Current profile's SST range and ideal are based on a FishBase model-derived preferred-temperature estimate, not an independent physiological study or South Florida calibration. | Current `data/species/false-albacore.json` notes and cited FishBase source. | Context only | Keep the current factor provisional; the model-derived temperature estimate is not sufficient to set a hard gate or numeric adult optimum. |
+| Current timing weights are marked `angler_lore` and cite a generic NOAA homepage. | Current `data/species/false-albacore.json` timing block. | Unsupported for scoring | Do not carry generic light/tide/front weights into a rebuilt model. |
+
+### Current profile and site-fit finding
+
+The current profile has `lat_range: [20, 44]`, `lon_range: [-100, -50]`, `site_kinds: ["inlet"]`, and one active required/gating SST factor (`range: [16, 30]`, `ideal: [20, 27]`, `value_status: provisional`). The current temperature note uses a FishBase model-derived estimate and correctly does not treat it as a local field response. The timing block is `angler_lore`.
+
+**Disposition:** False Albacore/Little Tunny is a mobile coastal-pelagic schooling species, not an inlet-resident species. Its current SST factor remains provisional, and its most important missing context is prey-school availability. Separate seasonal coastal movement from offshore spawning; do not treat the Gulf spawning thermal window as an adult year-round optimum. No factor settings changed.
+
+## 13. Actual data-layer and scorer compatibility audit
 
 This section distinguishes data being loaded or displayed from data being evaluated by the named-site score.
 
@@ -320,6 +364,15 @@ This section distinguishes data being loaded or displayed from data being evalua
 - FWC, Tampa Bay Spotted Seatrout spawning habitat mapping: https://myfwc.com/research/saltwater/fish/spotted-seatrout/mapping/
 - NOAA, *Juvenile and Small Resident Fishes of Florida Bay*: https://repository.library.noaa.gov/view/noaa/3510/noaa_3510_DS1.pdf
 - FWC, Spotted Seatrout management regions and life-history summary: https://myfwc.com/fishing/saltwater/recreational/spotted-seatrout/
+- FWC, Bluefish species profile: https://myfwc.com/wildlifehabitats/profiles/saltwater/bluefish/
+- ASMFC, Bluefish habitat fact sheet: https://www.asmfc.org/files/Habitat/SpeciesFactsheets/Bluefish.pdf
+- ASMFC, Bluefish species page: https://asmfc.org/species/bluefish/
+- NOAA, Bluefish Essential Fish Habitat source document: https://repository.library.noaa.gov/view/noaa/22659
+- NC DEQ, False Albacore species profile: https://www.deq.nc.gov/about/divisions/marine-fisheries/public-information-and-education/species-profiles/false-albacore
+- NC DEQ, False Albacore information paper (February 2023): https://www.deq.nc.gov/marine-fisheries/marine-fisheries-commission/february-2023/false-albacore-information-paper/open
+- Florida Museum, Little Tunny / False Albacore species profile: https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/little-tunny/
+- FWC, Little Tunny species profile: https://myfwc.com/wildlifehabitats/profiles/saltwater/tuna/little-tunny/
+- ASMFC, 2023 supplemental materials on Little Tunny life history/spawning: https://asmfc.org/wp-content/uploads/2025/01/2023SpringMtgSupplementalMaterials.pdf
 - FWC, Spinner Shark species profile: https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/
 - Florida Museum, Spinner Shark species profile: https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spinner-shark/
 - NOAA, Consolidated HMS Fishery Management Plan Amendment 1, spinner shark essential fish habitat: https://media.fisheries.noaa.gov/dam-migration/a1-hms-feis.pdf
