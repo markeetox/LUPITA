@@ -266,3 +266,12 @@ The 2007 NOAA Florida Bay juvenile fish report and Lindeman (1997) Biscayne Bay 
 FWC Statewide Seagrass layer 15 offers public polygon geometry with source date/metadata and continuous/patchy classes, but source dates vary (1987–2025), not all areas are mapped, and the compilation is not appropriate for statewide time-series comparisons. FWC FIM Program 69 could supply fish length/count/location and habitat observations across estuaries, but data access is request-based and requires email/organization/purpose; no outreach was initiated. The currently exposed SECOORA subset is Sarasota Bay only.
 
 Adult reef/hardbottom remains the first pilot using NOAA RVC/NCRMP observations. Juvenile model work remains a separate deferred stage until suitable local survey data are accessible and validated. No production factor changes.
+
+
+## White Grunt RVC extraction utility | 2026-11-30
+
+Added `scripts/audit_white_grunt_rvc.py` and `tests/test_white_grunt_rvc.py`. This research-only tool queries NOAA NCEI's consolidated RVC ERDDAP table by scientific name, region, and year; saves local CSV/JSON audit outputs; and does not connect to scoring or publish raw observations. It defaults to White Grunt (`Haemulon plumierii`), SEFCRI, 2014–2024. Zero-only station groups are explicitly provisional until the complete station universe is verified; missing rows are not absences. The `-9` length sentinel is excluded from length ranges.
+
+Full tests and species audit passed in [workflow run 46422372523](https://github.com/markeetox/LUPITA/actions/runs/46422372523): 346 passed, 115 warnings.
+
+Actual NOAA row-level data has not yet been downloaded. Next: execute this extractor in a network-enabled environment, verify species spelling, station universe, zero semantics, habitat codes, and survey-year coverage, then construct a holdout validation table. No production profile or score changes.
