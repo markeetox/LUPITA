@@ -617,3 +617,30 @@ New evidence highlights:
 Site catalog audit: all 20 profiles currently specify only `site_kinds: ["inlet"]`; current catalog has inlet, cut, flat, and channel-bridge sites. This is biologically mismatched for several species whose core habitat is river access, reefs/wrecks/shell structure, floating objects, or substrate/depth-defined flatfish habitat. Do not broaden site kinds or activate structure factors until the site geometry and data layer actually represent those habitat classes.
 
 No profile changes, new factor activation, numeric calibration, runtime changes, or production changes. Next work: finish claim-level matrices for all 20 and assess actual spatial coverage/resolution of existing data layers at each named site.
+
+
+## 2026-11-30 | Striped Bass and White Grunt evidence matrices; scorer/data-layer audit
+
+Added [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [3e2e6a0](https://github.com/markeetox/LUPITA/commit/3e2e6a0446905c17ef476a3e0e0c607113ae2ca8). This completes claim-level source review for two species previously left for follow-up.
+
+**Striped Bass**
+- ASMFC's 2026 supplemental material distinguishes northern Atlantic migratory stocks, southern Atlantic populations south of Albemarle Sound that are primarily riverine/potamodromous, and the remnant Gulf population in the Apalachicola–Chattahoochee–Flint system.
+- Spawning migration and nursery use are river/estuary connected, not generic inlet phenomena. The current profile's broad Atlantic/Gulf geographic envelope and inlet-only site catalog do not define a coherent stock-specific model scope.
+- Existing timing preferences are marked `angler_lore` and cite a generic NOAA landing page; they are not supported for scoring by the reviewed sources.
+- Disposition: no single generic coastal-inlet model. Choose the intended stock/region and add suitable river/estuary sites before defining factors.
+
+**White Grunt**
+- Florida Museum describes adults over reefs/hardbottom and sandy bottom, juveniles inshore in seagrass and other shallow habitats, nocturnal feeding migrations off reefs onto sandy/muddy/grassy areas, and Florida spawning peaks in May–June over offshore hardbottom/reefs.
+- NOAA South Atlantic EFH and FWC profiles corroborate the broad habitat use, but do not provide a local numeric habitat-response curve.
+- Disposition: strong candidate for a South Florida habitat-aware model after reef/seagrass site geometry and FWC mapped coverage are audited. Adult, juvenile, spawning, and nocturnal feeding contexts must remain distinct.
+
+**Layer-to-scorer audit**
+- FWC Unified Benthic Habitat v2.2 is queried only for lat 24–28, lon -83 to -79 and summarized around sites at 0.25 km (250 m) sampling resolution. It is currently attached to prediction output for display, not used in `score_site`.
+- FWC reef/structure layers are loaded but not sampled by the named-site scorer. The current `structure_value()` returns the site's catalog kind.
+- ETOPO 2022 is sampled at stride 15 (~3.75 arc-minutes, roughly 6–7 km in South Florida); slope and curvature inherit that coarse grid. Not suitable for reef/inlet microstructure.
+- NOAA HF Radar is nominally 2 km/hourly, surface-only, and limited to the South Florida window. The 25 km satellite-altimetry fallback is too coarse for inlet-scale flow. Neither is currently sampled by the named-site scorer.
+- Chlorophyll is nominally 4 km daily with cloud gaps and is not sampled by the site scorer.
+- Tide, astronomical light phase, and calendar month functions exist, but each must be activated only for a species-specific evidence-backed role. A month lookup is not itself a spawning/migration model.
+- `distance_to_inlet_value()` remains a constant placeholder; do not use it.
+
+No profile values, factors, weights, ranges, gates, active/required flags, scorer behavior, production outputs, or raw data were changed. Next: produce per-site source coverage/resolution diagnostics before writing any new spatial sampler.
