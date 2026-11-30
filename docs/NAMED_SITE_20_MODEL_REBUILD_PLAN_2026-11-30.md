@@ -219,3 +219,14 @@ Important resolution distinction for future adapters:
 These source-resolution notes come from `config/sources.json`. The diagnostic adapter must report native source resolution and aligned-grid spacing as separate fields; never claim that resampling created finer environmental information.
 
 The sampler is not yet wired to scoring or production outputs. Next: build source-specific adapters and a reproducible site-by-layer diagnostic report; then resolve candidate site geometries and validation. The longitude filter defect remains untouched pending explicit approval.
+
+
+## Named-site geometry audit update | 2026-11-30
+
+Added [NAMED_SITE_20_SITE_GEOMETRY_MATRIX_2026-11-30.md](NAMED_SITE_20_SITE_GEOMETRY_MATRIX_2026-11-30.md). All 20 profiles currently allow only `inlet`, but the 26-point catalog includes 8 South Florida inlet-kind points, 4 cuts, 3 flats, 1 channel/bridge point, and 10 non-South-Florida inlet points. Catalog positions are approximate orientation/snook-site buffers, not surveyed habitat polygons.
+
+The species require distinct geometry families: river connectivity, estuarine nursery, shallow benthic flats, reef/hardbottom, coastal pelagic/shelf, floating surface structure, and northern regional habitats. Do not treat all catalog points or kinds as interchangeable. The 4 cuts, 3 flats, and bridge point are currently excluded from the 20 profiles because their `site_kinds` only include `inlet`.
+
+A South Florida habitat pilot should begin with purpose-defined reef/hardbottom and seagrass geometries for a selected species (White Grunt or Lane Snapper are candidates), not with generic inlet buffers. The FWC map can inform broad mapped coverage but does not itself validate each point as a reef or grass habitat site.
+
+No site or profile changes made. The longitude filter correction remains separate and pending explicit approval.
