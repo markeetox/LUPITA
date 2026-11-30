@@ -610,3 +610,14 @@ The latest published snapshot therefore contains **52 out-of-range species-site 
 Updated [NAMED_SITE_20_LAYER_COVERAGE_SNAPSHOT_2026-11-30.md](NAMED_SITE_20_LAYER_COVERAGE_SNAPSHOT_2026-11-30.md) with per-species published counts, in-range counts, and affected sites. The snapshot's 185 published species-site rows include 52 rows outside profile longitude bounds; 133 remain within the configured longitude range.
 
 A minimal code correction would add longitude-range filtering to `score_sites()` and regression tests for boundary inclusivity and missing `lon_range`. This changes production site eligibility and has **not** been implemented without explicit approval. No current published outputs, profiles, scoring, or factor settings were changed.
+
+
+## Additional claim-level matrices completed | 2026-11-30
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md) with full claim-level matrices for **American Shad** and **Atlantic Croaker**, bringing the completed detailed matrices to four of the 20 species: Striped Bass, White Grunt, American Shad, and Atlantic Croaker.
+
+- American Shad: Florida spawning-run evidence points to the St. Johns and St. Marys rivers in northeast Florida. The current catalog has no river-reach sites there. Freshwater spawning temperature/flow evidence does not validate the current coastal SST gate. Florida timing differs among sources, so preserve source-specific date windows.
+- Atlantic Croaker: adults and juveniles use different habitats and salinity zones; juveniles use shallow muddy/detritus-rich upper estuaries, while adults use mud/sand and structured bottom and spawn offshore in fall/winter. FWC describes typical Florida occurrence north of Tampa Bay and north of Cape Canaveral; UF/IFAS also reports limited occurrence farther south. This makes the current broad South Florida site scope weakly supported, not absolutely absent.
+- Neither matrix approves a new factor or numerical curve. Existing factor values and production behavior remain unchanged.
+
+The next evidence batch should prioritize Blacktip Shark and Bull Shark (life-stage-specific Florida nursery evidence), then continue the remaining species. The longitude-filter defect remains unresolved and blocks use of the affected published rows for model calibration.
