@@ -575,3 +575,15 @@ CI and validator:
 - All 20 named-site SST profiles are classified `NEEDS MODEL REBUILD` because each is a single-factor temperature-only site model. The five provisional factors are active gates/required inputs and each carries 0.35 active uncertain weight. The 14 partly-sourced factors are partial evidence, not validated optima. Spanish mackerel is the only documented SST factor in this set.
 
 No ranges, ideal intervals, weights, gates, required flags, factor activation, scoring, confidence, ingestion, or production behavior changed. No new workflow was dispatched in this review. The next owner decision is whether to review the five provisional active gates and model-scope limitations; do not change runtime behavior without explicit approval.
+
+
+## 2026-11-29 | Confirmed named-site SST gate runtime semantics
+
+Inspected `pipeline/sites.py` and `pipeline/scoring.py` after reconciling the 20-profile metadata update. For the named-site scorer:
+- If an active factor has `required=true` and its input is missing, `score_site` returns `None`; that site cannot be scored.
+- If an active factor has `gate=true` and its factor score is `<= 0`, the site returns a gated result and is excluded from the scored set.
+- The scorer does not use `value_status` to suppress or soften a factor. That field is surfaced in diagnostics and interpreted by the species validator, but `provisional` does not deactivate the factor.
+
+Therefore the five provisional SST factors in the 20-profile set are not merely marked uncertain: they remain active operational gates. This is especially important because all 20 named-site models have only one active factor. No gate, required flag, active flag, numeric range, ideal interval, weight, or runtime behavior was changed. Next owner decision: review whether any provisional SST gate should remain active while evidence is incomplete, and separately plan the missing biological dimensions needed to move beyond temperature-only pilots.
+
+Code references: [pipeline/sites.py](../blob/main/pipeline/sites.py), [pipeline/scoring.py](../blob/main/pipeline/scoring.py), [pipeline/species_validator.py](../blob/main/pipeline/species_validator.py).
