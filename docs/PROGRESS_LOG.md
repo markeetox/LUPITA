@@ -923,3 +923,20 @@ Design separates juvenile nursery, adult daytime refuge/aggregation, nocturnal f
 Important profile issue recorded: current White Grunt SST notes disclaim a locally validated optimum, while `reason_template` says “preferred thermal range.” This is misleading user-facing language and should be corrected before future activation, but no profile file was edited. Existing `angler_lore` light/tide/front timing weights remain unsupported for the pilot. The site scorer's `structure_type` is only the catalog kind, and `distance_to_inlet` is a placeholder; neither is valid habitat input.
 
 Next: research-only inventory of FWC natural reef/hardbottom, artificial reef, seagrass, and sediment geometries, with original source IDs, dates, scales, CRS, and geometry quality. Then identify independent White Grunt occurrence/effort data for holdout validation.
+
+
+## 2026-11-30 | White Grunt validation-data audit
+
+Added [WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md](docs/WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md), commit [3960e99](https://github.com/markeetox/LUPITA/commit/3960e998248d3b03cf197a5123e339e4600c965f). Updated pilot design in commit [bb1288b](https://github.com/markeetox/LUPITA/commit/bb1288bf105c8a3e12c9ca83eb323fd8c6131912).
+
+Findings:
+- SEFCRI 2012–2016 fishery-independent reef assessment: 1,360 PSUs, >1.2 million fish, 177 m² SSU/site, survey area from Martin County to Government Cut, May–October sampling, and habitat/depth/relief stratification.
+- White Grunt in SEFCRI: mean occurrence 43.8% per SSU and mean density 1.89 fish/SSU. Keys and Dry Tortugas were higher. These are regional summaries, not point-level scores.
+- NOAA NCEI publishes analysis-ready SEFCRI CSVs for 2016 (18 MB; accession 0169400) and 2021 (17 MB; accession 0253454). Both use 7.5 m radius stationary point counts and expose coordinates, depth, habitat, rugosity/habitat class, subregion/stratum, species, length, and count.
+- NOAA RVC metadata says analysis-ready rows average replicate samples at SSU and add zero records. A zero is usable as a non-detection only after validating the sample-unit join; missing rows remain unknown.
+- The 2012–2016 report warns that early juvenile 0–5 cm fish are poorly represented by the point-count method. Do not use low juvenile counts as evidence of nursery absence.
+- SECOORA's FWC FIM subset includes White Grunt but its current page exposes only Sarasota Bay, so it is not a South Florida nursery validation dataset.
+
+Pilot scope refined to adult reef/hardbottom first. Juvenile seagrass nursery stays separate pending local juvenile observations. 2021 may serve as a temporal holdout if earlier observations are used for development, but it belongs to the same NCRMP/RVC survey family.
+
+The CSV downloads were identified but could not be retrieved in this environment. No row-level records or counts were extracted; data are identified/promising, not yet ingested or validated. No profile or production changes.
