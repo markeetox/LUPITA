@@ -117,3 +117,20 @@ The 2016/2021 CSVs were identified but not downloaded or ingested in this enviro
 NOAA NCEI's consolidated `CRCP_Reef_Fish_Surveys_Florida` ERDDAP table covers 2014-2024 and exposes actual station coordinates, survey date, depth, habitat, rugosity, subregion, species name/code, length, counts, time seen, and region. It is the preferred candidate for adult reef model validation and for joining observed fish to contemporaneous habitat. Its metadata is accessible, but constrained data extraction is still pending; no White Grunt row-level counts or coordinates have been inspected.
 
 The 2016 and 2021 NCEI files remain alternate/archival sources. Do not treat them as independent of the consolidated ERDDAP dataset if they overlap in source records.
+
+
+## Juvenile-stage evidence and data limits | 2026-11-30
+
+The NOAA 2007 *Juvenile and Small Resident Fishes of Florida Bay* report adds a more detailed ontogenetic split from Lindeman (1997) Biscayne Bay research:
+- Recently settled fish: attached/detached seagrass and macroalgae, invertebrate assemblages, and sedimentary habitats.
+- 15–50 mm SL juveniles: similar habitats plus exposed hardbottom and red mangrove prop roots.
+- Larger than 50 mm SL: mangrove prop roots and invertebrate assemblages; the cited Biscayne study did not collect them from attached seagrass/macroalgae.
+- The same report records 1,606 White Grunt in Florida Bay otter-trawl collections from 1984–2001, mostly juvenile stages, but the report's spatial summaries are basin/stratum-level and cannot validate present-day Biscayne site polygons.
+
+This changes the juvenile design: “juvenile seagrass” is too broad. The model must preserve at least recently settled, 15–50 mm SL, and >50 mm SL habitat states, with bay-specific caveats. Do not assume a single seagrass factor represents the whole juvenile life stage.
+
+FWC's public statewide seagrass polygon service (layer 15) provides continuous/patchy categories and source date/metadata attributes. Source dates vary from 1987–2025; the compilation is complete from data available to FWRI in August 2026. Not all areas are mapped, not all polygons come from imagery, and the dataset is explicitly unsuitable for statewide time-series comparisons. Use as broad current habitat geometry only, preserve each polygon's source date, and treat unmapped areas as unknown.
+
+FWC FIM could provide the missing estuarine juvenile survey data: monthly stratified-random estuary sampling, roughly 10,000 net deployments/year, with species, length/count, coordinates, salinity, temperature, depth, bottom type, SAV, and shore type. But SEACAR Program 69 says data access is by request and requires a valid email/organization/purpose. The exposed SECOORA subset is Sarasota Bay only. No request was initiated, consistent with the no-outreach preference.
+
+**Pilot boundary remains:** adult reef/hardbottom model first using NOAA RVC/NCRMP data; juvenile model remains separate and deferred until suitable South Florida survey data are accessible and its stage-specific habitat states can be validated.
