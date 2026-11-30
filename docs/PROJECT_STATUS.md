@@ -1,3 +1,12 @@
+# Model rebuild research update | 2026-11-30
+
+The 20-species rebuild plan has been expanded with a second public-source pass and an explicit site-catalog compatibility issue. Latest plan: [NAMED_SITE_20_MODEL_REBUILD_PLAN_2026-11-30.md](NAMED_SITE_20_MODEL_REBUILD_PLAN_2026-11-30.md), commit [db2eecc](https://github.com/markeetox/LUPITA/commit/db2eeccb4e1955ad3f25f955e5fd20362759f5a7).
+
+Key finding: all 20 profiles currently target only `site_kinds: ["inlet"]`, but several species' primary documented habitats are not inlets. Examples include shad river connectivity, tautog rocky/reef/wreck/shell structure, tripletail floating objects, and flatfish substrate/depth associations. The current catalog has inlet, cut, flat, and channel-bridge points, not verified reef/wreck/floating-object habitat layers. Do not broaden site kinds without defensible site geometry and biological fit.
+
+Second source pass added evidence leads for American shad, bluefish, false albacore, spinner shark, spot, and winter flounder. White grunt and striped bass still need stronger life-stage/stock-specific habitat source review. No new factor has been activated and no numeric setting or runtime behavior changed.
+
+Next: finish the claim-level evidence matrix for all 20, then audit site geometry and environmental layer resolution/coverage. The first implementation target should be site-level sampling of existing gridded layers with robust neighborhood statistics and explicit coverage diagnostics, not adding unsupported biological factors.
 # Current model-development priority | 2026-11-30 | Rebuild 20 named-site models before expansion
 
 The project owner approved proceeding with a rebuild of the 20 existing named-site species models, then expanding to additional species only after the first set is validated. The implementation plan is [NAMED_SITE_20_MODEL_REBUILD_PLAN_2026-11-30.md](NAMED_SITE_20_MODEL_REBUILD_PLAN_2026-11-30.md) (commit [f8ea101](https://github.com/markeetox/LUPITA/commit/f8ea101c268adfa0be37c6cac5cdf4c230c1aff9)).
