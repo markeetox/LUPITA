@@ -257,3 +257,12 @@ The 2016/2021 files were identified but not downloaded in this environment; no r
 ## NOAA RVC consolidated ERDDAP source identified | 2026-11-30
 
 The validation-data audit now identifies NOAA NCEI's `CRCP_Reef_Fish_Surveys_Florida` ERDDAP table as the preferred candidate for the adult reef pilot. It covers 2014-2024 and exposes station-level coordinates/date, depth, habitat, rugosity, subregion, species, length, count, time seen, and region. Row-level White Grunt extraction is still pending because the constrained query could not be retrieved in this environment. Do not count the 2016/2021 archive files as independent if they overlap the consolidated table.
+
+
+## White Grunt juvenile model scope refinement | 2026-11-30
+
+The 2007 NOAA Florida Bay juvenile fish report and Lindeman (1997) Biscayne Bay evidence require at least three separate juvenile habitat states: recently settled, 15–50 mm SL, and >50 mm SL. Habitat use changes by stage, including attached/detached seagrass and macroalgae, invertebrate assemblages, sediment, exposed hardbottom, and mangrove prop roots. A single generic seagrass factor is not defensible.
+
+FWC Statewide Seagrass layer 15 offers public polygon geometry with source date/metadata and continuous/patchy classes, but source dates vary (1987–2025), not all areas are mapped, and the compilation is not appropriate for statewide time-series comparisons. FWC FIM Program 69 could supply fish length/count/location and habitat observations across estuaries, but data access is request-based and requires email/organization/purpose; no outreach was initiated. The currently exposed SECOORA subset is Sarasota Bay only.
+
+Adult reef/hardbottom remains the first pilot using NOAA RVC/NCRMP observations. Juvenile model work remains a separate deferred stage until suitable local survey data are accessible and validated. No production factor changes.
