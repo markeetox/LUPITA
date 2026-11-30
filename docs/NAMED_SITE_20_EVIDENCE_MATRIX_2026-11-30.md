@@ -418,7 +418,53 @@ The current profile has `lat_range: [24, 40]`, `lon_range: [-100, -50]`, `site_k
 
 **Disposition:** Spot is a credible estuarine/coastal species model in its core Atlantic range, but South Florida site applicability is unresolved. Keep occurrence evidence separate from abundance, and audit specimen/field identifications against Atlantic Croaker. Do not use South Florida site outputs as validated positive habitat without local verified records. No settings changed.
 
-## 19. Actual data-layer and scorer compatibility audit
+## 19. Tautog (*Tautoga onitis*)
+
+### Claim-level evidence matrix
+
+| Claim | Evidence and source | Evidence class | Modeling implication |
+|---|---|---|---|
+| Tautog range from Nova Scotia to South Carolina, with greatest abundance from Cape Cod to Chesapeake Bay. | ASMFC Tautog habitat fact sheet and species page. https://asmfc.org/files/Habitat/SpeciesFactsheets/Tautog.pdf ; https://asmfc.org/species/tautog/ | Direct/strong range and abundance context | Tautog is a northern Atlantic species. A broad latitude rectangle does not establish equal site relevance across the range. |
+| Tautog are highly structure-associated: adults and larger juveniles use rock reefs/outcrops, boulders, wrecks, jetties, groins, natural/artificial reefs, mussel/oyster beds, and other complex structure. | ASMFC habitat fact sheet; Mass.gov Tautog profile. https://asmfc.org/files/Habitat/SpeciesFactsheets/Tautog.pdf ; https://www.mass.gov/info-details/learn-about-tautog | Direct/strong | Mapped hardbottom/reef/wreck structure is central. The current site scorer's `structure_type` function returns catalog `kind`, not mapped substrate or relief, so it cannot represent this factor today. |
+| Juveniles use shallow vegetated nursery habitats such as eelgrass, macroalgae, mussel beds, and other cover; newly settled fish can occupy very shallow benthic water. | ASMFC habitat fact sheet; Mass.gov. https://asmfc.org/files/Habitat/SpeciesFactsheets/Tautog.pdf ; https://www.mass.gov/info-details/learn-about-tautog | Direct/strong life-stage evidence | Juvenile nursery model differs from adult reef model. FWC South Florida benthic coverage does not extend to the core northern range and cannot substitute for northern eelgrass/rock habitat maps. |
+| Tautog show strong site fidelity and return to home structure; adults may feed away from the home site during the day and become dormant near shelter at night. | ASMFC species page; Mass.gov profile. https://asmfc.org/species/tautog/ ; https://www.mass.gov/info-details/learn-about-tautog | Direct/strong behavior | A static site score may be more meaningful for known structure locations than for generic inlet points. This does not validate a generic night/dawn feeding factor. |
+| Adults move inshore in spring when coastal water warms to about 11°C and move offshore in late fall as bottom temperature falls below about 10°C; wintering habitat is often 25–45 m with rugged bottom. Some localized southern populations remain inshore. | ASMFC habitat fact sheet; Mass.gov profile. https://asmfc.org/files/Habitat/SpeciesFactsheets/Tautog.pdf ; https://www.mass.gov/info-details/learn-about-tautog | Direct/strong seasonal movement context | These are movement thresholds, not an ideal temperature interval. They are tied to bottom temperature and seasonal migration, not a general SST preference. |
+| Spawning occurs in or near estuary entrances/inshore marine waters, with season beginning earlier in the southern part of the Mid-Atlantic range and extending roughly mid-May to mid-August, peaking June/July farther north. | ASMFC habitat fact sheet; Mass.gov profile. https://asmfc.org/files/Habitat/SpeciesFactsheets/Tautog.pdf ; https://www.mass.gov/info-details/learn-about-tautog | Direct/strong, geographically variable | Calendar spawning context can be region-specific. Do not apply one exact spawning window to all sites. |
+| Juvenile shelter availability can be limiting; both juveniles and adults depend on cover, especially at night when not foraging. | ASMFC habitat fact sheet. https://asmfc.org/files/Habitat/SpeciesFactsheets/Tautog.pdf | Direct/strong ecological association | Structural complexity is not an optional cosmetic factor. The current pipeline lacks site-scale ruggedness/relief and verified structure geometries at northern sites. |
+| Current SST interval is provisional and derived from movement cues near 8.9°C and 11.1°C, not a preference or optimum. | Current `data/species/tautog.json` notes and Mass.gov profile. | Context only | Keep the factor provisional; do not interpret movement thresholds as an SST suitability curve. |
+| Current timing weights are marked `angler_lore` and cite a generic NOAA homepage. | Current `data/species/tautog.json` timing block. | Unsupported for scoring | Do not carry generic light/tide/front weights into the rebuilt model. |
+
+### Current profile and site-fit finding
+
+The current profile has `lat_range: [35, 44]`, `lon_range: [-100, -50]`, `site_kinds: ["inlet"]`, and one active required/gating SST factor (`range: [6, 24]`, `ideal: [10, 18]`, `value_status: provisional`). The latest published output had four sites, two outside configured longitude bounds and two within; no FWC habitat coverage was available. The in-range sites are not a substitute for verified rocky reefs, wrecks, or eelgrass beds.
+
+**Disposition:** Tautog is a northern Atlantic structure-specialist model. It requires verified reef/wreck/rock and juvenile vegetation site geometry, plus bottom-temperature seasonality. Current `structure_type` and `distance_to_inlet` shortcuts are not usable biological factors. Keep SST provisional and do not deploy this as a South Florida model. No settings changed.
+
+---
+
+## 20. Weakfish (*Cynoscion regalis*)
+
+### Claim-level evidence matrix
+
+| Claim | Evidence and source | Evidence class | Modeling implication |
+|---|---|---|---|
+| Weakfish range from Nova Scotia to southeastern Florida but are most common from New York to North Carolina; VIMS describes Florida occurrence as uncommon. | ASMFC species page and habitat fact sheet; VIMS Weakfish profile. https://asmfc.org/species/weakfish/ ; https://asmfc.org/wp-content/uploads/2024/12/Weakfish.pdf ; https://www.vims.edu/research/units/programs/multispecies_fisheries_research/speciesofinterest/weakfish.php | Direct/strong range and abundance context | Do not interpret the southern range limit as uniform abundance or a regular South Florida fishery. |
+| Weakfish move inshore and north in spring as coastal waters warm, spawn in estuaries/nearshore areas, and move offshore/south as temperatures decline in fall. Wintering grounds include the shelf from Chesapeake Bay to Cape Lookout, NC. | ASMFC species page and 2016 benchmark assessment. https://asmfc.org/species/weakfish/ ; https://asmfc.org/wp-content/uploads/2025/01/2016WeakfishStockAssessment_PeerReviewReport_May2016.pdf | Direct/strong seasonal movement | Separate spring inshore spawning, summer estuarine residence, and fall/winter offshore migration. |
+| Spawning is protracted and regionally variable: ASMFC reports April–June peak in one summary, while the habitat fact sheet describes March-to-May onset across latitude and spawning throughout the range. Georgia/South Carolina bays and inlets also have documented spawning/juvenile presence. | ASMFC species page; ASMFC habitat fact sheet. https://asmfc.org/species/weakfish/ ; https://asmfc.org/wp-content/uploads/2024/12/Weakfish.pdf | Direct/strong, regional timing variation | Calendar month is useful only with regional context. Do not use a single universal spawning window. |
+| Larval weakfish use deeper portions of coastal rivers, bays, sounds, and estuaries as nursery areas; juveniles use deeper estuarine waters, tributary rivers, nearshore Atlantic waters, and sand or sand/seagrass bottom. | ASMFC species page and habitat fact sheet. https://asmfc.org/species/weakfish/ ; https://asmfc.org/wp-content/uploads/2024/12/Weakfish.pdf | Direct/strong life-stage evidence | Juvenile nursery model needs estuary/river and bottom-habitat geometry. Current inlet-only points do not represent these nursery areas. |
+| Adults use estuarine and nearshore Atlantic habitats, often along eelgrass edges, channel edges, rock, and oyster reefs; they feed on shrimp, crustaceans, and small fish near grass beds. | ASMFC habitat fact sheet; SCDNR Weakfish profile. https://asmfc.org/wp-content/uploads/2024/12/Weakfish.pdf ; https://www.dnr.sc.gov/marine/species/weakfish.html | Direct/strong habitat/feeding context | Seagrass-edge and channel-edge features matter, but current FWC Level 0 categories do not provide fine edge geometry and are limited to South Florida. |
+| The 2016 ASMFC benchmark reports shallow marine/estuarine observations around 17–26.5°C and seasonal migration associated with 16–24°C isotherms. This is observed habitat/migration context, not a validated optimum. | ASMFC 2016 benchmark assessment. https://asmfc.org/wp-content/uploads/2025/01/2016WeakfishStockAssessment_PeerReviewReport_May2016.pdf | Direct/strong observation, not a preference curve | The current 16–24°C ideal overlaps the reported isotherm range, but cannot be called a calibrated optimum or local catch curve. |
+| Florida Atlantic Coast landings and occurrence records are complicated by hybridization with sand seatrout and other seatrout species; the 2016 assessment adjusted Florida landings using observed hybrid proportions and noted additional sampling was needed. | ASMFC 2016 benchmark assessment, Florida hybridization discussion. https://asmfc.org/wp-content/uploads/2025/01/2016WeakfishStockAssessment_PeerReviewReport_May2016.pdf | Direct/strong identification and data-quality caveat | South Florida occurrence must distinguish pure Weakfish from weakfish/sand-seatrout hybrids. Unverified catch records should not train a pure-species model. |
+| The current profile's temperature notes already warn that Florida weakfish records may include hybrids and that pure weakfish are rare farther south. | Current `data/species/weakfish.json` notes and cited ASMFC/VIMS sources. | Direct/strong documentation of current caveat | Retain the caution. Do not infer local South Florida abundance from the broad range envelope. |
+| Current timing weights are marked `angler_lore` and cite a generic NOAA homepage. | Current `data/species/weakfish.json` timing block. | Unsupported for scoring | Do not carry generic light/tide/front weights into a rebuilt model. |
+
+### Current profile and site-fit finding
+
+The current profile has `lat_range: [28, 42]`, `lon_range: [-100, -50]`, `site_kinds: ["inlet"]`, and one active required/gating SST factor (`range: [10, 28]`, `ideal: [16, 24]`, `value_status: partly_sourced`). The latest published output had six sites, four outside the configured longitude range and two within; no FWC habitat coverage was available. The profile's South Florida applicability remains limited by both distribution and hybrid-identification concerns.
+
+**Disposition:** Weakfish is primarily a Mid-Atlantic/Southeast estuarine model. Florida site use should be restricted to verified pure-species records and regional context. Juvenile estuarine nursery, adult grass/channel edges, and seasonal spawning/migration should be distinct. The current SST factor is a broad migration/occurrence context, not a validated local optimum. No settings changed.
+
+## 21. Actual data-layer and scorer compatibility audit
 
 This section distinguishes data being loaded or displayed from data being evaluated by the named-site score.
 
@@ -508,6 +554,14 @@ This section distinguishes data being loaded or displayed from data being evalua
 - ASMFC, Winter Flounder species page: https://asmfc.org/species/winter-flounder/
 - ASMFC, Winter Flounder Board February 2023 materials: https://www.asmfc.org/files/Meetings/2023WinterMeeting/WinterFlounderBoard_Feb2023.pdf
 - NOAA Fisheries, *Cold Water, Good for the Sole*: https://www.fisheries.noaa.gov/feature-story/cold-water-good-sole
+- ASMFC, Tautog habitat fact sheet: https://asmfc.org/files/Habitat/SpeciesFactsheets/Tautog.pdf
+- ASMFC, Tautog species page: https://asmfc.org/species/tautog/
+- Mass.gov, Learn about Tautog: https://www.mass.gov/info-details/learn-about-tautog
+- ASMFC, Weakfish habitat fact sheet: https://asmfc.org/wp-content/uploads/2024/12/Weakfish.pdf
+- ASMFC, Weakfish species page: https://asmfc.org/species/weakfish/
+- ASMFC, 2016 Weakfish benchmark stock assessment: https://asmfc.org/wp-content/uploads/2025/01/2016WeakfishStockAssessment_PeerReviewReport_May2016.pdf
+- VIMS, Weakfish species information: https://www.vims.edu/research/units/programs/multispecies_fisheries_research/speciesofinterest/weakfish.php
+- SCDNR, Weakfish species account: https://www.dnr.sc.gov/marine/species/weakfish.html
 - ASMFC, Scup habitat fact sheet: https://asmfc.org/wp-content/uploads/2024/12/Scup.pdf
 - ASMFC, Scup species page: https://asmfc.org/species/scup/
 - NOAA Fisheries, Scup science: https://www.fisheries.noaa.gov/species/scup/science
