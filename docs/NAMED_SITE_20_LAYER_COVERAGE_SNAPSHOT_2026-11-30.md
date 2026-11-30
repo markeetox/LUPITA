@@ -21,28 +21,45 @@
 
 `Returned sites` is the number of sites included in the published species output after the profile's geographic and site-kind filters. `FWC mapped` counts those returned site buffers with a reported FWC habitat-map coverage percentage.
 
-| Species | Returned sites | FWC mapped buffers | Active factors | Confidence |
-|---|---:|---:|---:|---|
-| American shad | 7 | 0 | 1 | Low |
-| Atlantic croaker | 13 | 8 | 1 | Low |
-| Blacktip shark | 11 | 8 | 1 | Low |
-| Bluefish | 13 | 8 | 1 | Low |
-| Bull shark | 11 | 8 | 1 | Low |
-| False albacore | 12 | 8 | 1 | Low |
-| Ladyfish | 9 | 8 | 1 | Low |
-| Lane snapper | 9 | 8 | 1 | Low |
-| Scup | 3 | 0 | 1 | Low |
-| Spanish mackerel | 11 | 8 | 1 | Low |
-| Spinner shark | 11 | 8 | 1 | Low |
-| Spot | 13 | 8 | 1 | Low |
-| Spotted seatrout | 13 | 8 | 1 | Low |
-| Striped bass | 8 | 0 | 1 | Low |
-| Summer flounder | 6 | 0 | 1 | Low |
-| Tautog | 4 | 0 | 1 | Low |
-| Tripletail | 11 | 8 | 1 | Low |
-| Weakfish | 6 | 0 | 1 | Low |
-| White grunt | 10 | 8 | 1 | Low |
-| Winter flounder | 4 | 0 | 1 | Low |
+| Species | Published sites | Outside longitude range | Within configured range | FWC mapped within range | Active factors | Confidence |
+|---|---:|---:|---:|---:|---:|---|
+| American shad | 7 | 5 | 2 | 0 | 1 | Low |
+| Atlantic croaker | 13 | 3 | 10 | 8 | 1 | Low |
+| Blacktip shark | 11 | 2 | 9 | 8 | 1 | Low |
+| Bluefish | 13 | 4 | 9 | 8 | 1 | Low |
+| Bull shark | 11 | 2 | 9 | 8 | 1 | Low |
+| False albacore | 12 | 3 | 9 | 8 | 1 | Low |
+| Ladyfish | 9 | 0 | 9 | 8 | 1 | Low |
+| Lane snapper | 9 | 0 | 9 | 8 | 1 | Low |
+| Scup | 3 | 2 | 1 | 0 | 1 | Low |
+| Spanish mackerel | 11 | 2 | 9 | 8 | 1 | Low |
+| Spinner shark | 11 | 2 | 9 | 8 | 1 | Low |
+| Spot | 13 | 3 | 10 | 8 | 1 | Low |
+| Spotted seatrout | 13 | 3 | 10 | 8 | 1 | Low |
+| Striped bass | 8 | 5 | 3 | 0 | 1 | Low |
+| Summer flounder | 6 | 4 | 2 | 0 | 1 | Low |
+| Tautog | 4 | 2 | 2 | 0 | 1 | Low |
+| Tripletail | 11 | 2 | 9 | 8 | 1 | Low |
+| Weakfish | 6 | 4 | 2 | 0 | 1 | Low |
+| White grunt | 10 | 1 | 9 | 8 | 1 | Low |
+| Winter flounder | 4 | 3 | 1 | 0 | 1 | Low |
+
+**Totals:** 185 published species-site rows; 52 rows (28.1%) are outside the species profile's configured longitude range; 133 rows are within the configured longitude range. Eighteen of the 20 profiles are affected.
+
+## Blocking geography-filter defect found in the published snapshot
+
+A direct comparison of the 20 profile files against the 20 published prediction JSONs found a production filtering defect:
+
+- All 20 profiles declare `lon_range: [-100, -50]`.
+- `pipeline/sites.py` applies `site_kinds` and `lat_range` in `score_sites()`, but does not apply `lon_range`.
+- The published snapshot therefore contains **52 species-site rows outside the corresponding profile's declared longitude range**, across 18 of the 20 profiles.
+- Six distinct site points are outside the configured range for every profile: San Diego Bay Entrance (-117.240), San Pedro Harbor Entrance (-118.210), Golden Gate Entrance (-122.480), Humboldt Bay Entrance (-124.220), Columbia River Entrance (-124.080), and Strait of Juan de Fuca (-124.720).
+- Only 12 of the 18 unique published site points fall inside the shared configured longitude range. The other 6 should not have been candidate sites for these profiles under the current profile metadata.
+- Ladyfish and Lane Snapper had no out-of-range site rows in this snapshot because their latitude filters already excluded those western sites; the other 18 profiles did not.
+
+The original per-species counts in the table above are the published counts, with the out-of-range rows separated from the in-range rows. FWC mapped-buffer counts are unchanged because the eight mapped buffers are all in South Florida and within the configured longitude range.
+
+**Disposition:** Do not use the 52 out-of-range rows as valid habitat-model candidates or validation observations. A minimal correction would apply the profile's `lon_range` in `score_sites()` and add regression tests for both longitude boundaries and profiles without a longitude range. This changes production site eligibility, so it is documented here but has **not** been implemented without explicit approval. The current published data snapshot remains unchanged.
 
 ## Unique named-site buffer results
 
