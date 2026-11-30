@@ -672,3 +672,22 @@ Result: 52 of 185 published species-site rows (28.1%) fall outside their profile
 Updated [NAMED_SITE_20_LAYER_COVERAGE_SNAPSHOT_2026-11-30.md](NAMED_SITE_20_LAYER_COVERAGE_SNAPSHOT_2026-11-30.md), commit [46bc021](https://github.com/markeetox/LUPITA/commit/46bc021b6a880e175da7f7d67be915caa8cf1248).
 
 This is a production site-eligibility defect. The minimal fix is to apply `lon_range` alongside `lat_range` in `score_sites()`, with tests for inclusive bounds and profiles without a longitude range. No code or production output was changed because this would change which sites are eligible and explicit approval is required. Do not use the 52 out-of-range rows for model calibration or validation.
+
+
+## 2026-11-30 | American Shad and Atlantic Croaker claim-level matrices completed
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [4460eea](https://github.com/markeetox/LUPITA/commit/4460eea0fff4f157a3b4161c16e1beffde9d0083), then organized section numbering and source list in [02a8a56](https://github.com/markeetox/LUPITA/commit/02a8a56982ea040381b3c649394fc1cb7c304c1c).
+
+**American Shad**
+- ASMFC and FWC evidence confirms anadromous migration to natal rivers and Florida spawning runs in the St. Johns/St. Marys systems.
+- FWC monitors St. Johns adult runs January–March (sometimes into April) and juvenile production March–August; USFWS says Florida adults may return as early as November; ASMFC assessment material describes Florida/Georgia entry December–February. Preserve these source-specific windows rather than forcing a single date range.
+- Spawning occurs in tidal/non-tidal freshwater reaches, with reported 12–21°C water and flow/velocity, photoperiod, turbidity, and temperature influences. These are not year-round coastal SST preference data.
+- Current catalog has no St. Johns/St. Marys river reach sites. The profile's provisional SST gate remains unsupported as a general coastal-site gate.
+
+**Atlantic Croaker**
+- SCDNR and NOAA/GSMFC describe adult mud/sand and structured-bottom use, juvenile shallow muddy/detritus-rich upper-estuary use, salinity/life-stage shifts, and fall/winter offshore spawning.
+- NOAA depth information is size- and season-dependent; juvenile depth/abundance relationships differ from adult seasonal offshore movement. ETOPO's coarse resolution is not suitable for shallow nursery-channel detail.
+- FWC describes typical Florida occurrence north of Tampa Bay and north of Cape Canaveral; UF/IFAS similarly reports the species is seldom found south of Tampa Bay or the Indian River Lagoon. This is a caution against treating Miami-area sites as well-supported, not an absolute absence boundary.
+- Bottom-temperature observations cannot validate the current SST band. Current factors unchanged.
+
+The detailed matrices now cover 4/20 species: Striped Bass, White Grunt, American Shad, and Atlantic Croaker. No profile factors, numeric ranges, gates, scoring, production behavior, or raw data changed. Next matrix batch: Blacktip Shark and Bull Shark, focusing on stage-specific Florida nursery studies.
