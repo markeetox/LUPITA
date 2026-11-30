@@ -691,3 +691,23 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MA
 - Bottom-temperature observations cannot validate the current SST band. Current factors unchanged.
 
 The detailed matrices now cover 4/20 species: Striped Bass, White Grunt, American Shad, and Atlantic Croaker. No profile factors, numeric ranges, gates, scoring, production behavior, or raw data changed. Next matrix batch: Blacktip Shark and Bull Shark, focusing on stage-specific Florida nursery studies.
+
+
+## 2026-11-30 | Blacktip Shark and Bull Shark claim-level matrices completed
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [294a6e5](https://github.com/markeetox/LUPITA/commit/294a6e5284ff6a2c8d70b53fc5000ae3189aacc4).
+
+**Blacktip Shark**
+- FWC describes Florida coastal/bay/estuary use, spring/early-summer pupping in shallow bays, juvenile use of barrier islands/salt marsh/estuaries, and winter southward/deeper migration.
+- NOAA GULFSPAN 2022 captured nine blacktips across a northern Gulf survey; most were juveniles, with one YOY inshore and one adult offshore. Low sample size makes this habitat context, not a calibration dataset.
+- Existing timing weights cite a generic NOAA homepage and remain unsupported for scoring. Existing SST ideal is not validated for South Florida.
+
+**Bull Shark**
+- FWC describes Florida estuary/nearshore/offshore distribution, freshwater tolerance, and nursery use of shallow bays/coastal lagoons.
+- Southwest Florida telemetry and survey evidence show ontogenetic habitat partitioning: neonates/YOY in Caloosahatchee riverine nursery, older juveniles in adjacent bays; salinity and freshwater inflow strongly influence juvenile distribution.
+- Indian River Lagoon tracking documented use of dredged channels, marinas, and outfalls by age-0/juvenile sharks, but the study sample was small; this does not justify a general artificial-habitat preference factor.
+- Shark River Estuary telemetry supports age-dependent movement and individual variation.
+- Biscayne Bay adult/subadult telemetry (16 analyzed sharks) found higher mature-female residency in the cooler dry season (November–February), lower residency in the warmer wet season (June–October), negative association with SST above 27°C in Biscayne Bay, and different SST relationships in the Florida Gulf Coast and Atlantic regions. Florida Keys showed no significant SST relationship and may be a corridor.
+- Existing bull-shark factor blends adult/subadult and juvenile evidence; these life stages require separate model scopes. Salinity/freshwater inflow are not currently available to the named-site scorer.
+
+Detailed matrices now cover 6/20 species. No profile factor settings, numeric ranges, gates, timing weights, scoring, or production output changed. Next batch: Spanish Mackerel and Spotted Seatrout.
