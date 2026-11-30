@@ -332,7 +332,50 @@ The current profile has `lat_range: [37, 50]`, `lon_range: [-100, -50]`, `site_k
 
 **Disposition:** Winter Flounder is a cold-water Northwest Atlantic model, not a South Florida candidate. It requires stock-specific northern estuary and offshore geography, with seasonal spawning and post-spawn movement. The current named-site catalog does not provide enough in-range northern site coverage, and the temperature sources need reconciliation by stock/life stage before the gate can be retained. No settings changed.
 
-## 15. Actual data-layer and scorer compatibility audit
+## 15. Ladyfish (*Elops saurus*)
+
+### Claim-level evidence matrix
+
+| Claim | Evidence and source | Evidence class | Modeling implication |
+|---|---|---|---|
+| Ladyfish are estuarine-associated but tolerate a wide salinity range; adults occur in lagoons, bays, mangroves, coastal channels, and sometimes several miles offshore. | Florida Museum Ladyfish profile. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish/ | Direct/strong broad habitat/tolerance description | Do not turn estuarine association into a narrow salinity optimum or hard exclusion. |
+| Ladyfish prefer open-water channels with moderate currents, shallow bars, and eddies at river bends; they may use mangroves and marshes as nursery habitat. | Florida Museum profile; 1989 South Florida life-history report. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish/ ; https://ntrl.ntis.gov/NTRL/dashboard/searchResults/titleDetail/PB89235410.xhtml | Direct/strong habitat context | Current inlet points may represent only some channel corridors. The catalog does not map bars, river bends, mangrove edges, or marsh nursery habitat. |
+| A Florida field study found ladyfish common throughout Tampa Bay and Indian River Lagoon; metamorphosing larvae occurred in multiple months but were most abundant in spring. | McBride et al. (2001), *Nursery habitats for ladyfish, Elops saurus, along salinity gradients in two Florida estuaries*. https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2001/993/mcb.pdf | Direct/strong Florida field evidence | This supports Florida estuarine use and a spring larval abundance context in the two study systems, not a universal Florida-wide peak. |
+| Age-0 ladyfish enter estuaries as metamorphosing larvae, concentrate in below-median salinity water (23–25 ppt median in the two studied estuaries), then move toward higher salinity/lower estuary and nearby beaches in autumn. Tampa Bay age-0 fish were mainly mesohaline/oligohaline; Indian River Lagoon fish were mesohaline/polyhaline. | McBride et al. (2001), pp. 443–445. https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2001/993/mcb.pdf | Direct/strong life-stage and estuary-specific evidence | Salinity use changes ontogenetically and differs between estuaries. Do not apply a single numeric salinity gate across life stages or estuary types. |
+| The same study notes ladyfish can metamorphose and juveniles can survive in hypersaline waters; the authors state that salinity's effect on growth and mortality remains unclear. | McBride et al. (2001), pp. 443–444. https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2001/993/mcb.pdf | Direct/strong evidence of tolerance and uncertainty | Broad tolerance does not equal preference. Salinity must be treated as context with age/estuary, not a simple monotonic score. |
+| Adults spawn offshore; Florida Museum reports offshore spawning throughout the year, with Florida spawning thought to occur during fall. Larvae/juveniles occur inshore and undergo complex leptocephalus metamorphosis. | Florida Museum profile; McBride et al. (2001). https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish/ ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2001/993/mcb.pdf | Direct/strong broad life-history context; Florida timing is stated as a hypothesis | Do not treat fall as a precisely validated Florida spawning peak. Separate offshore spawning from inshore juvenile recruitment. |
+| Florida Museum reports collections across roughly 11–35°C and cold-related fish kills; these are collection/tolerance observations, not an optimal temperature curve. | Florida Museum profile. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish/ | Direct/strong occurrence/tolerance range only | Current `22–30°C` ideal is not validated by the collection range. Do not use it as a hard gate without a response study. |
+| Current timing weights are marked `angler_lore` and cite a generic NOAA homepage. | Current `data/species/ladyfish.json` timing block. | Unsupported for scoring | Generic light/tide/front weights should not be activated. Moderate channel current is not the same as a specific tidal-stage preference. |
+
+### Current profile and site-fit finding
+
+The current profile has `lat_range: [18, 32]`, `lon_range: [-100, -50]`, `site_kinds: ["inlet"]`, and one active required/gating SST factor (`range: [18, 32]`, `ideal: [22, 30]`, `value_status: partly_sourced`). Its notes correctly say that the temperature observations are collection/tolerance context rather than an optimum. The timing block is `angler_lore`.
+
+**Disposition:** Ladyfish is a strong South Florida estuary candidate, but a credible model needs age-0 salinity-gradient movement, channels/river bends, mangrove/marsh nursery habitat, and seasonal recruitment context. The current site scorer lacks salinity and freshwater inflow; tide stage is not a substitute. Keep the SST interval provisional for suitability scoring and do not create a narrow salinity gate. No settings changed.
+
+---
+
+## 16. Lane Snapper (*Lutjanus synagris*)
+
+### Claim-level evidence matrix
+
+| Claim | Evidence and source | Evidence class | Modeling implication |
+|---|---|---|---|
+| Lane snapper are common in South Florida coastal waters near structure; juveniles occur inshore over grass beds and shallow reefs. | FWC Lane Snapper species profile. https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/lane-snapper/ | Direct/strong local Florida species-account evidence | This is a strong South Florida candidate for habitat-aware modeling, but inlet points are not reef or seagrass habitat polygons. |
+| Juveniles use protected inshore seagrass, mangrove/grass flats, shallow reefs, and soft-bottom habitats; adults use natural and artificial reefs, channels, banks, and offshore hard structure. | NOAA/Gulf Council 2025 Lane Snapper framework action; EPA EFH assessment. https://www.fisheries.noaa.gov/s3/2025-08/Modifications-to-Size-Limit-for-Gulf-Lane-Snapper.pdf ; https://www.epa.gov/system/files/documents/2022-06/Ocean%20Era%20-%20Final%20EFH%20Assessment.pdf | Direct/strong habitat description with Gulf region scope | Juvenile nursery and adult reef habitat must be separate. FWC benthic categories may help distinguish broad seagrass/hardbottom/soft-bottom composition, but not reef quality or mangrove-root complexity. |
+| Adults typically occupy deeper reef-associated habitats; the 2025 Gulf framework cites a broad 30–120 m adult depth range, while juveniles are nearshore and shallow. | NOAA/Gulf Council 2025 Lane Snapper framework action. https://www.fisheries.noaa.gov/s3/2025-08/Modifications-to-Size-Limit-for-Gulf-Lane-Snapper.pdf | Direct/strong Gulf adult/juvenile context; depth varies by source/region | Do not force one depth preference across life stages. ETOPO's effective ~6–7 km grid is too coarse for reef-scale depth or relief. |
+| Lane snapper spawn offshore March–September, with a reported peak June–August; FWC also gives March–September. | FWC profile; NOAA/Gulf Council 2025 framework action. https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/lane-snapper/ ; https://www.fisheries.noaa.gov/s3/2025-08/Modifications-to-Size-Limit-for-Gulf-Lane-Snapper.pdf | Direct/strong seasonal spawning context | Calendar month can represent spawning context, but not general presence or adult reef suitability. Region and life stage must remain explicit. |
+| Lane snapper occur from North Carolina to Brazil and throughout the Gulf and Caribbean; habitat spans coral reefs to brackish nearshore water. | NOAA/Gulf Council 2025 framework action. https://www.fisheries.noaa.gov/s3/2025-08/Modifications-to-Size-Limit-for-Gulf-Lane-Snapper.pdf | Direct/strong range context | Current broad geographic profile is plausible, but habitat is highly heterogeneous. Do not interpret all sites within the range as equivalent. |
+| Current adult thermal source reports occurrence around 16–29°C and cold-related mortality around 8–10°C, but does not establish the configured 22–29°C ideal interval or a surface-temperature response curve. | Current `data/species/lane-snapper.json` notes and cited Gulf EFH sources. | Partial/context only | Keep the current SST factor as broad thermal context, not a calibrated preference or hard exclusion. Adult bottom habitat temperature and surface SST are different measurements. |
+| Current timing weights are marked `angler_lore` and cite a generic NOAA homepage. | Current `data/species/lane-snapper.json` timing block. | Unsupported for scoring | Do not activate generic light/tide/front weights. Use sourced March–September spawning context only as a distinct seasonal component. |
+
+### Current profile and site-fit finding
+
+The current profile has `lat_range: [15, 32]`, `lon_range: [-100, -50]`, `site_kinds: ["inlet"]`, and one active required/gating SST factor (`range: [18, 31]`, `ideal: [22, 29]`, `value_status: partly_sourced`). The profile is geographically compatible with South Florida, but the site catalog is inlet-only and does not represent the juvenile grass/mangrove nursery or adult reef/hardbottom geometry.
+
+**Disposition:** Lane Snapper is a strong South Florida candidate for a two-stage habitat model: juvenile inshore seagrass/shallow reef and adult reef/structure. The existing FWC benthic layer is a promising broad diagnostic for local sites, subject to per-site coverage and geometry checks. Do not activate it as a factor until reef/seagrass site definitions and validation are in place. No settings changed.
+
+## 17. Actual data-layer and scorer compatibility audit
 
 This section distinguishes data being loaded or displayed from data being evaluated by the named-site score.
 
@@ -407,6 +450,12 @@ This section distinguishes data being loaded or displayed from data being evalua
 - FWC, Tampa Bay Spotted Seatrout spawning habitat mapping: https://myfwc.com/research/saltwater/fish/spotted-seatrout/mapping/
 - NOAA, *Juvenile and Small Resident Fishes of Florida Bay*: https://repository.library.noaa.gov/view/noaa/3510/noaa_3510_DS1.pdf
 - FWC, Spotted Seatrout management regions and life-history summary: https://myfwc.com/fishing/saltwater/recreational/spotted-seatrout/
+- Florida Museum, Ladyfish species profile: https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish/
+- McBride et al. (2001), Florida ladyfish nursery habitats along salinity gradients: https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2001/993/mcb.pdf
+- Zale & Merrifield (1989), South Florida Ladyfish and Tarpon life-history profile: https://ntrl.ntis.gov/NTRL/dashboard/searchResults/titleDetail/PB89235410.xhtml
+- FWC, Lane Snapper species profile: https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/lane-snapper/
+- NOAA/Gulf Council, Lane Snapper framework action (August 2025): https://www.fisheries.noaa.gov/s3/2025-08/Modifications-to-Size-Limit-for-Gulf-Lane-Snapper.pdf
+- EPA, Lane Snapper EFH assessment: https://www.epa.gov/system/files/documents/2022-06/Ocean%20Era%20-%20Final%20EFH%20Assessment.pdf
 - NOAA Fisheries, Summer Flounder science: https://www.fisheries.noaa.gov/species/summer-flounder/science
 - FWC, Summer Flounder species profile: https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/summer-flounder/
 - ASMFC, Summer Flounder species page: https://asmfc.org/species/summer-flounder/
