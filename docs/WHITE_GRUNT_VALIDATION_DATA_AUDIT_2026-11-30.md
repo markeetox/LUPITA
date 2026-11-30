@@ -171,6 +171,16 @@ Sources:
 
 - Public metadata, data dictionaries, and the 2012–2016 report were inspected.
 - The 2016 and 2021 CSV download links and NCEI accession records were identified.
+- Added research-only extractor `scripts/audit_white_grunt_rvc.py` and tests in `tests/test_white_grunt_rvc.py`. The script queries NOAA ERDDAP by scientific name, region, and year; writes local CSV and JSON summary files; and does not feed production scoring or commit raw fish observations.
+- Full Python suite and species audit passed after implementation: [workflow run 46422372523](https://github.com/markeetox/LUPITA/actions/runs/46422372523), **346 passed, 115 warnings**.
+
+Run from the repository root when network access is available:
+
+```bash
+python scripts/audit_white_grunt_rvc.py --region SEFCRI --start-year 2014 --end-year 2024
+```
+
+If the source uses the older spelling in its scientific-name field, pass `--alternate-scientific-name "Haemulon plumieri"`. The default query uses `Haemulon plumierii`. The script reports zero-only station groups as candidates only; the station universe and zero semantics still require verification. It also excludes the documented `-9` missing-length sentinel from length ranges and reports its count.
 - Direct CSV download attempts from this environment failed; no raw row-level counts, sample totals, species codes, zero counts, or coordinates were extracted in this audit.
 - Therefore the data are classified as **identified and promising, not yet ingested or validated**.
 - The next data step is to obtain the analysis-ready CSVs in a permitted environment, verify `SPECIES_CD` from the official species code dictionary (do not assume the generated code), inspect zero records and survey-unit joins, then produce a row-level White Grunt validation inventory.
