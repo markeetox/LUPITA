@@ -949,3 +949,15 @@ Expanded [WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md](docs/WHITE_GRUNT_VALI
 NOAA NCEI's `CRCP_Reef_Fish_Surveys_Florida` ERDDAP table has a consolidated 2014-2024 time range and Florida Reef Tract spatial extent. It exposes station coordinates, date/time, depth, habitat type, rugosity, subregion, species scientific/common names and code, length, count, time seen, region, and protection status. This is the strongest identified row-level candidate for adult reef-habitat validation.
 
 The metadata page is accessible, but the constrained data query endpoint could not be retrieved in this environment. White Grunt row counts, station counts, and coordinates remain unknown. No assumptions about species code or record totals made. No production changes.
+
+
+## 2026-11-30 | White Grunt juvenile-stage and seagrass data audit
+
+Expanded [WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md](docs/WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md), commit [42ba540](https://github.com/markeetox/LUPITA/commit/42ba540b5e8a174f5f84d4c65995b5c25056eafc), and pilot design, commit [8932f11](https://github.com/markeetox/LUPITA/commit/8932f11fe1cbd7cff02f26cc1e71a949d56cd356).
+
+- NOAA's 2007 Florida Bay report: 1,606 White Grunt in bi-monthly otter-trawl collections, 1984–2001; mostly stage 0–2 juveniles; western Florida Bay abundance, absent north-central/eastern areas. Regional/basin summaries only, not contemporary site-level records.
+- Lindeman (1997) Biscayne Bay evidence summarized in the report differentiates recently settled, 15–50 mm SL, and >50 mm SL juvenile habitat use. Newly settled fish use seagrass/macroalgae, invertebrate assemblages, and sediment; 15–50 mm also use exposed hardbottom and mangrove prop roots; >50 mm use mangrove prop roots/invertebrate assemblages and were absent from attached seagrass/macroalgae in that study.
+- FWC Statewide Seagrass layer 15 is public polygon geometry with source date/metadata and continuous/patchy categories. Source dates 1987–2025; compilation current to August 2026 data available to FWRI. Not all areas mapped; not valid for statewide time-series comparison or navigation.
+- FWC FIM Program 69 is potentially valuable for local juvenile observations (monthly stratified random sampling, roughly 10,000 net deployments/year, fish lengths/counts/coordinates, salinity/temp/depth, bottom/SAV/shoreline habitat), but its data access is request-based and requires email/organization/purpose. No request was made; current SECOORA subset is Sarasota Bay only.
+
+The juvenile model must be separated into at least three length-stage states, not one generic seagrass factor. Adult reef/hardbottom remains the first pilot. No production changes.
