@@ -69,8 +69,7 @@ def _safe_unique(rows: list[dict], column: str) -> list[str]:
 
 
 def _numeric_range(rows: list[dict], column: str) -> dict | None:
-    values = [value for row in rows if (value := _number(row.get(column))) is not None]
-    if not values:
+    values = [\n        value for row in rows\n        if (value := _number(row.get(column))) is not None\n        and not (column == "length_fish" and value == -9)\n    ]\n    if not values:
         return None
     return {"min": min(values), "max": max(values)}
 
@@ -123,8 +122,7 @@ def summarize_rows(rows: list[dict], *, query: dict | None = None) -> dict:
         "num_zero_row_count": sum(row["_NUM"] == 0 for row in valid_rows),
         "num_positive_row_count": sum(row["_NUM"] > 0 for row in valid_rows),
         "total_individuals": int(total_individuals) if total_individuals.is_integer() else total_individuals,
-        "invalid_num_rows_excluded": invalid_num_rows,
-        "scientific_names": _safe_unique(valid_rows, "SCIENTIFIC_NAME"),
+        "invalid_num_rows_excluded": invalid_num_rows,\n        "length_missing_sentinel_count": sum(_number(row.get("length_fish")) == -9 for row in valid_rows),\n        "scientific_names": _safe_unique(valid_rows, "SCIENTIFIC_NAME"),
         "common_names": _safe_unique(valid_rows, "COMMON_NAME"),
         "species_codes": _safe_unique(valid_rows, "SPECIES_CD"),
         "regions": _safe_unique(valid_rows, "REGION"),
