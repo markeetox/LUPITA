@@ -847,3 +847,13 @@ Completed Tautog and Weakfish in [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](d
 5. Design species-specific factors and independent holdout validation.
 
 No production code, profile settings, factor ranges, weights, gates, scoring, ingestion, or output data changed during this evidence phase.
+
+
+## 2026-11-30 | Longitude-filter fix scope verified; no patch applied
+
+Inspected `pipeline/sites.py` and existing regression coverage:
+- `score_sites()` at approximately line 203 reads `site_kinds` and `lat_range`, but never reads `lon_range`.
+- `tests/test_domain_filtering.py::test_sites_lat_range_filtering` covers latitude filtering only. No site-level longitude-boundary test exists.
+- Proposed minimal patch: apply the configured `lon_range` with inclusive lower/upper bounds alongside `lat_range`; preserve existing behavior when `lon_range` is absent; add tests for west/east exclusions, inclusive endpoints, and profiles without longitude bounds.
+- This is a production site-eligibility change. It remains unimplemented pending explicit approval. No code was modified and no test suite was run for this documentation-only review.
+- Corrected section numbering in the 20-species evidence matrix in commit [702db5f](https://github.com/markeetox/LUPITA/commit/702db5fb85b81ffefe0768ab46cbafb3a1277bda).
