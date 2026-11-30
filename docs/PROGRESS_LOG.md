@@ -731,3 +731,22 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MA
 - Current timing weights are `angler_lore`, while night spawning evidence applies specifically to spawning behavior.
 
 Detailed matrices now cover 8/20 species. No profile factors, ranges, gates, weights, timing rules, scoring, or production outputs changed. Next batch: Spinner Shark and Tripletail.
+
+
+## 2026-11-30 | Spinner Shark and Tripletail claim-level matrices completed
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [d07c715](https://github.com/markeetox/LUPITA/commit/d07c715ca158ccc9246aa6ca4419bcbc44ec78c3).
+
+**Spinner Shark**
+- Florida Museum and FWC describe inshore/offshore use, high salinity association, spring/summer inshore reproduction, and juvenile use of shallow estuarine waters.
+- NOAA EFH sources identify Apalachicola Bay and Cape Canaveral–Cocoa Beach nursery areas, but note that Florida pupping grounds are not fully defined.
+- Nursery field observations are small and life-stage-specific; they do not validate the current adult/named-site SST ideal. Current timing weights remain `angler_lore`.
+
+**Tripletail**
+- FWC and Florida Museum describe a strong association with floating objects. Juveniles use Sargassum/drift algae; adults associate with buoys, markers, pilings, jetties, wrecks, and other floating cover.
+- Florida presence is mainly spring through fall; Gulf adults move south as waters cool. Spawning is primarily summer, with July/August peaks.
+- Larval temperature/salinity/depth observations do not validate the adult year-round SST interval.
+- LUPITA has no Sargassum, drifting-object, or time-varying buoy/marker availability layer. FWC reef/hardbottom and generic site-kind values are not substitutes.
+- Current timing weights are `angler_lore`.
+
+Detailed matrices now cover 10/20 species. No profile factor settings, numeric ranges, gates, timing rules, scoring, or production outputs changed. Next batch: Bluefish and False Albacore.
