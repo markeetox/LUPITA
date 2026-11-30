@@ -110,7 +110,7 @@ The Florida-specific FWC range description places typical occurrence north of Ta
 
 **Disposition:** Atlantic Croaker needs a region- and life-stage-aware model. Separate juvenile upper-estuary nursery use, adult estuarine/benthic use, and fall/winter offshore spawning/migration. South Florida occurrence must be verified before retaining Miami-area sites as valid candidates. No new factor, gate, threshold, or numeric curve is approved from these descriptive sources.
 
-## 3. Actual data-layer and scorer compatibility audit
+## 5. Actual data-layer and scorer compatibility audit
 
 This section distinguishes data being loaded or displayed from data being evaluated by the named-site score.
 
@@ -138,7 +138,7 @@ This section distinguishes data being loaded or displayed from data being evalua
 - `distance_to_inlet_value()` returns a constant 0.0 placeholder and must not be used as a biological measurement.
 - `habitat.sample_site_habitat()` explicitly treats unmapped portions as unknown, not absent. Preserve this behavior in any future factor sampler.
 
-## 4. Implementation decisions from this audit
+## 6. Implementation decisions from this audit
 
 1. **Do not add factors yet.** The two completed matrices clarify biology, but the site scorer and current site catalog still impose major compatibility limits.
 2. **White Grunt is a plausible South Florida habitat-model candidate** once the intended site geometries include reef/hardbottom and seagrass/nursery areas and the existing FWC map coverage is measured per site.
@@ -156,4 +156,13 @@ This section distinguishes data being loaded or displayed from data being evalua
 - Florida Museum, White Grunt species profile: https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/white-grunt/
 - FWC, White Grunt species profile: https://myfwc.com/wildlifehabitats/profiles/saltwater/grunt/white-grunt/
 - Florida Museum, South Florida seagrass-associated fish: https://www.floridamuseum.ufl.edu/southflorida/habitats/seagrasses/life/
+- ASMFC, American Shad habitat fact sheet: https://www.asmfc.org/files/Habitat/SpeciesFactsheets/AmericanShad.pdf
+- FWC, American Shad monitoring and St. Johns River research: https://myfwc.com/research/freshwater/sportfish/american-shad/
+- USFWS, American Shad fact sheet (2023): https://www.fws.gov/sites/default/files/documents/american-shad.pdf
+- ASMFC, American Shad 2020 benchmark assessment peer review: https://www.asmfc.org/uploads/file/5f999ba1AmShadBenchmarkStockAssessment_PeerReviewReport_2020_web.pdf
+- SCDNR, Atlantic Croaker species account: https://dnr.sc.gov/marine/species/atlanticcroaker.html
+- NOAA/Gulf States Marine Fisheries Commission, *Biological Profile for the Atlantic Croaker Fishery in the Gulf of Mexico* (2017): https://repository.library.noaa.gov/view/noaa/39893/noaa_39893_DS1.pdf
+- FWC, Atlantic Croaker species profile: https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/atlantic-croaker/
+- UF/IFAS, Candidate Species for Florida Aquaculture: Atlantic Croaker: https://ask.ifas.ufl.edu/publication/FA148
+- ASMFC, Atlantic Sciaenid Habitat Synthesis: https://asmfc.org/wp-content/uploads/2024/12/HMS14_AtlanticSciaenidHabitats_Winter2017.pdf
 
