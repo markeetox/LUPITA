@@ -252,3 +252,8 @@ The SEFCRI 2012–2016 fishery-independent reef assessment provides a strong reg
 The data can support an adult reef/hardbottom pilot and a temporal holdout, subject to row-level ingestion and validation. Early juveniles (0–5 cm) are poorly represented in the reef point-count method, so the juvenile seagrass state remains separate and deferred until South Florida nursery observations are found. The exposed SECOORA FIM subset is Sarasota Bay only and does not fill that local nursery gap.
 
 The 2016/2021 files were identified but not downloaded in this environment; no raw data have been ingested. Before factor activation, verify species code, zero-row semantics, survey effort/SSU joins, and coordinates. No production settings changed.
+
+
+## NOAA RVC consolidated ERDDAP source identified | 2026-11-30
+
+The validation-data audit now identifies NOAA NCEI's `CRCP_Reef_Fish_Surveys_Florida` ERDDAP table as the preferred candidate for the adult reef pilot. It covers 2014-2024 and exposes station-level coordinates/date, depth, habitat, rugosity, subregion, species, length, count, time seen, and region. Row-level White Grunt extraction is still pending because the constrained query could not be retrieved in this environment. Do not count the 2016/2021 archive files as independent if they overlap the consolidated table.
