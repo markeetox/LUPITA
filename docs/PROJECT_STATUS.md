@@ -674,3 +674,13 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDEN
 - Both current timing blocks remain `angler_lore`; no factor settings changed.
 
 No profiles, factor ranges, gates, weights, scoring, or production outputs changed. Next matrix batch: Ladyfish and Lane Snapper, then Scup and Spot, followed by Tautog and Weakfish.
+
+
+## Ladyfish and Lane Snapper evidence matrices completed | 2026-11-30
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [1dd7202](https://github.com/markeetox/LUPITA/commit/1dd7202269d4e603318d604a6039c6af3a49e87a). Detailed claim-level matrices now cover 16/20 species.
+
+- Ladyfish: direct Florida field research in Tampa Bay and Indian River Lagoon documents age-0 ontogenetic movement along estuarine salinity gradients, with spring larval abundance and autumn movement toward higher salinity/lower estuary/beaches. The species tolerates a broad range, including hypersaline conditions; no narrow salinity gate is justified. Current scorer lacks salinity/freshwater inflow. The SST range is collection/tolerance context, not an optimum.
+- Lane Snapper: strong South Florida candidate. Juveniles use inshore seagrass, mangrove/grass flats, shallow reefs and soft bottom; adults use natural/artificial reefs, channels and offshore structure; spawning March–September. Existing FWC benthic map is a promising broad diagnostic, but current inlet-only sites do not represent these habitats. Adult/juvenile and surface/bottom temperature contexts must remain distinct.
+
+No profile factors, numeric ranges, weights, gates, timing rules, scoring, or production outputs changed. Next matrix batch: Scup and Spot, followed by Tautog and Weakfish.
