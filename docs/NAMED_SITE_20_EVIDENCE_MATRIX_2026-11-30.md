@@ -375,7 +375,50 @@ The current profile has `lat_range: [15, 32]`, `lon_range: [-100, -50]`, `site_k
 
 **Disposition:** Lane Snapper is a strong South Florida candidate for a two-stage habitat model: juvenile inshore seagrass/shallow reef and adult reef/structure. The existing FWC benthic layer is a promising broad diagnostic for local sites, subject to per-site coverage and geometry checks. Do not activate it as a factor until reef/seagrass site definitions and validation are in place. No settings changed.
 
-## 17. Actual data-layer and scorer compatibility audit
+## 17. Scup (*Stenotomus chrysops*)
+
+### Claim-level evidence matrix
+
+| Claim | Evidence and source | Evidence class | Modeling implication |
+|---|---|---|---|
+| Scup are a migratory, schooling demersal species centered in the Northwest Atlantic, most commonly from Cape Cod to Cape Hatteras; broader sources report occasional range limits farther north/south. | NOAA Fisheries Scup science page; ASMFC species page and habitat fact sheet. https://www.fisheries.noaa.gov/species/scup/science ; https://asmfc.org/species/scup/ ; https://asmfc.org/wp-content/uploads/2024/12/Scup.pdf | Direct/strong range and movement context | The current profile's broad longitude rectangle does not define the Northwest Atlantic. The species is not a South Florida model candidate. |
+| Scup migrate inshore/north in spring as water warms, spawn May–August (peak June), and move south/offshore in autumn/winter; wintering adults occur on the outer continental shelf south of New Jersey. | ASMFC habitat fact sheet; NOAA/NEFSC life-history source document. https://asmfc.org/wp-content/uploads/2024/12/Scup.pdf ; https://repository.library.noaa.gov/view/noaa/3154/noaa_3154_DS1.pdf | Direct/strong seasonal movement and spawning | Seasonal inshore spawning grounds and offshore winter grounds are distinct. A single inlet site cannot represent the full cycle. |
+| Eggs and larvae are pelagic; juveniles settle to benthic habitats including sand, mud, mussel beds, eelgrass, and structured areas. Juveniles can be common in large estuaries during summer. | NOAA Fisheries Scup science page; NOAA/NEFSC source document. https://www.fisheries.noaa.gov/species/scup/science ; https://repository.library.noaa.gov/view/noaa/3154/noaa_3154_DS1.pdf | Direct/strong life-stage habitat evidence | Separate pelagic early stages from juvenile benthic nursery and adult habitat. |
+| Adults use a variety of benthic habitats, including fine/silty sand, mud, mussel beds, rock, artificial reefs, wrecks, and other structures. Summer adult depth is reported around 2–38 m; winter adults move to deeper shelf waters. | NOAA/NEFSC life-history source document; NOAA Fisheries. https://repository.library.noaa.gov/view/noaa/3154/noaa_3154_DS1.pdf ; https://www.fisheries.noaa.gov/species/scup/science | Direct/strong | Mapped structure/hardbottom can be context, but coarse ETOPO and broad FWC categories cannot resolve mussel beds or fine substrate. |
+| Scup prefer temperatures above about 7°C and are most frequently encountered around 13–25°C; NOAA reports adult summer occurrence around 7–25°C. | ASMFC habitat fact sheet and species page; NOAA/NEFSC source document. https://asmfc.org/wp-content/uploads/2024/12/Scup.pdf ; https://asmfc.org/species/scup/ ; https://repository.library.noaa.gov/view/noaa/3154/noaa_3154_DS1.pdf | Direct/strong broad thermal association | The current 12–20°C ideal interval is a plausible subset of reported occurrence but is not independently calibrated as an optimum or catch curve. |
+| Spawning is concentrated in southern New England and New York Bight, and scup are most abundant in the Mid-Atlantic/Northeast rather than South Florida. | NOAA Fisheries Scup science page; ASMFC species page. https://www.fisheries.noaa.gov/species/scup/science ; https://asmfc.org/species/scup/ | Direct/strong regional context | Do not use occasional range records as evidence of a regular Florida fishery or a South Florida inlet model. |
+| Current timing weights are marked `angler_lore` and cite a generic NOAA homepage. | Current `data/species/scup.json` timing block. | Unsupported for scoring | Do not activate generic light/tide/front weights. Use sourced spring/summer spawning and seasonal migration context only. |
+
+### Current profile and site-fit finding
+
+The current profile has `lat_range: [36, 44]`, `lon_range: [-100, -50]`, `site_kinds: ["inlet"]`, and one active required/gating SST factor (`range: [8, 24]`, `ideal: [12, 20]`, `value_status: partly_sourced`). The latest published output contained three sites, two outside the configured longitude range and only one inside it; no FWC habitat coverage was available. The profile's lat/lon rectangle does not encode the Northwest Atlantic shelf/estuary geography.
+
+**Disposition:** Scup is a northern/mid-Atlantic shelf and estuary model, not a South Florida candidate. It needs region-appropriate inshore spawning and offshore winter site coverage, plus benthic habitat detail. Keep the SST interval as broad occurrence context, not a hard local preference. No settings changed.
+
+---
+
+## 18. Spot (*Leiostomus xanthurus*)
+
+### Claim-level evidence matrix
+
+| Claim | Evidence and source | Evidence class | Modeling implication |
+|---|---|---|---|
+| Spot use estuaries, tidal creeks, and shallow coastal waters over muddy or sand-mud bottom; juveniles commonly use low-salinity tidal creeks and mud/detritus-rich bottom, while adults use lower estuaries, inlets, beaches, and sometimes oyster reefs. | SCDNR Spot species account; NOAA juvenile fish guide. https://www.dnr.sc.gov/marine/species/spot.html ; https://repository.library.noaa.gov/view/noaa/41538/noaa_41538_DS1.pdf | Direct/strong habitat and life-stage context | Separate juvenile low-salinity nursery from adult lower-estuary/coastal use. Broad FWC `soft_bottom` cannot distinguish mud, detritus, or oyster reef. |
+| Spot spawn offshore from fall to early spring; SCDNR reports October–March, with adults aggregating near inlets/beaches before offshore and southerly migration. Larvae use currents to enter estuaries December–April. | SCDNR; ASMFC Spot species page. https://www.dnr.sc.gov/marine/species/spot.html ; https://asmfc.org/species/spot/ | Direct/strong Atlantic seasonal context | Inlet proximity is relevant to seasonal adult staging and larval entry, but the spawning grounds are offshore. Keep adult migration, offshore spawning, and juvenile nursery separate. |
+| Juveniles move from low-salinity upper estuaries toward higher salinity areas with growth; in winter they may use deeper channels and tidal rivers. Adults are opportunistic bottom feeders on worms, small crustaceans, mollusks, and organic detritus. | NOAA juvenile fish guide; ASMFC species page; SCDNR. https://repository.library.noaa.gov/view/noaa/41538/noaa_41538_DS1.pdf ; https://asmfc.org/species/spot/ ; https://www.dnr.sc.gov/marine/species/spot.html | Direct/strong | Salinity, estuary position, and benthic prey context matter, but the site scorer lacks salinity and prey data. Do not treat tide stage as a salinity proxy. |
+| Florida occurrence is uncertain in the southern part of the state: Florida Museum's gallery describes Florida distribution including South Florida, while VIMS says seasonal fisheries occur throughout the range except off the southern tip of Florida; FishBase/USGS summaries repeat an older absence statement for southern Florida. | Florida Museum Spot collection/gallery; VIMS Spot page; FishBase field guide. https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/spot/ ; https://www.vims.edu/research/units/programs/multispecies_fisheries_research/speciesofinterest/spot.php ; https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=840&genusname=Leiostomus&speciesname=xanthurus | Conflicting range evidence | Do not treat a broad Florida distribution polygon or an older absence statement as definitive. Verify South Florida records and identification before relying on Miami-area sites. |
+| Spot is frequently confused with Atlantic Croaker; NOAA's identification guide distinguishes it by the dark shoulder/humeral spot. | NOAA juvenile fish guide; Florida Museum collection gallery. https://repository.library.noaa.gov/view/noaa/41538/noaa_41538_DS1.pdf ; https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/spot/ | Direct/strong identification caution | Occurrence datasets need species-level ID quality review. Misidentified Atlantic Croaker records could contaminate Spot evidence and vice versa. |
+| Spot tolerates broad salinity and temperature fluctuations; one source reports low-salinity nursery use, while another shows juveniles adapt to changing salinity. | SCDNR; EPA waterbody survey manual summary of Spot tolerance. https://www.dnr.sc.gov/marine/species/spot.html ; https://www.epa.gov/sites/default/files/2020-08/documents/uaa-vol123.pdf | Direct/strong tolerance context; source-specific numeric values | Do not turn tolerance ranges into preference curves. Salinity is likely stage- and estuary-dependent. |
+| Current SST factor is based partly on a Mississippi offshore bottom-temperature association (about 14.1–29.5°C, with a reported catch association around 19.0–21.9°C), not a South Florida surface-temperature response curve. | Current `data/species/spot.json` notes and cited Mississippi study. | Partial/context only | The configured 16–26°C ideal is not a locally validated SST optimum. Bottom temperature and satellite surface temperature are different measurements. |
+| Current timing weights are marked `angler_lore` and cite a generic NOAA homepage. | Current `data/species/spot.json` timing block. | Unsupported for scoring | Do not activate generic light/tide/front weights. Use the sourced fall-to-early-spring migration/spawning calendar as a distinct regional context only. |
+
+### Current profile and site-fit finding
+
+The current profile has `lat_range: [24, 40]`, `lon_range: [-100, -50]`, `site_kinds: ["inlet"]`, and one active required/gating SST factor (`range: [10, 30]`, `ideal: [16, 26]`, `value_status: partly_sourced`). Its own notes already flag uncertainty about southern Florida occurrence and distinguish bottom temperature from SST. The latest published output contains 13 sites, three outside the configured longitude range; local South Florida occurrence remains unresolved by the sources reviewed.
+
+**Disposition:** Spot is a credible estuarine/coastal species model in its core Atlantic range, but South Florida site applicability is unresolved. Keep occurrence evidence separate from abundance, and audit specimen/field identifications against Atlantic Croaker. Do not use South Florida site outputs as validated positive habitat without local verified records. No settings changed.
+
+## 19. Actual data-layer and scorer compatibility audit
 
 This section distinguishes data being loaded or displayed from data being evaluated by the named-site score.
 
@@ -465,6 +508,16 @@ This section distinguishes data being loaded or displayed from data being evalua
 - ASMFC, Winter Flounder species page: https://asmfc.org/species/winter-flounder/
 - ASMFC, Winter Flounder Board February 2023 materials: https://www.asmfc.org/files/Meetings/2023WinterMeeting/WinterFlounderBoard_Feb2023.pdf
 - NOAA Fisheries, *Cold Water, Good for the Sole*: https://www.fisheries.noaa.gov/feature-story/cold-water-good-sole
+- ASMFC, Scup habitat fact sheet: https://asmfc.org/wp-content/uploads/2024/12/Scup.pdf
+- ASMFC, Scup species page: https://asmfc.org/species/scup/
+- NOAA Fisheries, Scup science: https://www.fisheries.noaa.gov/species/scup/science
+- NOAA/NEFSC, Scup life-history and habitat source document: https://repository.library.noaa.gov/view/noaa/3154/noaa_3154_DS1.pdf
+- SCDNR, Spot species account: https://www.dnr.sc.gov/marine/species/spot.html
+- ASMFC, Spot species page: https://asmfc.org/species/spot/
+- NOAA, Juvenile Fish guide including Spot: https://repository.library.noaa.gov/view/noaa/41538/noaa_41538_DS1.pdf
+- Florida Museum, Spot collection/gallery profile: https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/spot/
+- VIMS, Spot species information: https://www.vims.edu/research/units/programs/multispecies_fisheries_research/speciesofinterest/spot.php
+- FishBase field guide, Spot distribution: https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=840&genusname=Leiostomus&speciesname=xanthurus
 - FWC, Bluefish species profile: https://myfwc.com/wildlifehabitats/profiles/saltwater/bluefish/
 - ASMFC, Bluefish habitat fact sheet: https://www.asmfc.org/files/Habitat/SpeciesFactsheets/Bluefish.pdf
 - ASMFC, Bluefish species page: https://asmfc.org/species/bluefish/
