@@ -1,3 +1,13 @@
+# Current model-development priority | 2026-11-30 | Rebuild 20 named-site models before expansion
+
+The project owner approved proceeding with a rebuild of the 20 existing named-site species models, then expanding to additional species only after the first set is validated. The implementation plan is [NAMED_SITE_20_MODEL_REBUILD_PLAN_2026-11-30.md](NAMED_SITE_20_MODEL_REBUILD_PLAN_2026-11-30.md) (commit [f8ea101](https://github.com/markeetox/LUPITA/commit/f8ea101c268adfa0be37c6cac5cdf4c230c1aff9)).
+
+Verified starting point: all 20 profiles are currently single-factor site models, with only active `sst_c` (weight 0.35, gate=true, required=true), and `site_kinds: ["inlet"]`. The site scorer supports SST, tide, light, calendar season, and a structure shortcut that returns site catalog kind. `distance_to_inlet` currently returns a placeholder 0.0 and must not be treated as a real factor. The broader pipeline already loads additional environmental layers (including bathymetry, bottom slope/curvature, habitat/structure, and currents), but named-site scoring does not yet sample those layers at site geometries. The parameter registry's list of factors is not proof of site-scorer support.
+
+No profile factors, numerical settings, weights, gates, activation flags, or runtime behavior changed in this first planning/research pass. Next: complete evidence matrices for the remaining species and audit actual data-layer coverage/resolution at named sites; then implement site-level spatial sampling and add only evidence-backed factors. Missing inputs remain unknown, not absence. All 20 will be evaluated in shadow/holdout mode before promotion.
+
+---
+
 # Current verified update | 2026-11-29 | Named-site SST evidence profiles completed and audited
 
 The uploaded handoff's proposed profile-metadata step is already complete on `main`. The 20 named-site SST profiles were updated on 2026-11-16 in two profile commits:
