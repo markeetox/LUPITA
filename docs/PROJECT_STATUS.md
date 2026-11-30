@@ -768,3 +768,21 @@ The design separates juvenile nursery, adult daytime refuge/aggregation, adult n
 A user-facing profile inconsistency was found: the current SST factor notes say its ideal band is not a validated local optimum, but its `reason_template` calls it the “preferred thermal range.” This is documented for correction before future activation; no profile wording was changed.
 
 Next: research-only inventory of actual FWC natural reef/hardbottom, artificial reef, seagrass, and sediment features in the South Florida pilot region, preserving original source IDs and scale/date metadata. Then identify independent White Grunt occurrence/effort data for validation. No factors, ranges, weights, gates, scores, site catalog, ingestion, or production output changed.
+
+
+## White Grunt validation sources identified | 2026-11-30
+
+Added [WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md](WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md), commit [3960e99](https://github.com/markeetox/LUPITA/commit/3960e998248d3b03cf197a5123e339e4600c965f). Refined pilot design in commit [bb1288b](https://github.com/markeetox/LUPITA/commit/bb1288bf105c8a3e12c9ca83eb323fd8c6131912).
+
+Key discovery: the SEFCRI 2012–2016 fishery-independent reef assessment is directly relevant to adult White Grunt habitat validation. It covers 1,360 PSUs, more than 1.2 million fish, and reports southeast Florida White Grunt mean occurrence 43.8% and mean density 1.89 fish/SSU. The survey area spans Martin County to Government Cut, with 177 m² SSUs, and includes habitat/depth/relief stratification.
+
+NOAA NCEI also lists public analysis-ready CSVs:
+- 2016 SEFCRI file (18 MB), NCEI accession 0169400.
+- 2021 SEFCRI file (17 MB), NCEI accession 0253454.
+Both use 7.5 m radius stationary point counts and include coordinates, depth, habitat, rugosity or habitat context, species, lengths, and counts. Analysis-ready data include zeros at surveyed SSUs; a zero must only be interpreted after confirming the surveyed-unit join. A missing row is not a non-detection.
+
+Critical limitation: the 2012–2016 report notes that early juvenile (0–5 cm) fish are poorly represented by the point-count approach. The currently exposed SECOORA FWC FIM subset includes White Grunt but its current subset is Sarasota Bay only, not South Florida.
+
+**Pilot scope refined:** adult reef/hardbottom model first. Juvenile seagrass nursery remains separate until local nursery observations are found. The 2021 data are a promising temporal holdout if earlier observations are used for development, but remain within the NCRMP/RVC survey family.
+
+The CSVs were identified but not downloaded or ingested. Row-level counts, species code, coordinates, and zero records remain unverified. No model factors or production settings changed.
