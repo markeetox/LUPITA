@@ -155,7 +155,53 @@ The current profile has `lat_range: [15, 38]`, `lon_range: [-100, -50]`, `site_k
 
 **Disposition:** Bull Shark needs separate juvenile estuarine nursery and adult/subadult coastal movement models. For South Florida, the Biscayne Bay telemetry is unusually valuable and directly relevant, but the juvenile Caloosahatchee/Indian River/Shark River studies demonstrate different age- and estuary-specific use. Salinity/freshwater inflow are important for juvenile distributions but are not available to the current site scorer. No new factors or numeric curves are approved from this matrix; do not transfer adult Biscayne Bay SST relationships to juvenile nurseries.
 
-## 7. Actual data-layer and scorer compatibility audit
+## 7. Spanish Mackerel (*Scomberomorus maculatus*)
+
+### Claim-level evidence matrix
+
+| Claim | Evidence and source | Evidence class | Modeling implication |
+|---|---|---|---|
+| Spanish mackerel form large, fast-moving schools, prefer open water, and also use deep seagrass beds, reefs, and shallow estuarine habitats. | ASMFC Spanish Mackerel habitat fact sheet and species page. https://asmfc.org/wp-content/uploads/2024/12/SpanishMackerel.pdf ; https://asmfc.org/species/spanish-mackerel/ | Direct/strong species-level habitat description | Open-water pelagic context is primary; reef/grass/estuary are secondary use contexts. An inlet-only point model cannot represent moving offshore schools or bait aggregations. |
+| Atlantic Spanish mackerel migrate north in spring as waters warm and return to Florida in fall/winter. Florida spawning is reported July–September; timing farther north differs. | ASMFC habitat fact sheet; FWC species profile. https://asmfc.org/wp-content/uploads/2024/12/SpanishMackerel.pdf ; https://myfwc.com/wildlifehabitats/profiles/saltwater/mackerel/spanish-mackerel/ | Direct/strong Atlantic and Florida seasonal context | Separate migration corridor/season from local habitat suitability. The Atlantic timing cannot be applied unchanged to the Gulf population. |
+| Gulf and Atlantic Spanish mackerel are distinct populations/stocks with different movement patterns. | ASMFC species page; NOAA Fisheries species page. https://asmfc.org/species/spanish-mackerel/ ; https://www.fisheries.noaa.gov/species/spanish-mackerel | Direct/strong stock distinction | Current profile's single broad longitude range spans Gulf and Atlantic sites. Stock-specific movement calendars and regional factors are needed before one score is applied across both coasts. |
+| Adults prefer open water and are found from estuaries to the continental shelf; juveniles occur in estuarine/coastal waters. Larvae are reported in inshore water at 20–30°C and salinity 28–37; juveniles can tolerate lower salinity, while adult distribution is influenced by temperature and salinity. | ASMFC habitat fact sheet. https://asmfc.org/wp-content/uploads/2024/12/SpanishMackerel.pdf | Direct/strong life-stage and habitat context | Do not use a single salinity response for all stages. Current scorer lacks salinity. |
+| ASMFC reports adult temperature preference around 21–27°C and rare occurrence below 18°C; FWC describes southward return when water temperature drops below 70°F (~21°C). | ASMFC habitat fact sheet; FWC species profile. https://asmfc.org/wp-content/uploads/2024/12/SpanishMackerel.pdf ; https://myfwc.com/wildlifehabitats/profiles/saltwater/mackerel/spanish-mackerel/ | Direct/strong source-defined thermal association | This supports the current broad SST factor as a species-level association, but not a locally calibrated South Florida catch-response curve or a stock-specific gate. |
+| Spanish mackerel feed on small schooling fish; birds diving on bait schools can indicate feeding activity. | FWC species profile; Florida Museum species profile. https://myfwc.com/wildlifehabitats/profiles/saltwater/mackerel/spanish-mackerel/ ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spanish-mackerel/ | Direct feeding behavior; angler detection context | Baitfish aggregation is relevant but not measured by current environmental layers. Do not substitute chlorophyll or current convergence for direct prey data. |
+| Current timing weights are marked `angler_lore` and cite a generic NOAA landing page. | Current `data/species/spanish-mackerel.json` timing block. | Unsupported for scoring | Dusk/tide/front weights should not be carried into the evidence-based model without claim-specific support. |
+
+### Current profile and site-fit finding
+
+The current profile has `lat_range: [20, 41]`, `lon_range: [-100, -50]`, `site_kinds: ["inlet"]`, and one active SST factor (`range: [18, 30]`, `ideal: [21, 27]`, `value_status: sourced`). The thermal band has stronger species-specific support than many profiles, but the geographic envelope includes both distinct Atlantic and Gulf populations. The timing block remains `angler_lore`.
+
+**Disposition:** Preserve the sourced SST association as a candidate input, but split the model's regional movement/season context by Atlantic vs Gulf population. The main additional dimensions are open-water/migration context and prey aggregation, neither of which is represented by the current inlet-only catalog. No factor or gate settings changed.
+
+---
+
+## 8. Spotted Seatrout (*Cynoscion nebulosus*)
+
+### Claim-level evidence matrix
+
+| Claim | Evidence and source | Evidence class | Modeling implication |
+|---|---|---|---|
+| Spotted seatrout spend most or all of their lives in estuarine/inshore waters and generally remain near their natal estuary; long-distance seasonal migration is not typical outside some regional exceptions. | ASMFC species page; Florida Museum profile. https://asmfc.org/species/spotted-seatrout/ ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/ | Direct/strong | Model the natal estuary and nearby habitats, not a generic coastwide migratory corridor. Regional exceptions should remain explicit. |
+| Adults and juveniles use seagrass beds and shallow sandy bottoms; adults also use creek mouths, drop-offs, oyster beds, pilings, jetties, and wrecks. | Florida Museum; ASMFC species page. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/ ; https://asmfc.org/species/spotted-seatrout/ | Direct/strong habitat association | Seagrass and sand are strong candidate habitat dimensions; oyster/shell/structure classes need finer mapping than the current FWC Level 0 categories. |
+| Juveniles use small tidal marsh creeks and shallow grass beds; larvae associate with vegetation or shell rubble. | ASMFC species page; Florida Museum. https://asmfc.org/species/spotted-seatrout/ ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/ | Direct/strong life-stage evidence | Juvenile nursery model should emphasize shallow estuarine vegetation and tidal-creek geometry, not adult inlet/reef associations. |
+| Florida spawning occurs inshore, generally March–November, with regional variation. Florida Bay evidence describes March–October spawning with peaks in spring and late summer; Gulf coast Florida often peaks June–August. | FWC species profile; Florida Museum; NOAA Florida Bay juvenile/resident fish report. https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spotted-seatrout/ ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/ ; https://repository.library.noaa.gov/view/noaa/3510/noaa_3510_DS1.pdf | Direct/strong, regionally variable | Calendar month can represent spawning context only if region is specified. Do not apply a single March–November spawning curve to every estuary. |
+| Spawning aggregations have been detected in channels, seagrass, sand-bottom, and beach areas in Tampa Bay; most acoustic aggregation detections occurred at seagrass sites and were associated with shoreline proximity, shallow depth, and high dissolved oxygen. | FWC Tampa Bay spawning-habitat mapping study (2003–2005). https://myfwc.com/research/saltwater/fish/spotted-seatrout/mapping/ | Direct/strong study-system evidence | Seagrass, shallow depth, shoreline proximity, and DO are candidate spawning-habitat dimensions. The study is Tampa Bay-specific; it does not establish universal hard thresholds or Miami-area spawning locations. |
+| Florida Museum describes spawning in shallow bays/lagoons and deeper channels/depressions near grass flats, primarily at night; eggs/larvae respond to salinity, with egg buoyancy declining below about 25 ppt. | Florida Museum species profile. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/ | Direct/strong reproductive context | Nighttime is a spawning behavior, not a general feeding-time preference. Salinity matters to egg/larval survival, but a single adult salinity optimum would be misleading. |
+| During warm months, fish associate with seagrass; during cooler months, they move to deeper estuarine pockets or still waters. | Florida Museum and FWC species profiles. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/ ; https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spotted-seatrout/ | Direct/strong seasonal habitat context | Depth/vegetation use is season-dependent. Current coarse ETOPO data cannot resolve small grass-bed holes, channels, or depressions. |
+| Florida Bay hatch-date and larval studies report spawning between March and October, with most spawning associated with 27–35°C and little spawning between 20–26°C; other regional sources give different thermal patterns. | NOAA Florida Bay report; Florida Museum profile. https://repository.library.noaa.gov/view/noaa/3510/noaa_3510_DS1.pdf ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/ | Direct local evidence but source-specific and not a general thermal optimum | Do not treat the current 18–28°C ideal SST band as a universal spawning optimum. Spawning temperature, estuary, season, and measurement depth must be explicit. |
+| Current timing weights are marked `angler_lore` and cite a generic NOAA landing page. | Current `data/species/spotted-seatrout.json` timing block. | Unsupported for scoring | Do not activate generic dusk/tide/front weights. The nighttime spawning evidence is specific to spawning activity, not a general daily catch window. |
+
+### Current profile and site-fit finding
+
+The current profile has `lat_range: [24, 38]`, `lon_range: [-100, -50]`, `site_kinds: ["inlet"]`, and one active required/gating SST factor (`range: [10, 32]`, `ideal: [18, 28]`, `value_status: partly_sourced`). Its current timing block is `angler_lore`.
+
+The existing catalog includes South Florida inlets but not the grass flats, tidal creeks, channels, and depressions that make up much of the species' habitat. The FWC benthic map can provide broad seagrass/soft-bottom composition at eight South Florida site buffers, but the mapped coverage is incomplete at some sites and those summaries are not yet consumed by scoring.
+
+**Disposition:** Spotted Seatrout is a strong South Florida candidate for a habitat-aware estuary model. Separate juvenile nursery, adult seasonal habitat, and spawning contexts. Use local estuary evidence where available; do not turn the FWC Tampa Bay spawning pattern or Florida Bay temperature observations into universal thresholds. No factors or settings changed.
+
+## 9. Actual data-layer and scorer compatibility audit
 
 This section distinguishes data being loaded or displayed from data being evaluated by the named-site score.
 
@@ -220,4 +266,14 @@ This section distinguishes data being loaded or displayed from data being evalua
 - Rider et al. (2021), adult/subadult bull shark movements and environmental influences: https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/03/Rider-et-al_2021_Bull-Shark-Movements_Aquatic-Ecology.pdf
 - Shark River Estuary juvenile bull shark ontogenetic habitat-use study: https://pubmed.ncbi.nlm.nih.gov/25669454/
 - Indian River Lagoon bull shark human-altered habitat study: https://www.tandfonline.com/doi/full/10.1080/19425120.2012.756438
+- FWC, Spanish Mackerel species profile: https://myfwc.com/wildlifehabitats/profiles/saltwater/mackerel/spanish-mackerel/
+- ASMFC, Spanish Mackerel habitat fact sheet: https://asmfc.org/wp-content/uploads/2024/12/SpanishMackerel.pdf
+- ASMFC, Spanish Mackerel species page and stock distinction: https://asmfc.org/species/spanish-mackerel/
+- Florida Museum, Spanish Mackerel species profile: https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spanish-mackerel/
+- FWC, Spotted Seatrout species profile: https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spotted-seatrout/
+- Florida Museum, Spotted Seatrout species profile: https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/
+- ASMFC, Spotted Seatrout species page: https://asmfc.org/species/spotted-seatrout/
+- FWC, Tampa Bay Spotted Seatrout spawning habitat mapping: https://myfwc.com/research/saltwater/fish/spotted-seatrout/mapping/
+- NOAA, *Juvenile and Small Resident Fishes of Florida Bay*: https://repository.library.noaa.gov/view/noaa/3510/noaa_3510_DS1.pdf
+- FWC, Spotted Seatrout management regions and life-history summary: https://myfwc.com/fishing/saltwater/recreational/spotted-seatrout/
 
