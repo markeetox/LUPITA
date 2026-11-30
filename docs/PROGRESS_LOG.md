@@ -787,3 +787,21 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDEN
 - Latest published output had four sites, three outside configured longitude range, leaving one in-range site. The current site catalog does not provide enough northern candidate coverage for a meaningful model.
 
 Detailed matrices now cover 14/20 species. No profile factor settings, numeric ranges, gates, weights, timing rules, scoring, or production outputs changed. Next batch: Ladyfish and Lane Snapper.
+
+
+## 2026-11-30 | Ladyfish and Lane Snapper claim-level matrices completed
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [1dd7202](https://github.com/markeetox/LUPITA/commit/1dd7202269d4e603318d604a6039c6af3a49e87a).
+
+**Ladyfish**
+- Florida Museum and McBride et al. (2001) support coastal/estuarine use and strong ontogenetic salinity movement. In Tampa Bay and Indian River Lagoon, age-0 fish concentrated below each estuary's median salinity, then moved toward higher salinity/lower estuary and beaches in autumn.
+- The paper explicitly notes that larvae/juveniles can survive hypersaline waters and that salinity effects on growth/mortality remain unclear. No narrow salinity gate is justified.
+- Current SST range is based on collection/tolerance observations (about 11–35°C), not an optimum. Current scorer lacks salinity/freshwater inflow. Timing weights remain `angler_lore`.
+
+**Lane Snapper**
+- FWC and NOAA/Gulf Council sources describe juvenile inshore grass/mangrove/shallow reef use and adult natural/artificial reef, channel, and offshore structure use.
+- Spawning is reported March–September, with June–August peak in the 2025 Gulf framework action.
+- The current FWC benthic map could provide broad seagrass/hardbottom/soft-bottom diagnostics in South Florida, but it cannot resolve reef quality or mangrove-root complexity; inlet-only site points do not represent these habitat classes.
+- Current SST band is broad thermal context, not a calibrated surface-temperature preference. Timing weights remain `angler_lore`.
+
+Detailed matrices now cover 16/20 species. No profile factor settings, numeric ranges, gates, timing rules, scoring, or production outputs changed. Next batch: Scup and Spot.
