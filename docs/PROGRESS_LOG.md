@@ -823,3 +823,27 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDEN
 - Existing SST association is based on a Mississippi offshore bottom-temperature study, not a local South Florida surface-temperature curve. Timing weights remain `angler_lore`.
 
 Detailed matrices now cover 18/20 species. No profile settings, scoring, or production outputs changed. Final matrix batch: Tautog and Weakfish.
+
+
+## 2026-11-30 | All 20 species claim-level evidence matrices complete
+
+Completed Tautog and Weakfish in [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [1298ff0](https://github.com/markeetox/LUPITA/commit/1298ff0dd6ed0a7013e5ca5f94dfe6e4bd2891e8). The full cohort of 20 now has claim-level source matrices.
+
+**Tautog**
+- ASMFC/Mass.gov describe a northern Atlantic structure specialist. Adults use rocky reefs, boulders, wrecks, jetties, mussel/oyster beds, and complex structure; juveniles use eelgrass, macroalgae, mussel beds, and shallow cover.
+- Seasonal inshore/offshore movement is linked to bottom-water temperature thresholds, not a universal SST optimum. Spawning is in/near estuary entrances, with latitude-dependent timing.
+- The current scorer's `structure_type` shortcut returns the catalog `kind`, not measured structure/relief. Current site geometry is inlet-only and lacks verified northern reef/wreck/eelgrass layers.
+
+**Weakfish**
+- ASMFC/VIMS/SCDNR describe a Mid-Atlantic/Southeast estuarine species with spring inshore migration/spawning, fall offshore/south migration, juvenile nursery use of deeper estuary/rivers, and adult use of grass/channel edges.
+- Florida weakfish occurrence is complicated by hybridization with sand seatrout and other seatrout. The 2016 ASMFC assessment adjusted Florida landings for hybrids and noted additional sampling was needed.
+- Current SST factor overlaps a reported 16–24°C migration isotherm but this is not a validated optimum. Current timing weights remain `angler_lore`.
+
+**Evidence phase complete: 20/20 matrices.** Next:
+1. Obtain explicit approval for a minimal `lon_range` filter fix in `pipeline/sites.py` plus regression tests. The latest published snapshot contains 52 out-of-range species-site rows across 18 profiles.
+2. Define each model's stock/region/life-stage and required site geometry.
+3. Build reproducible site-level sampling diagnostics (source/time, resolution, vertical layer, valid cells, mapped coverage, unknown semantics).
+4. Shadow-test existing FWC habitat summaries; no habitat score activation before geometry and validation.
+5. Design species-specific factors and independent holdout validation.
+
+No production code, profile settings, factor ranges, weights, gates, scoring, ingestion, or output data changed during this evidence phase.
