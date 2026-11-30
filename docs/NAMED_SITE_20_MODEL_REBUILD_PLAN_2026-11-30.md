@@ -149,3 +149,32 @@ These sources illustrate why the models need multiple ecological dimensions; the
 - No new factors have been activated.
 - No production outputs or published data were changed.
 - Next task: finish the remaining species source matrices, then audit actual layer/site coverage before implementation.
+
+
+## Follow-up source findings | 2026-11-30
+
+Additional public sources clarify several of the remaining species' ecological dimensions:
+
+- **American shad:** USFWS describes anadromous migration from the ocean into natal freshwater rivers, with Florida adults returning as early as November; peak spawning is around 18.5°C and commonly occurs from sundown to midnight. This supports river-connectivity and migration/spawning timing concepts, not a generic inlet temperature preference. https://www.fws.gov/sites/default/files/documents/american-shad.pdf
+- **Bluefish:** NOAA describes seasonal north/south migration, large schools, adults using inshore and offshore waters, and juvenile habitat progression from continental-shelf surface waters to estuarine/nearshore habitat. Potential model dimensions include season, life stage, coastal/open-water context, and prey/current context. https://www.fisheries.noaa.gov/species/bluefish
+- **False albacore:** NC DEQ describes size-based schools migrating north through coastal waters in spring and south in fall/winter, with offshore spawning in water deeper than 100 ft. This supports seasonal migration and offshore habitat context, not inlet suitability or a validated thermal optimum. https://www.deq.nc.gov/about/divisions/marine-fisheries/public-information-and-education/species-profiles/false-albacore
+- **Spinner shark:** FWC describes a migratory species in inshore/offshore waters, higher-salinity preference, juveniles following tides into lower portions of bays, and nearshore pupping. Florida Museum describes spring/summer inshore movement for reproduction/feeding and juvenile tide-following while avoiding low salinity. This is a strong reason to distinguish juvenile nursery use from adult movement. https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/ and https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spinner-shark/
+- **Spot:** SCDNR describes adult estuary/tidal creek/shallow-coast use over mud or sand-mud, with juveniles using lower-salinity tidal creeks, mud/detritus, and seagrass; yearlings move toward deeper lower-estuary/inlet water. VIMS notes estuarine feeding/nursery use and limited fishery off southern Florida. Florida Museum has a South Florida distribution record, so local presence should be evaluated from records rather than inferred from broad range statements. https://www.dnr.sc.gov/marine/species/spot.html; https://www.vims.edu/research/units/programs/multispecies_fisheries_research/speciesofinterest/spot.php; https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/spot/
+- **Striped bass:** the existing SST review's spawning-temperature evidence is not enough for a coastal site model. The next source pass must separate riverine spawning runs, estuarine staging, resident coastal stocks, and migratory Atlantic stocks. Do not treat all populations as one model without stock/region scope.
+- **White grunt:** the source review supports broad adult occurrence and model-derived temperature context, but the habitat-factor matrix still needs a stronger life-stage-specific reef/vegetation and depth source before factor selection. Keep as a research item, not an assumed reef-only score.
+- **Winter flounder:** NOAA describes shallow inshore winter/spring spawning, eggs on sand/algal mats, daytime feeding, and use of mud/sand/clay/gravel bottoms; its range is concentrated north of Delaware Bay. This supports season, substrate, and day/night context, but not a South Florida deployment. https://www.fisheries.noaa.gov/species/winter-flounder
+
+## Site catalog compatibility issue
+
+All 20 profiles currently restrict `site_kinds` to `["inlet"]`, while the catalog contains inlet, cut, flat, and channel-bridge points. Several species' documented core habitats are not inlet habitats: tautog need rocky/reef/wreck/shell structure; tripletail associate with floating objects; scup use reefs/mussel beds/structured bottoms; flounders depend on bottom substrate and depth; shad require river connectivity. This mismatch must be addressed before factor scoring. Do not solve it by broadening `site_kinds` to every point type. Add a site class only when its geometry and biological meaning are documented, and keep unsupported site types out of the model.
+
+## Evidence matrix completion status
+
+The first public-source pass now identifies candidate dimensions for most species, but it is not yet a completed claim-level evidence matrix. Still required before factor activation:
+- exact life-stage and geographic applicability for each source;
+- whether the observation is occurrence, abundance, preference, tolerance, or movement;
+- the actual variable and vertical layer measured (surface vs bottom);
+- whether the current named-site dataset can measure the variable at adequate resolution;
+- the validation dataset and holdout strategy for each model.
+
+No factor was activated or numerically calibrated by these literature leads.
