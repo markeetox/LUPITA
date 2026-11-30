@@ -178,3 +178,25 @@ The first public-source pass now identifies candidate dimensions for most specie
 - the validation dataset and holdout strategy for each model.
 
 No factor was activated or numerically calibrated by these literature leads.
+
+
+## Evidence phase completion update | 2026-11-30
+
+The claim-level evidence matrix phase is complete for all 20 named-site species. See [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md). The matrix separates direct/strong, transferable/partial, context-only, and unsupported-by-current-system claims; it also records life stage, region/stock, season, and model implications.
+
+The latest published data snapshot audit is in [NAMED_SITE_20_LAYER_COVERAGE_SNAPSHOT_2026-11-30.md](NAMED_SITE_20_LAYER_COVERAGE_SNAPSHOT_2026-11-30.md). A blocking production issue was found: `score_sites()` filters `lat_range` but not `lon_range`. Across the 20 published outputs, 52 of 185 species-site rows fall outside configured longitude ranges, affecting 18 profiles. Do not use those rows for calibration or validation. The minimal correction requires explicit approval because it changes site eligibility.
+
+Other evidence-phase findings:
+- The FWC Unified Benthic Habitat summaries are already sampled/displayed for 8 South Florida site buffers, but are not consumed by `score_site`.
+- Every one of the 20 profiles still has only one active factor (`sst_c`) and Low confidence in the latest published snapshot. `environmental_data_coverage: 1.0` reflects availability of that sole factor, not full habitat/environment coverage.
+- FWC habitat coverage is unknown for unmapped buffers; it is not evidence of habitat absence.
+- Several species require site geometries absent from the current inlet-only catalog: river reaches/flow corridors (American Shad, Striped Bass), reef/hardbottom and seagrass (White Grunt, Lane Snapper, Tautog), floating Sargassum/buoys (Tripletail), and northern shelf/estuary habitat (Scup, Flounders).
+
+Next phase:
+1. Resolve the longitude filter defect with approval and regression tests.
+2. Define stock/region/life-stage scopes and candidate site geometry for each species.
+3. Implement a reusable, non-scoring site-layer sampling diagnostic with provenance, timestamp, resolution, vertical layer, valid-cell coverage, and explicit unknown status.
+4. Audit coverage for relevant existing layers by site; use FWC summaries as shadow diagnostics only.
+5. Design factors and validate against independent observations/holdouts before any activation or numeric calibration.
+
+No species settings or production behavior changed during the evidence phase.
