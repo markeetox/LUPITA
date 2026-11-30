@@ -1,0 +1,72 @@
+import pandas as pd
+import pytest
+
+from scripts.audit_white_grunt_rvc import build_query_url, summarize_rows
+
+
+def test_build_query_url_encodes_species_region_and_year_constraints():
+    url = build_query_url(
+        scientific_name="Haemulon plumierii",
+        region="SEFCRI",
+        start_year=2014,
+        end_year=2024,
+        columns=["SCIENTIFIC_NAME", "NUM"],
+    )
+
+    assert url.startswith("https://www.ncei.noaa.gov/erddap/tabledap/")
+    assert "SCIENTIFIC_NAME" in url
+    assert "Haemulon%20plumierii" in url
+    assert 'REGION="SEFCRI"' in url
+    assert "YEAR%3E=2014" in url
+    assert "YEAR%3C=2024" in url
+
+
+def test_build_query_url_rejects_invalid_year_range():
+    with pytest.raises(ValueError):
+        build_query_url(start_year=2025, end_year=2024)
+
+
+def test_summary_aggregates_station_counts_and_keeps_zero_semantics_cautious():
+    frame = pd.DataFrame([
+        {
+            "PRIMARY_SAMPLE_UNIT": "A", "STATION_NR": 1, "Date_UTC": "2021-06-01",
+            "REGION": "SEFCRI", "NUM": 2, "YEAR": 2021, "DEPTH": 8.0,
+            "latitude": 26.0, "longitude": -80.1, "SCIENTIFIC_NAME": "Haemulon plumierii",
+            "SPECIES_CD": "HAEPLUM", "HABITAT_TYPE": "Reef",
+        },
+        {
+            "PRIMARY_SAMPLE_UNIT": "A", "STATION_NR": 1, "Date_UTC": "2021-06-01",
+            "REGION": "SEFCRI", "NUM": 1, "YEAR": 2021, "DEPTH": 8.0,
+            "latitude": 26.0, "longitude": -80.1, "SCIENTIFIC_NAME": "Haemulon plumierii",
+            "SPECIES_CD": "HAEPLUM", "HABITAT_TYPE": "Reef",
+        },
+        {
+            "PRIMARY_SAMPLE_UNIT": "B", "STATION_NR": 1, "Date_UTC": "2021-06-02",
+            "REGION": "SEFCRI", "NUM": 0, "YEAR": 2021, "DEPTH": 9.0,
+            "latitude": 26.1, "longitude": -80.2, "SCIENTIFIC_NAME": "Haemulon plumierii",
+            "SPECIES_CD": "HAEPLUM", "HABITAT_TYPE": "Hardbottom",
+        },
+    ])
+
+    summary = summarize_rows(frame)
+
+    assert summary["row_count"] == 3
+    assert summary["station_count"] == 2
+    assert summary["positive_station_count"] == 1
+    assert summary["zero_only_station_count"] == 1
+    assert summary["total_individuals"] == 3
+    assert summary["num_zero_row_count"] == 1
+    assert summary["years"] == [2021]
+    assert summary["species_codes"] == ["HAEPLUM"]
+    assert "Verify the ERDDAP station universe" in summary["station_zero_semantics"]
+
+
+def test_summary_does_not_convert_missing_rows_into_absence():
+    with pytest.raises(ValueError, match="No rows returned"):
+        summarize_rows(pd.DataFrame())
+
+
+def test_summary_requires_station_identifiers():
+    frame = pd.DataFrame({"NUM": [1], "SCIENTIFIC_NAME": ["Haemulon plumierii"]})
+    with pytest.raises(ValueError, match="station identifier"):
+        summarize_rows(frame)
