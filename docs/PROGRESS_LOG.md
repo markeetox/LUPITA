@@ -906,3 +906,20 @@ Read-only inspection of `config/places.json` and all 20 profiles:
 The per-species geometry matrix documents these requirements and current catalog mismatches. No site/profile changes made.
 
 Recommended next: build one verified South Florida pilot geometry set, likely a habitat-based pilot for White Grunt or Lane Snapper. Use separate reef/hardbottom and seagrass geometries; do not convert approximate inlet points into habitat polygons or broaden all species site kinds indiscriminately.
+
+
+## 2026-11-30 | White Grunt selected as first South Florida habitat-model pilot
+
+Added [WHITE_GRUNT_SOUTH_FLORIDA_PILOT_DESIGN_2026-11-30.md](docs/WHITE_GRUNT_SOUTH_FLORIDA_PILOT_DESIGN_2026-11-30.md), commit [72a07f8](https://github.com/markeetox/LUPITA/commit/72a07f88ea0c6b945bf485c5f68452dc38de91ce).
+
+Why White Grunt first:
+- Florida Museum and NOAA South Atlantic EFH support adult reef/hardbottom association and juvenile inshore seagrass habitat.
+- Florida Museum documents daytime reef aggregation and nocturnal movement to adjacent sand/mud/grass feeding grounds.
+- Florida Museum reports Florida spawning peaks in May and June.
+- FWC Unified Reef Map v2.2 Level 0 provides regional South Florida benthic habitat mapping, but only at broad class level and with component maps of varying dates/scales.
+
+Design separates juvenile nursery, adult daytime refuge/aggregation, nocturnal feeding context, and spawning season. No numeric weights, gates, suitability curves, or factors are proposed.
+
+Important profile issue recorded: current White Grunt SST notes disclaim a locally validated optimum, while `reason_template` says “preferred thermal range.” This is misleading user-facing language and should be corrected before future activation, but no profile file was edited. Existing `angler_lore` light/tide/front timing weights remain unsupported for the pilot. The site scorer's `structure_type` is only the catalog kind, and `distance_to_inlet` is a placeholder; neither is valid habitat input.
+
+Next: research-only inventory of FWC natural reef/hardbottom, artificial reef, seagrass, and sediment geometries, with original source IDs, dates, scales, CRS, and geometry quality. Then identify independent White Grunt occurrence/effort data for holdout validation.
