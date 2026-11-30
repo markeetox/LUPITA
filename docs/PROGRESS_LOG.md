@@ -857,3 +857,36 @@ Inspected `pipeline/sites.py` and existing regression coverage:
 - Proposed minimal patch: apply the configured `lon_range` with inclusive lower/upper bounds alongside `lat_range`; preserve existing behavior when `lon_range` is absent; add tests for west/east exclusions, inclusive endpoints, and profiles without longitude bounds.
 - This is a production site-eligibility change. It remains unimplemented pending explicit approval. No code was modified and no test suite was run for this documentation-only review.
 - Corrected section numbering in the 20-species evidence matrix in commit [702db5f](https://github.com/markeetox/LUPITA/commit/702db5fb85b81ffefe0768ab46cbafb3a1277bda).
+
+
+## 2026-11-30 | Non-scoring named-site grid sampler implemented and tested
+
+Added `pipeline/site_sampling.py` and `tests/test_site_sampling.py`.
+
+The helper summarizes gridded environmental values inside a site's circular buffer without scoring:
+- total / valid / unknown cell counts and valid coverage;
+- min, p10, median, p90, max;
+- nearest valid-cell distance;
+- aligned-grid spacing, distinct from native source resolution;
+- caller-provided dataset, observation timestamp, vertical layer, and native-resolution metadata;
+- explicit unknown reasons for unavailable layers, no grid centers inside the buffer, and no valid cells.
+
+It does not use nearest-cell substitution, fill gaps, or treat missing data as absence. It is not integrated into `score_sites()`, `build_fish_json()`, or production output.
+
+Commits:
+- `2fb2a30` sampler implementation
+- `b5b102a` initial tests
+- `5849b73` site-buffer test geometry correction
+- `1a2b169` nearest-valid-cell expectation correction
+
+The initial tests caught two incorrect test expectations, not sampler logic: the first radius did not include the four corner cells, and the site's center cell was deliberately missing, so the nearest valid cell was about 1.009 km away. After correcting those expectations, full Python tests and species audit passed: [workflow run 46420320681](https://github.com/markeetox/LUPITA/actions/runs/46420320681), **341 passed, 115 warnings**.
+
+Existing FWC habitat sampler was rechecked: it uses a 250 m descriptive grid with 4x sub-sampling, FWC Unified Reef Map v2.2 release metadata (2025-01; component source dates vary), and preserves unmapped portions as unknown. The current FWC summary is descriptive only and does not affect site score.
+
+Next:
+1. Add source-specific adapters for existing loaded layers so native resolution, aligned-grid spacing, source timestamp, vertical layer, and quality metadata cannot be confused.
+2. Produce a reproducible, non-scoring site-by-layer report for the eligible site set.
+3. Review site geometry against species life-stage/region before considering any factor.
+4. Keep the longitude filter correction separate; it remains a production eligibility change and was not included in the user's generic "continue" instruction.
+
+No profile settings, scoring, production output, or ingestion behavior changed.
