@@ -890,3 +890,19 @@ Next:
 4. Keep the longitude filter correction separate; it remains a production eligibility change and was not included in the user's generic "continue" instruction.
 
 No profile settings, scoring, production output, or ingestion behavior changed.
+
+
+## 2026-11-30 | Named-site geometry audit completed
+
+Added [NAMED_SITE_20_SITE_GEOMETRY_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_SITE_GEOMETRY_MATRIX_2026-11-30.md), commit [a43491b](https://github.com/markeetox/LUPITA/commit/a43491bc2646faab37ffa45a06e9c095b56e821e).
+
+Read-only inspection of `config/places.json` and all 20 profiles:
+- All 20 profiles use `model: "sites"`, `site_kinds: ["inlet"]`, and longitude range [-100, -50].
+- The catalog contains 26 approximate point/radius entries: 8 South Florida inlet-kind points, 4 cuts, 3 flats, 1 channel/bridge point, and 10 other regional inlets.
+- Catalog note explicitly limits these positions to approximate orientation/snook-site use and says they are not for navigation.
+- Every profile currently excludes all 4 cuts, 3 flats, and the channel/bridge point by allowing only `inlet`.
+- Species-specific geometry needs differ materially: river connectivity, estuarine nursery, shallow benthic flats, reef/hardbottom, coastal pelagic/shelf, floating surface structure, and northern regional habitats.
+
+The per-species geometry matrix documents these requirements and current catalog mismatches. No site/profile changes made.
+
+Recommended next: build one verified South Florida pilot geometry set, likely a habitat-based pilot for White Grunt or Lane Snapper. Use separate reef/hardbottom and seagrass geometries; do not convert approximate inlet points into habitat polygons or broaden all species site kinds indiscriminately.
