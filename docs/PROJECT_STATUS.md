@@ -599,3 +599,14 @@ Snapshot findings:
 - NDBC SST buoy distances reach 30.70 km (Boca Raton Inlet); MUR SST was about 39 hours old at snapshot generation and flagged delayed. NDBC freshness is currently unconfigured. These observations are diagnostics, not authorization to alter SST selection or thresholds.
 
 No profiles, scoring, confidence, factor settings, ingestion, or production output were changed. Next: build a testable site-layer sampling interface with provenance, effective resolution, valid coverage, and explicit unknown status; begin by testing the existing FWC habitat summaries as a shadow diagnostic, not an active scoring factor.
+
+
+## Blocking named-site longitude filter defect | 2026-11-30
+
+A follow-up audit compared every published site coordinate with its species profile's configured longitude range. In `pipeline/sites.py`, `score_sites()` filters by `site_kinds` and `lat_range` but does not apply `lon_range`. All 20 profiles declare `lon_range: [-100, -50]`.
+
+The latest published snapshot therefore contains **52 out-of-range species-site rows across 18 of 20 profiles**. Six distinct western site points are outside the configured longitude range: San Diego Bay Entrance, San Pedro Harbor Entrance, Golden Gate Entrance, Humboldt Bay Entrance, Columbia River Entrance, and Strait of Juan de Fuca. The 52 rows must not be used as valid model candidates or validation observations. The other 2 profiles had no out-of-range output rows because their latitude ranges already excluded those sites.
+
+Updated [NAMED_SITE_20_LAYER_COVERAGE_SNAPSHOT_2026-11-30.md](NAMED_SITE_20_LAYER_COVERAGE_SNAPSHOT_2026-11-30.md) with per-species published counts, in-range counts, and affected sites. The snapshot's 185 published species-site rows include 52 rows outside profile longitude bounds; 133 remain within the configured longitude range.
+
+A minimal code correction would add longitude-range filtering to `score_sites()` and regression tests for boundary inclusivity and missing `lon_range`. This changes production site eligibility and has **not** been implemented without explicit approval. No current published outputs, profiles, scoring, or factor settings were changed.
