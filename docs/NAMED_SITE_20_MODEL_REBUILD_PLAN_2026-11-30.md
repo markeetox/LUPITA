@@ -241,3 +241,14 @@ Rationale: direct Florida habitat evidence for adult reef/hardbottom use, juveni
 No factor values or settings are proposed. A misleading current SST reason template (“preferred thermal range”) is flagged because the profile's own notes say the ideal interval is not a locally validated optimum. Existing generic timing weights and placeholder site factors are excluded.
 
 Next: inventory actual FWC habitat/reef feature geometries and metadata, then find independent occurrence/effort data for validation. No production behavior changed.
+
+
+## White Grunt validation data identified | 2026-11-30
+
+See [WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md](WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md) and [WHITE_GRUNT_SOUTH_FLORIDA_PILOT_DESIGN_2026-11-30.md](WHITE_GRUNT_SOUTH_FLORIDA_PILOT_DESIGN_2026-11-30.md).
+
+The SEFCRI 2012–2016 fishery-independent reef assessment provides a strong regional adult-reef baseline: 1,360 PSUs, >1.2 million fish, 177 m² SSUs, Martin County to Government Cut, and White Grunt mean occurrence 43.8% / density 1.89 fish per SSU in southeast Florida. NOAA NCEI also publishes 2016 and 2021 SEFCRI analysis-ready CSVs with survey coordinates, depth, habitat, rugosity/habitat class, species, length, and counts.
+
+The data can support an adult reef/hardbottom pilot and a temporal holdout, subject to row-level ingestion and validation. Early juveniles (0–5 cm) are poorly represented in the reef point-count method, so the juvenile seagrass state remains separate and deferred until South Florida nursery observations are found. The exposed SECOORA FIM subset is Sarasota Bay only and does not fill that local nursery gap.
+
+The 2016/2021 files were identified but not downloaded in this environment; no raw data have been ingested. Before factor activation, verify species code, zero-row semantics, survey effort/SSU joins, and coordinates. No production settings changed.
