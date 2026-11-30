@@ -601,3 +601,19 @@ Verified all 20 profiles are currently inlet-only, one-factor site pilots using 
 Initial public-source research identified species-specific dimensions for Atlantic croaker (substrate, salinity, depth, seasonal movement), blacktip shark (life-stage-specific nursery conditions), bull shark (salinity/freshwater inflow and shallow habitat), ladyfish (brackish channels/current/eddy habitat), lane snapper (reef/grass/structure and spawning season), scup (structure/depth/seasonal migration), Spanish mackerel (seasonal migration/open water/reef/grass), spotted seatrout (grass/sand, seasonal depth, spawning timing, tide/light context), summer flounder (bottom substrate/depth/seasonal migration), tautog (reef/wreck/rock structure and seasonal movement), tripletail (floating-object association), weakfish (eelgrass edges and seasonal migration), and winter flounder (soft substrate and seasonal inshore spawning). Sources and limitations are recorded in the plan. These are research hypotheses, not activated scoring factors.
 
 No species factors, numerical ranges, ideal bands, weights, gates, required/active flags, scoring, confidence, ingestion, or production data were changed. No new workflow was dispatched. Next step: complete source matrices for the remaining species, then measure layer availability and spatial resolution at each named site before implementing factor sampling.
+
+
+## 2026-11-30 | Second evidence pass and site-catalog compatibility audit
+
+Expanded `NAMED_SITE_20_MODEL_REBUILD_PLAN_2026-11-30.md` with public source leads for American shad, bluefish, false albacore, spinner shark, spot, and winter flounder, plus follow-up requirements for striped bass and white grunt. Latest plan commit: [db2eecc](https://github.com/markeetox/LUPITA/commit/db2eeccb4e1955ad3f25f955e5fd20362759f5a7).
+
+New evidence highlights:
+- American shad's key model dimension is anadromous river migration/spawning, not simply coastal inlet temperature.
+- Bluefish and false albacore are highly migratory schooling coastal/ocean species; season and open-water context matter, while prey aggregation is not directly measured.
+- Spinner shark needs life-stage separation between juvenile tide-following/nearshore nursery use and adult migration/pupping.
+- Spot's life stages use different estuarine salinity, substrate, and depth zones; South Florida presence must be verified rather than assumed.
+- Winter flounder uses shallow inshore spawning grounds and soft-bottom habitat, but its distribution is concentrated north of Delaware Bay.
+
+Site catalog audit: all 20 profiles currently specify only `site_kinds: ["inlet"]`; current catalog has inlet, cut, flat, and channel-bridge sites. This is biologically mismatched for several species whose core habitat is river access, reefs/wrecks/shell structure, floating objects, or substrate/depth-defined flatfish habitat. Do not broaden site kinds or activate structure factors until the site geometry and data layer actually represent those habitat classes.
+
+No profile changes, new factor activation, numeric calibration, runtime changes, or production changes. Next work: finish claim-level matrices for all 20 and assess actual spatial coverage/resolution of existing data layers at each named site.
