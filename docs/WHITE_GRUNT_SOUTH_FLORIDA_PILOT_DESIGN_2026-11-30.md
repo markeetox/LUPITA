@@ -96,3 +96,17 @@ No numeric weights, suitability curves, thresholds, gates, active flags, or scor
 6. Only after validation design is reviewed should factor configuration changes be considered.
 
 No production profile, site catalog, score, gate, weight, ingestion, or published output was changed.
+
+
+## Validation-source refinement | 2026-11-30
+
+The separate [White Grunt validation-data audit](WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md) identified a strong fishery-independent reef-survey source:
+- SEFCRI 2012–2016: 1,360 PSUs across the five-year survey, >1.2 million fish, and White Grunt regional mean occurrence of 43.8% and density of 1.89 fish/SSU in southeast Florida.
+- NOAA NCEI provides a public 2016 SEFCRI analysis-ready CSV (18 MB) and a 2021 SEFCRI analysis-ready CSV (17 MB). Both include sample coordinates, depth, habitat, subregion/stratum, species, length, and counts; survey method is a 7.5 m radius stationary point count.
+- The survey data include zeros at surveyed SSUs in the analysis-ready products. A zero can be used as a non-detection only after the SSU join and data semantics are verified; a missing row is never a zero.
+- The 2012–2016 report says 0–5 cm early juveniles are poorly represented by point-count methods and may reflect unsampled nursery areas or detection limitations.
+- The currently exposed SECOORA FWC FIM subset includes White Grunt but is restricted to Sarasota Bay in its current subset, so it does not solve South Florida juvenile validation.
+
+**Pilot scope is now explicitly adult reef/hardbottom first.** The juvenile seagrass nursery model remains a separate future state and is not eligible for factor activation until suitable South Florida nursery observations are found. The 2021 dataset is a promising temporal holdout if earlier observations are used for development, but it shares the NCRMP/RVC survey family and is not a fully independent survey method.
+
+The 2016/2021 CSVs were identified but not downloaded or ingested in this environment. Row-level sample counts, species-code values, zero records, and coordinates remain unverified. No production files or settings changed.
