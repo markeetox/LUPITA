@@ -684,3 +684,13 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDEN
 - Lane Snapper: strong South Florida candidate. Juveniles use inshore seagrass, mangrove/grass flats, shallow reefs and soft bottom; adults use natural/artificial reefs, channels and offshore structure; spawning March–September. Existing FWC benthic map is a promising broad diagnostic, but current inlet-only sites do not represent these habitats. Adult/juvenile and surface/bottom temperature contexts must remain distinct.
 
 No profile factors, numeric ranges, weights, gates, timing rules, scoring, or production outputs changed. Next matrix batch: Scup and Spot, followed by Tautog and Weakfish.
+
+
+## Scup and Spot evidence matrices completed | 2026-11-30
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [d31a206](https://github.com/markeetox/LUPITA/commit/d31a206aefe38d439126cf98b5a2d9e44e0a01af). Detailed claim-level matrices now cover 18/20 species.
+
+- Scup: northern/mid-Atlantic schooling demersal species, spring/summer inshore spawning and autumn/winter offshore migration. It is not a South Florida candidate. The latest published output had three sites, two outside configured longitude bounds and only one in-range site. Benthic habitat and stock geography are not represented adequately by current site catalog.
+- Spot: estuarine bottom-feeding croaker using muddy/sand-mud bottoms, low-salinity juvenile creeks, and offshore fall-to-early-spring spawning. South Florida occurrence evidence conflicts: Florida Museum collection information includes South Florida, while VIMS/FishBase summaries describe the southern tip as outside regular seasonal fisheries or absent. Species ID confusion with Atlantic Croaker is a material data-quality risk. Local records must be verified before relying on Miami-area sites.
+
+No profile settings or production behavior changed. Final evidence batch: Tautog and Weakfish. The longitude-filter defect remains unresolved and the 52 affected published rows remain excluded from calibration.
