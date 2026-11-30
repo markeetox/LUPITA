@@ -694,3 +694,20 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDEN
 - Spot: estuarine bottom-feeding croaker using muddy/sand-mud bottoms, low-salinity juvenile creeks, and offshore fall-to-early-spring spawning. South Florida occurrence evidence conflicts: Florida Museum collection information includes South Florida, while VIMS/FishBase summaries describe the southern tip as outside regular seasonal fisheries or absent. Species ID confusion with Atlantic Croaker is a material data-quality risk. Local records must be verified before relying on Miami-area sites.
 
 No profile settings or production behavior changed. Final evidence batch: Tautog and Weakfish. The longitude-filter defect remains unresolved and the 52 affected published rows remain excluded from calibration.
+
+
+## All 20 species claim-level evidence matrices completed | 2026-11-30
+
+Completed the remaining Tautog and Weakfish matrices in [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [1298ff0](https://github.com/markeetox/LUPITA/commit/1298ff0dd6ed0a7013e5ca5f94dfe6e4bd2891e8). **All 20/20 named-site species now have claim-level evidence matrices.**
+
+- Tautog: a northern Atlantic structure specialist. Adults require complex rocky/reef/wreck/jetties/mussel/oyster habitat; juveniles use shallow eelgrass/macroalgae/mussel cover. The current scorer's `structure_type` shortcut is only the catalog kind, not mapped structure. Current SST thresholds are seasonal movement cues, not an optimum. Not a South Florida model.
+- Weakfish: primarily Mid-Atlantic/Southeast estuarine; seasonal spring inshore spawning and fall offshore migration, with juvenile nursery use of deeper estuary/river habitats and sand/seagrass. Florida records require caution because of weakfish/seatrout hybridization; pure Weakfish are uncommon farther south. Current timing weights remain `angler_lore`.
+
+**Evidence phase complete.** The next phase is not to activate 20 factors. It is to resolve model geography/site eligibility and build the site-level sampling/validation layer:
+1. Obtain approval for the minimal `lon_range` filter correction in `pipeline/sites.py` and regression tests. The published snapshot has 52 out-of-range rows across 18 profiles; these are excluded from calibration.
+2. Define each model's region/stock/life-stage and the site geometries needed (river reaches, estuaries, reef/hardbottom, seagrass, floating objects, northern shelf, etc.).
+3. Build per-site sampling diagnostics with source, timestamp, effective resolution, valid-cell count, coverage, vertical layer, and explicit unknown state.
+4. Use existing FWC habitat summaries as a shadow diagnostic first; do not activate a habitat score until geometry and independent validation are approved.
+5. Only then design species-specific factors and holdout validation. Keep all current profile values and production scoring unchanged.
+
+No production code, factor settings, scoring, ingestion, or published output changed during the evidence phase.
