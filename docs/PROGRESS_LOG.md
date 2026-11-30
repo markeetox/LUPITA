@@ -940,3 +940,12 @@ Findings:
 Pilot scope refined to adult reef/hardbottom first. Juvenile seagrass nursery stays separate pending local juvenile observations. 2021 may serve as a temporal holdout if earlier observations are used for development, but it belongs to the same NCRMP/RVC survey family.
 
 The CSV downloads were identified but could not be retrieved in this environment. No row-level records or counts were extracted; data are identified/promising, not yet ingested or validated. No profile or production changes.
+
+
+## 2026-11-30 | Consolidated NOAA RVC ERDDAP dataset identified
+
+Expanded [WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md](docs/WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md), commit [72adde7](https://github.com/markeetox/LUPITA/commit/72adde793a32e06d265c6cce02dd9a3b2a75c82b).
+
+NOAA NCEI's `CRCP_Reef_Fish_Surveys_Florida` ERDDAP table has a consolidated 2014-2024 time range and Florida Reef Tract spatial extent. It exposes station coordinates, date/time, depth, habitat type, rugosity, subregion, species scientific/common names and code, length, count, time seen, region, and protection status. This is the strongest identified row-level candidate for adult reef-habitat validation.
+
+The metadata page is accessible, but the constrained data query endpoint could not be retrieved in this environment. White Grunt row counts, station counts, and coordinates remain unknown. No assumptions about species code or record totals made. No production changes.
