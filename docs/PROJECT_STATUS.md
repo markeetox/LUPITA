@@ -569,3 +569,19 @@ FACT and iTAG both operate cross-array matching systems. FACT describes an onlin
 
 This means public evidence currently verifies one South Carolina-tagged Southern Flounder detection at Gray's Reef, Georgia, but does not establish a Florida detection. Lack of public detection records is not evidence of biological absence. No restricted network data accessed and no new Florida points added.
 
+
+
+## Named-site 20-species model rebuild | 2026-11-30
+
+The active development priority remains the owner-approved rebuild of the 20 named-site species models before expansion. The current profiles are inlet-only, single-factor SST pilots; no production model settings have been changed.
+
+Completed a first claim-level evidence matrix for **Striped Bass** and **White Grunt**, and audited the actual layer-to-scorer path. Details: [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md).
+
+Key findings:
+- Striped Bass must be scoped by population/stock. Northern Atlantic migratory stocks, southern Atlantic riverine populations, and the remnant Apalachicola–Chattahoochee–Flint Gulf population do not support one generic coastal-inlet migration model. Current named sites do not represent river reaches/spawning tributaries.
+- White Grunt has distinct adult reef/hardbottom habitat, juvenile inshore seagrass/shallow habitat, and nocturnal feeding movements across nearby bottom types. This is a credible South Florida habitat-model candidate, but the current catalog is inlet-only and does not represent reef/seagrass habitat as site geometries.
+- The FWC Unified Benthic Habitat v2.2 layer is sampled at 250 m for display summaries around sites, with mapped coverage/composition and explicit unknown semantics. `pipeline/predict.py` passes these summaries into site context, but `pipeline/sites.py` does not use them in scoring.
+- Reef/structure, ETOPO depth/slope/curvature, HF Radar currents, and chlorophyll are loaded in the broader pipeline but are not sampled by the named-site scorer. ETOPO is requested at stride 15 (~3.75 arc-minutes, roughly 6–7 km at South Florida latitudes); HF Radar is nominally 2 km, hourly, surface-only, and limited to the South Florida request window. Satellite altimetry is nominally 25 km and unsuitable for inlet-scale current inference.
+- The current `structure_type` site function returns the catalog kind, not measured reef/substrate. `distance_to_inlet` remains a constant placeholder and is not a usable measurement.
+
+Next: build a reproducible per-site layer-coverage report (source footprint, effective resolution, site-buffer overlap, valid cells, mapped coverage, and unknown reasons) before implementing any new factor sampler. Keep all 20 profiles' SST ranges, weights, gates, required/active flags, scoring, and production behavior unchanged pending review and validation.
