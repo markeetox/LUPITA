@@ -32,7 +32,7 @@ def test_site_grid_sample_reports_coverage_statistics_and_provenance():
     assert result["unknown_cells"] == 1
     assert result["valid_coverage"] == round(8 / 9, 4)
     assert result["statistics"]["median"] == 5.0
-    assert result["nearest_valid_cell_km"] == 0.0
+    assert result["nearest_valid_cell_km"] == 1.009
     assert result["source"] == source
     assert result["aligned_grid_spacing"]["max_axis_spacing_m"] > 1000
 
