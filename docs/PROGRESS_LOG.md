@@ -750,3 +750,22 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDEN
 - Current timing weights are `angler_lore`.
 
 Detailed matrices now cover 10/20 species. No profile factor settings, numeric ranges, gates, timing rules, scoring, or production outputs changed. Next batch: Bluefish and False Albacore.
+
+
+## 2026-11-30 | Bluefish and False Albacore claim-level matrices completed
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [b22d487](https://github.com/markeetox/LUPITA/commit/b22d4876539313f9fdf386031cba7ed2abce7b55).
+
+**Bluefish**
+- ASMFC and FWC describe seasonal north/south migration, offshore spawning, juvenile estuarine use, and large size-segregated schools following prey.
+- FWC identifies a strong winter migration of the northeast Atlantic stock to Florida's east coast. This is seasonal use, not evidence of year-round South Florida residency.
+- ASMFC says juveniles are less common in the South Atlantic Bight and notes that adult/juvenile habitat extends inshore/offshore; the current site-point model cannot resolve mobile schools or prey fields.
+- The current thermal interval is broad occurrence context, not a locally calibrated South Florida optimum. Timing weights remain `angler_lore`.
+
+**False Albacore / Little Tunny**
+- Confirmed taxonomy: `Euthynnus alletteratus`, not Albacore Tuna. The species is a mobile, size-schooling coastal-pelagic fish.
+- Seasonal north/south movement and offshore spawning are described by NC DEQ and Florida Museum. Gulf spawning evidence includes a 24–28°C reproductive window, which is not a year-round adult habitat optimum.
+- NC DEQ reports limited western Atlantic life-history research and no stock assessment. Landings are not site-level abundance or catch-rate validation.
+- The current SST factor relies on a FishBase model-derived estimate and remains provisional; prey-school availability is a major missing layer. Timing weights remain `angler_lore`.
+
+Detailed matrices now cover 12/20 species. No profile settings, factors, ranges, weights, gates, timing rules, scoring, or production outputs changed. Next batch: Summer Flounder and Winter Flounder.
