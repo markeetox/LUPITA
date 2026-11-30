@@ -751,3 +751,20 @@ Read-only audit of `config/places.json` and all 20 profiles found:
 The new matrix specifies the required geometry and current catalog fit for each species. It confirms that the current inlet points are proxies, not validated biological habitat boundaries. No profile or site catalog values were changed.
 
 Next: design a small, verified South Florida pilot geometry set before wiring habitat factors. Candidate pilot species are White Grunt and Lane Snapper, but both need reef/hardbottom and seagrass site geometries rather than generic inlet circles. The longitude eligibility defect remains separate and unmodified pending explicit approval.
+
+
+## White Grunt selected as first South Florida habitat-model pilot | 2026-11-30
+
+Added [WHITE_GRUNT_SOUTH_FLORIDA_PILOT_DESIGN_2026-11-30.md](WHITE_GRUNT_SOUTH_FLORIDA_PILOT_DESIGN_2026-11-30.md), commit [72a07f8](https://github.com/markeetox/LUPITA/commit/72a07f88ea0c6b945bf485c5f68452dc38de91ce).
+
+White Grunt is the first pilot because its documented South Florida ecology aligns with the existing regional FWC habitat layer:
+- Adults use coral reef/hardbottom; juveniles use inshore seagrass.
+- Florida Museum describes adult daytime reef aggregation and nocturnal movement to nearby sand/mud/grass feeding areas.
+- Florida spawning peaks are reported in May–June.
+- FWC Unified Reef Map v2.2 Level 0 covers Martin County through the Florida Keys and Dry Tortugas and maps broad benthic classes.
+
+The design separates juvenile nursery, adult daytime refuge/aggregation, adult nocturnal feeding context, and Florida spawning context. Candidate inputs are ranked by evidence and data readiness. It rejects generic timing weights, the site scorer's catalog-kind `structure_type` shortcut, and the placeholder `distance_to_inlet` as White Grunt habitat factors.
+
+A user-facing profile inconsistency was found: the current SST factor notes say its ideal band is not a validated local optimum, but its `reason_template` calls it the “preferred thermal range.” This is documented for correction before future activation; no profile wording was changed.
+
+Next: research-only inventory of actual FWC natural reef/hardbottom, artificial reef, seagrass, and sediment features in the South Florida pilot region, preserving original source IDs and scale/date metadata. Then identify independent White Grunt occurrence/effort data for validation. No factors, ranges, weights, gates, scores, site catalog, ingestion, or production output changed.
