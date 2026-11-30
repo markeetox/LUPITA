@@ -31,7 +31,7 @@ def test_summary_aggregates_station_counts_and_keeps_zero_semantics_cautious():
             "PRIMARY_SAMPLE_UNIT": "A", "STATION_NR": "1", "Date_UTC": "2021-06-01",
             "REGION": "SEFCRI", "NUM": "2", "YEAR": "2021", "DEPTH": "8.0",
             "latitude": "26.0", "longitude": "-80.1", "SCIENTIFIC_NAME": "Haemulon plumierii",
-            "SPECIES_CD": "HAEPLUM", "HABITAT_TYPE": "Reef",
+            "SPECIES_CD": "HAEPLUM", "HABITAT_TYPE": "Reef", "length_fish": "-9", "length_fish": "10",
         },
         {
             "PRIMARY_SAMPLE_UNIT": "A", "STATION_NR": "1", "Date_UTC": "2021-06-01",
@@ -43,7 +43,7 @@ def test_summary_aggregates_station_counts_and_keeps_zero_semantics_cautious():
             "PRIMARY_SAMPLE_UNIT": "B", "STATION_NR": "1", "Date_UTC": "2021-06-02",
             "REGION": "SEFCRI", "NUM": "0", "YEAR": "2021", "DEPTH": "9.0",
             "latitude": "26.1", "longitude": "-80.2", "SCIENTIFIC_NAME": "Haemulon plumierii",
-            "SPECIES_CD": "HAEPLUM", "HABITAT_TYPE": "Hardbottom",
+            "SPECIES_CD": "HAEPLUM", "HABITAT_TYPE": "Hardbottom", "length_fish": "12",
         },
     ]
 
@@ -57,6 +57,8 @@ def test_summary_aggregates_station_counts_and_keeps_zero_semantics_cautious():
     assert summary["num_zero_row_count"] == 1
     assert summary["years"] == [2021]
     assert summary["species_codes"] == ["HAEPLUM"]
+    assert summary["length_missing_sentinel_count"] == 1
+    assert summary["length_fish_range"] == {"min": 10.0, "max": 12.0}
     assert "Verify the ERDDAP station universe" in summary["station_zero_semantics"]
 
 
