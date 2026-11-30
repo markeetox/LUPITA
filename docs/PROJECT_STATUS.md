@@ -1,3 +1,31 @@
+# Current verified update | 2026-11-29 | Named-site SST evidence profiles completed and audited
+
+The uploaded handoff's proposed profile-metadata step is already complete on `main`. The 20 named-site SST profiles were updated on 2026-11-16 in two profile commits:
+- First 10 profiles: [ce5fbcd](https://github.com/markeetox/LUPITA/commit/ce5fbcdcea4892b8f7056fea165908db3cb52903)
+- Remaining 10 profiles: [85070d8](https://github.com/markeetox/LUPITA/commit/85070d8d4c6d65fe88dfeaf9a8d509cdd994c4b5)
+- Follow-up source review and documentation: [866dc4a](https://github.com/markeetox/LUPITA/commit/866dc4a44ea3e7a2ae819bd14c77ed5b1ccd70c0)
+
+The completed metadata state is:
+- `sourced`: Spanish mackerel (1).
+- `partly_sourced`: Atlantic croaker, blacktip shark, bluefish, bull shark, ladyfish, lane snapper, scup, spot, spotted seatrout, striped bass, summer flounder, weakfish, white grunt, winter flounder (14).
+- `provisional`: American shad, false albacore, spinner shark, tautog, tripletail (5).
+- No `needs_source` profiles remain in this 20-profile set.
+
+Both profile-level biological `sources` and active `sst_c` factor `sources` contain species-specific references; `value_notes` distinguish occurrence, tolerance, migration, spawning, life stage, water depth, region, and model-derived evidence from actual thermal preference. All 20 profiles retain their original SST ranges, ideal intervals, weight 0.35, active=true, gate=true, and required=true. No numerical or runtime behavior was changed.
+
+The profile commits triggered successful Python test runs:
+- [43948363786](https://github.com/markeetox/LUPITA/actions/runs/43948363786)
+- [43948441071](https://github.com/markeetox/LUPITA/actions/runs/43948441071)
+- Final audit run [43952010312](https://github.com/markeetox/LUPITA/actions/runs/43952010312), successful; artifact `lupita-species-audit`, ID `14269085094`.
+
+The final audit inspected all 130 species profiles: 130 parsed, zero JSON parse errors, 130 structurally valid, zero model-compatibility issues, zero validator errors. It reported 568 warnings and 123 informational findings across the full catalog, 23 temperature-only site pilots, 64 profiles with elevated active-evidence risk, and total active uncertain weight 37.4.
+
+For the 20 named-site SST profiles specifically, all 20 remain classified `NEEDS MODEL REBUILD` because each is a one-factor temperature-only site model. The five `provisional` SST factors remain active gates and required inputs, each at weight 0.35; the validator flags them as elevated evidence risk. The 14 `partly_sourced` factors are flagged as partial evidence, not fully validated thermal preference. Spanish mackerel is the only profile classified as documented for its SST factor. This is a model-scope/evidence warning, not a JSON or engine-compatibility failure.
+
+**Next decision:** review the five active provisional SST gates and the temperature-only model scope before changing any numbers or runtime behavior. Do not deactivate gates, change weights/ranges/ideal intervals, or rebuild models without explicit owner approval. The full species-by-species evidence and approved metadata changes are recorded in [NAMED_SITE_SST_EVIDENCE_REVIEW_2026-11-16.md](NAMED_SITE_SST_EVIDENCE_REVIEW_2026-11-16.md).
+
+---
+
 
 ### NOAA Table 5 denominator clarification | 2026-11-28
 
