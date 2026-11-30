@@ -108,7 +108,55 @@ Sources:
 - SECOORA ERDDAP: https://erddap.secoora.org/erddap/tabledap/FIMMAP_Counts.subset
 - FWC Fisheries-Independent Monitoring program: https://myfwc.com/research/saltwater/fim/
 
-## 4. Validation strategy for the pilot
+## 4. Juvenile habitat evidence and data-access gap
+
+### NOAA Florida Bay juvenile survey report
+
+Powell et al. (2007), *Juvenile and Small Resident Fishes of Florida Bay*, summarizes bi-monthly otter-trawl collections in Florida Bay basins from 1984–2001:
+- **1,606 White Grunt** were collected, ranking 8th among 39 otter-trawl species in the report's table.
+- White Grunt were most abundant in western Florida Bay and absent from north-central and eastern areas; densities differed among strata and subdivisions.
+- The report says most collected fish were stage 0, stage 1, and stage 2 juveniles; subadults and adults were rarely collected.
+- It describes juvenile recruitment into Florida Bay mainly from Gulf of Mexico waters, with some Atlantic recruitment.
+- These are historical basin/stratum summaries, not a contemporary georeferenced South Florida site table. They are useful regional juvenile evidence but cannot directly validate present-day Biscayne Bay polygons.
+
+The same report summarizes Lindeman (1997) field work in Biscayne Bay:
+- Recently settled White Grunt use attached seagrasses and macroalgae, detached macroalgae, invertebrate assemblages (gorgonians, sponges, corals), and sedimentary habitats.
+- Juveniles 15–50 mm standard length use similar habitats and additionally exposed hardbottom and red mangrove prop roots.
+- Juveniles larger than 50 mm use red mangrove prop roots and invertebrate assemblages and were absent from attached seagrass beds/macroalgae in the cited study.
+- The report notes a different Florida Bay observation: White Grunt were not collected in mangrove prop roots there. This is a warning against transferring habitat-use proportions between Biscayne Bay and Florida Bay.
+
+Source:
+- Powell et al. (2007), NOAA Professional Paper NMFS 6: https://repository.library.noaa.gov/view/noaa/3510/noaa_3510_DS1.pdf
+- Lindeman (1997) dissertation metadata: https://scholarship.miami.edu/esploro/outputs/doctoral/Development-of-grunts-and-snappers-of/991031447820302976
+
+### FWC statewide seagrass polygons
+
+FWC/FWRI's public `Seagrass_Statewide` MapServer (layer 15) is a potential environmental geometry source:
+- polygon layer with `DESCRIPT`, `SOURCEDATE`, `METADATA`, `SEAGRASS`, `OBJECTID`, and `last_edited_date` attributes;
+- broad categories: `Continuous Seagrass` and `Patchy (Discontinuous) Seagrass`;
+- component source dates range 1987–2025; compilation described as complete from data available to FWRI in August 2026;
+- integrates Unified Florida Reef Tract Map v2 seagrass source data from 2004–2015 between St. Lucie County and the Dry Tortugas;
+- not all areas are mapped; not all source polygons come from photography; some were field measurements;
+- explicitly not suitable for time-series comparison against earlier statewide compilations and not a survey or navigation product.
+
+The map is suitable for current broad habitat geometry context only if each polygon retains its source date and metadata. Unmapped area remains unknown. Continuous/patchy categories are not direct measurements of fish nursery use or seagrass density on a common scale.
+
+Source:
+- FWC/FWRI item metadata: https://gis.myfwc.com/hosting/rest/services/Open_Data/Seagrass_Statewide/MapServer/info/iteminfo
+- Layer 15 metadata: https://gis.myfwc.com/hosting/rest/services/Open_Data/Seagrass_Statewide/MapServer/15?f=pjson
+
+### FWC Fisheries-Independent Monitoring (FIM) data-access status
+
+FWC's FIM program is the most promising general source for estuarine juvenile observations: it samples multiple Florida estuaries monthly using stratified-random habitat sampling, reports roughly 10,000 net deployments annually, and records species, length/count, coordinates, water quality, bottom type, SAV, and shoreline vegetation. The statewide program spans multiple regions and began in 1989.
+
+However, the SEACAR Program 69 page says the FIM database is by request from the FWC FIM program director, and its download form requires a valid email address and organization/purpose details. The currently exposed SECOORA FIM subset is Sarasota Bay only. Per the project's no-outreach preference, no request or contact was initiated. Therefore FIM is identified as a potentially strong but currently inaccessible South Florida juvenile dataset.
+
+Sources:
+- FWC FIM Program: https://myfwc.com/research/saltwater/fim/
+- Florida SEACAR Program 69: https://data.florida-seacar.org/programs/details/69
+- SECOORA FIM subset: https://erddap.secoora.org/erddap/tabledap/FIMMAP_Counts.subset
+
+## 5. Validation strategy for the pilot
 
 1. **Adult reef pilot:** use SEFCRI/RVC/NCRMP observations with known SSU coordinates, survey date, habitat code, depth, rugosity, and White Grunt counts/lengths.
 2. **Temporal holdout:** if the 2012–2016 data are used to develop or calibrate the pilot, hold out 2021 data for a later temporal check. Avoid double-counting the 2016 CSV and the five-year summary as independent datasets.
@@ -119,7 +167,7 @@ Sources:
 7. **Regional scope:** keep SEFCRI southeast Florida, Florida Keys, and Dry Tortugas separate. The report documents different White Grunt occurrence/density between these regions and notes genetic lineage differences in the Florida Keys.
 8. **Evaluation:** hold out entire sites/PSUs or years, not random rows from the same sample unit. Report calibration, discrimination, spatial coverage, and uncertainty separately.
 
-## 5. Extraction status and blockers
+## 6. Extraction status and blockers
 
 - Public metadata, data dictionaries, and the 2012–2016 report were inspected.
 - The 2016 and 2021 CSV download links and NCEI accession records were identified.
