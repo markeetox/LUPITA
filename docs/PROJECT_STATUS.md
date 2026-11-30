@@ -585,3 +585,17 @@ Key findings:
 - The current `structure_type` site function returns the catalog kind, not measured reef/substrate. `distance_to_inlet` remains a constant placeholder and is not a usable measurement.
 
 Next: build a reproducible per-site layer-coverage report (source footprint, effective resolution, site-buffer overlap, valid cells, mapped coverage, and unknown reasons) before implementing any new factor sampler. Keep all 20 profiles' SST ranges, weights, gates, required/active flags, scoring, and production behavior unchanged pending review and validation.
+
+
+## Published layer-coverage snapshot for the 20 named-site species | 2026-11-30
+
+Audited the latest published `data` branch outputs from [Pull ocean data run 46326192547](https://github.com/markeetox/LUPITA/actions/runs/46326192547), generated 2026-11-29 23:59:34 UTC (main SHA `e998d586618b7a8c9f6736a16cef247a68050496`, data export commit `d91052bdb7ffde5deb0c0b70bca47585649da431`). Report: [NAMED_SITE_20_LAYER_COVERAGE_SNAPSHOT_2026-11-30.md](NAMED_SITE_20_LAYER_COVERAGE_SNAPSHOT_2026-11-30.md), commit [67c289b](https://github.com/markeetox/LUPITA/commit/67c289ba741ea5193e1750bed5780c786376e0eb).
+
+Snapshot findings:
+- All 20 species outputs are present. Every returned site has one active factor (`sst_c`) and Low confidence.
+- The output's `environmental_data_coverage: 1.0` means the sole active SST factor was available; it does not mean complete environmental or habitat coverage.
+- The 20 profiles return 18 distinct named-site points. FWC benthic summaries are mapped for 8 site buffers and unknown for the other 10.
+- FWC mapped-buffer coverage: Government Cut 93%, Haulover 91%, Port Everglades 48%, Hillsboro 46%, Bear Cut 90%, Boca Raton 63%, Boynton 33%, Lake Worth 53%. The other site buffers remain unknown in this regional layer, not habitat absence.
+- NDBC SST buoy distances reach 30.70 km (Boca Raton Inlet); MUR SST was about 39 hours old at snapshot generation and flagged delayed. NDBC freshness is currently unconfigured. These observations are diagnostics, not authorization to alter SST selection or thresholds.
+
+No profiles, scoring, confidence, factor settings, ingestion, or production output were changed. Next: build a testable site-layer sampling interface with provenance, effective resolution, valid coverage, and explicit unknown status; begin by testing the existing FWC habitat summaries as a shadow diagnostic, not an active scoring factor.
