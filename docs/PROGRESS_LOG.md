@@ -805,3 +805,21 @@ Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDEN
 - Current SST band is broad thermal context, not a calibrated surface-temperature preference. Timing weights remain `angler_lore`.
 
 Detailed matrices now cover 16/20 species. No profile factor settings, numeric ranges, gates, timing rules, scoring, or production outputs changed. Next batch: Scup and Spot.
+
+
+## 2026-11-30 | Scup and Spot claim-level matrices completed
+
+Expanded [NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md](docs/NAMED_SITE_20_EVIDENCE_MATRIX_2026-11-30.md), commit [d31a206](https://github.com/markeetox/LUPITA/commit/d31a206aefe38d439126cf98b5a2d9e44e0a01af).
+
+**Scup**
+- ASMFC and NOAA describe a migratory, schooling Northwest Atlantic demersal fish, centered Cape Cod–Cape Hatteras. Spring/summer inshore spawning and autumn/winter offshore migration are distinct seasonal states.
+- Juveniles and adults use sand, mud, mussel beds, eelgrass, rock, artificial reefs, wrecks, and other structures; adult depth changes seasonally.
+- Most abundance/spawning evidence is northern/mid-Atlantic. Current profile has three published sites, two outside its longitude bounds, one in-range, and no FWC habitat coverage. Not a South Florida model.
+
+**Spot**
+- SCDNR/NOAA describe adults in estuaries, tidal creeks, shallow coast, muddy/sand-mud bottoms; juveniles use low-salinity creeks and mud/detritus; offshore fall-to-early-spring spawning and larval return to estuaries.
+- South Florida occurrence is unresolved: Florida Museum collection data include South Florida, while VIMS and FishBase summaries indicate the southern tip may be outside regular seasonal fisheries/absent. Keep this conflict explicit.
+- Spot is often confused with Atlantic Croaker; species-level identification quality must be audited before occurrence records are used as evidence.
+- Existing SST association is based on a Mississippi offshore bottom-temperature study, not a local South Florida surface-temperature curve. Timing weights remain `angler_lore`.
+
+Detailed matrices now cover 18/20 species. No profile settings, scoring, or production outputs changed. Final matrix batch: Tautog and Weakfish.
