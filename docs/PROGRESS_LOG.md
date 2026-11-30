@@ -661,3 +661,14 @@ Added [NAMED_SITE_20_LAYER_COVERAGE_SNAPSHOT_2026-11-30.md](NAMED_SITE_20_LAYER_
 - FWC habitat is descriptive output only; it is not used by `score_site`. Unmapped buffers remain unknown, never negative habitat evidence.
 
 No profile or production data changed. Next: design and test a site-layer sampling interface, initially exposing FWC habitat coverage and composition as shadow diagnostics. Do not activate a habitat score until site geometry, model scope, and independent validation are addressed.
+
+
+## 2026-11-30 | Found missing longitude filter in named-site scorer
+
+Compared all 20 published `data/api/v1/species/*.json` outputs from export commit `d91052bdb7ffde5deb0c0b70bca47585649da431` against the matching species profile `lon_range` values. All 20 profiles declare `[-100, -50]`. `pipeline/sites.py::score_sites()` applies `site_kinds` and `lat_range`, but does not apply `lon_range`.
+
+Result: 52 of 185 published species-site rows (28.1%) fall outside their profile's configured longitude range; 18 of 20 profiles are affected. Six distinct western sites are implicated: San Diego Bay Entrance (-117.240), San Pedro Harbor Entrance (-118.210), Golden Gate Entrance (-122.480), Humboldt Bay Entrance (-124.220), Columbia River Entrance (-124.080), and Strait of Juan de Fuca (-124.720). Only 133 rows are inside the configured longitude range. Ladyfish and Lane Snapper had no out-of-range rows because their latitude filters excluded the western points.
+
+Updated [NAMED_SITE_20_LAYER_COVERAGE_SNAPSHOT_2026-11-30.md](NAMED_SITE_20_LAYER_COVERAGE_SNAPSHOT_2026-11-30.md), commit [46bc021](https://github.com/markeetox/LUPITA/commit/46bc021b6a880e175da7f7d67be915caa8cf1248).
+
+This is a production site-eligibility defect. The minimal fix is to apply `lon_range` alongside `lat_range` in `score_sites()`, with tests for inclusive bounds and profiles without a longitude range. No code or production output was changed because this would change which sites are eligible and explicit approval is required. Do not use the 52 out-of-range rows for model calibration or validation.
