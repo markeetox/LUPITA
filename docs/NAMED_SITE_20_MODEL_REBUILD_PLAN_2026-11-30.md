@@ -1,0 +1,151 @@
+# Named-site 20-species model rebuild plan
+
+**Started:** 2026-11-30  
+**Branch:** `main`  
+**Scope:** rebuild the 20 existing named-site species profiles into evidence-backed, multi-factor habitat models before expanding this model family to additional species.  
+**Implementation boundary:** this plan authorizes model-development work, but not unsupported biological values, speculative factors, production behavior changes, or publication of unvalidated scores.
+
+## Goal
+
+Replace the current temperature-only named-site pilots with 20 species-specific models that represent the ecological dimensions that actually govern where each species uses coastal sites. Models must be species-specific and, where evidence supports it, distinguish life stage, season, stock/region, and habitat type.
+
+"More factors" is not the objective. The objective is better-supported and more useful predictions. A factor is added only when:
+1. The source supports the biological relationship being modeled, not merely a species occurrence somewhere.
+2. The source's life stage, season, stock, geography, and measured variable are compatible with the profile's intended use.
+3. LUPITA has a real, documented input for the factor at the named site, with source timestamp/coverage/quality metadata where applicable.
+4. Missing input can be handled without treating missing as absence.
+5. The factor adds information beyond another factor already in the model.
+
+No factor weight, threshold, range, ideal interval, gate, or activation state is to be inferred from a qualitative species page. Numeric calibration requires numeric evidence and a separate validation decision.
+
+## Verified current state
+
+All 20 profiles currently use `model: "sites"`, `site_kinds: ["inlet"]`, and exactly one active factor: `sst_c`. That factor has weight 0.35, `gate: true`, and `required: true` in every profile. The configured latitude ranges vary by species. The original 20-profile SST evidence review is in [NAMED_SITE_SST_EVIDENCE_REVIEW_2026-11-16.md](NAMED_SITE_SST_EVIDENCE_REVIEW_2026-11-16.md).
+
+The site scorer currently implements:
+- `sst_c`: nearest eligible NDBC buoy within 40 km, otherwise nearest valid SST grid cell within 8 km.
+- `tide_stage`: NOAA CO-OPS tide predictions within 120 km.
+- `time_of_day`: astronomical sunrise/sunset calculation.
+- `spawning_season` / `season_presence`: calendar month lookup.
+- `structure_type`: currently returns the site's catalog `kind`, not measured substrate or benthic habitat.
+- `distance_to_inlet`: currently returns a placeholder constant 0.0 and must not be used as a real measurement.
+
+The site scorer does not yet sample the environmental grids already loaded by the broader pipeline, such as bathymetry/depth, bottom slope/curvature, mapped structure/habitat, chlorophyll, and currents. The registry lists additional factors, but registry presence does not mean the named-site scorer can evaluate them.
+
+The current site catalog is dominated by inlet/cut/flat/bridge point features, each represented by an approximate point and radius. It is not a navigational chart or a complete habitat map. Most of the 20 profiles are currently restricted to inlet sites; site-kind expansion must be species- and evidence-driven.
+
+## Model design rules
+
+### Evidence levels
+- **Direct/strong:** species-specific field study or validated assessment directly measures the factor in a relevant life stage, region, and habitat.
+- **Transferable/partial:** species-specific evidence exists but differs in life stage, stock, geography, season, or measured depth layer.
+- **Context only:** species account or ecological description supports a hypothesis but not a numeric response.
+- **Unsupported:** no adequate evidence found. Do not activate as a scoring factor.
+
+### Factor roles
+- **Habitat eligibility:** hard exclusions only where a well-supported requirement makes the site biologically unsuitable (for example, incompatible habitat class or out-of-range geography). A hard gate must not be created from weak evidence.
+- **Suitability:** continuous factors with evidence-supported response curves, such as depth or temperature. Use numeric response curves only where the source supports their shape and bounds.
+- **Seasonality:** species- and life-stage-specific windows, distinguishing spawning, migration, nursery use, and general presence. Do not collapse them into one generic "best season".
+- **Feeding opportunity / timing:** tide, light, currents, and prey-related proxies. Treat as context or timing modifiers unless direct evidence supports a habitat-suitability effect.
+- **Context-only variables:** prey, turbidity, dissolved oxygen, salinity, and other variables stay out of scoring until the data layer is reliable and evidence supports the species relationship.
+
+### Spatial sampling
+When a named site is evaluated against gridded environmental layers, sample the site's actual geometry/radius rather than blindly taking one pixel at its center. Record valid-cell count, coverage, resolution, source timestamp, and a robust summary statistic. Do not let a coarse offshore grid masquerade as precise inlet-scale current or bathymetry data. A site factor should return unavailable when coverage or resolution is inadequate.
+
+### Missing data and uncertainty
+- Missing data is unknown, never zero and never evidence of absence.
+- Optional factors may be omitted with explicit coverage accounting.
+- Required factors may only be required when the input is genuinely necessary and sufficiently available for the profile's intended geography.
+- Provisional or partial evidence must remain visible in diagnostics.
+- No score is to be presented as a probability of catching a fish.
+- Validate with independent observations and holdout periods/sites before promoting a model.
+
+## Species-specific model research queue
+
+This is the initial ecological-factor hypothesis list, not an approved factor activation list. The sources are research starting points; numeric settings still require claim-level review.
+
+| Species | Highest-priority ecological dimensions to investigate | Main caution |
+|---|---|---|
+| American shad | Anadromous migration timing; freshwater/estuary access; river/inlet connectivity; life-stage seasonality | Stock and river-specific behavior; coastal inlet presence is not equivalent to spawning habitat |
+| Atlantic croaker | Bottom depth; mud/sand/detritus substrate; salinity; seasonal inshore/offshore movement; spawning season | Juvenile and adult habitat differ; some populations are regionally north of much of South Florida |
+| Blacktip shark | Nursery vs adult habitat; shallow depth; salinity; season/migration; coastal/bay habitat | Do not apply juvenile nursery conditions to adult migration or vice versa |
+| Bluefish | Seasonal migration; open-coast/estuary use; temperature; current/prey aggregation context; depth | Highly mobile schooling predator; prey concentration is not directly measured |
+| Bull shark | Salinity/freshwater influence; shallow depth; estuarine habitat; season; dissolved oxygen if defensible data exist | Life stage and rainfall/freshwater regime strongly affect habitat use |
+| False albacore | Coastal pelagic habitat; seasonal migration; SST; current fronts and bait availability | Distribution-derived thermal estimates are not physiological preference; inlets may be poor proxies |
+| Ladyfish | Estuary/bay/mangrove habitat; salinity tolerance; channel current; shallow bars/eddies; season | Broad tolerance does not define a narrow optimum |
+| Lane snapper | Reef/hard structure; seagrass nursery habitat; depth; life stage; spawning season | Juvenile inshore habitat differs from adult offshore structure use |
+| Scup | Structured bottom/reef/mussel habitat; depth; seasonal migration; temperature | Northern distribution and offshore wintering make South Florida transfer inappropriate |
+| Spanish mackerel | Seasonal migration; SST; open water/reef/grass habitat; schooling/prey/current context | Mobile schools and prey availability cause rapid local changes |
+| Spinner shark | Seasonal migration; pupping/nursery habitat; shallow coastal depth; life stage | Existing Florida nursery temperature evidence is very small and stage-specific |
+| Spot | Muddy substrate; estuarine salinity; channel depth; seasonal movement; life stage | Conflicting southern Florida distribution evidence; verify local occurrence before scoring |
+| Spotted seatrout | Seagrass/sand habitat; shallow/deeper seasonal shifts; salinity; spawning season; tide/light context | Regional spawning windows vary; spawning behavior must not be treated as year-round presence |
+| Striped bass | Anadromous migration; river/estuary connectivity; seasonal spawning; salinity and temperature | Distinct Atlantic/Gulf populations and life-history strategies |
+| Summer flounder | Sandy/muddy bottom; depth; seasonal inshore/offshore migration; life stage | Primarily Mid-Atlantic; South Florida relevance is limited and must be checked |
+| Tautog | Reef/wreck/rock structure; depth; seasonal movement; juvenile vegetation/nursery habitat | Northern abundance; southern populations can have shorter or different migrations |
+| Tripletail | Floating structure/objects; seasonal Florida presence; nearshore/offshore habitat; life stage | Floating objects are not represented by current static site kinds; do not substitute generic reef structure |
+| Weakfish | Eelgrass-edge habitat; estuary/bay depth; seasonal migration; spring spawning window | Species identity and southern range/hybridization caveats |
+| White grunt | Reef/hardbottom and seagrass habitat; depth; seasonal/spawning context | Adult reef use and juvenile nursery habitat differ; modeled thermal estimates are not local response curves |
+| Winter flounder | Soft sediment; shallow spawning habitat; seasonal inshore/offshore migration; daytime feeding; salinity/DO | Primarily northern; a broad range endpoint in Georgia does not imply common South Florida habitat |
+
+## Implementation sequence
+
+### Phase 1 — Evidence and data audit
+1. Complete species-by-species evidence matrices for all 20, separating adult, juvenile, spawning, and nursery use.
+2. Identify the exact response supported by each source: occurrence, abundance, preference, tolerance, migration cue, or spawning condition.
+3. Audit the site catalog and available GIS/environmental layers for actual coverage at each named site.
+4. Map every candidate biological dimension to an existing or missing data source and quantify spatial/temporal resolution.
+5. Mark unsupported factors as research needs, not zeros.
+
+### Phase 2 — Named-site data plumbing
+1. Implement robust sampling of existing gridded layers at site geometries, with coverage and resolution diagnostics.
+2. Wire only supported layers into the site scorer: depth, bottom slope/curvature, mapped habitat/structure, and usable currents where resolution supports the site scale.
+3. Replace `structure_type`'s site-kind shortcut with actual mapped habitat semantics before using it biologically.
+4. Keep `distance_to_inlet` out until it uses a real, validated geometry calculation.
+5. Add salinity, dissolved oxygen, turbidity, or other new sources only after coverage and provenance audits.
+
+### Phase 3 — Species model construction
+1. Build each profile from its evidence matrix; do not use a universal factor template.
+2. Keep spawning, migration, nursery, and general habitat use distinct.
+3. Define evidence-backed factor curves and thresholds, with source-specific notes and status.
+4. Choose weights only after considering evidence quality, biological importance, redundancy, and validation.
+5. Keep hard gates rare and strongly justified.
+6. Include explicit model-scope metadata and diagnostics.
+
+### Phase 4 — Validation
+1. Create a reproducible test set of confirmed positive observations and sampled non-detections where available.
+2. Keep opportunistic catch reports separate from standardized survey data.
+3. Use spatial and temporal holdouts to avoid training and testing on the same sites or seasons.
+4. Evaluate ranking/ discrimination, calibration where possible, coverage, false exclusions, and performance by life stage/region.
+5. Compare against the current SST-only baseline.
+6. Do not promote any model based only on passing JSON validation.
+
+### Phase 5 — Controlled release and expansion
+1. Run all 20 in shadow/evaluation mode first.
+2. Compare predictions with observations and document failure modes.
+3. Promote only models that meet explicit validation criteria.
+4. Expand to the next species cohort using the same evidence and validation standard.
+
+## First source leads checked on 2026-11-30
+
+These sources illustrate why the models need multiple ecological dimensions; they are not blanket approval to activate factors.
+
+- **Atlantic croaker:** SCDNR species account describes adult mud/sand/oyster/live-bottom habitat, moderate salinity, juvenile low-salinity muddy upper estuaries, deeper overwintering channels, and fall/winter offshore spawning: https://dnr.sc.gov/marine/species/atlanticcroaker.html. NOAA Gulf profile also discusses depth and soft substrate, with life-stage differences: https://repository.library.noaa.gov/view/noaa/39893/noaa_39893_DS1.pdf. ASMFC habitat synthesis discusses salinity and substrate: https://asmfc.org/wp-content/uploads/2024/12/HMS14_AtlanticSciaenidHabitats_Winter2017.pdf.
+- **Blacktip shark:** FWC describes spring/early-summer shallow-bay pupping, juvenile use of barrier-island/marsh/estuarine habitat, and seasonal migration: https://myfwc.com/research/saltwater/sharks-rays/shark-species/blacktip/. NOAA Florida nursery table reports temperature, salinity, depth, clarity, dissolved oxygen, and bottom type by life stage: https://repository.library.noaa.gov/view/noaa/56522/noaa_56522_DS1.pdf.
+- **Bull shark:** A Florida nursery acoustic study reports tracked habitat use across depth, temperature, salinity, dissolved oxygen, and habitat types, and found salinity notably associated with space use: https://onlinelibrary.wiley.com/doi/10.1080/19425120.2012.756438. A Caloosahatchee telemetry study found salinity and freshwater inflow strongly influenced young-shark distribution: https://doi.org/10.3354/ab00030.
+- **Ladyfish:** Florida Museum describes brackish lagoons/bays, mangroves, channel currents, shallow bars/eddies, depth, and broad temperature tolerance: https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish/.
+- **Lane snapper:** FWC describes coastal structure, juvenile grass beds/shallow reefs, South Florida prevalence, and March–September spawning: https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/lane-snapper/. Gulf EFH assessment distinguishes juvenile grass/reef/soft-bottom use from adult offshore sand/channel/bank/structure habitat: https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101FZA4.TXT.
+- **Scup:** NOAA describes seasonal migration and use of rocky ledges, artificial reefs, mussel beds, sand, mud, and eelgrass: https://www.fisheries.noaa.gov/species/scup/science.
+- **Spanish mackerel:** FWC describes grass/reef habitat, Florida seasonal migration, and spring–summer offshore spawning: https://myfwc.com/wildlifehabitats/profiles/saltwater/mackerel/spanish-mackerel/. ASMFC documents schooling, open-water/reef/estuary use, and seasonal migration: https://asmfc.org/species/spanish-mackerel/.
+- **Spotted seatrout:** FWC describes sand/seagrass, inshore spawning March–November, and movement to deeper still water in colder months: https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spotted-seatrout/. Florida Museum describes shallow estuarine habitats, seagrass, deeper seasonal pockets, spawning at night, and tidal associations: https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/.
+- **Summer flounder:** FWC and NOAA describe a bottom-dwelling fish using sandy substrates and seasonal inshore/offshore movement: https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/summer-flounder/ and https://www.fisheries.noaa.gov/species/summer-flounder/science.
+- **Tautog:** ASMFC and Massachusetts DMF describe structured habitat, seasonal movement, juvenile vegetated nursery use, adult reef/wreck/rock use, and spring/summer spawning: https://asmfc.org/species/tautog/ and https://www.mass.gov/info-details/learn-about-tautog.
+- **Tripletail:** FWC describes association with floating objects such as buoys and channel markers, use of bays/estuaries/offshore waters, and Florida spring–fall presence: https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/.
+- **Weakfish:** ASMFC describes spring inshore/northward migration, April–June spawning, fall offshore/southward migration, and adult association with eelgrass-bed edges: https://asmfc.org/species/weakfish/.
+- **Winter flounder:** NOAA describes winter/spring inshore spawning, eggs on sand/algal mats, daytime feeding, soft-bottom habitat, and a range concentrated north of Delaware Bay: https://www.fisheries.noaa.gov/species/winter-flounder.
+
+## Current disposition
+
+- No profile factor values or runtime behavior changed as part of this planning pass.
+- No new factors have been activated.
+- No production outputs or published data were changed.
+- Next task: finish the remaining species source matrices, then audit actual layer/site coverage before implementation.
