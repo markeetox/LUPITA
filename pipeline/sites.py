@@ -200,7 +200,13 @@ def score_sites(profile, sites, ctx, reg, closure_rows_fn=None) -> dict:
     """{'items': finished spot dicts, 'best': best score or None, 'unavailable': message or '', 'note': why nothing qualified}."""
     kinds = profile.get("site_kinds", ["inlet"])
     lat_range = profile.get("lat_range")
-    sites = [s for s in sites if s.get("kind") in kinds and (not lat_range or (lat_range[0] <= s["lat"] <= lat_range[1]))]
+    lon_range = profile.get("lon_range")
+    sites = [
+        s for s in sites
+        if s.get("kind") in kinds
+        and (not lat_range or lat_range[0] <= s["lat"] <= lat_range[1])
+        and (not lon_range or lon_range[0] <= s["lon"] <= lon_range[1])
+    ]
     if not sites:
         return {"items": [], "best": None, "unavailable": "Waiting for: site locations", "note": ""}
     min_cov = profile.get("min_coverage", DEFAULT_MIN_COVERAGE)
