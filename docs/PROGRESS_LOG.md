@@ -1,3 +1,7 @@
+## 2026-12-01 | White Grunt parent validation runner test
+
+Reviewed Actions run [46737132153](https://github.com/markeetox/LUPITA/actions/runs/46737132153) and its job logs. ERDDAP extraction succeeded and reproduced 5,250 rows, 2,066 SSUs, 944 positive SSUs, and 1,122 zero-only candidates. The parent validator attempted official NCEI CSV downloads for 2014, 2016, and 2021; all three timed out after three attempts. Validation report: `overall_status=failed`, 0 successful years, 3 failed years, no validated results. GitHub marked the workflow green because the job completed and uploaded the artifact, not because validation passed. Artifact ID 15535368837. Keep all zero-only candidates provisional. No code, endpoints, retry settings, workflow, or production model changed.
+
 ## 2026-12-01 | White Grunt parent-file retrieval follow-up
 
 Continued the source retrieval audit without changing the validator or its source URLs.
