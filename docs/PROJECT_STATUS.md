@@ -1,3 +1,13 @@
+## 2026-12-01 | Research-only FWC South Florida habitat inventory prepared
+
+Added a machine-readable source catalog at `data/spatial/fwc-south-florida-habitat-sources.json`, source/method documentation at `docs/FWC_SOUTH_FLORIDA_HABITAT_SOURCE_INVENTORY_2026-12-01.md`, and a bounded geometry extraction script at `scripts/audit_fwc_south_florida_habitat_sources.py`. The script queries FWC source footprints (layer 0), Unified Reef Map Level 0 (layer 10), Level 1 (layer 7), reef-habitat detail (layer 13), and artificial reef deployment points (layer 12) in the SEFCRI White Grunt survey envelope (25.65–27.30 N, 80.35–79.85 W). It requests EPSG:4326 geometry without client-side simplification and preserves source IDs/attributes.
+
+The existing manual Biscayne GIS workflow now includes this research-only audit step and adds its outputs to the same review artifact. The new step is `continue-on-error` so a transient FWC service outage does not block the established Biscayne extraction and candidate QA. No additional workflow was created.
+
+Critical distinctions: URM Level 0, Level 1, and reef-detail layers are related views, not independent evidence. Source-footprint date ranges vary by contributor; January 2025 is the integrated map release, not every polygon's survey date. Artificial reef points represent deployment events; FWC item metadata says most locations have not been independently confirmed and they are not for navigation. No production model/scoring inputs changed.
+
+New regression checks: `tests/test_fwc_habitat_source_inventory.py`. CI runs triggered by commits `34abd015` and `a8bc3838` are pending at the time of this update. The actual regional feature inventory and White Grunt spatial overlay remain pending the next manual run of the existing **Biscayne Bay GIS geometry audit** workflow.
+
 ## 2026-12-01 | Current audit state: CI green; White Grunt RVC rows inspected
 
 Latest Python CI run [46730058369](https://github.com/markeetox/LUPITA/actions/runs/46730058369) passed the full test suite and generated the species audit. The artifact inspected all 130 profiles: 130 structurally valid, 0 model-compatibility issues, 127 classified NEEDS MODEL REBUILD and 3 NEEDS RESEARCH; 23 are temperature-only site pilots and 68 have elevated active-evidence risk. Schema validity is not scientific validation.
