@@ -884,3 +884,14 @@ python scripts/audit_white_grunt_rvc.py --region SEFCRI --start-year 2014 --end-
 ```
 
 No raw fish observations have been downloaded or committed. Row-level counts, stations, species code, and zero semantics remain unverified. No production factors, scores, or profiles changed.
+
+
+## White Grunt parent-file download reliability | 2026-12-01
+
+Manual audit run [46684710115](https://github.com/markeetox/LUPITA/actions/runs/46684710115) passed the ERDDAP extraction (5,250 rows; 2,066 SSUs; 944 positive; 1,122 zero-only candidates) but failed while downloading a year-specific NOAA parent CSV. The redirected request returned HTTP 502 Proxy Error before any parent comparison ran. The uploaded artifact therefore contains the ERDDAP extraction only; no parent validation result exists yet.
+
+Updated `scripts/validate_white_grunt_parent_rvc.py` to retry transient HTTP/network failures (including 502, 503, 504, 429 and timeouts) up to five attempts, honor Retry-After, use bounded exponential backoff, and write downloads to a temporary file before atomic replacement. Non-transient HTTP errors fail immediately. Added tests for retry-after-502 success and immediate 404 failure in `tests/test_white_grunt_parent_rvc.py`.
+
+Change commits: [da82b6c](https://github.com/markeetox/LUPITA/commit/da82b6cf8e909665e13cf1123666b4911792b27e), [d583cd2](https://github.com/markeetox/LUPITA/commit/d583cd271b7270ce57e4741088f9002e50bd7df0). Python CI run [46686517851](https://github.com/markeetox/LUPITA/actions/runs/46686517851) was in progress when this status entry was written. No production model, source endpoint, or scoring behavior changed.
+
+Next: confirm CI passes, then rerun the manual White Grunt audit on current `main`. If NOAA continues returning 5xx, investigate alternate official NCEI download paths or retrieval through the NOAA archive listing rather than weakening the SSU matching rules.
