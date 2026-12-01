@@ -895,3 +895,16 @@ Updated `scripts/validate_white_grunt_parent_rvc.py` to retry transient HTTP/net
 Change commits: [da82b6c](https://github.com/markeetox/LUPITA/commit/da82b6cf8e909665e13cf1123666b4911792b27e), [d583cd2](https://github.com/markeetox/LUPITA/commit/d583cd271b7270ce57e4741088f9002e50bd7df0). Python CI run [46686517851](https://github.com/markeetox/LUPITA/actions/runs/46686517851) was in progress when this status entry was written. No production model, source endpoint, or scoring behavior changed.
 
 Next: confirm CI passes, then rerun the manual White Grunt audit on current `main`. If NOAA continues returning 5xx, investigate alternate official NCEI download paths or retrieval through the NOAA archive listing rather than weakening the SSU matching rules.
+
+## 2026-12-01 | White Grunt parent validation now isolates source failures by year
+
+Updated `scripts/validate_white_grunt_parent_rvc.py` so each year-specific parent CSV is downloaded, parsed, and compared independently. A failed 2014 source no longer prevents 2016 or 2021 from being validated. The JSON report now records:
+- `overall_status`: `complete`, `partial`, or `failed`;
+- successful and failed year counts;
+- successful year comparisons in `results`;
+- per-year `source_errors` with year, URL, filename, exception type, and error message.
+
+The validator still fails closed for each affected year: an unavailable or malformed source is marked unvalidated, never treated as zero evidence. Successful years remain usable as year-specific evidence only. This is research-only and does not change the NOAA ERDDAP extractor, production endpoints, species profiles, scoring, or model behavior.
+
+Added regression tests for a 2014 download failure followed by successful 2016/2021 processing, all-success, and all-failure outcomes. Code commit: `85a58f0`; test commit: `52a64ac`. CI validation is pending. After CI passes, rerun the existing manual workflow and inspect its artifact for partial-year results.
+
