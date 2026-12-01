@@ -129,3 +129,73 @@ def test_download_does_not_retry_non_transient_http_errors(tmp_path, monkeypatch
 
     assert len(calls) == 1
     assert not target.exists()
+
+
+def test_validate_sources_keeps_later_years_when_2014_download_fails(tmp_path, monkeypatch):
+    sources = {
+        2014: ("https://example.noaa.gov/2014.csv", "2014.csv"),
+        2016: ("https://example.noaa.gov/2016.csv", "2016.csv"),
+        2021: ("https://example.noaa.gov/2021.csv", "2021.csv"),
+    }
+
+    def fake_download(url, path):
+        if path.name == "2014.csv":
+            raise RuntimeError("NOAA archive redirect loop")
+        path.write_text("fixture", encoding="utf-8")
+
+    monkeypatch.setattr(
+        validator, "analyze_parent",
+        lambda year, _path: {"year": year, "universe": set(), "positive": set(),
+                             "explicit_zero": set(), "target_rows": {},
+                             "parent_row_count": 0, "parent_ssu_universe_count": 0},
+    )
+    monkeypatch.setattr(validator, "compare", lambda parent, _erddap: {"year": parent["year"]})
+
+    results, errors, status = validator.validate_sources(
+        {}, tmp_path, sources=sources, downloader=fake_download
+    )
+
+    assert status == "partial"
+    assert [result["year"] for result in results] == [2016, 2021]
+    assert len(errors) == 1
+    assert errors[0]["year"] == 2014
+    assert errors[0]["error_type"] == "RuntimeError"
+    assert "redirect loop" in errors[0]["error"]
+
+
+def test_validate_sources_reports_complete_when_every_year_succeeds(tmp_path, monkeypatch):
+    sources = {2016: ("https://example.noaa.gov/2016.csv", "2016.csv")}
+    monkeypatch.setattr(
+        validator, "analyze_parent",
+        lambda year, _path: {"year": year, "universe": set(), "positive": set(),
+                             "explicit_zero": set(), "target_rows": {}},
+    )
+    monkeypatch.setattr(validator, "compare", lambda parent, _erddap: {"year": parent["year"]})
+
+    results, errors, status = validator.validate_sources(
+        {}, tmp_path, sources=sources,
+        downloader=lambda _url, path: path.write_text("fixture", encoding="utf-8"),
+    )
+
+    assert status == "complete"
+    assert [result["year"] for result in results] == [2016]
+    assert errors == []
+
+
+def test_validate_sources_reports_failed_when_no_year_succeeds(tmp_path):
+    sources = {
+        2014: ("https://example.noaa.gov/2014.csv", "2014.csv"),
+        2016: ("https://example.noaa.gov/2016.csv", "2016.csv"),
+    }
+
+    def fail_download(url, path):
+        raise RuntimeError(f"unavailable: {path.name}")
+
+    results, errors, status = validator.validate_sources(
+        {}, tmp_path, sources=sources, downloader=fail_download
+    )
+
+    assert status == "failed"
+    assert results == []
+    assert [error["year"] for error in errors] == [2014, 2016]
+
