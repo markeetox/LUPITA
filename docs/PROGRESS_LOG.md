@@ -1,3 +1,11 @@
+## 2026-12-01 | White Grunt validator fix verified by CI
+
+- Fixed parent-validator handling of alphanumeric NOAA PSU/SSU identifiers (for example, `3001U`); identifiers are preserved as normalized strings, while date fields remain integer-validated.
+- Added regression coverage for alphanumeric sampling-unit IDs.
+- Python CI runs [46682723819](https://github.com/markeetox/LUPITA/actions/runs/46682723819) and [46682748609](https://github.com/markeetox/LUPITA/actions/runs/46682748609) both passed.
+- The expanded White Grunt RVC workflow is manual-only (`workflow_dispatch`) and is ready on `main`, but has not yet been relaunched. The current GitHub connection does not expose a workflow-dispatch action. Parent-file comparison and artifact review remain pending.
+- No production scoring, species profiles, runtime behavior, or raw observations changed.
+
 ## 2026-12-01 | Fix alphanumeric SSU identifier handling after first parent audit run
 
 Manual run [46681152237](https://github.com/markeetox/LUPITA/actions/runs/46681152237) extracted ERDDAP observations successfully, then failed at the new validator's ERDDAP key load because `PRIMARY_SAMPLE_UNIT` includes alphanumeric IDs (first failing value `3001U`). The validator incorrectly cast PSU and SSU identifiers to integers. Updated both parent and ERDDAP key construction to preserve normalized identifier strings; date fields remain integer-parsed. Added a regression test for alphanumeric PSU/SSU IDs.
