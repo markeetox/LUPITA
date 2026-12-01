@@ -110,6 +110,8 @@ def test_download_retries_transient_502_and_atomically_saves_file(tmp_path, monk
     download("https://example.noaa.gov/parent.csv", target, attempts=3)
 
     assert len(calls) == 2
+    assert all(timeout == validator.DOWNLOAD_TIMEOUT_SECONDS for _, timeout in calls)
+    assert validator.DOWNLOAD_ATTEMPTS == 3
     assert target.read_bytes() == b"NOAA,parent,data\n1,2,3\n"
     assert not target.with_name("parent.csv.part").exists()
 
