@@ -15,9 +15,9 @@ def test_build_query_url_encodes_species_region_and_year_constraints():
     assert url.startswith("https://www.ncei.noaa.gov/erddap/tabledap/")
     assert "SCIENTIFIC_NAME" in url
     assert "Haemulon%20plumierii" in url
-    assert 'REGION="SEFCRI"' in url
-    assert "YEAR>=2014" in url
-    assert "YEAR<=2024" in url
+    assert 'REGION=%22SEFCRI%22' in url
+    assert "YEAR%3E=2014" in url
+    assert "YEAR%3C=2024" in url
 
 
 
