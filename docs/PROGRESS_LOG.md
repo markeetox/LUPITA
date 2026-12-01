@@ -16,7 +16,7 @@ Important metadata findings:
 - Artificial reef layer 12 represents deployment events, not reef polygons. FWC metadata states most records have not been independently confirmed and are not for navigation.
 - Source service metadata reports WKID 6439; extraction outputs EPSG:4326.
 
-CI runs [46731491722](https://github.com/markeetox/LUPITA/actions/runs/46731491722) and [46731499118](https://github.com/markeetox/LUPITA/actions/runs/46731499118) were still running when recorded. The regional extraction has not yet been executed; it is included in the existing manual workflow. Next: run that workflow, inspect feature counts/source vintage/geometry QA, then overlay positive White Grunt SSUs only. Candidate zero-only SSUs remain excluded from absence analysis. No production scores, species profiles, weights, gates, thresholds, NOAA endpoints, or API behavior changed.
+CI runs [46731491722](https://github.com/markeetox/LUPITA/actions/runs/46731491722) and [46731499118](https://github.com/markeetox/LUPITA/actions/runs/46731499118) both passed. The regional extraction has not yet been executed; it is included in the existing manual workflow. Next: run that workflow, inspect feature counts/source vintage/geometry QA, then overlay positive White Grunt SSUs only. Candidate zero-only SSUs remain excluded from absence analysis. No production scores, species profiles, weights, gates, thresholds, NOAA endpoints, or API behavior changed.
 
 ## 2026-12-01 | White Grunt RVC row-level audit inspected
 
