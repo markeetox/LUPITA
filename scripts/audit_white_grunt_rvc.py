@@ -97,36 +97,59 @@ def summarize_rows(rows: list[dict], *, query: dict | None = None) -> dict:
     if not valid_rows:
         raise ValueError("No valid NUM values returned; survey support is unknown")
 
-    station_keys = [
+    ssu_keys = [
         key for key in ("PRIMARY_SAMPLE_UNIT", "STATION_NR", "Date_UTC", "REGION")
         if key in valid_rows[0]
     ]
-    if not station_keys or not any(row.get(key) not in (None, "") for row in valid_rows for key in station_keys):
-        raise ValueError("No station identifier fields returned; cannot assess survey effort")
+    if not ssu_keys or not any(row.get(key) not in (None, "") for row in valid_rows for key in ssu_keys):
+        raise ValueError("No SSU identifier fields returned; cannot assess survey effort")
 
-    station_totals = {}
+    ssu_totals = {}
     for row in valid_rows:
-        key = tuple(row.get(field) for field in station_keys)
-        station_totals[key] = station_totals.get(key, 0.0) + row["_NUM"]
+        key = tuple(row.get(field) for field in ssu_keys)
+        ssu_totals[key] = ssu_totals.get(key, 0.0) + row["_NUM"]
 
-    station_count = len(station_totals)
-    positive_stations = sum(total > 0 for total in station_totals.values())
-    zero_only_stations = sum(total == 0 for total in station_totals.values())
-    total_individuals = sum(row["_NUM"] for row in valid_rows)
+    ssu_count = len(ssu_totals)
+    positive_ssus = sum(total > 0 for total in ssu_totals.values())
+    zero_only_ssus = sum(total == 0 for total in ssu_totals.values())
+    sum_num = sum(row["_NUM"] for row in valid_rows)
+    sample_year_value_counts = {}
+    sample_year_mismatch_row_count = 0
+    sample_year_zero_row_count = 0
+    for row in valid_rows:
+        sample_year = row.get("sample_year")
+        sample_year_key = str(sample_year) if sample_year not in (None, "") else "missing"
+        sample_year_value_counts[sample_year_key] = sample_year_value_counts.get(sample_year_key, 0) + 1
+        sample_year_number = _number(sample_year)
+        survey_year_number = _number(row.get("YEAR"))
+        if sample_year_number == 0:
+            sample_year_zero_row_count += 1
+        elif sample_year_number is not None and survey_year_number is not None and sample_year_number != survey_year_number:
+            sample_year_mismatch_row_count += 1
     result = {
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
         "query": query or {},
         "row_count": len(valid_rows),
-        "station_count": station_count,
-        "positive_station_count": positive_stations,
-        "zero_only_station_count": zero_only_stations,
-        "station_zero_semantics": (
+        "ssu_count": ssu_count,
+        "positive_ssu_count": positive_ssus,
+        "zero_only_ssu_count": zero_only_ssus,
+        "ssu_zero_semantics": (
             "Candidate surveyed non-detections only. Verify the ERDDAP station universe "
-            "and source zero-row semantics before using zero-only stations as absences."
+            "and source zero-row semantics before using zero-only SSUs as absences."
         ),
         "num_zero_row_count": sum(row["_NUM"] == 0 for row in valid_rows),
         "num_positive_row_count": sum(row["_NUM"] > 0 for row in valid_rows),
-        "total_individuals": int(total_individuals) if total_individuals.is_integer() else total_individuals,
+        "num_fractional_row_count": sum(not row["_NUM"].is_integer() for row in valid_rows),
+        "sum_num": int(sum_num) if sum_num.is_integer() else sum_num,
+        "num_semantics": (
+            "NOAA defines NUM as the number of individuals of a species and length observed "
+            "in an SSU. NOAA RVC analysis-ready processing may average diver-pair samples "
+            "at the SSU and distribute counts across length bins; interpret fractional NUM "
+            "values and their sum as derived abundance values, not a literal fish total."
+        ),
+        "sample_year_value_counts": dict(sorted(sample_year_value_counts.items())),
+        "sample_year_zero_row_count": sample_year_zero_row_count,
+        "sample_year_mismatch_row_count": sample_year_mismatch_row_count,
         "invalid_num_rows_excluded": invalid_num_rows,
         "length_missing_sentinel_count": sum(_number(row.get("length_fish")) == -9 for row in valid_rows),
         "scientific_names": _safe_unique(valid_rows, "SCIENTIFIC_NAME"),
@@ -149,14 +172,14 @@ def summarize_rows(rows: list[dict], *, query: dict | None = None) -> dict:
     habitat_totals = {}
     for row in valid_rows:
         habitat = row.get("HABITAT_TYPE") or "unknown"
-        entry = habitat_totals.setdefault(habitat, {"rows": 0, "total_num": 0.0})
+        entry = habitat_totals.setdefault(habitat, {"rows": 0, "sum_num": 0.0})
         entry["rows"] += 1
-        entry["total_num"] += row["_NUM"]
+        entry["sum_num"] += row["_NUM"]
     result["habitat_summary"] = [
         {
             "habitat_type": habitat,
             "rows": entry["rows"],
-            "total_num": int(entry["total_num"]) if entry["total_num"].is_integer() else entry["total_num"],
+            "sum_num": int(entry["sum_num"]) if entry["sum_num"].is_integer() else entry["sum_num"],
         }
         for habitat, entry in sorted(habitat_totals.items())
     ]
