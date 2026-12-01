@@ -1,3 +1,11 @@
+## Current verified status | 2026-12-01 | White Grunt RVC artifact rerun checked
+
+Manual extraction [workflow 46675924219](https://github.com/markeetox/LUPITA/actions/runs/46675924219) succeeded. Artifact `white-grunt-rvc-audit` (ID `15502838583`, expires 2026-12-15) was downloaded and inspected. CSV row count (5,250) matches the JSON summary. Corrected summary reports 2,066 SSUs, 944 positive SSUs, 1,122 zero-only candidate SSUs, 2,640 fractional `NUM` rows, and `sum_num=3876.34` as a derived abundance value, not a literal fish total. All SSU identifiers are present. `RUGOSITY_CD` is missing for all 833 rows in 2024. The artifact is temporary; raw rows were not committed.
+
+**Zero-only SSUs remain provisional.** NOAA's consolidated ERDDAP schema defines `NUM` and the SSU identifier fields. The SEFCRI 2012–2016 report documents the PSU/SSU sampling design. General NCRMP/RVC analysis-ready documentation says zero records are included for species not observed, but the exact zero-row construction still needs confirmation for this consolidated Florida product across all five represented survey years. Do not convert candidate zero-only SSUs into validated absences or model weights yet.
+
+Next validation: reconcile each year's consolidated data with its parent SEFCRI analysis-ready dataset, sample/grid universe, data dictionary, and processing notes. Preserve strata and year. No production scoring/profile changes.
+
 ## Current verified status | 2026-12-01 | White Grunt NOAA RVC extraction succeeded
 
 Manual workflow [46673362563](https://github.com/markeetox/LUPITA/actions/runs/46673362563) completed successfully and uploaded artifact `white-grunt-rvc-audit` (ID `15501946539`, expires 2026-12-15). The artifact contains 5,250 White Grunt rows from NOAA NCEI `CRCP_Reef_Fish_Surveys_Florida`, SEFCRI, query years 2014–2024. Initial audit: 2,066 SSU keys; 944 positive and 1,122 zero-only candidate SSUs (45.7% provisional positive share); years represented 2014, 2016, 2021, 2022, 2024. The exact species code is `HAE PLUM`.
