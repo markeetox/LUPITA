@@ -1,3 +1,11 @@
+## 2026-12-01 | Parent validation first-run failure and identifier fix
+
+The first expanded manual audit, [run 46681152237](https://github.com/markeetox/LUPITA/actions/runs/46681152237), successfully completed the NOAA ERDDAP extraction but failed in the new parent validator before downloading/processing the parent files. Root cause: the consolidated data contains alphanumeric sampling-unit identifiers (first observed: PRIMARY_SAMPLE_UNIT='3001U'), while the initial validator incorrectly forced PSU and SSU identifiers to integers. Corrected the key parser to preserve trimmed, uppercase identifier strings while retaining integer parsing for date components. Added a regression test for alphanumeric PSU/SSU IDs.
+
+Fix commits: `773047f` (identifier handling), `547a290` (regression test). Python CI runs [46682723819](https://github.com/markeetox/LUPITA/actions/runs/46682723819) and [46682748609](https://github.com/markeetox/LUPITA/actions/runs/46682748609) were queued/in progress at documentation time. The parent-data comparison has not succeeded yet. Re-run the existing manual workflow after CI passes. No production scoring or species data changed.
+
+---
+
 ## Current verified status | 2026-12-01 | White Grunt parent zero-validation prepared
 
 The NOAA year-specific parent analysis-ready sources have been identified for 2014, 2016, and 2021. Added a research-only validator that compares the consolidated ERDDAP White Grunt SSU keys and NUM totals against each parent file and separately classifies explicit parent zeros, missing White Grunt rows within the surveyed SSU universe, and SSUs outside that universe. The existing manual White Grunt audit workflow now downloads the three parent files and includes them plus a JSON comparison in its expiring artifact. The direct NOAA downloads could not be retrieved from this environment, so the actual parent comparison remains pending the manual Actions run.
