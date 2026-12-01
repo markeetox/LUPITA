@@ -1,3 +1,13 @@
+## 2026-12-01 | White Grunt parent validator identifier fix passed CI; expanded audit ready for dispatch
+
+Both Python CI runs for the alphanumeric sampling-unit identifier fix completed successfully: [46682723819](https://github.com/markeetox/LUPITA/actions/runs/46682723819) and [46682748609](https://github.com/markeetox/LUPITA/actions/runs/46682748609). The parser now preserves trimmed uppercase string values for `PRIMARY_SAMPLE_UNIT` and `STATION_NR`; date components remain integer-validated. The regression test covers alphanumeric IDs.
+
+The expanded manual workflow remains **not yet rerun**. It is triggered only by `workflow_dispatch`; the connected GitHub tools available for this session do not expose a workflow-dispatch action. The workflow is ready on `main`: [White Grunt RVC audit](https://github.com/markeetox/LUPITA/actions/workflows/white-grunt-rvc-audit.yml). Launch with the default SEFCRI / White Grunt / 2014–2024 inputs. Do not interpret CI success as parent-data validation. The actual NOAA parent comparison remains pending the manual run and artifact inspection.
+
+No species profiles, production scoring, model behavior, or raw observation data changed.
+
+---
+
 ## 2026-12-01 | Parent validation first-run failure and identifier fix
 
 The first expanded manual audit, [run 46681152237](https://github.com/markeetox/LUPITA/actions/runs/46681152237), successfully completed the NOAA ERDDAP extraction but failed in the new parent validator before downloading/processing the parent files. Root cause: the consolidated data contains alphanumeric sampling-unit identifiers (first observed: PRIMARY_SAMPLE_UNIT='3001U'), while the initial validator incorrectly forced PSU and SSU identifiers to integers. Corrected the key parser to preserve trimmed, uppercase identifier strings while retaining integer parsing for date components. Added a regression test for alphanumeric PSU/SSU IDs.
