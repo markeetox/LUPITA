@@ -1029,3 +1029,12 @@ python scripts/audit_white_grunt_rvc.py --region SEFCRI --start-year 2014 --end-
 ```
 
 The NOAA data rows are still not downloaded or inspected. No raw data or production profile changes.
+
+
+## 2026-12-01 | White Grunt parent validation: transient NOAA download failure and retry fix
+
+Manual run [46684710115](https://github.com/markeetox/LUPITA/actions/runs/46684710115) confirmed the prior alphanumeric sampling-unit fix worked: ERDDAP extraction completed with 5,250 rows, 2,066 SSUs, 944 positive SSUs, and 1,122 zero-only candidate SSUs. The parent-file validator then received HTTP 502 Proxy Error while following an NCEI archive download redirect. No parent CSV was validated and no zero semantics were confirmed.
+
+Updated `scripts/validate_white_grunt_parent_rvc.py` with up to five attempts for transient HTTP statuses (408/425/429/500/502/503/504) and network/time-out failures; honors Retry-After when supplied, otherwise uses bounded exponential backoff; downloads to a `.part` file and atomically renames only after a complete transfer. Non-retryable HTTP errors stop immediately. Added regression tests covering retry-after-502 and no-retry-on-404.
+
+Commits: [da82b6c](https://github.com/markeetox/LUPITA/commit/da82b6cf8e909665e13cf1123666b4911792b27e), [d583cd2](https://github.com/markeetox/LUPITA/commit/d583cd271b7270ce57e4741088f9002e50bd7df0). CI [46686517851](https://github.com/markeetox/LUPITA/actions/runs/46686517851) was pending at log time. Research-only change; no production data or scoring behavior changed.
