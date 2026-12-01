@@ -1,3 +1,17 @@
+## 2026-12-01 | White Grunt validator duplicate execution and retry budget fixed
+
+Inspection of manual run [46693352704](https://github.com/markeetox/LUPITA/actions/runs/46693352704) and the validator source found a concrete execution bug: `scripts/validate_white_grunt_parent_rvc.py` contained two identical `if __name__ == "__main__": main()` guards, causing the complete parent-validation pass to execute twice. This explains the repeated first-year download attempt after the JSON report had already been printed.
+
+Fixed the script to contain exactly one entry-point guard. Also reduced the per-source download budget from five 180-second attempts to three 30-second attempts, retaining retry handling for transient HTTP/network failures. Worst-case connection timeout per source is now substantially bounded, allowing the three independent year checks to finish within the existing 25-minute job limit under ordinary retry delays. Added test assertions for the configured timeout and attempt count.
+
+Commits: validator fix [f015a79](https://github.com/markeetox/LUPITA/commit/f015a796bffd2dfecd0ce524fc96bc82256be0dd); regression test [7beb737](https://github.com/markeetox/LUPITA/commit/7beb737ddecec851c744caf567f11e93be207d19). Python CI is expected to run from the push; result pending at documentation time.
+
+The previous manual run [46693352704](https://github.com/markeetox/LUPITA/actions/runs/46693352704) successfully extracted 5,250 ERDDAP rows but failed to retrieve all three parent CSVs (2014, 2016, 2021) due repeated HTTP 502 responses and redirect loops; its run was cancelled after the job reached its time limit. Artifact [15513314368](https://github.com/markeetox/LUPITA/actions/runs/46693352704/artifacts/15513314368) was uploaded. No parent year was validated. The 1,122 zero-only SSUs remain provisional; missing target rows are still unknown, never zero. No production data, scoring, profiles, or NOAA endpoints changed.
+
+Next: verify CI, then inspect the parent-file redirect chain / official NCEI file access route before another manual run. Do not simply increase the workflow timeout or repeat the same failing URLs.
+
+---
+
 ## 2026-12-01 | White Grunt validator fix verified by CI
 
 - Fixed parent-validator handling of alphanumeric NOAA PSU/SSU identifiers (for example, `3001U`); identifiers are preserved as normalized strings, while date fields remain integer-validated.
