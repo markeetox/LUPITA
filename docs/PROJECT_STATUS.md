@@ -1,3 +1,13 @@
+# Current verified update | 2026-12-01 | White Grunt RVC extraction preflight
+
+The White Grunt adult reef/hardbottom pilot remains research-only. Rechecked NOAA NCEI metadata for `CRCP_Reef_Fish_Surveys_Florida`: coverage is 2014-05-06 through 2024-11-26; `STATION_NR` identifies the secondary sampling unit within a primary sample unit; `NUM` is the count of individuals of a species/length in an SSU; `DEPTH` is the instrument depth; and `RUGOSITY_CD` is populated for SEFCRI only. Source: https://www.ncei.noaa.gov/erddap/tabledap/CRCP_Reef_Fish_Surveys_Florida.html.
+
+A pre-extraction code review caught and fixed an important parser defect: ERDDAP `.csv` responses have a second line containing units, which must not be interpreted as a fish observation. The extractor now validates and skips that row, with regression tests for valid and malformed units rows. A manual-only workflow, `.github/workflows/white-grunt-rvc-audit.yml`, now runs the extraction on demand and uploads local CSV/JSON diagnostics as a 14-day artifact. It does not commit raw observations or touch production data.
+
+**Validation:** Python CI run [46670083298](https://github.com/markeetox/LUPITA/actions/runs/46670083298) is running against the corrected parser and tests. No NOAA row-level observations have yet been extracted. Next: dispatch the manual workflow, inspect the artifact, verify exact species spelling/code, survey-unit keys, zero semantics, habitat codes, years, and coordinates, then build a holdout inventory. Do not activate scoring factors or alter production profiles from this extraction alone.
+
+---
+
 # Model rebuild research update | 2026-11-30
 
 The 20-species rebuild plan has been expanded with a second public-source pass and an explicit site-catalog compatibility issue. Latest plan: [NAMED_SITE_20_MODEL_REBUILD_PLAN_2026-11-30.md](NAMED_SITE_20_MODEL_REBUILD_PLAN_2026-11-30.md), commit [db2eecc](https://github.com/markeetox/LUPITA/commit/db2eeccb4e1955ad3f25f955e5fd20362759f5a7).
