@@ -51,7 +51,7 @@ def build_query_url(
         f"&YEAR>={int(start_year)}"
         f"&YEAR<={int(end_year)}"
     )
-    query = quote(projection + constraints, safe=",&=><\"")
+    query = quote(projection + constraints, safe=",&=")
     return f"{BASE_URL}.csv?{query}"
 
 
