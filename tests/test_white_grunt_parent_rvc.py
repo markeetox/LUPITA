@@ -1,6 +1,6 @@
 import csv
 
-from scripts.validate_white_grunt_parent_rvc import analyze_parent, compare, norm_code
+from scripts.validate_white_grunt_parent_rvc import analyze_parent, compare, identifier_field, norm_code, ssu_key
 
 
 def test_normalizes_species_and_region_codes():
@@ -72,3 +72,14 @@ def test_compare_marks_complete_explicit_zero_match_as_supported():
     result = compare(parent, {key: 0.0})
 
     assert result["zero_validation_status"] == "explicit_zero_supported_for_matched_ssus"
+
+
+
+def test_sampling_unit_identifiers_preserve_alphanumeric_codes():
+    row = {
+        "Year": "2016", "Month": "6", "DAY": "1",
+        "PRIMARY_SAMPLE_UNIT": "3001U", "STATION_NR": "02A",
+        "REGION": "SEFCRI",
+    }
+    assert identifier_field(row, "PRIMARY_SAMPLE_UNIT") == "3001U"
+    assert ssu_key(row) == (2016, 6, 1, "3001U", "02A", "SEFCRI")
