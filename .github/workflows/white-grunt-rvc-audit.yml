@@ -1,0 +1,75 @@
+name: White Grunt RVC audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: NOAA RVC region code
+        required: true
+        default: SEFCRI
+        type: string
+      scientific_name:
+        description: Exact scientific name in the NOAA table
+        required: true
+        default: Haemulon plumierii
+        type: string
+      alternate_scientific_name:
+        description: Optional alternate spelling to try if the primary query returns no rows
+        required: false
+        default: Haemulon plumieri
+        type: string
+      start_year:
+        description: First survey year
+        required: true
+        default: "2014"
+        type: string
+      end_year:
+        description: Last survey year
+        required: true
+        default: "2024"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Extract NOAA RVC observations
+        env:
+          REGION: ${{ inputs.region }}
+          SCIENTIFIC_NAME: ${{ inputs.scientific_name }}
+          ALTERNATE_SCIENTIFIC_NAME: ${{ inputs.alternate_scientific_name }}
+          START_YEAR: ${{ inputs.start_year }}
+          END_YEAR: ${{ inputs.end_year }}
+        run: |
+          args=(
+            --region "$REGION"
+            --scientific-name "$SCIENTIFIC_NAME"
+            --start-year "$START_YEAR"
+            --end-year "$END_YEAR"
+            --output-dir artifacts/white-grunt-rvc
+          )
+          if [[ -n "$ALTERNATE_SCIENTIFIC_NAME" ]]; then
+            args+=(--alternate-scientific-name "$ALTERNATE_SCIENTIFIC_NAME")
+          fi
+          python scripts/audit_white_grunt_rvc.py "${args[@]}"
+
+      - name: Upload research audit artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: white-grunt-rvc-audit
+          path: artifacts/white-grunt-rvc/
+          if-no-files-found: warn
+          retention-days: 14
