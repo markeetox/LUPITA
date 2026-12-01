@@ -1,3 +1,11 @@
+## 2026-12-01 | White Grunt FWC source provenance clarified
+
+The source attribution `SE Florida NSU, v2015` on all 944 positive White Grunt SSU matches is now linked at the regional source-family level to Nova Southeastern University's `Southeast Florida Benthic Habitat Update 2015`. FWC's Source Map Footprints layer displays multiple NSU component footprint values under `SE Florida NSU (All Maps)`, explaining why the generalized polygon source string does not exactly equal an individual footprint record.
+
+Archived metadata describes a combined regional product covering Government Cut to Hillsboro Inlet, with content dates 2002-06-01 to 2012-12-30, a 1:1,000 mapping scale, and a 0.1 ha minimum mapping unit. It references 2013 imagery, 2008 Broward LiDAR, and 2009 NOAA bathymetry. Metadata publication/update fields are mixed, so `v2015` is not treated as the survey date of every polygon. The exact assignment of each matched polygon to a particular NSU sub-footprint and per-feature acquisition dates remain unresolved.
+
+The detailed evidence and limitations are recorded in [WHITE_GRUNT_FWC_POSITIVE_SSU_OVERLAY_2026-12-01.md](WHITE_GRUNT_FWC_POSITIVE_SSU_OVERLAY_2026-12-01.md). Next: validate the parent survey's full station/SSU universe before interpreting any of the 1,122 zero-only candidates as non-detections. No production habitat factor, score, profile, NOAA endpoint, or prediction output changed.
+
 ## 2026-12-01 | First successful South Florida FWC habitat geometry extraction
 
 Manually dispatched [Biscayne Bay GIS geometry audit run 46733586869](https://github.com/markeetox/LUPITA/actions/runs/46733586869). The workflow completed successfully. Its research-only FWC inventory step returned all five requested sources with zero source errors:
