@@ -1232,3 +1232,22 @@ Audited all 20 profiles in `docs/NAMED_SITE_SST_EVIDENCE_REVIEW_2026-11-16.md` a
 Found that `pipeline/sites.py` included factor evidence status and notes in diagnostics, but omitted evidence status from the prediction's `confidence_basis`. Added explicit qualitative basis flags: `partly_sourced_biological_evidence` and `provisional_biological_evidence`. This affects only confidence explanation; all 20 profiles were already Low confidence because they have fewer than three active model inputs. No score, weight, range, gate, required flag, environmental input, or eligibility changed.
 
 Added regression test `test_named_site_confidence_reflects_biological_evidence_status` covering both `partly_sourced` and `provisional`, and documented the semantics in `docs/species-validator.md`. Python CI should run on the `main` push; next inspect its result and generated species audit artifact.
+
+
+## 2026-12-01 | FWC GIS artifact retained and inspected (run 46734439743)
+
+Reran the existing [Biscayne Bay GIS geometry audit](https://github.com/markeetox/LUPITA/actions/runs/46734439743) after correcting the artifact upload path. The workflow completed successfully; all 13 steps passed. Artifact [15534668994](https://github.com/markeetox/LUPITA/actions/runs/46734439743/artifacts/15534668994) downloaded successfully (about 104 MB compressed) and now contains all five FWC inventory outputs plus the Biscayne candidate outputs.
+
+Verified FWC inventory:
+- Source-map footprints: 8 polygons/multipolygons, representing 8 named source maps. Source date ranges are 2002–2013; the two Biscayne-specific footprints are Biscayne Bay FWC (2005–2008, 0.5-acre MMU) and Biscayne Bay NPS (2005–2013, 0.5-acre MMU). The remaining regional NSU footprints generally specify 1-acre MMU.
+- Unified Reef Map Level 0: 11,487 valid Polygon features. Level 0 counts: Unconsolidated Sediment 3,962; Seagrass 3,680; Coral Reef and Hardbottom 2,880; Artificial 812; Not Classified 84; Dredged/Excavated 69.
+- Unified Level 1 and reef-habitat detail each also contain 11,487 valid polygons. Their OBJECTID sequences and all geometry hashes match Level 0 exactly in this extraction. They are alternate classification/detail views of the same geometries, not three independent spatial datasets. Use one geometry set and retain the appropriate classification fields; never stack these counts.
+- Level 1 detailed classes include 3,427 Unconsolidated Sediment, 2,516 Seagrass (Discontinuous), 1,356 Pavement, 1,164 Seagrass (Continuous), 812 Artificial, 771 Aggregate Reef, 535 Scattered Coral/Rock in Unconsolidated Sediment, 391 Individual or Aggregated Patch Reef, 362 Ridge, 84 Not Classified, and 69 Dredged/Excavated.
+- Source attribution is dominated by SE Florida NSU v2015 (9,803 of 11,487 features); Biscayne Bay FWC contributes 1,256. Other source-map contributions are individually much smaller. Feature counts are not area estimates or habitat prevalence.
+- Artificial reef deployment inventory: 660 valid Point features, with 257 in Miami-Dade, 128 Broward, 154 Palm Beach, and 121 Martin. These are deployment records, not verified present-day structures, reef polygons, condition surveys, or fish occupancy observations.
+
+All FWC output geometries passed the extraction script's geometry/coordinate checks and are serialized as CRS84/EPSG:4326. URM v2.2 is the integrated release, but the contributing source footprints show that underlying mapping dates vary and many source maps are older (2002–2013). Do not treat the 2025 release date as the observation date of each polygon.
+
+The Biscayne candidate audit remains research-only: 3 ecological subregions have literature landmark limits but no validated cross-bay boundary geometry; 14 named chart contexts and 219 tidal-flat patches are inventoried. No geometry was fabricated to fill boundary gaps. The FDEP preserve polygons remain reference overlays, not substitutes for ecological subregions.
+
+Next: spatially join the 944 positive White Grunt SSUs against this single canonical URM geometry set, preserving source YEAR, Date_UTC, coordinates, original SEFCRI habitat labels, FWC UC labels, and source provenance. This is descriptive association only. Exclude all 1,122 zero-only candidate SSUs from absence labels until parent SSU validation succeeds. Evaluate artificial reef proximity separately and descriptively. No model factors, scores, weights, thresholds, gates, production species profiles, NOAA endpoints, or prediction outputs changed.
