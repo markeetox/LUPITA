@@ -1,0 +1,162 @@
+{
+  "catalog_version": 1,
+  "audit_date": "2026-12-01",
+  "status": "metadata_reviewed_extraction_pending",
+  "purpose": "Research-only FWC habitat source inventory for the South Florida White Grunt adult reef/hardbottom pilot. Not production model input.",
+  "query_region": {
+    "name": "SE Florida reef survey envelope",
+    "crs": "EPSG:4326",
+    "latitude": [
+      25.65,
+      27.3
+    ],
+    "longitude": [
+      -80.35,
+      -79.85
+    ],
+    "meaning": "Bounded query envelope around the current SEFCRI White Grunt survey extent; not an ecological boundary."
+  },
+  "sources": [
+    {
+      "id": "fwc_urm_source_footprints",
+      "layer_id": 0,
+      "url": "https://gis.myfwc.com/hosting/rest/services/Projects_FWC/UnifiedReefMapProject_v2_2/MapServer/0",
+      "geometry": "Polygon",
+      "fields": [
+        "OBJECTID",
+        "Source",
+        "Date_Range",
+        "MinMapUnit",
+        "Legend"
+      ],
+      "purpose": "Source-map coverage and provenance; not habitat or a bay boundary.",
+      "vintage": "Date_Range is source-specific.",
+      "scale": "Varies by contributing source map; MinMapUnit is a descriptor."
+    },
+    {
+      "id": "fwc_urm_level_0",
+      "layer_id": 10,
+      "url": "https://gis.myfwc.com/hosting/rest/services/Projects_FWC/UnifiedReefMapProject_v2_2/MapServer/10",
+      "geometry": "Polygon",
+      "fields": [
+        "OBJECTID",
+        "FIRST_Source",
+        "FIRST_Zone_",
+        "FIRST_ClassLv0",
+        "FIRST_ClassLv1",
+        "FIRST_ClassLv2",
+        "FIRST_ClassLv3",
+        "FIRST_ClassLv4"
+      ],
+      "purpose": "Broad standardized habitat context.",
+      "classes": [
+        "Coral Reef and Hardbottom",
+        "Seagrass",
+        "Unconsolidated Sediment",
+        "Artificial",
+        "Dredged/Excavated"
+      ],
+      "vintage": "Unified Reef Map v2.2, January 2025; component map dates vary.",
+      "scale": "Regional integrated map; component scales vary."
+    },
+    {
+      "id": "fwc_urm_level_1",
+      "layer_id": 7,
+      "url": "https://gis.myfwc.com/hosting/rest/services/Projects_FWC/UnifiedReefMapProject_v2_2/MapServer/7",
+      "geometry": "Polygon",
+      "fields": [
+        "OBJECTID",
+        "FIRST_Source",
+        "FIRST_Zone_",
+        "FIRST_ClassLv0",
+        "FIRST_ClassLv1",
+        "FIRST_ClassLv2",
+        "FIRST_ClassLv3",
+        "FIRST_ClassLv4"
+      ],
+      "purpose": "Detailed habitat classes for descriptive point-to-polygon comparison.",
+      "classes": [
+        "Individual or Aggregated Patch Reef",
+        "Aggregate Reef",
+        "Pavement",
+        "Reef Rubble",
+        "Scattered Coral/Rock in Unconsolidated Sediment",
+        "Ridge",
+        "Seagrass (Continuous)",
+        "Seagrass (Discontinuous)",
+        "Unconsolidated Sediment",
+        "Artificial",
+        "Dredged/Excavated"
+      ],
+      "vintage": "Unified Reef Map v2.2, January 2025; component map dates vary.",
+      "scale": "Regional integrated map; source-specific scale and resolution vary; service describes 10 m Douglas-Peucker simplification."
+    },
+    {
+      "id": "fwc_urm_reef_detail",
+      "layer_id": 13,
+      "url": "https://gis.myfwc.com/hosting/rest/services/Projects_FWC/UnifiedReefMapProject_v2_2/MapServer/13",
+      "geometry": "Polygon",
+      "fields": [
+        "OBJECTID",
+        "FIRST_Source",
+        "FIRST_Zone_",
+        "FIRST_ClassLv0",
+        "FIRST_ClassLv1",
+        "FIRST_ClassLv2",
+        "FIRST_ClassLv3",
+        "FIRST_ClassLv4"
+      ],
+      "purpose": "Reef-form subset/view; overlaps Level 1 and is not an independent evidence source.",
+      "classes": [
+        "Aggregate Reef",
+        "Individual or Aggregated Patch Reef",
+        "Ridge",
+        "Spur and Groove"
+      ],
+      "vintage": "Unified Reef Map v2.2, January 2025; component map dates vary.",
+      "scale": "Regional integrated reef-habitat view; source-specific resolution varies."
+    },
+    {
+      "id": "fwc_artificial_reef_deployments",
+      "layer_id": 12,
+      "url": "https://gis.myfwc.com/mapping/rest/services/Open_Data/Artificial_Reef_Locations_in_Florida/MapServer/12",
+      "geometry": "Point",
+      "fields": [
+        "OBJECTID",
+        "Name",
+        "Description",
+        "DDate",
+        "Tonnage",
+        "Depth",
+        "Relief",
+        "Jurisdiction",
+        "Coast",
+        "County",
+        "MatDescrip",
+        "MatCat",
+        "DeployDate",
+        "Long_DD",
+        "Lat_DD",
+        "LocAccuracy",
+        "last_edited_date"
+      ],
+      "purpose": "Deployment-event point context; not surveyed reef polygons or proof of fish occupancy.",
+      "vintage": "Deployment records through 2026-05-07 per FWC item metadata.",
+      "scale": "Point location accuracy varies; not for navigation. FWC item metadata says most locations have not been independently confirmed."
+    }
+  ],
+  "shared_constraints": [
+    "Level 0, Level 1, and reef-detail layers are related views of the same integrated map and must not be counted as independent sources.",
+    "Source footprint date ranges are not replaced by the January 2025 project release date.",
+    "Request geometries in EPSG:4326; source service metadata reports WKID 6439, NAD 1983 (2011) Florida GDL Albers.",
+    "Do not simplify, dissolve, buffer, or reclassify source geometries during extraction.",
+    "A missing mapped polygon is unknown, not confirmed habitat absence.",
+    "No habitat score, model weight, factor, gate, or production profile is derived from this inventory."
+  ],
+  "extraction": {
+    "script": "scripts/audit_fwc_south_florida_habitat_sources.py",
+    "tests": "tests/test_fwc_habitat_source_inventory.py",
+    "workflow": ".github/workflows/biscayne-gis-audit.yml",
+    "artifact_directory": "artifacts/fwc-south-florida-habitat"
+  }
+}
