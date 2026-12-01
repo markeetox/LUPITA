@@ -1147,3 +1147,22 @@ Refactored `validate_white_grunt_parent_rvc.py` to isolate download, parse, and 
 
 Added tests for partial success (2014 fails while 2016 and 2021 continue), complete success, and total failure. Commits: `85a58f0` (implementation), `52a64ac` (tests), `52354a4` (status documentation). CI has not yet been run for this change. Next: run the existing Python CI workflow, then rerun the existing manual White Grunt audit and inspect the resulting artifact. The 1,122 consolidated zero-only SSUs remain candidate non-detections until matched to explicit target-species zero rows in parent data. No production data or scoring changed.
 
+
+
+## 2026-12-01 | Longitude eligibility fix confirmed in published data
+
+Manually dispatched [Pull Ocean Data run 46715081697](https://github.com/markeetox/LUPITA/actions/runs/46715081697) on `main`; workflow completed successfully and published data commit `7dcdd8f`.
+
+Compared the prior published `fish.json` at data commit `144ced2` (942 spots, generated 2026-11-30 21:16:06 UTC) with the new export (870 spots, generated 2026-12-01 18:29:10 UTC). Audited every spot coordinate against its species' published `lat_range` and `lon_range`:
+
+- Previous export: 52 longitude violations, 0 latitude violations, across 18 species.
+- New export: **0 latitude or longitude violations**.
+- Named-site spots: 254 → 199. The 52 out-of-range records account for 52 of the 55 fewer named-site spots. Three additional previously in-range Bluefish sites are absent in the new snapshot; this is a separate refresh/scoring difference.
+- Grid spots: 688 → 671. This is separate from the named-site longitude eligibility change.
+- Total spots: 942 → 870. Do not attribute the full 72-spot difference to the longitude fix.
+
+All 18 affected species and the full count breakdown are recorded in [LONGITUDE_FILTER_PUBLISH_VERIFICATION_2026-12-01.md](LONGITUDE_FILTER_PUBLISH_VERIFICATION_2026-12-01.md).
+
+The workflow's tests, catalog generation, prediction generation, publication, and health evaluation all completed. Health was **degraded** because chlorophyll was stale by 342.5 hours; there were no critical issues or recorded errors, and `prediction_refreshed` was true.
+
+This closes the longitude-filter verification task. No biological model factors, scoring weights, thresholds, species ranges, source endpoints, or habitat rules were changed. Next: proceed with the South Florida White Grunt habitat pilot, starting with actual FWC habitat geometry inventory and independent validation evidence.
