@@ -275,3 +275,8 @@ Added `scripts/audit_white_grunt_rvc.py` and `tests/test_white_grunt_rvc.py`. Th
 Full tests and species audit passed in [workflow run 46422372523](https://github.com/markeetox/LUPITA/actions/runs/46422372523): 346 passed, 115 warnings.
 
 Actual NOAA row-level data has not yet been downloaded. Next: execute this extractor in a network-enabled environment, verify species spelling, station universe, zero semantics, habitat codes, and survey-year coverage, then construct a holdout validation table. No production profile or score changes.
+
+
+### Extraction implementation update | 2026-12-01
+
+The research-only extractor now correctly skips and validates the units row in NOAA ERDDAP `.csv` responses. A manual workflow is available at `.github/workflows/white-grunt-rvc-audit.yml`; it accepts region, exact/alternate scientific name, and year range, then uploads CSV/JSON outputs as a 14-day artifact. Python CI validation is tracked in [run 46670083298](https://github.com/markeetox/LUPITA/actions/runs/46670083298). Actual row-level extraction remains pending. No profile, scoring, or published data changes.
