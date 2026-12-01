@@ -1,3 +1,7 @@
+## 2026-12-01 | Fixed NOAA ERDDAP query URL encoding
+
+Manual extraction run [46670842814](https://github.com/markeetox/LUPITA/actions/runs/46670842814) failed with HTTP 400 before CSV parsing. Inspection of the generated URL found unescaped double quotes in string constraints and unescaped comparison operators. Updated the ERDDAP URL builder to percent-encode these characters while preserving query separators, and updated URL tests. Confirmed the requested column names against NOAA's current dataset variable listing. Python CI [46671192714](https://github.com/markeetox/LUPITA/actions/runs/46671192714) is running. Extraction remains unverified; no fish observations or artifacts were produced, and no production model/scoring data changed.
+
 ## 2026-12-01 | Corrected NOAA ERDDAP CSV parsing in White Grunt extractor
 
 Reviewed the NOAA NCEI ERDDAP dataset metadata and caught a parser defect before the first data extraction: ERDDAP `.csv` output includes a second row containing units, so passing it directly to `csv.DictReader` would count that row as data. Updated `scripts/audit_white_grunt_rvc.py` to validate and skip the units row, and added regression tests for valid and malformed units rows. Metadata confirms `NUM` is species count within an SSU, `STATION_NR` is the SSU identifier within a PSU, and `RUGOSITY_CD` applies only to SEFCRI. Data coverage is 2014-05-06 through 2024-11-26. CI is pending; no raw data, species profile, scoring, production source, or published output changed.
