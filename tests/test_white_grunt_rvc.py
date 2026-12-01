@@ -23,10 +23,10 @@ def test_build_query_url_encodes_species_region_and_year_constraints():
 
 def test_parse_erddap_csv_skips_units_row_before_dict_reader_data():
     payload = (
-        "SCIENTIFIC_NAME,NUM,length_fish\\n"
-        "unitless,count,cm\\n"
-        '"Haemulon plumierii",3,18.5\\n'
-        '"Haemulon plumierii",0,-9\\n'
+        "SCIENTIFIC_NAME,NUM,length_fish\n"
+        "unitless,count,cm\n"
+        '"Haemulon plumierii",3,18.5\n'
+        '"Haemulon plumierii",0,-9\n'
     )
 
     rows = parse_erddap_csv(payload)
@@ -41,7 +41,7 @@ def test_parse_erddap_csv_skips_units_row_before_dict_reader_data():
 
 
 def test_parse_erddap_csv_rejects_malformed_units_row():
-    payload = "SCIENTIFIC_NAME,NUM\\nunitless\\n"
+    payload = "SCIENTIFIC_NAME,NUM\nunitless\n"
 
     with pytest.raises(ValueError, match="units row has 1 columns"):
         parse_erddap_csv(payload)
