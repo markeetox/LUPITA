@@ -255,6 +255,15 @@ def score_sites(profile, sites, ctx, reg, closure_rows_fn=None) -> dict:
         if now is not None:
             rows.append(["As of", f"{now.astimezone(LOCAL).strftime('%b %d, %I:%M %p').replace(' 0', ' ')} (tide and light change by the hour)"])
         confidence_basis = []
+        active_statuses = {
+            factor.get("value_status")
+            for factor in profile.get("factors", [])
+            if isinstance(factor, dict) and factor.get("active") is True
+        }
+        if "partly_sourced" in active_statuses:
+            confidence_basis.append("partly_sourced_biological_evidence")
+        if active_statuses & {"provisional", "estimated", "unsourced", "needs_source", None}:
+            confidence_basis.append("provisional_biological_evidence")
         if r["active_factor_count"] < 3:
             confidence_basis.append("limited_model_inputs")
         if r["coverage"] < 0.9:
