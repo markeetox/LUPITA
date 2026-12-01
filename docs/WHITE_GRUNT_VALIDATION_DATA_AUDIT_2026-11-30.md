@@ -256,3 +256,12 @@ The current NOAA ERDDAP schema defines `NUM` as the number of individuals of a s
 
 Therefore, the 1,122 zero-only SSUs remain **candidate surveyed non-detections**, not validated absences. The next check is a year-by-year join against the parent SEFCRI analysis-ready datasets and sample/grid universe, with the dataset-specific data dictionary and processing notes. Do not infer absences from missing rows. No scoring, species profile, or production behavior changed.
 
+
+
+## 9. Parent analysis-ready zero-semantics validation | 2026-12-01
+
+NOAA InPort parent analysis-ready files were identified for SEFCRI 2014, 2016, and 2021: items [66420](https://www.fisheries.noaa.gov/inport/item/66420), [66430](https://www.fisheries.noaa.gov/inport/item/66430), and [69165](https://www.fisheries.noaa.gov/inport/item/69165). The records define PSU/SSU identifiers and NUM as individuals of a given species and length observed within an SSU.
+
+Added a validator that constructs the parent SSU universe, filters White Grunt by normalized NOAA species code, and distinguishes explicit parent zero rows from absent White Grunt rows and SSUs outside the parent universe. The existing manual White Grunt workflow downloads the three parent files and packages the CSVs plus comparison JSON in one temporary artifact. Implementation details are in [WHITE_GRUNT_PARENT_ZERO_VALIDATION_2026-12-01.md](WHITE_GRUNT_PARENT_ZERO_VALIDATION_2026-12-01.md).
+
+The validator and tests are committed; Python CI run [46678047282](https://github.com/markeetox/LUPITA/actions/runs/46678047282) passed **352 tests, 0 failures, 115 warnings**. The manual parent-data comparison has not yet executed. Therefore, the 1,122 zero-only SSUs remain candidate non-detections. The 2014/2016/2021 parent files cannot by themselves validate 2022/2024 records or prove the complete construction of the consolidated multi-year ERDDAP product. No raw data or production scoring changes.
