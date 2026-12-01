@@ -10,10 +10,14 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import random
 import re
+import time
+import urllib.error
 import urllib.request
 from collections import defaultdict
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 SOURCES = {
@@ -23,6 +27,8 @@ SOURCES = {
 }
 TARGET_CODE = "HAEPLUM"
 REQUIRED = {"PRIMARY_SAMPLE_UNIT", "STATION_NR", "Year", "Month", "DAY", "SPECIES_CD", "NUM", "REGION"}
+RETRYABLE_HTTP_CODES = {408, 425, 429, 500, 502, 503, 504}
+DOWNLOAD_ATTEMPTS = 5
 
 
 def norm_code(value: str) -> str:
@@ -59,11 +65,59 @@ def ssu_key(row: dict, year_field: str = "Year") -> tuple:
     )
 
 
-def download(url: str, path: Path) -> None:
-    request = urllib.request.Request(url, headers={"User-Agent": "LUPITA-research/1.0"})
-    with urllib.request.urlopen(request, timeout=180) as response, path.open("wb") as output:
-        while chunk := response.read(1024 * 1024):
-            output.write(chunk)
+def retry_delay(error: Exception, attempt: int) -> float:
+    """Honor Retry-After when present; otherwise use bounded exponential backoff."""
+    headers = getattr(error, "headers", None)
+    retry_after = headers.get("Retry-After") if headers else None
+    if retry_after:
+        try:
+            return min(120.0, max(0.0, float(retry_after)))
+        except ValueError:
+            try:
+                target = parsedate_to_datetime(retry_after)
+                return min(120.0, max(0.0, (target - datetime.now(target.tzinfo)).total_seconds()))
+            except (TypeError, ValueError, OverflowError):
+                pass
+    return min(60.0, 5.0 * (2 ** (attempt - 1))) + random.uniform(0.0, 1.0)
+
+
+def download(url: str, path: Path, attempts: int = DOWNLOAD_ATTEMPTS) -> None:
+    """Download atomically, retrying transient NOAA/proxy and network failures."""
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "LUPITA-research/1.0", "Accept": "text/csv,*/*"}
+    )
+    partial_path = path.with_name(path.name + ".part")
+    last_error = None
+
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=180) as response, partial_path.open("wb") as output:
+                while chunk := response.read(1024 * 1024):
+                    output.write(chunk)
+            partial_path.replace(path)
+            return
+        except urllib.error.HTTPError as error:
+            last_error = error
+            retryable = error.code in RETRYABLE_HTTP_CODES
+            error.close()
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            last_error = error
+            retryable = True
+
+        if not retryable or attempt == attempts:
+            break
+        delay = retry_delay(last_error, attempt)
+        print(
+            f"Download attempt {attempt}/{attempts} failed for {path.name}: "
+            f"{last_error}. Retrying in {delay:.1f}s.",
+            flush=True,
+        )
+        time.sleep(delay)
+
+    partial_path.unlink(missing_ok=True)
+    raise RuntimeError(
+        f"Unable to download {url} after {attempt} attempt(s): {last_error}"
+    ) from last_error
 
 
 def analyze_parent(year: int, path: Path) -> dict:
