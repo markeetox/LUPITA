@@ -28,7 +28,8 @@ SOURCES = {
 TARGET_CODE = "HAEPLUM"
 REQUIRED = {"PRIMARY_SAMPLE_UNIT", "STATION_NR", "Year", "Month", "DAY", "SPECIES_CD", "NUM", "REGION"}
 RETRYABLE_HTTP_CODES = {408, 425, 429, 500, 502, 503, 504}
-DOWNLOAD_ATTEMPTS = 5
+DOWNLOAD_ATTEMPTS = 3
+DOWNLOAD_TIMEOUT_SECONDS = 30
 
 
 def norm_code(value: str) -> str:
@@ -91,7 +92,7 @@ def download(url: str, path: Path, attempts: int = DOWNLOAD_ATTEMPTS) -> None:
 
     for attempt in range(1, attempts + 1):
         try:
-            with urllib.request.urlopen(request, timeout=180) as response, partial_path.open("wb") as output:
+            with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT_SECONDS) as response, partial_path.open("wb") as output:
                 while chunk := response.read(1024 * 1024):
                     output.write(chunk)
             partial_path.replace(path)
@@ -270,10 +271,6 @@ def main() -> None:
     output = args.output_dir / "white_grunt_parent_zero_validation.json"
     output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
-
-
-if __name__ == "__main__":
-    main()
 
 
 if __name__ == "__main__":
