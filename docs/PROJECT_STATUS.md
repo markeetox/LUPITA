@@ -1,3 +1,11 @@
+## 2026-12-01 | White Grunt parent SSU validation source audit
+
+NOAA InPort confirms the official 2021 SEFCRI analysis-ready parent CSV includes year/date, PSU, station/SSU, region, species code, and NUM fields. NOAA's dataset description states that replicate samples are averaged at the Second Stage Unit and zeros are added after QA/QC. This supports the existing explicit-zero validation design, but does not itself validate any candidate: each zero-only SSU must still match the parent key and contain an explicit White Grunt zero row.
+
+The 2021 accession also includes a PSU sampling-point text file, sampling map, SEFCRI shape files, and raw/NTOT materials. The sampling-point file is PSU-level and is not a substitute for the SSU/date-level universe. NOAA/NPS documentation identifies the SEFSC RVC analysis portal as an alternate distribution route for analysis-ready, stratum, and taxonomic data, but it timed out during this research session and its current status/direct URLs remain unverified.
+
+The existing validator already implements the correct conservative SSU comparison. Previous NCEI download timeouts remain the blocker; no source URL, retry policy, workflow, or validation logic was changed. Details: [WHITE_GRUNT_PARENT_SSU_VALIDATION_RETRIEVAL_2026-12-01.md](WHITE_GRUNT_PARENT_SSU_VALIDATION_RETRIEVAL_2026-12-01.md). Next: investigate the documented portal for direct year-specific parent-file downloads, then run the existing validator. The 1,122 zero-only candidates remain provisional. No production changes.
+
 ## 2026-12-01 | White Grunt FWC source provenance clarified
 
 The source attribution `SE Florida NSU, v2015` on all 944 positive White Grunt SSU matches is now linked at the regional source-family level to Nova Southeastern University's `Southeast Florida Benthic Habitat Update 2015`. FWC's Source Map Footprints layer displays multiple NSU component footprint values under `SE Florida NSU (All Maps)`, explaining why the generalized polygon source string does not exactly equal an individual footprint record.
