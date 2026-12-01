@@ -1,3 +1,9 @@
+## 2026-12-01 | Fix alphanumeric SSU identifier handling after first parent audit run
+
+Manual run [46681152237](https://github.com/markeetox/LUPITA/actions/runs/46681152237) extracted ERDDAP observations successfully, then failed at the new validator's ERDDAP key load because `PRIMARY_SAMPLE_UNIT` includes alphanumeric IDs (first failing value `3001U`). The validator incorrectly cast PSU and SSU identifiers to integers. Updated both parent and ERDDAP key construction to preserve normalized identifier strings; date fields remain integer-parsed. Added a regression test for alphanumeric PSU/SSU IDs.
+
+Commits: `773047f`, `547a290`. CI runs [46682723819](https://github.com/markeetox/LUPITA/actions/runs/46682723819) and [46682748609](https://github.com/markeetox/LUPITA/actions/runs/46682748609) were still pending at time of entry. Do not rerun the manual audit until tests pass. Parent data have not yet been validated; all candidate zero-only SSUs remain provisional.
+
 ## 2026-12-01 | White Grunt parent zero-validation workflow added
 
 Identified NOAA InPort parent analysis-ready files for SEFCRI 2014 (66420), 2016 (66430), and 2021 (69165). Added `scripts/validate_white_grunt_parent_rvc.py` to download each official CSV, construct the year-specific SSU universe, aggregate White Grunt `NUM`, and distinguish explicit target-species zero rows from missing target rows and SSUs outside the parent universe. Extended the existing manual `white-grunt-rvc-audit.yml` workflow rather than creating another workflow. Added unit tests in `tests/test_white_grunt_parent_rvc.py` and documented the method in `docs/WHITE_GRUNT_PARENT_ZERO_VALIDATION_2026-12-01.md`.
