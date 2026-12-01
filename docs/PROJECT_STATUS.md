@@ -1008,3 +1008,16 @@ The validator still fails closed for each affected year: an unavailable or malfo
 
 Added regression tests for a 2014 download failure followed by successful 2016/2021 processing, all-success, and all-failure outcomes. Code commit: `85a58f0`; test commit: `52a64ac`. CI validation is pending. After CI passes, rerun the existing manual workflow and inspect its artifact for partial-year results.
 
+
+
+## Longitude eligibility fix verified in published predictions | 2026-12-01
+
+Published-output comparison completed for [Pull Ocean Data run 46715081697](https://github.com/markeetox/LUPITA/actions/runs/46715081697), published data commit `7dcdd8f`. Compared the new `fish.json` (generated 2026-12-01 18:29:10 UTC) with the previous data-branch snapshot at `144ced2` (2026-11-30 21:16:06 UTC).
+
+The new export has **zero spots outside configured species latitude or longitude ranges**. The previous snapshot had 52 longitude violations across 18 species and zero latitude violations. All 52 invalid named-site records are now excluded.
+
+Counts: total spots 942 → 870; named-site spots 254 → 199; grid spots 688 → 671. Of the 55 fewer named-site spots, 52 are the confirmed longitude exclusions. Three additional previously in-range Bluefish sites did not appear in the new refresh; this is a separate between-refresh prediction change and is not attributed to the longitude filter. Grid count changes are also separate from the named-site longitude filter.
+
+The workflow completed tests, catalog generation, prediction generation, and publication. Pipeline health is degraded solely by stale chlorophyll (342.5 hours); no critical issues or recorded errors, and predictions were refreshed. See [LONGITUDE_FILTER_PUBLISH_VERIFICATION_2026-12-01.md](LONGITUDE_FILTER_PUBLISH_VERIFICATION_2026-12-01.md) for the full comparison and species breakdown.
+
+**Status:** longitude filtering is verified in the published output. No further scoring, factor, threshold, profile-range, habitat, or source-endpoint changes were made. Next: continue the South Florida White Grunt pilot with verified habitat geometries and independent validation before activating additional factors.
