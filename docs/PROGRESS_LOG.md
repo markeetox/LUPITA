@@ -1,3 +1,9 @@
+## 2026-12-01 | White Grunt parent zero-validation workflow added
+
+Identified NOAA InPort parent analysis-ready files for SEFCRI 2014 (66420), 2016 (66430), and 2021 (69165). Added `scripts/validate_white_grunt_parent_rvc.py` to download each official CSV, construct the year-specific SSU universe, aggregate White Grunt `NUM`, and distinguish explicit target-species zero rows from missing target rows and SSUs outside the parent universe. Extended the existing manual `white-grunt-rvc-audit.yml` workflow rather than creating another workflow. Added unit tests in `tests/test_white_grunt_parent_rvc.py` and documented the method in `docs/WHITE_GRUNT_PARENT_ZERO_VALIDATION_2026-12-01.md`.
+
+Commits: validator `3d1b656`; workflow `9447d04`; tests `79f6041`; validation plan `2e61c7f`. Python CI run [46678047282](https://github.com/markeetox/LUPITA/actions/runs/46678047282) was triggered. Direct NOAA CSV downloads were blocked in the assistant environment, so the parent comparison has not run yet; the GitHub Actions runner will perform the downloads on the next manual audit. The 1,122 candidate zero-only SSUs remain provisional. No raw data or production/model changes.
+
 ## 2026-12-01 | White Grunt RVC extraction rerun verified; zero semantics research refined
 
 Manual workflow [46675924219](https://github.com/markeetox/LUPITA/actions/runs/46675924219) completed successfully on `main` and regenerated artifact `white-grunt-rvc-audit` (ID `15502838583`, expires 2026-12-15). Downloaded and independently checked both artifact files: the CSV has 5,250 rows, matching the JSON summary. Corrected summary fields are present: 2,066 SSUs, 944 positive SSUs, 1,122 zero-only candidate SSUs, 2,640 fractional `NUM` rows, and `sum_num=3876.34` (derived abundance-value sum, not literal fish count). All rows have the SSU grouping identifiers. The 2024 extract still has missing `RUGOSITY_CD` on all 833 rows. No raw fish observations were committed.
