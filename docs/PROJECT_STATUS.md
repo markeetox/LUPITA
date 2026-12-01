@@ -1,3 +1,22 @@
+## 2026-12-01 | First successful South Florida FWC habitat geometry extraction
+
+Manually dispatched [Biscayne Bay GIS geometry audit run 46733586869](https://github.com/markeetox/LUPITA/actions/runs/46733586869). The workflow completed successfully. Its research-only FWC inventory step returned all five requested sources with zero source errors:
+- Source-map footprints: 8 features.
+- Unified Reef Map Level 0: 11,487 features.
+- Unified Reef Map Level 1: 11,487 features.
+- Reef-habitat detail: 11,487 features.
+- Artificial reef deployment events: 660 points.
+
+The three Unified Reef Map classification/detail layers are overlapping views of one integrated mapping product and are not independent evidence sets. Artificial reef records are deployment-event points, not verified current reef boundaries or evidence of fish occupancy. Exact class/source/date distributions and geometries still require inspection.
+
+The existing Biscayne extraction also completed: 7,222 Level 1 benthic polygons, 2 contributing source footprints (Biscayne Bay FWC and Biscayne Bay NPS), and 2 distinct FDEP aquatic-preserve polygons. The candidate builder retained 3 literature-defined bay subregions without fabricating cross-bay polygons, 14 named chart contexts, and 219 tidal-flat source patches. The three subregion boundary geometries remain pending validation.
+
+The first run's uploaded artifact omitted `artifacts/fwc-south-florida-habitat/` even though the FWC extraction succeeded. Fixed the existing workflow's artifact path in commit [ff28a77](https://github.com/markeetox/LUPITA/commit/ff28a77addd7c0aa84fbade47b8404426f1387c0). Rerun the same manual workflow to retain the GeoJSON files and `inventory-summary.json` for row-level and spatial review.
+
+Candidate audit outputs were persisted to `main` by workflow commit [f036138](https://github.com/markeetox/LUPITA/commit/f036138). The workflow passed its extraction and candidate tests (8 passed, then 13 passed). A Shapely deprecation warning remains non-blocking. No White Grunt overlay has been computed yet; no fish occurrence labels, production habitat factors, species profiles, scoring, weights, gates, thresholds, NOAA endpoints, or prediction outputs were changed.
+
+Next: rerun the GIS workflow after the artifact-path fix, inspect the five source GeoJSONs and detailed inventory summary, then perform a positive-SSU-only White Grunt overlay using authoritative `YEAR`, `Date_UTC`, and survey coordinates. Keep the 1,122 zero-only SSU candidates out of absence labels until parent SSU validation succeeds.
+
 ## 2026-12-01 | Research-only FWC South Florida habitat inventory prepared
 
 Added a machine-readable source catalog at `data/spatial/fwc-south-florida-habitat-sources.json`, source/method documentation at `docs/FWC_SOUTH_FLORIDA_HABITAT_SOURCE_INVENTORY_2026-12-01.md`, and a bounded geometry extraction script at `scripts/audit_fwc_south_florida_habitat_sources.py`. The script queries FWC source footprints (layer 0), Unified Reef Map Level 0 (layer 10), Level 1 (layer 7), reef-habitat detail (layer 13), and artificial reef deployment points (layer 12) in the SEFCRI White Grunt survey envelope (25.65–27.30 N, 80.35–79.85 W). It requests EPSG:4326 geometry without client-side simplification and preserves source IDs/attributes.
