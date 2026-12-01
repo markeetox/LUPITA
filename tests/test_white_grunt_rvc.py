@@ -98,5 +98,5 @@ def test_summary_does_not_convert_missing_rows_into_absence():
 
 def test_summary_requires_station_identifiers():
     rows = [{"NUM": "1", "SCIENTIFIC_NAME": "Haemulon plumierii"}]
-    with pytest.raises(ValueError, match="station identifier"):
+    with pytest.raises(ValueError, match="SSU identifier"):
         summarize_rows(rows)
