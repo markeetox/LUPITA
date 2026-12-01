@@ -31,6 +31,9 @@ jobs:
         run: python -m pytest -q tests/test_biscayne_gis_extraction.py tests/test_biscayne_subregion_candidates.py
       - name: Extract FWC source and benthic geometries
         run: python scripts/extract_biscayne_bay_gis.py --output-dir artifacts/biscayne-gis
+      - name: Audit South Florida FWC habitat sources (research only)
+        continue-on-error: true
+        run: python scripts/audit_fwc_south_florida_habitat_sources.py --output-dir artifacts/fwc-south-florida-habitat
       - name: Rebase generated outputs onto latest research branch
         if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
         env:
