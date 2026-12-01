@@ -1,3 +1,13 @@
+## 2026-12-01 | First White Grunt NOAA RVC extraction succeeded and artifact audited
+
+Manual workflow [46673362563](https://github.com/markeetox/LUPITA/actions/runs/46673362563) succeeded after the ERDDAP URL-encoding fix. Artifact `white-grunt-rvc-audit` (ID `15501946539`, 71.4 KB; expires 2026-12-15) contains 5,250 rows and a JSON summary. Exact match: `Haemulon plumierii`, common name `white grunt`, species code `HAE PLUM`, SEFCRI, 2014–2024 query.
+
+Artifact audit: 2,066 SSU keys, 944 positive and 1,122 zero-only candidate SSUs (45.7% provisional positive share); 2,124 zero rows and 3,126 positive rows; survey years 2014, 2016, 2021, 2022, 2024. The extracted footprint spans Broward-Miami through Martin and includes 11 named reef/hardbottom habitat categories plus 21 rows with unknown habitat. 2024 rugosity is missing for all 833 records.
+
+Caught two interpretation issues before modeling: 2,640 `NUM` rows are fractional, consistent with NOAA RVC analysis-ready averaging/distribution methods, so `sum(NUM)=3,876.34` is not a literal fish total; and `sample_year` is inconsistent (677 records say 2020 while `YEAR` and survey date say 2021; 1,617 rows have zero). Use `YEAR`/ `Date_UTC`; treat `sample_year` as flagged. Updated the extractor summary labels/diagnostics and tests to call sample units SSUs and report `sum_num`, fractional counts, and year anomalies. The provisional zero-only SSUs still require verification against the full NOAA sample universe. No raw observations committed; no production profile/scoring/runtime changes.
+
+Next: verify zero semantics and SSU denominator against NOAA sample/boatlog metadata; reconcile `NUM` and `sample_year` processing; compare 2014/2016 subset to the published 2012–2016 SEFCRI report only after matching denominator/method; keep juvenile nursery model separate.
+
 ## 2026-12-01 | Fixed NOAA ERDDAP query URL encoding
 
 Manual extraction run [46670842814](https://github.com/markeetox/LUPITA/actions/runs/46670842814) failed with HTTP 400 before CSV parsing. Inspection of the generated URL found unescaped double quotes in string constraints and unescaped comparison operators. Updated the ERDDAP URL builder to percent-encode these characters while preserving query separators, and updated URL tests. Confirmed the requested column names against NOAA's current dataset variable listing. Python CI [46671192714](https://github.com/markeetox/LUPITA/actions/runs/46671192714) is running. Extraction remains unverified; no fish observations or artifacts were produced, and no production model/scoring data changed.
