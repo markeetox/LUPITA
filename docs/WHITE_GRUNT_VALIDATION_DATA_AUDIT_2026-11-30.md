@@ -1,7 +1,7 @@
 # White Grunt validation-data audit
 
-**Audit date:** 2026-11-30  
-**Status:** Public metadata and report review complete; event-level CSV extraction not yet completed.  
+**Audit date:** 2026-11-30; extraction results added 2026-12-01  
+**Status:** First NOAA ERDDAP extraction completed and artifact audited; source-semantic and spatial-validation checks remain open.  
 **Purpose:** Identify usable fish-survey observations and their limits for the South Florida White Grunt pilot.
 
 ## 1. Best adult reef-habitat validation source: SEFCRI 2012–2016
@@ -58,7 +58,7 @@ The NOAA NCEI ERDDAP dataset `CRCP_Reef_Fish_Surveys_Florida` is an especially p
 - `STATION_NR` values 1–2, consistent with the two SSUs per PSU design;
 - `NUM` has a reported range including zero, and the parent NOAA RVC metadata describes analysis-ready products as adding zeros at surveyed SSUs.
 
-The consolidated ERDDAP page loads and exposes the full variable schema and data extent. However, its constrained row-query endpoint was not accessible from this review environment, so White Grunt-specific row counts, sample-unit counts, date distribution, and coordinates remain unextracted. The page does confirm that the dataset contains a `SCIENTIFIC_NAME` field, so the official species code can be verified from records rather than inferred from the code-generation convention.
+The first successful constrained row extraction completed on 2026-12-01. The artifact results and limitations are documented in Section 7 below. The extracted rows confirm the official scientific name, common name, and species code directly rather than inferring the code from its naming convention.
 
 Source:
 - NOAA NCEI ERDDAP: https://www.ncei.noaa.gov/erddap/tabledap/CRCP_Reef_Fish_Surveys_Florida.html
@@ -196,3 +196,46 @@ A code review found that ERDDAP `.csv` responses contain two header rows: variab
 ## ERDDAP HTTP 400 query-encoding fix | 2026-12-01
 
 The first manual extraction run [46670842814](https://github.com/markeetox/LUPITA/actions/runs/46670842814) failed at the NOAA request stage, before any CSV parsing or output artifact creation. The run log reported HTTP 400 for both scientific-name attempts. Review of the exact URL builder found that it left double quotes around string constraints and comparison operators (`>=`, `<=`) unescaped. Updated `build_query_url` to percent-encode string-literal quotes and comparison operators while preserving ERDDAP query delimiters, and updated tests to assert the encoded URL form. NOAA's current tabledap variable listing was checked against the extractor's requested columns; the requested fields, including `HABITAT_TYPE`, are present. Python CI [46671192714](https://github.com/markeetox/LUPITA/actions/runs/46671192714) is validating this correction. The extraction has not yet succeeded; no row-level observations or artifacts are available, and no production model/scoring data were changed.
+
+
+## 7. First successful extraction and artifact audit | 2026-12-01
+
+Manual workflow [run 46673362563](https://github.com/markeetox/LUPITA/actions/runs/46673362563) completed successfully on `main`. The workflow extracted NOAA NCEI ERDDAP rows and uploaded artifact `white-grunt-rvc-audit` (artifact ID `15501946539`, 71,400 bytes; expires 2026-12-15). The artifact contains `white_grunt_rvc_rows.csv` and `white_grunt_rvc_summary.json`. Raw rows remain in the expiring workflow artifact and were not committed to the repository.
+
+### Extracted coverage
+
+- Query: `CRCP_Reef_Fish_Surveys_Florida`, `REGION=SEFCRI`, `SCIENTIFIC_NAME=Haemulon plumierii`, survey years 2014–2024.
+- 5,250 species/length records returned; all 5,250 have the expected scientific name `Haemulon plumierii`, common name `white grunt`, and species code `HAE PLUM`.
+- Survey years present: 2014 (1,356 rows), 2016 (1,480), 2021 (797), 2022 (784), and 2024 (833). No records were returned for 2015 or 2017–2020 or 2023; this is observed query coverage, not proof that no surveys occurred in those years.
+- 2,066 distinct SSU keys were formed from primary sample unit, secondary station number, survey date, and region. 944 SSUs had a positive sum of `NUM`; 1,122 had only zero-valued rows. This yields a provisional 45.7% positive-SSU share. Keep it provisional until the current ERDDAP table's sample universe and zero semantics are independently verified.
+- 2,124 rows have `NUM=0`; 3,126 rows have `NUM>0`; no invalid/negative NUM rows were excluded.
+- Geographic coordinates span 25.76163–27.18972° N and -80.15757 to -79.99380° W in this SEFCRI extraction.
+- Eleven named habitat categories are present, plus 21 rows with unknown habitat. Nine SSUs have unknown habitat after aggregation.
+- Subregions represented: Broward-Miami, Deerfield, Martin, North Palm Beach, and South Palm Beach.
+- Depth spans 1.5–30.6324 m. No `-9` missing-length sentinel occurred. `length_fish=0` occurs on zero-count rows and is not treated as a measured fish length.
+- `RUGOSITY_CD` is missing on all 833 rows from 2024; do not treat rugosity as available for those records.
+
+### Important interpretation limits
+
+- NOAA ERDDAP metadata defines `NUM` as the number of individuals of a species and length observed in an SSU. However, 2,640 of the extracted NUM values are fractional. NOAA's RVC metadata says analysis-ready data average replicate samples at the SSU and add zeros; NCRMP/RVC documentation further describes diver-pair averaging and distributing observations across length bins. Therefore the reported `sum(NUM)=3,876.34` is a derived abundance-value sum, **not a literal count of 3,876.34 fish**. Summary output must call this `sum_num`, not `total_individuals`.
+- The `sample_year` field is internally inconsistent with the actual survey year/date: 2,836 rows are null, 1,617 are zero, 677 say 2020 while `YEAR` and `Date_UTC` say 2021, and 120 say 2021. Use `YEAR` and `Date_UTC` for temporal analysis; retain `sample_year` only as a flagged source field.
+- The NOAA metadata describes `STATION_NR` as the secondary sampling unit within a primary sampling unit and `YEAR` as the year the survey was done. The 2,066 count is therefore an SSU-level grouping, not a count of unique PSUs.
+- The extraction is an adult reef/hardbottom survey subset. It does not validate juvenile seagrass nursery use, Biscayne Bay flats, mangrove prop-root habitat, or non-reef site geometries.
+- The source metadata describes `RUGOSITY_CD` as applying to SEFCRI; in this actual extract, it is missing for all 2024 rows. Missing rugosity remains unknown, not low relief.
+- Year-specific positive-SSU shares vary (2014: 43.1%; 2016: 52.3%; 2021: 23.0%; 2022: 48.2%; 2024: 59.6%). Do not read these differences as a biological trend without checking survey design, effort, protocol, detectability, and temporal comparability.
+- Habitat-specific raw positive shares are descriptive only. Sampling is stratified and unbalanced across habitats; do not convert these raw proportions into model weights or site suitability scores.
+
+### Next validation steps
+
+1. Verify the current ERDDAP product's zero rows against the parent NOAA RVC/NCRMP analysis-ready sample universe and sample/boatlog metadata. Keep zero-only SSUs as candidate non-detections until that join is complete.
+2. Reconcile the fractional `NUM` processing and the `sample_year` anomalies against the dataset-specific data dictionary, accession lineage, and survey protocols. The NOAA parent RVC metadata and current table schema are evidence, but not a substitute for dataset-specific processing notes.
+3. Check whether 2021, 2022, and 2024 use comparable sampling designs and whether missing rugosity in 2024 can be recovered from a separate station/benthic table.
+4. Compare the 2014/2016 extracted subset with the published 2012–2016 SEFCRI report's 43.8% mean occurrence per SSU only after matching denominator, survey years, and aggregation method. The similarity is a useful cross-check lead, not validation by itself.
+5. Build the validation table at the SSU/site level, preserve site/year/stratum and effort fields, and hold out entire sites or years. Keep the adult reef model separate from juvenile nursery evidence.
+
+Sources:
+- NOAA NCEI ERDDAP schema and variable definitions: https://www.ncei.noaa.gov/erddap/tabledap/CRCP_Reef_Fish_Surveys_Florida.html
+- NOAA InPort RVC metadata and analysis-ready processing notes: https://www.fisheries.noaa.gov/inport/item/8585
+- NCRMP/RVC analysis-ready methodology discussion: https://sedarweb.org/documents/sedar-103-rd-06-sedar-80-wp-02-national-coral-reef-monitoring-programs-reef-fish-visual-census-metadata-for-the-u-s-caribbean/
+- NCRMP 2024 RVC protocol: https://repository.library.noaa.gov/view/noaa/60872/noaa_60872_DS1.pdf
+
