@@ -115,3 +115,14 @@ Official references added:
 - NOAA InPort item 69165 (2021 file): https://www.fisheries.noaa.gov/inport/item/69165/full-list
 - NOAA InPort item 8585 (RVC portal): https://www.fisheries.noaa.gov/inport/item/8585/full-list
 - Research report identifying the portal's `/samples/index` route: https://s3.amazonaws.com/na-st01.ext.exlibrisgroup.com/01UOML_INST/upload/1763281726790/Willard%2C%20Rachel%20-%20Final%20Report%20-%2001.13.2025.pdf
+
+
+## Transfer diagnostic added to existing workflow (2026-12-01)
+
+The existing `White Grunt RVC audit` workflow now runs `scripts/probe_white_grunt_parent_sources.py` before the parent comparison (unless the legacy-archive-only mode is selected). This is a non-blocking step that issues HEAD and a 1 KiB ranged GET to each of the three official NCEI parent CSV URLs and the official 2016 accession TAR URL:
+
+`https://www.ncei.noaa.gov/archive/archive-management-system/OAS/bin/prd/jquery/accession/download/169400`
+
+NOAA InPort item 66424 lists the TAR as `169400.2.2.tar.gz` with a catalogued size of 127.988 MB and identifies the official download URL: https://www.fisheries.noaa.gov/inport/item/66424/full-list. The probe records response status, selected headers, final URL, elapsed time, and time to first byte. It reads no more than 1 KiB per GET and does not download the archive.
+
+This establishes transfer behavior only. If the TAR responds successfully, its contents must still be inspected and the exact SEFCRI analysis-ready CSV extracted and schema-verified before using it. Existing validator URLs and logic remain unchanged; zero-only SSUs remain provisional.

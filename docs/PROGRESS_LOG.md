@@ -1338,3 +1338,10 @@ No production model factors, scores, weights, gates, thresholds, species profile
 Audited the 20 named-site SST profiles. Evidence classifications on `main` are 1 sourced, 14 partly_sourced, and 5 provisional. Updated the reason templates for the 19 partly_sourced/provisional profiles so they describe the value as within the configured temperature band rather than claiming a preferred thermal range. Retained preferred-range wording for Spanish mackerel, whose species-specific NOAA/ASMFC evidence closely supports the configured range and ideal interval.
 
 This changes display explanation text only. No ranges, ideal bands, factor weights, active/gate/required flags, sources, evidence notes, confidence, scoring, or eligibility changed. Verify the automatic Python CI run and profile validator.
+
+
+## 2026-12-01 | White Grunt parent-source transfer diagnostics added
+
+Extended the existing manual White Grunt RVC workflow with a non-blocking diagnostic step. New script `scripts/probe_white_grunt_parent_sources.py` performs HEAD and bounded 1 KiB ranged GET probes for the three official NCEI parent CSV URLs and the catalogued 2016 accession TAR package. It records status, relevant headers, final URL, elapsed time, and first-byte timing without downloading the full files. Added offline regression tests in `tests/test_white_grunt_parent_source_probe.py`.
+
+NOAA InPort item 66424 documents the 2016 TAR URL and 127.988 MB package size: https://www.fisheries.noaa.gov/inport/item/66424/full-list. A successful response is not proof the TAR contains the needed CSV; archive contents and schema must be checked before use. The diagnostic step is continue-on-error and does not alter the validator or source URLs. All 1,122 zero-only SSUs remain provisional. Next: run the existing workflow and inspect its probe report.

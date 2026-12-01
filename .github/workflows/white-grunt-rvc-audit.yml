@@ -75,6 +75,13 @@ jobs:
         run: |
           python scripts/probe_noaa_archive_url.py --max-bytes 65536
 
+      - name: Diagnose official NOAA parent CSV retrieval
+        if: ${{ !inputs.probe_2021_legacy_archive }}
+        continue-on-error: true
+        run: |
+          python scripts/probe_white_grunt_parent_sources.py \
+            --output artifacts/white-grunt-rvc/parent-source-probe.json
+
       - name: Validate SSU zero semantics against NOAA parent datasets
         if: ${{ !inputs.probe_2021_legacy_archive }}
         run: |

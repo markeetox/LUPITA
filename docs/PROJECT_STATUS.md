@@ -1,3 +1,9 @@
+## 2026-12-01 | NOAA parent retrieval diagnostics added to existing White Grunt workflow
+
+Added a bounded research-only diagnostic step to the existing `White Grunt RVC audit` workflow. It probes each official 2014, 2016, and 2021 parent CSV URL with HEAD and a 1 KiB ranged GET, recording HTTP status, response headers, final URL, elapsed time, and time to first byte. It also probes the official 2016 accession TAR distribution URL documented by NOAA InPort item 66424: `https://www.ncei.noaa.gov/archive/archive-management-system/OAS/bin/prd/jquery/accession/download/169400` (127.988 MB catalogued package).
+
+The diagnostic is non-blocking and does not alter the existing validator, parent source URLs, retry policy, or SSU comparison. A reachable TAR is only a candidate until its contents are inspected and the exact SEFCRI analysis-ready CSV is extracted and schema-verified. The 1,122 zero-only White Grunt SSUs remain provisional. Next: run the existing workflow and inspect the new `parent-source-probe.json` artifact before deciding on any downloader or alternate-source change.
+
 ## 2026-12-01 | Named-site SST explanation language clarified
 
 Reviewed all 20 temperature-only named-site profiles after the evidence-status/source update. The profile audit confirms 1 `sourced` (Spanish mackerel), 14 `partly_sourced`, and 5 `provisional`. The 19 partial/provisional profiles still described an eligible SST value as being within a “preferred thermal range,” which overstated what their evidence establishes. Updated only those 19 `reason_template` strings to say “within the configured temperature band.” Spanish mackerel retains its preferred-range wording because its species-specific NOAA and ASMFC references closely support the configured band.
