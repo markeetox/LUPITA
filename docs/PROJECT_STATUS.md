@@ -1,3 +1,11 @@
+## 2026-12-01 | White Grunt parent-file retrieval follow-up
+
+Identified the more specific NOAA SEFSC RVC portal route `/rvc_analysis20/samples/index`, cited in a 2025 research report as the public analysis-ready dataset page. NOAA InPort item 8585 still identifies the portal homepage as the download program. Both the homepage and index route timed out in this session; no working portal download endpoint/API was verified.
+
+Individually confirmed the three exact parent CSV records already configured in the validator: NOAA InPort 66420 (2014, 27 MB), 66430 (2016, 18 MB), and 69165 (2021, 17 MB). The 2016 accession record additionally documents a 127.988 MB TAR package, a possible alternate packaging route not yet tested. Direct CSV link opens returned web cache-miss errors; container DNS could not resolve NOAA hosts. These are retrieval-environment failures, not proof the official files are unavailable. No URL, validator, retry policy, workflow, or production model changed.
+
+Details: [WHITE_GRUNT_PARENT_SSU_VALIDATION_RETRIEVAL_2026-12-01.md](WHITE_GRUNT_PARENT_SSU_VALIDATION_RETRIEVAL_2026-12-01.md). Next: test the already catalogued NCEI URLs from the existing GitHub Actions runner with transfer diagnostics; if still blocked, inspect official accession TAR/package indexes for the exact analysis-ready CSV. The 1,122 zero-only candidates remain provisional.
+
 ## 2026-12-01 | White Grunt parent SSU validation source audit
 
 NOAA InPort confirms the official 2021 SEFCRI analysis-ready parent CSV includes year/date, PSU, station/SSU, region, species code, and NUM fields. NOAA's dataset description states that replicate samples are averaged at the Second Stage Unit and zeros are added after QA/QC. This supports the existing explicit-zero validation design, but does not itself validate any candidate: each zero-only SSU must still match the parent key and contain an explicit White Grunt zero row.
