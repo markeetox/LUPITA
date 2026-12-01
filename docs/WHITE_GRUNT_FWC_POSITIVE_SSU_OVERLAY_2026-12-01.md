@@ -64,10 +64,28 @@ The original SEFCRI `HABITAT_TYPE` field was retained separately. It was not rep
 
 1. This is a positive-only, survey-design-conditioned spatial description. It cannot estimate habitat preference, selection, occupancy probability, prevalence, absence, or suitability because it has no validated non-detection comparison set and no effort-weighted background/control sample.
 2. A point falling inside a mapped polygon confirms only the spatial overlay result. It does not independently validate the polygon's ecological classification or mapping accuracy.
-3. All positive SSUs are attributed to `SE Florida NSU, v2015`. The eight returned source-map footprint records do not contain an exact matching `SE Florida NSU, v2015` source label. The source-footprint/provenance relationship for this dominant polygon source must be resolved before making source-scale or mapping-vintage claims about the matched polygons.
+3. All positive SSUs are attributed to `SE Florida NSU, v2015`. The exact string is not a source-footprint `Source` value. FWC's Source Map Footprints layer groups several NSU footprint values under the display label `SE Florida NSU (All Maps)`, including `Biscayne/Miami-Dade NSU`, `Broward-Miami NSU`, `Deerfield NSU`, `Martin NSU`, `North Palm Beach NSU`, and `South Palm Beach NSU`. This explains why a generalized polygon source attribution does not exactly match a footprint record. The regional source family is now identified, but an exact per-polygon link to one component footprint is not established by the available attributes.
 4. The Unified Reef Map release is v2.2 (January 2025), but component source-map dates vary. Do not interpret the release date as the survey or mapping date of each polygon.
 5. Artificial reef deployment points are separate deployment-event records and were not used to classify these positive SSUs or infer current reef condition/occupancy.
 6. The 1,122 zero-only candidate SSUs remain excluded from absence labels pending parent SSU validation. Fractional `NUM` values are derived abundance values, not literal fish counts.
+
+## Provenance follow-up: `SE Florida NSU, v2015`
+
+The FWC service metadata and archived source metadata resolve the broad source-family mismatch:
+
+- FWC Unified Reef Map v2.2 Source Map Footprints layer (layer 0) describes footprints of the component benthic maps integrated into the URM. Its legend displays several distinct NSU footprint source values under the common label `SE Florida NSU (All Maps)`: `Biscayne/Miami-Dade NSU`, `Broward-Miami NSU`, `Deerfield NSU`, `Martin NSU`, `North Palm Beach NSU`, and `South Palm Beach NSU`.
+- The corresponding archived FWC source metadata identifies `SE_FL_Benthic_Habitats_10Nov2015_PBuni` / `Southeast Florida Benthic Habitat Update 2015`, with Nova Southeastern University as originator. This is a credible regional source-family match for the polygon attribution `SE Florida NSU, v2015`.
+- The source metadata describes a combined regional product using previous mapping efforts and updates. It reports a content date range of 2002-06-01 to 2012-12-30 and an extent from Government Cut (Miami-Dade) to Hillsboro Inlet (Broward). It also describes high-resolution mapping at 1:1,000 scale with a 0.1 ha minimum mapping unit, and references 2013 imagery, 2008 Broward LiDAR, and 2009 NOAA bathymetry.
+- Metadata fields are not perfectly consistent: the archived record includes a 2013 publication date while the later FWC URM v2.2 source citation lists the update as 2015; its narrative also references later component updates. Therefore, `v2015` is treated as the source-product/version label, not as proof that every polygon was surveyed in 2015.
+- The source-footprint layer's regional NSU grouping explains the naming mismatch, but the current polygon attributes and footprint attributes do not provide a verified feature-level crosswalk from each White Grunt match to one specific NSU sub-footprint. Do not assign a more precise local mapping date or footprint than the data support.
+
+**Provenance decision:** regional source family identified; exact component-footprint assignment and per-feature acquisition date remain unresolved. The White Grunt overlay remains descriptive only.
+
+Official references:
+- FWC Source Map Footprints layer metadata: https://gis.myfwc.com/hosting/rest/services/Projects_FWC/UnifiedReefMapProject_v2_2/MapServer/0
+- FWC Unified Reef Map page and v2.2 citation: https://myfwc.com/research/gis/fisheries/unified-reef-map/
+- Archived FWC source metadata: https://archive.myfwc.com/archive/Research/GIS/se-fl-benthic-habitats.pdf
+- FWC URM v2.2 metadata source citation: https://archive.myfwc.com/archive/Research/GIS/metadataunifiedfloridacoralreefmap_v22.pdf
 
 ## Decision
 
@@ -75,7 +93,6 @@ The overlay is technically complete and provides a useful descriptive alignment 
 
 ## Next steps
 
-1. Resolve the `SE Florida NSU, v2015` source-to-footprint provenance gap and determine its actual mapping vintage/scale metadata.
-2. Validate the source survey's full station universe and parent SSU records before using zero-only candidate SSUs as non-detections.
-3. If a defensible comparison set becomes available, design a survey-effort-aware comparison rather than treating positive points alone as preference evidence.
-4. Keep this analysis research-only; no production habitat factor is activated.
+1. Validate the source survey's full station universe and parent SSU records before using zero-only candidate SSUs as non-detections.
+2. If a defensible comparison set becomes available, design a survey-effort-aware comparison rather than treating positive points alone as preference evidence.
+3. Keep this analysis research-only; no production habitat factor is activated.
