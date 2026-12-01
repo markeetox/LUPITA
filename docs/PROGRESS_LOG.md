@@ -1,3 +1,21 @@
+## 2026-12-01 | White Grunt parent-file retrieval follow-up
+
+Continued the source retrieval audit without changing the validator or its source URLs.
+
+- Identified the specific NOAA SEFSC RVC portal path `/rvc_analysis20/samples/index`, which a 2025 research report describes as the public analysis-ready dataset page. NOAA InPort item 8585 independently identifies the portal homepage as the RVC data-download program. Both routes timed out when opened in this session; the portal is not proven down and no direct download endpoint/API was verified.
+- Confirmed exact NOAA InPort file records: 2014 item 66420 (`sefcri2014_dat2.csv`, 27 MB), 2016 item 66430 (`SEFCRI_2016_AnalysisReady.csv`, 18 MB), and 2021 item 69165 (`NCRMP_SEFCRI2021_Fish_Data01_AnalysisReady.csv`, 17 MB). The records document the SSU/date/species/count fields needed by the current validator.
+- The 2016 parent accession record lists a 127.988 MB TAR package. This is an alternate packaging candidate only; contents and retrieval have not yet been tested.
+- Direct NOAA file links returned web cache-miss errors, while this session's container could not resolve NOAA hosts. Do not interpret these tool/network failures as evidence of file removal or change the official URLs based on guesses.
+
+Updated [WHITE_GRUNT_PARENT_SSU_VALIDATION_RETRIEVAL_2026-12-01.md](docs/WHITE_GRUNT_PARENT_SSU_VALIDATION_RETRIEVAL_2026-12-01.md) and [PROJECT_STATUS.md](docs/PROJECT_STATUS.md). Next: use the existing GitHub Actions runner for a transfer-diagnostic test against the official NCEI URLs; if unsuccessful, inspect accession package indexes for the exact analysis-ready CSV. Keep all 1,122 zero-only SSUs provisional. No production changes.
+
+Sources:
+- https://www.fisheries.noaa.gov/inport/item/66420
+- https://www.fisheries.noaa.gov/inport/item/66430
+- https://www.fisheries.noaa.gov/inport/item/69165/full-list
+- https://www.fisheries.noaa.gov/inport/item/8585/full-list
+- https://s3.amazonaws.com/na-st01.ext.exlibrisgroup.com/01UOML_INST/upload/1763281726790/Willard%2C%20Rachel%20-%20Final%20Report%20-%2001.13.2025.pdf
+
 ## 2026-12-01 | White Grunt parent SSU validation source audit
 
 Reviewed NOAA InPort and NOAA/NPS documentation for the authoritative parent data needed to validate White Grunt zero-only candidate SSUs.
