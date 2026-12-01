@@ -1,6 +1,13 @@
 import csv
+import io
+import urllib.error
 
-from scripts.validate_white_grunt_parent_rvc import analyze_parent, compare, identifier_field, norm_code, ssu_key
+import pytest
+
+import scripts.validate_white_grunt_parent_rvc as validator
+from scripts.validate_white_grunt_parent_rvc import (
+    analyze_parent, compare, download, identifier_field, norm_code, ssu_key,
+)
 
 
 def test_normalizes_species_and_region_codes():
@@ -74,7 +81,6 @@ def test_compare_marks_complete_explicit_zero_match_as_supported():
     assert result["zero_validation_status"] == "explicit_zero_supported_for_matched_ssus"
 
 
-
 def test_sampling_unit_identifiers_preserve_alphanumeric_codes():
     row = {
         "Year": "2016", "Month": "6", "DAY": "1",
@@ -83,3 +89,43 @@ def test_sampling_unit_identifiers_preserve_alphanumeric_codes():
     }
     assert identifier_field(row, "PRIMARY_SAMPLE_UNIT") == "3001U"
     assert ssu_key(row) == (2016, 6, 1, "3001U", "02A", "SEFCRI")
+
+
+def test_download_retries_transient_502_and_atomically_saves_file(tmp_path, monkeypatch):
+    calls = []
+    response = io.BytesIO(b"NOAA,parent,data\n1,2,3\n")
+
+    def fake_urlopen(request, timeout):
+        calls.append((request.full_url, timeout))
+        if len(calls) == 1:
+            raise urllib.error.HTTPError(
+                request.full_url, 502, "Proxy Error", {"Retry-After": "0"}, None
+            )
+        return response
+
+    monkeypatch.setattr(validator.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(validator.time, "sleep", lambda _delay: None)
+
+    target = tmp_path / "parent.csv"
+    download("https://example.noaa.gov/parent.csv", target, attempts=3)
+
+    assert len(calls) == 2
+    assert target.read_bytes() == b"NOAA,parent,data\n1,2,3\n"
+    assert not target.with_name("parent.csv.part").exists()
+
+
+def test_download_does_not_retry_non_transient_http_errors(tmp_path, monkeypatch):
+    calls = []
+
+    def fake_urlopen(request, timeout):
+        calls.append(request.full_url)
+        raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, None)
+
+    monkeypatch.setattr(validator.urllib.request, "urlopen", fake_urlopen)
+    target = tmp_path / "missing.csv"
+
+    with pytest.raises(RuntimeError, match="after 1 attempt"):
+        download("https://example.noaa.gov/missing.csv", target, attempts=4)
+
+    assert len(calls) == 1
+    assert not target.exists()
