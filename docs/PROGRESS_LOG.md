@@ -1,3 +1,17 @@
+## 2026-12-01 | White Grunt audit run #46709459973: legacy archive probe timed out; alternate NOAA distribution route identified
+
+Manual workflow [46709459973](https://github.com/markeetox/LUPITA/actions/runs/46709459973) completed with failure at the isolated 2021 legacy archive probe. ERDDAP extraction succeeded again with 5,250 rows, 2,066 SSUs, 944 positive SSUs, and 1,122 zero-only candidate SSUs. The probe's HTTP read timed out after its 25-second timeout; it did not establish that the URL is invalid. Parent comparison was skipped by design because the probe input was enabled. Artifact [15522140064](https://github.com/markeetox/LUPITA/actions/runs/46709459973/artifacts/15522140064) uploaded successfully.
+
+The tested legacy URL is the same NOAA archive accession/version and file documented by InPort item 69165, but under the historical `nodc.noaa.gov/archive/arc0201` host. NOAA InPort's current distribution points to the NCEI host:
+
+`https://www.ncei.noaa.gov/archive/accession/0253454/1.1/data/0-data/NCRMP_Florida_2021_Fish/Data_Sets/Analysis_Ready_Data/NCRMP_SEFCRI2021_Fish_Data01_AnalysisReady.csv`
+
+That NCEI-hosted URL is already the configured 2021 parent source and also timed out in the earlier full-download attempt. NOAA's parent dataset record describes accession 0253454 as historical archive content and lists a 189.904 MB full-accession TAR download. A more promising independent route surfaced in NOAA/academic references: the SEFSC RVC analysis portal `https://grunt.sefsc.noaa.gov/rvc_analysis20/samples/index`, cited as a publicly available analysis-ready dataset portal. Direct web retrieval of that portal timed out during this research, so its current availability and whether it exposes the exact SEFCRI 2021 parent file remain unverified.
+
+Decision: do not simply increase timeouts or keep retrying the same hostnames. Next investigate the SEFSC RVC analysis portal and its published data interface, then consider the 189.9 MB accession TAR only if the portal cannot provide the parent file. No NOAA production endpoint, validator source configuration, species scoring, or data was changed. The 1,122 zero-only SSUs remain unvalidated; missing target-species rows remain unknown, never zero.
+
+Sources: NOAA InPort item 69165 / distribution metadata and NOAA InPort item 69160 (accession 0253454, archive package size and metadata); NOAA 2025 research report citing the RVC analysis portal, https://floridadep.gov/sites/default/files/FDOU%2051%20Phase%202B%20-%20Final%20Report%20-%2006-25-2025.pdf.
+
 ## 2026-12-01 | NOAA InPort distribution audit: 2016 alternate route not documented
 
 Inspected the exact NOAA InPort record for the 2016 SEFCRI parent file, reached through the official SEFSC catalog hierarchy (item 66430). The record identifies `SEFCRI_2016_AnalysisReady.csv`, 18 MB, and documents the same NCEI URL already configured in `scripts/validate_white_grunt_parent_rvc.py`:
