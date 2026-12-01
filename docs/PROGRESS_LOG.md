@@ -1251,3 +1251,19 @@ All FWC output geometries passed the extraction script's geometry/coordinate che
 The Biscayne candidate audit remains research-only: 3 ecological subregions have literature landmark limits but no validated cross-bay boundary geometry; 14 named chart contexts and 219 tidal-flat patches are inventoried. No geometry was fabricated to fill boundary gaps. The FDEP preserve polygons remain reference overlays, not substitutes for ecological subregions.
 
 Next: spatially join the 944 positive White Grunt SSUs against this single canonical URM geometry set, preserving source YEAR, Date_UTC, coordinates, original SEFCRI habitat labels, FWC UC labels, and source provenance. This is descriptive association only. Exclude all 1,122 zero-only candidate SSUs from absence labels until parent SSU validation succeeds. Evaluate artificial reef proximity separately and descriptively. No model factors, scores, weights, thresholds, gates, production species profiles, NOAA endpoints, or prediction outputs changed.
+
+
+## 2026-12-01 | First positive White Grunt SSU overlay against FWC URM completed
+
+Downloaded the prior White Grunt RVC extraction artifact [15517721870](https://github.com/markeetox/LUPITA/actions/runs/46703339084/artifacts/15517721870) and the FWC GIS artifact [15534668994](https://github.com/markeetox/LUPITA/actions/runs/46734439743/artifacts/15534668994). Per the extractor implementation, used the exact SSU key `PRIMARY_SAMPLE_UNIT + STATION_NR + Date_UTC + REGION`; a PSU/station-only grouping incorrectly collapses repeat survey dates and does not reproduce the 2,066 SSUs.
+
+Positive-only point-in-polygon overlay against one canonical FWC Level 1 geometry set:
+- 2,066 total SSUs; 944 positive White Grunt SSUs; 1,122 zero-only candidate SSUs excluded.
+- All 944 positive SSUs have valid coordinates and each intersects exactly one FWC polygon (944 matched; zero unmatched; zero multi-polygon matches). There are 941 unique coordinate pairs across the 944 survey SSUs.
+- Matched FWC classes: Aggregate Reef 393; Ridge 294; Pavement 136; Individual or Aggregated Patch Reef 73; Unconsolidated Sediment 43; Scattered Coral/Rock in Unconsolidated Sediment 5.
+- Every matched polygon is attributed to `SE Florida NSU, v2015`.
+- Original SEFCRI `HABITAT_TYPE` was kept distinct from FWC UC classes; the cross-tab and methods are in [WHITE_GRUNT_FWC_POSITIVE_SSU_OVERLAY_2026-12-01.md](WHITE_GRUNT_FWC_POSITIVE_SSU_OVERLAY_2026-12-01.md).
+
+Important provenance gap: none of the eight returned source-map footprint records has the exact source label `SE Florida NSU, v2015`. This needs resolution before making claims about the mapped source's footprint, scale, or vintage. The overlay establishes spatial intersection only, not independent habitat validation or fish preference. Positive-only survey points cannot establish absence, occupancy probability, prevalence, or suitability. The 1,122 zero-only candidates remain excluded pending parent SSU validation. Artificial reef deployment points were not used as habitat polygons or occupancy evidence.
+
+No production model factors, scores, weights, gates, thresholds, species profiles, NOAA endpoints, or predictions changed. Next: resolve source provenance and independently validate survey effort/zero SSUs before considering any presence/absence comparison or model design.
