@@ -1068,3 +1068,10 @@ Found a transparency gap in runtime confidence: `pipeline/sites.py` exposed `val
 Added regression coverage in `tests/test_species_v2.py` for both statuses and documented the behavior in `docs/species-validator.md`.
 
 **No score calculation, factor weight, temperature range/ideal, gate, required flag, data input, site eligibility, or prediction ranking changed.** Next: confirm the Python CI run passes and inspect its species-audit artifact for the 20-profile evidence breakdown.
+
+
+## FWC regional GIS artifact inspected | 2026-12-01
+
+The rerun of [Biscayne Bay GIS geometry audit run 46734439743](https://github.com/markeetox/LUPITA/actions/runs/46734439743) succeeded with all 13 steps passing. Its uploaded artifact now retains all five FWC source inventory outputs. The 11,487 Unified Reef Map polygons are identical geometries across Level 0, Level 1, and reef-detail views (same OBJECTIDs and geometry hashes), so these are one integrated dataset with alternative class detail, not three independent samples. Level 0 counts: 3,962 sediment, 3,680 seagrass, 2,880 coral reef/hardbottom, 812 artificial, 84 not classified, and 69 dredged/excavated. Eight source footprints span 2002–2013; URM v2.2's 2025 release date must not be mistaken for each component's mapping date. The 660 artificial reef records are deployment points, not verified current structures or fish occupancy.
+
+Next: descriptive spatial overlay of positive White Grunt SSUs only against one canonical URM polygon set. Keep SEFCRI habitat labels separate from FWC UC classes; use authoritative YEAR, Date_UTC, and survey coordinates. The 1,122 zero-only candidate SSUs remain excluded from absence labels pending parent SSU validation. Biscayne ecological subregion boundary geometries remain pending validation. No production model/scoring behavior changed.
