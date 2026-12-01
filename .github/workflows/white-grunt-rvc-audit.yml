@@ -35,7 +35,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -64,6 +64,12 @@ jobs:
             args+=(--alternate-scientific-name "$ALTERNATE_SCIENTIFIC_NAME")
           fi
           python scripts/audit_white_grunt_rvc.py "${args[@]}"
+
+      - name: Validate SSU zero semantics against NOAA parent datasets
+        run: |
+          python scripts/validate_white_grunt_parent_rvc.py \
+            --erddap-csv artifacts/white-grunt-rvc/white_grunt_rvc_rows.csv \
+            --output-dir artifacts/white-grunt-rvc/parent-validation
 
       - name: Upload research audit artifact
         if: always()
