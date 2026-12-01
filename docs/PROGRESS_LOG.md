@@ -1,3 +1,24 @@
+## 2026-12-01 | White Grunt parent SSU validation source audit
+
+Reviewed NOAA InPort and NOAA/NPS documentation for the authoritative parent data needed to validate White Grunt zero-only candidate SSUs.
+
+- NOAA InPort item 69165 documents the 2021 Florida SEFCRI analysis-ready parent CSV and all required SSU/date/species/count fields. Its NCEI distribution URL is the same 2021 URL already configured in the existing validator.
+- NOAA InPort item 69160 states analysis-ready datasets are produced after QA/QC, replicate samples are averaged at the Second Stage Unit, and zeros are added for appropriate calculations. This supports the existing explicit-zero validation approach, but each candidate still requires a matching SSU key and explicit target-species zero row.
+- The accession also contains a PSU-level sampling-point text file, sampling map, SEFCRI shape files, NTOT/raw materials, and related metadata. The sampling-point text is not an SSU/date-level universe and must not be used as a substitute.
+- NOAA/NPS documentation identifies the SEFSC RVC analysis portal as a distribution route for analysis-ready, stratum, and taxonomic datasets. The portal timed out during this research session; its status and direct URLs remain unverified.
+- Existing validator logic already correctly compares the year/date/PSU/station/region key and separates explicit zeros, missing target rows, and SSUs outside the parent universe. Previous NCEI runner timeouts remain the blocker. No retry policy, endpoint, or validator logic was changed.
+
+Added [WHITE_GRUNT_PARENT_SSU_VALIDATION_RETRIEVAL_2026-12-01.md](docs/WHITE_GRUNT_PARENT_SSU_VALIDATION_RETRIEVAL_2026-12-01.md) with the source audit and retrieval decision.
+
+Next: investigate the documented SEFSC portal for a direct route to the exact year-specific parent analysis-ready files. If no usable route exists, inspect the official accession's alternative materials without substituting PSU-only points for SSUs. The 1,122 zero-only candidates remain provisional. No production changes.
+
+Sources:
+- https://www.fisheries.noaa.gov/inport/item/69165/full-list
+- https://www.fisheries.noaa.gov/inport/item/69160
+- https://www.fisheries.noaa.gov/inport/item/69163
+- https://www.fisheries.noaa.gov/inport/item/8585/full-list
+- https://irma.nps.gov/DataStore/FileSource/Get/2309701?filename=SOP+RF05+Analyses+Reporting_v1.1_Final_508.pdf
+
 ## 2026-12-01 | White Grunt FWC source-family provenance clarified
 
 Followed up the positive-SSU overlay's `SE Florida NSU, v2015` attribution against FWC's official Unified Reef Map service and archived source metadata.
