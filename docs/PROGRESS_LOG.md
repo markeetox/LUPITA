@@ -1,3 +1,24 @@
+## 2026-12-01 | White Grunt audit rerun #46703339084: code healthy, NOAA parent downloads still unavailable
+
+Manual workflow [46703339084](https://github.com/markeetox/LUPITA/actions/runs/46703339084) completed successfully in 5m43s. ERDDAP extraction succeeded and returned the expected 5,250 rows. Parent-validation step completed its bounded attempts for all three years, then emitted an overall `failed` report with 0 successful years and 3 failed years. Artifact [15517721870](https://github.com/markeetox/LUPITA/actions/runs/46703339084/artifacts/15517721870) uploaded successfully.
+
+The failure mode has changed from the prior 502/redirect-loop pattern to read timeouts on every attempt:
+- 2014 `sefcri2014_dat2.csv`: three attempts timed out.
+- 2016 `SEFCRI_2016_AnalysisReady.csv`: three attempts timed out.
+- 2021 `NCRMP_SEFCRI2021_Fish_Data01_AnalysisReady.csv`: three attempts timed out.
+
+This confirms the duplicate-entrypoint fix and bounded retry logic are working. The workflow's green conclusion means the research step handled unavailable external sources as designed; it does not mean parent validation passed.
+
+Official NOAA InPort record 69165 explicitly lists the 2021 parent file's NCEI download URL and separately gives a legacy NODC archive directory: `https://www.nodc.noaa.gov/archive/arc0201/0253454/1.1/data/0-data/NCRMP_Florida_2021_Fish/Data_Sets/Analysis_Ready_Data/`. The filename is `NCRMP_SEFCRI2021_Fish_Data01_AnalysisReady.csv`. This is a catalog-grounded alternate candidate, but direct access has not yet been verified; do not replace the configured source until a runner test confirms it returns the expected CSV. NOAA InPort record 66420 confirms the 2014 parent file and its 27 MB size, but lists only the NCEI download URL in the available record. The 2016 alternate route remains unverified.
+
+Current scientific status unchanged: 1,122 zero-only candidate SSUs remain unvalidated. Missing target-species rows are unknown, not zero. No production NOAA endpoints, species scoring, or profiles changed.
+
+Next action: use the existing manual workflow to test the exact catalogued 2021 legacy NODC file URL (and inspect 2016's InPort distribution metadata separately). Only promote a source URL after a successful download and basic CSV/schema validation. Do not retry all three NCEI URLs unchanged.
+
+Sources: NOAA InPort 2021 distribution record https://www.fisheries.noaa.gov/inport/item/69165/full-list ; NOAA InPort 2014 file record https://www.fisheries.noaa.gov/inport/item/66420/full-list .
+
+---
+
 ## 2026-12-01 | Validator fix passed CI; NOAA archive route investigation
 
 Both Python CI runs triggered by the validator and regression-test commits completed successfully: [46702070839](https://github.com/markeetox/LUPITA/actions/runs/46702070839) and [46702077735](https://github.com/markeetox/LUPITA/actions/runs/46702077735). The completed test job reports **358 passed, 0 failed**; species profile audit and artifact upload also succeeded.
