@@ -4,7 +4,7 @@ The White Grunt adult reef/hardbottom pilot remains research-only. Rechecked NOA
 
 A pre-extraction code review caught and fixed an important parser defect: ERDDAP `.csv` responses have a second line containing units, which must not be interpreted as a fish observation. The extractor now validates and skips that row, with regression tests for valid and malformed units rows. A manual-only workflow, `.github/workflows/white-grunt-rvc-audit.yml`, now runs the extraction on demand and uploads local CSV/JSON diagnostics as a 14-day artifact. It does not commit raw observations or touch production data.
 
-**Validation:** Python CI run [46670083298](https://github.com/markeetox/LUPITA/actions/runs/46670083298) is running against the corrected parser and tests. No NOAA row-level observations have yet been extracted. Next: dispatch the manual workflow, inspect the artifact, verify exact species spelling/code, survey-unit keys, zero semantics, habitat codes, years, and coordinates, then build a holdout inventory. Do not activate scoring factors or alter production profiles from this extraction alone.
+**Validation:** Python CI run [46670083298](https://github.com/markeetox/LUPITA/actions/runs/46670083298) completed successfully: **348 tests passed, 0 failed, 115 warnings**; the species profile audit and artifact upload also succeeded. No NOAA row-level observations have yet been extracted. Next: dispatch the manual workflow, inspect the artifact, verify exact species spelling/code, survey-unit keys, zero semantics, habitat codes, years, and coordinates, then build a holdout inventory. Do not activate scoring factors or alter production profiles from this extraction alone.
 
 ---
 
