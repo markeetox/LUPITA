@@ -1,3 +1,24 @@
+## 2026-12-01 | White Grunt FWC source-family provenance clarified
+
+Followed up the positive-SSU overlay's `SE Florida NSU, v2015` attribution against FWC's official Unified Reef Map service and archived source metadata.
+
+Findings:
+- The FWC Source Map Footprints layer groups multiple NSU footprint source values under the common legend label `SE Florida NSU (All Maps)`: Biscayne/Miami-Dade, Broward-Miami, Deerfield, Martin, North Palm Beach, and South Palm Beach NSU.
+- The polygon attribution `SE Florida NSU, v2015` is consistent with the archived regional source product `SE_FL_Benthic_Habitats_10Nov2015_PBuni` / `Southeast Florida Benthic Habitat Update 2015`, with Nova Southeastern University identified as originator.
+- Archived metadata describes a combined regional product with content dates 2002-06-01 through 2012-12-30, Government Cut to Hillsboro Inlet coverage, 1:1,000 mapping scale, and 0.1 ha minimum mapping unit. It references imagery collected March 8, 2013, 2008 Broward LiDAR, and 2009 NOAA bathymetry.
+- Metadata is internally mixed: one archived record lists a 2013 publication date while FWC's later URM v2.2 source citation labels the regional update 2015 and narrative details include later component updates. Therefore `v2015` is retained as a source-product/version label, not treated as a uniform per-feature survey date.
+- The regional source-family mismatch is explained, but no reliable feature-level crosswalk assigns each positive White Grunt SSU to a specific NSU sub-footprint. Do not infer a more precise mapping vintage or local footprint.
+
+Updated `docs/WHITE_GRUNT_FWC_POSITIVE_SSU_OVERLAY_2026-12-01.md` with the evidence, caveats, and official source references. Provenance status: regional source family identified; exact component-footprint assignment and per-feature acquisition date remain unresolved.
+
+Next: continue the existing plan by validating the White Grunt parent survey station/SSU universe. The 1,122 zero-only candidate SSUs remain provisional, not absences. No production model, profile, factor, score, NOAA endpoint, or prediction output changed.
+
+Sources:
+- FWC Source Map Footprints layer: https://gis.myfwc.com/hosting/rest/services/Projects_FWC/UnifiedReefMapProject_v2_2/MapServer/0
+- FWC Unified Reef Map v2.2: https://myfwc.com/research/gis/fisheries/unified-reef-map/
+- Archived SE Florida benthic metadata: https://archive.myfwc.com/archive/Research/GIS/se-fl-benthic-habitats.pdf
+- URM v2.2 source metadata: https://archive.myfwc.com/archive/Research/GIS/metadataunifiedfloridacoralreefmap_v22.pdf
+
 ## 2026-12-01 | First successful South Florida FWC habitat geometry extraction
 
 Manually dispatched [Biscayne Bay GIS geometry audit run 46733586869](https://github.com/markeetox/LUPITA/actions/runs/46733586869). The workflow completed successfully. Its research-only FWC inventory step returned all five requested sources with zero source errors:
