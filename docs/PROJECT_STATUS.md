@@ -8,7 +8,9 @@ Commits: implementation `ff706114fc925216ef4fbd40333210e27c7eb2ba`; regression t
 
 Expected impact: the 52 out-of-range species-site rows identified in the 2026-11-30 published snapshot should no longer be eligible when the current profile bounds are applied. This must be confirmed by the next regenerated data export; the old published `data` branch snapshot is not changed by this `main`-branch code correction alone.
 
-No profile ranges, factors, weights, gates, source endpoints, NOAA ingestion, or habitat-scoring behavior were changed. Next: verify CI, regenerate the named-site predictions through the existing data-export workflow, and compare per-species site counts against the prior 185-row snapshot. Continue White Grunt geometry and validation research independently.
+Verification: Python CI runs [46714349878](https://github.com/markeetox/LUPITA/actions/runs/46714349878) and [46714377129](https://github.com/markeetox/LUPITA/actions/runs/46714377129) both completed successfully. The full suite reports **363 passed**; the species audit reports 130 structurally valid profiles, 0 model-compatibility issues, and 130 still needing research/model rebuilding. The successful CI run uploaded audit artifact [15522193725](https://github.com/markeetox/LUPITA/actions/runs/46714349878/artifacts/15522193725).
+
+No profile ranges, factors, weights, gates, source endpoints, NOAA ingestion, or habitat-scoring behavior were changed. The correction is on `main`; the published `data` branch and live app do not change until the existing hourly/manual `Pull ocean data` workflow runs and republishes predictions. That workflow runs hourly at 10 minutes past the hour and can also be started manually at https://github.com/markeetox/LUPITA/actions/workflows/pipeline.yml. Next: run that existing export workflow, then compare per-species site counts against the prior 185-row snapshot and verify that the 52 out-of-range rows are gone. Continue White Grunt geometry and validation research independently.
 
 ## 2026-12-01 | White Grunt audit run #46709459973: legacy archive probe timed out; alternate NOAA distribution route identified
 
