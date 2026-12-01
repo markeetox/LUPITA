@@ -1,3 +1,16 @@
+## 2026-12-01 | Added isolated probe for the catalogued 2021 legacy NOAA archive URL
+
+Added `scripts/probe_noaa_archive_url.py` and five regression tests. The probe sends a bounded HTTP Range request (first 64 KiB, 25-second timeout), records HTTP status/content type/content length/content range, and checks the expected parent CSV columns plus the first data row. It rejects HTML responses, wrong schemas, incomplete rows, and unexpected HTTP statuses. It does not download the full 17 MB file or modify the configured parent source.
+
+Extended the existing manual `White Grunt RVC audit` workflow with optional boolean input `probe_2021_legacy_archive`. When enabled, the workflow runs only the legacy URL probe and skips the three-year parent comparison; the existing ERDDAP extraction and artifact upload remain in place. Default behavior is unchanged. This is not a new workflow and does not change production data, NOAA endpoints, species scoring, or zero semantics.
+
+Commits:
+- Probe utility: [6ab09ba](https://github.com/markeetox/LUPITA/commit/6ab09baead3ff60e524b4a445af4747a626b588a)
+- Probe tests: [53125ed](https://github.com/markeetox/LUPITA/commit/53125ed2e282ba2b231752e0b71874f9f680d756)
+- Existing workflow input/conditional step: [8ec0758](https://github.com/markeetox/LUPITA/commit/8ec075817e8d8f0fa72208c04799024d5743ac3b)
+
+Next: trigger the existing workflow manually with `probe_2021_legacy_archive=true`. A successful probe will establish that the candidate URL is reachable and its initial CSV schema matches the validator; it will not prove the entire file is intact or validate any White Grunt SSUs. Only after that should we consider a separate full-file download and parent comparison. The 1,122 zero-only candidate SSUs remain unvalidated; missing target-species rows remain unknown, never zero.
+
 ## 2026-12-01 | White Grunt audit rerun #46703339084: code healthy, NOAA parent downloads still unavailable
 
 Manual workflow [46703339084](https://github.com/markeetox/LUPITA/actions/runs/46703339084) completed successfully in 5m43s. ERDDAP extraction succeeded and returned the expected 5,250 rows. Parent-validation step completed its bounded attempts for all three years, then emitted an overall `failed` report with 0 successful years and 3 failed years. Artifact [15517721870](https://github.com/markeetox/LUPITA/actions/runs/46703339084/artifacts/15517721870) uploaded successfully.
