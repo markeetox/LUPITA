@@ -200,7 +200,7 @@ The first manual extraction run [46670842814](https://github.com/markeetox/LUPIT
 
 ## 7. First successful extraction and artifact audit | 2026-12-01
 
-Manual workflow [run 46673362563](https://github.com/markeetox/LUPITA/actions/runs/46673362563) completed successfully on `main`. The workflow extracted NOAA NCEI ERDDAP rows and uploaded artifact `white-grunt-rvc-audit` (artifact ID `15501946539`, 71,400 bytes; expires 2026-12-15). The artifact contains `white_grunt_rvc_rows.csv` and `white_grunt_rvc_summary.json`. Raw rows remain in the expiring workflow artifact and were not committed to the repository.
+Manual workflow [run 46673362563](https://github.com/markeetox/LUPITA/actions/runs/46673362563) completed successfully on `main`. The subsequent extractor summary correction and regression tests passed Python CI [run 46674253737](https://github.com/markeetox/LUPITA/actions/runs/46674253737): 348 passed, 0 failed, 115 warnings. Re-run the manual workflow once to regenerate the JSON summary with the corrected SSU and abundance labels. The first workflow extracted NOAA NCEI ERDDAP rows and uploaded artifact `white-grunt-rvc-audit` (artifact ID `15501946539`, 71,400 bytes; expires 2026-12-15). The artifact contains `white_grunt_rvc_rows.csv` and `white_grunt_rvc_summary.json`. Raw rows remain in the expiring workflow artifact and were not committed to the repository.
 
 ### Extracted coverage
 
