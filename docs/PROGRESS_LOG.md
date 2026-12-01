@@ -1,3 +1,12 @@
+## 2026-12-01 | White Grunt parent retrieval run #15
+
+Inspected [workflow run 46749959377](https://github.com/markeetox/LUPITA/actions/runs/46749959377), its logs, and artifact [15542428616](https://github.com/markeetox/LUPITA/actions/runs/46749959377/artifacts/15542428616). The corrected diagnostic script now executes. ERDDAP extraction reproduced 5,250 rows, 2,066 SSUs, 944 positive SSUs, and 1,122 zero-only candidates. All four diagnostic targets (2014 CSV, 2016 CSV, 2021 CSV, and 2016 TAR) timed out on HEAD and bounded ranged GET requests. The parent validator independently retried all three CSVs three times; all failed with read timeouts. Workflow conclusion `success` means the job completed and artifact uploaded; internal parent-validation status is `failed` with 0/3 years validated.
+
+NOAA InPort RVC item 8585 (updated 2026-03-04) identifies the SEFSC RVC analysis portal as the official download landing page and names Jeremiah Blondeau as data steward/contact. NOAA InPort RVC project item 3803 also lists NCEI, ERDDAP, OBIS USA, and ScienceBase as potential distribution channels. These records document alternate routes but do not yet verify a direct SEFCRI parent-file download or schema.
+
+Next: inspect the official portal UI for exact year-specific SEFCRI analysis-ready files; if unavailable, request those files or a stable download route from the NOAA data steward. Schema-check any retrieved files before using the existing validator. All 1,122 zero-only candidates remain provisional. No validator logic, production endpoint, model, or scoring changes.
+
+
 ## 2026-12-01 | White Grunt parent validation runner test
 
 Reviewed Actions run [46737132153](https://github.com/markeetox/LUPITA/actions/runs/46737132153) and its job logs. ERDDAP extraction succeeded and reproduced 5,250 rows, 2,066 SSUs, 944 positive SSUs, and 1,122 zero-only candidates. The parent validator attempted official NCEI CSV downloads for 2014, 2016, and 2021; all three timed out after three attempts. Validation report: `overall_status=failed`, 0 successful years, 3 failed years, no validated results. GitHub marked the workflow green because the job completed and uploaded the artifact, not because validation passed. Artifact ID 15535368837. Keep all zero-only candidates provisional. No code, endpoints, retry settings, workflow, or production model changed.
