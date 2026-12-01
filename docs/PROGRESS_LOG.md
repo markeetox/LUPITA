@@ -1,3 +1,17 @@
+## 2026-12-01 | NOAA InPort distribution audit: 2016 alternate route not documented
+
+Inspected the exact NOAA InPort record for the 2016 SEFCRI parent file, reached through the official SEFSC catalog hierarchy (item 66430). The record identifies `SEFCRI_2016_AnalysisReady.csv`, 18 MB, and documents the same NCEI URL already configured in `scripts/validate_white_grunt_parent_rvc.py`:
+
+`https://www.ncei.noaa.gov/archive/accession/0169400/2.2/data/0-data/NCRMP_Florida_2016_Fish/NCRMP_Florida_2016_Fish/Data_Sets/Analysis_Ready_Data/SEFCRI_2016_AnalysisReady.csv`
+
+The InPort item documents all required validator fields, including PSU, SSU, date, species code, NUM, and region. No legacy NODC alternate is listed in this record. Therefore, do not invent or construct an alternate 2016 URL from the 2021 directory pattern. The current 2016 source is catalog-confirmed; its GitHub-runner download remains unverified because the previous NCEI request timed out.
+
+The isolated 2021 legacy URL probe is implemented and wired into the existing manual workflow, but has not yet been executed. The GitHub tool connection available in this session exposes read and file-write operations but no workflow-dispatch operation. The next external action is to run the existing [White Grunt RVC audit workflow](https://github.com/markeetox/LUPITA/actions/workflows/white-grunt-rvc-audit.yml) with `probe_2021_legacy_archive=true`. This probes only the first 64 KiB, validates the initial CSV header/row, and does not replace the configured NCEI source.
+
+No code or source configuration changed during this metadata audit. No production endpoints, profiles, scoring, or data changed. The 1,122 zero-only candidate SSUs remain unvalidated; missing target-species rows remain unknown, never zero.
+
+Source: NOAA InPort item 66430, https://www.fisheries.noaa.gov/inport/item/66430 (distribution lines 428-440; schema lines 70-115).
+
 ## 2026-12-01 | Added isolated probe for the catalogued 2021 legacy NOAA archive URL
 
 Added `scripts/probe_noaa_archive_url.py` and five regression tests. The probe sends a bounded HTTP Range request (first 64 KiB, 25-second timeout), records HTTP status/content type/content length/content range, and checks the expected parent CSV columns plus the first data row. It rejects HTML responses, wrong schemas, incomplete rows, and unexpected HTTP statuses. It does not download the full 17 MB file or modify the configured parent source.
