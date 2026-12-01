@@ -79,6 +79,7 @@ jobs:
           name: biscayne-bay-gis-review
           path: |
             artifacts/biscayne-gis/
+            artifacts/fwc-south-florida-habitat/
             data/spatial/biscayne-subregion-habitat-audit.json
             data/spatial/biscayne-tidal-flat-patches.geojson
           if-no-files-found: warn
