@@ -1,3 +1,7 @@
+## 2026-12-01 | RVC summary semantics corrected; CI passes
+
+Updated `scripts/audit_white_grunt_rvc.py` so the JSON summary uses explicit SSU terminology (`ssu_count`, `positive_ssu_count`, `zero_only_ssu_count`) and `sum_num` rather than mislabeling the sum as literal individual fish. Added diagnostics for fractional NUM values and inconsistent `sample_year` values. Tests cover fractional abundance values, zero/mismatched sample years, and missing SSU identifiers. CI [run 46674253737](https://github.com/markeetox/LUPITA/actions/runs/46674253737) passed: **348 passed, 0 failed, 115 warnings**; species profile audit and artifact upload also succeeded. The first NOAA extraction artifact remains valid as a raw-row snapshot, but its original JSON summary predates these corrected labels. Re-dispatch the manual audit once to regenerate a summary using the corrected extractor. No production scoring/model behavior changed.
+
 ## 2026-12-01 | First White Grunt NOAA RVC extraction succeeded and artifact audited
 
 Manual workflow [46673362563](https://github.com/markeetox/LUPITA/actions/runs/46673362563) succeeded after the ERDDAP URL-encoding fix. Artifact `white-grunt-rvc-audit` (ID `15501946539`, 71.4 KB; expires 2026-12-15) contains 5,250 rows and a JSON summary. Exact match: `Haemulon plumierii`, common name `white grunt`, species code `HAE PLUM`, SEFCRI, 2014–2024 query.
