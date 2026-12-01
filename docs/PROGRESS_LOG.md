@@ -1,3 +1,23 @@
+## 2026-12-01 | Added South Florida FWC habitat source inventory tooling
+
+Added:
+- `data/spatial/fwc-south-florida-habitat-sources.json`: machine-readable catalog of five source layers and their provenance/limitations.
+- `docs/FWC_SOUTH_FLORIDA_HABITAT_SOURCE_INVENTORY_2026-12-01.md`: source fields, class detail, vintage, CRS, scale caveats, extraction review protocol, and White Grunt comparison rules.
+- `scripts/audit_fwc_south_florida_habitat_sources.py`: research-only ArcGIS REST extraction for FWC source footprints, Unified Level 0, Unified Level 1, reef-habitat detail, and artificial reef deployment points.
+- `tests/test_fwc_habitat_source_inventory.py`: geometry-type, coordinate-range, and study-envelope tests.
+
+The extraction envelope is WGS84 lat 25.65–27.30, lon -80.35–-79.85, selected to bracket the current SEFCRI White Grunt survey extent. The script preserves returned service geometry and source attributes, requests EPSG:4326, and does not simplify, dissolve, buffer, or reclassify features.
+
+Updated the existing manual `biscayne-gis-audit.yml` workflow to run the new source inventory and include its output in the existing GIS review artifact. The new step is non-blocking to avoid breaking the already-established Biscayne extraction if one FWC service is unavailable. No new workflow was created.
+
+Important metadata findings:
+- URM v2.2 was released January 2025, but component map dates vary and must be read from source footprints.
+- Level 0, Level 1, and reef-detail are overlapping representations of the same integrated map, not independent evidence.
+- Artificial reef layer 12 represents deployment events, not reef polygons. FWC metadata states most records have not been independently confirmed and are not for navigation.
+- Source service metadata reports WKID 6439; extraction outputs EPSG:4326.
+
+CI runs [46731491722](https://github.com/markeetox/LUPITA/actions/runs/46731491722) and [46731499118](https://github.com/markeetox/LUPITA/actions/runs/46731499118) were still running when recorded. The regional extraction has not yet been executed; it is included in the existing manual workflow. Next: run that workflow, inspect feature counts/source vintage/geometry QA, then overlay positive White Grunt SSUs only. Candidate zero-only SSUs remain excluded from absence analysis. No production scores, species profiles, weights, gates, thresholds, NOAA endpoints, or API behavior changed.
+
 ## 2026-12-01 | White Grunt RVC row-level audit inspected
 
 Inspected the downloaded NOAA ERDDAP artifact from [run 46703339084](https://github.com/markeetox/LUPITA/actions/runs/46703339084), plus the parent-validation JSON. Added [WHITE_GRUNT_RVC_ROW_AUDIT_2026-12-01.md](docs/WHITE_GRUNT_RVC_ROW_AUDIT_2026-12-01.md).
