@@ -72,3 +72,35 @@ No source endpoint, workflow, validator logic, species profile, model factor, sc
 - NOAA InPort item 69163, accession 0253454 sampling points: https://www.fisheries.noaa.gov/inport/item/69163
 - NOAA InPort item 8585, RVC data portal distribution: https://www.fisheries.noaa.gov/inport/item/8585/full-list
 - NOAA/NPS SOP RF05, analysis and reporting: https://irma.nps.gov/DataStore/FileSource/Get/2309701?filename=SOP+RF05+Analyses+Reporting_v1.1_Final_508.pdf
+
+
+## Follow-up: portal route and year-specific catalog records (2026-12-01)
+
+A second source pass identified the portal's more specific public analysis-ready route: `https://grunt.sefsc.noaa.gov/rvc_analysis20/samples/index`. A 2025 research report describes that route as the public analysis-ready dataset location, while NOAA InPort item 8585 continues to identify the portal homepage as the SEFSC RVC data-download program. Both the portal homepage and the `/samples/index` route timed out when opened during this session. The route is therefore documented, but not verified as currently operational and no direct portal download URL or API endpoint has been established.
+
+The individual NOAA InPort catalog records were also checked for the three exact parent CSVs already configured in the validator:
+
+| Year | NOAA InPort record | Official file | Catalogued size |
+|---|---|---|---:|
+| 2014 | [66420](https://www.fisheries.noaa.gov/inport/item/66420) | `sefcri2014_dat2.csv` | 27 MB |
+| 2016 | [66430](https://www.fisheries.noaa.gov/inport/item/66430) | `SEFCRI_2016_AnalysisReady.csv` | 18 MB |
+| 2021 | [69165](https://www.fisheries.noaa.gov/inport/item/69165) | `NCRMP_SEFCRI2021_Fish_Data01_AnalysisReady.csv` | 17 MB |
+
+The 2014 and 2016 records explicitly describe the file as Southeast Florida analysis-ready data and document the same core SSU/date/species/count fields. The 2021 record documents the corresponding SEFCRI data fields and official NCEI distribution. The 2016 accession's parent record also lists a 127.988 MB TAR archive containing the accession package; this is a possible alternate packaging route, not yet tested as a usable source for the 2016 CSV.
+
+The NCEI file links remain the official, catalogued URLs already present in `SOURCES`. Opening those direct file links through the web research interface returned cache-miss errors, and this session's container has no working DNS resolution for NOAA hosts. These are retrieval-environment limitations, not evidence that NOAA has withdrawn the files. No alternate hostname, API, archive path, or file URL has been guessed or added to the validator.
+
+### Current retrieval decision
+
+- The portal's `/samples/index` path is now identified, but still inaccessible from this session.
+- All three exact NCEI parent CSV records and their catalogued sizes are verified.
+- The 2016 accession TAR archive is documented as an alternate packaging candidate; its contents and direct retrieval remain untested.
+- Keep the existing validator and source URLs unchanged until a runner can successfully retrieve a verified file or an exact alternate route is confirmed.
+- The next practical test is the existing GitHub Actions runner against the catalogued NCEI URLs with transfer diagnostics; if that continues to fail, inspect the official 2016 TAR package and the 2014/2021 accession package indexes for equivalent parent CSVs. Do not substitute PSU-only sampling points.
+
+Official references added:
+- NOAA InPort item 66420 (2014 file): https://www.fisheries.noaa.gov/inport/item/66420
+- NOAA InPort item 66430 (2016 file): https://www.fisheries.noaa.gov/inport/item/66430
+- NOAA InPort item 69165 (2021 file): https://www.fisheries.noaa.gov/inport/item/69165/full-list
+- NOAA InPort item 8585 (RVC portal): https://www.fisheries.noaa.gov/inport/item/8585/full-list
+- Research report identifying the portal's `/samples/index` route: https://s3.amazonaws.com/na-st01.ext.exlibrisgroup.com/01UOML_INST/upload/1763281726790/Willard%2C%20Rachel%20-%20Final%20Report%20-%2001.13.2025.pdf
