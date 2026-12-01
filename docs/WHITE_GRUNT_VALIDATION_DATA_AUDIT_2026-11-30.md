@@ -265,3 +265,15 @@ NOAA InPort parent analysis-ready files were identified for SEFCRI 2014, 2016, a
 Added a validator that constructs the parent SSU universe, filters White Grunt by normalized NOAA species code, and distinguishes explicit parent zero rows from absent White Grunt rows and SSUs outside the parent universe. The existing manual White Grunt workflow downloads the three parent files and packages the CSVs plus comparison JSON in one temporary artifact. Implementation details are in [WHITE_GRUNT_PARENT_ZERO_VALIDATION_2026-12-01.md](WHITE_GRUNT_PARENT_ZERO_VALIDATION_2026-12-01.md).
 
 The validator and tests are committed; Python CI run [46678047282](https://github.com/markeetox/LUPITA/actions/runs/46678047282) passed **352 tests, 0 failures, 115 warnings**. The manual parent-data comparison has not yet executed. Therefore, the 1,122 zero-only SSUs remain candidate non-detections. The 2014/2016/2021 parent files cannot by themselves validate 2022/2024 records or prove the complete construction of the consolidated multi-year ERDDAP product. No raw data or production scoring changes.
+
+
+## 2026-12-01 | NOAA RVC row-level extract inspected
+
+Added [WHITE_GRUNT_RVC_ROW_AUDIT_2026-12-01.md](WHITE_GRUNT_RVC_ROW_AUDIT_2026-12-01.md) with row-level counts, sample-unit breakdown, survey habitat breakdown, temporal/geographic scope, and field-quality caveats.
+
+The inspected extract has 5,250 rows and 2,066 SSUs: 944 positive SSUs and 1,122 zero-only candidate SSUs. It covers five source YEAR values (2014, 2016, 2021, 2022, 2024) and 11 named reef survey habitat classes. Fractional NUM values mean the sum is not a literal fish total. The helper `sample_year` field is inconsistent with YEAR and is not used for temporal analysis.
+
+Parent-file validation is still unresolved. The report from [run 46703339084](https://github.com/markeetox/LUPITA/actions/runs/46703339084) records 0/3 parent years validated because all NOAA parent CSV downloads timed out. The workflow was green because it handled the failures and uploaded the report; zero semantics were not confirmed. The later [run 46709459973](https://github.com/markeetox/LUPITA/actions/runs/46709459973) failed at the optional legacy archive probe and skipped parent comparison.
+
+All 1,122 zero-only SSUs remain provisional. Positive records are observed presences in the extract, but the species-filtered extract is not the complete surveyed SSU universe. No zero is used as absence, and no prevalence or scoring statistic is promoted from these rows.
+
