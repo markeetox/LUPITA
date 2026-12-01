@@ -1,3 +1,7 @@
+## 2026-12-01 | Corrected NOAA ERDDAP CSV parsing in White Grunt extractor
+
+Reviewed the NOAA NCEI ERDDAP dataset metadata and caught a parser defect before the first data extraction: ERDDAP `.csv` output includes a second row containing units, so passing it directly to `csv.DictReader` would count that row as data. Updated `scripts/audit_white_grunt_rvc.py` to validate and skip the units row, and added regression tests for valid and malformed units rows. Metadata confirms `NUM` is species count within an SSU, `STATION_NR` is the SSU identifier within a PSU, and `RUGOSITY_CD` applies only to SEFCRI. Data coverage is 2014-05-06 through 2024-11-26. CI is pending; no raw data, species profile, scoring, production source, or published output changed.
+
 
 ## 2026-11-28 | Clarified NOAA Table 5 sample-size meaning
 
