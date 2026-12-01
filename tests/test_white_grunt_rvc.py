@@ -1,6 +1,6 @@
 import pytest
 
-from scripts.audit_white_grunt_rvc import build_query_url, summarize_rows
+from scripts.audit_white_grunt_rvc import build_query_url, parse_erddap_csv, summarize_rows
 
 
 def test_build_query_url_encodes_species_region_and_year_constraints():
@@ -19,6 +19,32 @@ def test_build_query_url_encodes_species_region_and_year_constraints():
     assert "YEAR>=2014" in url
     assert "YEAR<=2024" in url
 
+
+
+def test_parse_erddap_csv_skips_units_row_before_dict_reader_data():
+    payload = (
+        "SCIENTIFIC_NAME,NUM,length_fish\\n"
+        "unitless,count,cm\\n"
+        '"Haemulon plumierii",3,18.5\\n'
+        '"Haemulon plumierii",0,-9\\n'
+    )
+
+    rows = parse_erddap_csv(payload)
+
+    assert len(rows) == 2
+    assert rows[0] == {
+        "SCIENTIFIC_NAME": "Haemulon plumierii",
+        "NUM": "3",
+        "length_fish": "18.5",
+    }
+    assert rows[1]["NUM"] == "0"
+
+
+def test_parse_erddap_csv_rejects_malformed_units_row():
+    payload = "SCIENTIFIC_NAME,NUM\\nunitless\\n"
+
+    with pytest.raises(ValueError, match="units row has 1 columns"):
+        parse_erddap_csv(payload)
 
 def test_build_query_url_rejects_invalid_year_range():
     with pytest.raises(ValueError):
