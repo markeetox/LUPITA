@@ -28,3 +28,13 @@ The command writes reports/species-audit.json, reports/species-audit.md, and rep
 - The tool never edits profiles, creates biological values, or invents sources.
 
 The engine capability maps in pipeline/species_validator.py must be updated when pipeline/scoring.py, pipeline/sites.py, or pipeline/layers.py changes. The parameter registry alone is not proof that a factor is implemented.
+
+
+## Named-site biological evidence and confidence
+
+Named-site prediction confidence now includes explicit biological evidence qualifiers from active factors:
+- `partly_sourced` adds `partly_sourced_biological_evidence` to `confidence_basis`.
+- `provisional`, `estimated`, `unsourced`, `needs_source`, or a missing status adds `provisional_biological_evidence`.
+- Factor diagnostics continue to expose each factor's `value_status`, `value_notes`, and source references.
+
+These qualifiers do not alter factor scores, weights, temperature ranges, gates, required-input behavior, coverage, or eligibility. They make the reason for a conservative confidence label explicit. Confidence remains a qualitative engineering indicator, not a probability of fish presence.
