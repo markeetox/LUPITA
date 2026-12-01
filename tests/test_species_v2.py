@@ -258,3 +258,36 @@ def test_named_site_profiles_without_longitude_range_keep_existing_eligibility(m
     result = site_pipeline.score_sites(profile, candidates, {"layers": {}}, {})
     assert seen == ["Western site", "Eastern site"]
     assert len(result["items"]) == 2
+
+
+
+def test_named_site_confidence_reflects_biological_evidence_status(monkeypatch):
+    from pipeline import sites as site_pipeline
+
+    monkeypatch.setattr(
+        site_pipeline, "sst_value",
+        lambda site, ctx: (25.0, "measured", {"text": "25.0 C from test buoy"}),
+    )
+    site = {"id": "test-inlet", "name": "Test inlet", "kind": "inlet",
+            "lat": 25.5, "lon": -80.2}
+    ctx = {"layers": make_layers(), "buoys": [], "conditions": None, "site_habitat": {}}
+
+    for status, expected_basis in (
+        ("partly_sourced", "partly_sourced_biological_evidence"),
+        ("provisional", "provisional_biological_evidence"),
+    ):
+        profile = {
+            "id": "test-fish", "model": "sites", "site_kinds": ["inlet"],
+            "min_coverage": 0.5, "min_score_report": 0.0, "max_spots": 1,
+            "factors": [{
+                "param": "sst_c", "kind": "range", "range": [10, 35], "ideal": [20, 30],
+                "weight": 1.0, "active": True, "gate": True, "required": True,
+                "value_status": status, "sources": ["https://example.org/temperature"],
+            }],
+        }
+        result = site_pipeline.score_sites(profile, [site], ctx, REG_BY_KEY)
+        assert len(result["items"]) == 1
+        item = result["items"][0]
+        assert item["confidence"] == "Low"
+        assert expected_basis in item["confidence_basis"]
+        assert item["factor_diagnostics"][0]["value_status"] == status
