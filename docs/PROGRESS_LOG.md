@@ -1166,3 +1166,11 @@ All 18 affected species and the full count breakdown are recorded in [LONGITUDE_
 The workflow's tests, catalog generation, prediction generation, publication, and health evaluation all completed. Health was **degraded** because chlorophyll was stale by 342.5 hours; there were no critical issues or recorded errors, and `prediction_refreshed` was true.
 
 This closes the longitude-filter verification task. No biological model factors, scoring weights, thresholds, species ranges, source endpoints, or habitat rules were changed. Next: proceed with the South Florida White Grunt habitat pilot, starting with actual FWC habitat geometry inventory and independent validation evidence.
+
+## 2026-12-01 | Named-site confidence now reflects biological evidence status
+
+Audited all 20 profiles in `docs/NAMED_SITE_SST_EVIDENCE_REVIEW_2026-11-16.md` against the current scoring and validation code. All 20 are temperature-only named-site pilots with one active required/gating `sst_c` factor at weight 0.35. Current statuses: 1 `sourced`, 14 `partly_sourced`, 5 `provisional`. The validator already reports partial and elevated evidence risk separately and does not equate source presence with scientific validation.
+
+Found that `pipeline/sites.py` included factor evidence status and notes in diagnostics, but omitted evidence status from the prediction's `confidence_basis`. Added explicit qualitative basis flags: `partly_sourced_biological_evidence` and `provisional_biological_evidence`. This affects only confidence explanation; all 20 profiles were already Low confidence because they have fewer than three active model inputs. No score, weight, range, gate, required flag, environmental input, or eligibility changed.
+
+Added regression test `test_named_site_confidence_reflects_biological_evidence_status` covering both `partly_sourced` and `provisional`, and documented the semantics in `docs/species-validator.md`. Python CI should run on the `main` push; next inspect its result and generated species audit artifact.
