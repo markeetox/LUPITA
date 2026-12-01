@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 """Diagnose NOAA parent CSV and accession TAR retrieval without downloading full files."""
 from __future__ import annotations
-import argparse, json, time, urllib.error, urllib.request
+import argparse, json, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+# Direct execution as a script puts only scripts/ on sys.path. Add the
+# repository root so the shared validator module imports in CLI and tests.
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
+
 from scripts.validate_white_grunt_parent_rvc import SOURCES
 
 ARCHIVE_2016_TAR_URL = "https://www.ncei.noaa.gov/archive/archive-management-system/OAS/bin/prd/jquery/accession/download/169400"
