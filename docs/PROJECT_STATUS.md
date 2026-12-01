@@ -1,3 +1,13 @@
+## Current verified status | 2026-12-01 | White Grunt parent zero-validation prepared
+
+The NOAA year-specific parent analysis-ready sources have been identified for 2014, 2016, and 2021. Added a research-only validator that compares the consolidated ERDDAP White Grunt SSU keys and NUM totals against each parent file and separately classifies explicit parent zeros, missing White Grunt rows within the surveyed SSU universe, and SSUs outside that universe. The existing manual White Grunt audit workflow now downloads the three parent files and includes them plus a JSON comparison in its expiring artifact. The direct NOAA downloads could not be retrieved from this environment, so the actual parent comparison remains pending the manual Actions run.
+
+Code: `scripts/validate_white_grunt_parent_rvc.py`; tests: `tests/test_white_grunt_parent_rvc.py`; plan: [White Grunt parent zero validation](WHITE_GRUNT_PARENT_ZERO_VALIDATION_2026-12-01.md). Python CI run [46678047282](https://github.com/markeetox/LUPITA/actions/runs/46678047282) was triggered and is pending at time of this update. The extended manual workflow is [white-grunt-rvc-audit.yml](https://github.com/markeetox/LUPITA/actions/workflows/white-grunt-rvc-audit.yml).
+
+Important: this only checks 2014, 2016, and 2021 parent files. It does not validate 2022/2024 or the full 1,122 candidate zero-only SSUs. Keep all candidate zeros provisional. No raw fish observations, species profile, production scoring, or runtime behavior changed.
+
+---
+
 ## Current verified status | 2026-12-01 | White Grunt RVC artifact rerun checked
 
 Manual extraction [workflow 46675924219](https://github.com/markeetox/LUPITA/actions/runs/46675924219) succeeded. Artifact `white-grunt-rvc-audit` (ID `15502838583`, expires 2026-12-15) was downloaded and inspected. CSV row count (5,250) matches the JSON summary. Corrected summary reports 2,066 SSUs, 944 positive SSUs, 1,122 zero-only candidate SSUs, 2,640 fractional `NUM` rows, and `sum_num=3876.34` as a derived abundance value, not a literal fish total. All SSU identifiers are present. `RUGOSITY_CD` is missing for all 833 rows in 2024. The artifact is temporary; raw rows were not committed.
