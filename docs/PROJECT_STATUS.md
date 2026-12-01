@@ -6,7 +6,7 @@ The existing manual Biscayne GIS workflow now includes this research-only audit 
 
 Critical distinctions: URM Level 0, Level 1, and reef-detail layers are related views, not independent evidence. Source-footprint date ranges vary by contributor; January 2025 is the integrated map release, not every polygon's survey date. Artificial reef points represent deployment events; FWC item metadata says most locations have not been independently confirmed and they are not for navigation. No production model/scoring inputs changed.
 
-New regression checks: `tests/test_fwc_habitat_source_inventory.py`. CI runs triggered by commits `34abd015` and `a8bc3838` are pending at the time of this update. The actual regional feature inventory and White Grunt spatial overlay remain pending the next manual run of the existing **Biscayne Bay GIS geometry audit** workflow.
+New regression checks: `tests/test_fwc_habitat_source_inventory.py`. CI runs [46731491722](https://github.com/markeetox/LUPITA/actions/runs/46731491722) and [46731499118](https://github.com/markeetox/LUPITA/actions/runs/46731499118) both passed. The actual regional feature inventory and White Grunt spatial overlay remain pending execution of the existing **Biscayne Bay GIS geometry audit** workflow.
 
 ## 2026-12-01 | Current audit state: CI green; White Grunt RVC rows inspected
 
