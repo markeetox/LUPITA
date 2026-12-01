@@ -1,6 +1,10 @@
-## Current blocker | 2026-12-01
+## Current verified status | 2026-12-01 | White Grunt NOAA RVC extraction succeeded
 
-White Grunt RVC manual extraction [46670842814](https://github.com/markeetox/LUPITA/actions/runs/46670842814) failed with HTTP 400 at the NOAA request stage. Corrected ERDDAP URL encoding in `scripts/audit_white_grunt_rvc.py` and updated tests. Python CI [46671192714](https://github.com/markeetox/LUPITA/actions/runs/46671192714) is validating the fix. Re-run the manual extraction after CI passes. No raw observations extracted and no production model/scoring changes.
+Manual workflow [46673362563](https://github.com/markeetox/LUPITA/actions/runs/46673362563) completed successfully and uploaded artifact `white-grunt-rvc-audit` (ID `15501946539`, expires 2026-12-15). The artifact contains 5,250 White Grunt rows from NOAA NCEI `CRCP_Reef_Fish_Surveys_Florida`, SEFCRI, query years 2014–2024. Initial audit: 2,066 SSU keys; 944 positive and 1,122 zero-only candidate SSUs (45.7% provisional positive share); years represented 2014, 2016, 2021, 2022, 2024. The exact species code is `HAE PLUM`.
+
+Important limitations: `NUM` includes fractional values and its sum is not a literal individual-fish count under NOAA RVC processing; `sample_year` is inconsistent with `YEAR`/survey dates; all 2024 rugosity values are missing; zero-only SSUs remain provisional until matched to the NOAA sample universe. Updated the extractor summary labels and tests to distinguish SSUs and derived `sum_num`. See [White Grunt validation-data audit](WHITE_GRUNT_VALIDATION_DATA_AUDIT_2026-11-30.md), Section 7.
+
+Next: verify zero semantics/denominator and dataset-specific `NUM` and `sample_year` processing, then compare the 2014/2016 results with the published SEFCRI 2012–2016 report using matched denominators. Keep the adult reef pilot separate from juvenile nursery modeling. No raw observations committed and no production model/scoring/runtime changes.
 
 # Current verified update | 2026-12-01 | White Grunt RVC extraction preflight
 
