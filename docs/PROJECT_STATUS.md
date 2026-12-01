@@ -1021,3 +1021,13 @@ Counts: total spots 942 → 870; named-site spots 254 → 199; grid spots 688 �
 The workflow completed tests, catalog generation, prediction generation, and publication. Pipeline health is degraded solely by stale chlorophyll (342.5 hours); no critical issues or recorded errors, and predictions were refreshed. See [LONGITUDE_FILTER_PUBLISH_VERIFICATION_2026-12-01.md](LONGITUDE_FILTER_PUBLISH_VERIFICATION_2026-12-01.md) for the full comparison and species breakdown.
 
 **Status:** longitude filtering is verified in the published output. No further scoring, factor, threshold, profile-range, habitat, or source-endpoint changes were made. Next: continue the South Florida White Grunt pilot with verified habitat geometries and independent validation before activating additional factors.
+
+## Named-site confidence now exposes biological evidence uncertainty | 2026-12-01
+
+Reviewed the 20 profiles from the 2026-11-16 named-site SST evidence audit against the current `main` implementation. All 20 remain `sites` models with one active `sst_c` factor (`weight: 0.35`, `gate: true`, `required: true`). Their current factor statuses are 1 `sourced`, 14 `partly_sourced`, and 5 `provisional`; all have species-specific factor references. The validator already separates `partly_sourced` weight from elevated uncertainty (`provisional`, `estimated`, `unsourced`, `needs_source`, missing/invalid status, or unusable source metadata), and labels these profiles as temperature-only pilots.
+
+Found a transparency gap in runtime confidence: `pipeline/sites.py` exposed `value_status` and `value_notes` in factor diagnostics, but `confidence_basis` considered only model-input count, environmental coverage, and explicit profile caps. Updated named-site confidence diagnostics so `partly_sourced` factors add `partly_sourced_biological_evidence`, while provisional/estimated/unsourced/needs-source/missing statuses add `provisional_biological_evidence`. Existing one-factor profiles remain Low confidence; this makes the evidence limitation explicit rather than changing the score.
+
+Added regression coverage in `tests/test_species_v2.py` for both statuses and documented the behavior in `docs/species-validator.md`.
+
+**No score calculation, factor weight, temperature range/ideal, gate, required flag, data input, site eligibility, or prediction ranking changed.** Next: confirm the Python CI run passes and inspect its species-audit artifact for the 20-profile evidence breakdown.
