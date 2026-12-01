@@ -1,3 +1,13 @@
+## 2026-12-01 | Validator fix passed CI; NOAA archive route investigation
+
+Both Python CI runs triggered by the validator and regression-test commits completed successfully: [46702070839](https://github.com/markeetox/LUPITA/actions/runs/46702070839) and [46702077735](https://github.com/markeetox/LUPITA/actions/runs/46702077735). The completed test job reports **358 passed, 0 failed**; species profile audit and artifact upload also succeeded.
+
+Further source review confirms the parent files are catalogued by NOAA InPort. The 2021 SEFCRI item (InPort 69165) lists both the NCEI archive file URL and a legacy NODC archive directory (nodc.noaa.gov/archive/arc0201/...) in its distribution description. The 2014 InPort item (66420) confirms the 27 MB CSV and its NCEI archive URL. NCEI's current Access pages warn that cloud migration is causing temporary data-access delays and that many data folders may be unavailable. These are credible leads for the repeated 502/redirect failures, but the legacy 2021 route has not yet been verified from a GitHub runner and no replacement URL has been committed.
+
+Do not assume the NCEI generic Access Data Service can serve these archival CSVs; its documentation explicitly says only some datasets are available through that API. Next, test the catalogued legacy route and archive download options in a controlled runner request before changing source configuration. Keep the existing manual workflow and current per-source timeout/retry cap. Parent validation remains failed for 2014/2016/2021; all 1,122 candidate zero-only SSUs remain provisional. No production changes.
+
+---
+
 ## 2026-12-01 | White Grunt validator duplicate execution and retry budget fixed
 
 Inspection of manual run [46693352704](https://github.com/markeetox/LUPITA/actions/runs/46693352704) and the validator source found a concrete execution bug: `scripts/validate_white_grunt_parent_rvc.py` contained two identical `if __name__ == "__main__": main()` guards, causing the complete parent-validation pass to execute twice. This explains the repeated first-year download attempt after the JSON report had already been printed.
