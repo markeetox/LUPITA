@@ -1,3 +1,11 @@
+## 2026-12-01 | Current audit state: CI green; White Grunt RVC rows inspected
+
+Latest Python CI run [46730058369](https://github.com/markeetox/LUPITA/actions/runs/46730058369) passed the full test suite and generated the species audit. The artifact inspected all 130 profiles: 130 structurally valid, 0 model-compatibility issues, 127 classified NEEDS MODEL REBUILD and 3 NEEDS RESEARCH; 23 are temperature-only site pilots and 68 have elevated active-evidence risk. Schema validity is not scientific validation.
+
+White Grunt's NOAA ERDDAP extract contains 5,250 rows and 2,066 SSUs (944 positive, 1,122 zero-only candidates) across 2014, 2016, 2021, 2022, and 2024. Row-level descriptive counts and caveats are documented in [WHITE_GRUNT_RVC_ROW_AUDIT_2026-12-01.md](WHITE_GRUNT_RVC_ROW_AUDIT_2026-12-01.md). Parent-file validation remains failed: the successful workflow [46703339084](https://github.com/markeetox/LUPITA/actions/runs/46703339084) uploaded a report with 0/3 years validated because NOAA parent CSV downloads timed out. Run [46709459973](https://github.com/markeetox/LUPITA/actions/runs/46709459973) extracted rows but failed its optional legacy archive probe. All 1,122 zero-only SSUs remain provisional, not absences.
+
+Next: continue research-only FWC habitat geometry inventory and point-to-polygon comparison; do not activate factors or use candidate zeros as negative labels. No production model/scoring change was made in this audit step.
+
 ## 2026-12-01 | Named-site longitude eligibility filter corrected
 
 Implemented the approved minimal production correction in `pipeline/sites.py`: `score_sites()` now applies each profile's configured `lon_range` in addition to its existing `site_kinds` and `lat_range` filters. Longitude bounds are inclusive, matching the latitude-boundary behavior. Profiles with no `lon_range` retain their prior eligibility behavior.
