@@ -209,3 +209,52 @@ def test_a_configured_photo_replaces_the_illustration_and_carries_its_credit():
     p = dict(PROFILES[0], image={"url": "fish/x.png", "kind": "photo", "credit": "NOAA Fisheries", "license": "Public domain"})
     assert species_image(p) == {"url": "fish/x.png", "kind": "photo", "credit": "NOAA Fisheries", "license": "Public domain"}
     assert species_image(dict(PROFILES[0], image={"url": None}))["url"] == f"fish/{PROFILES[0]['id']}.png"
+
+
+# ---------- named-site longitude eligibility ----------
+def test_named_site_longitude_range_is_inclusive_and_excludes_outside_points(monkeypatch):
+    from pipeline import sites as site_pipeline
+
+    seen = []
+    def fake_score_site(profile, site, ctx, reg):
+        seen.append(site["name"])
+        return {"score": 0.8, "coverage": 1.0, "active_factor_count": 3,
+                "evaluated_factor_count": 3, "factor_diagnostics": [],
+                "reasons": [], "rows": [], "missing": []}
+
+    monkeypatch.setattr(site_pipeline, "score_site", fake_score_site)
+    profile = {"site_kinds": ["inlet"], "lat_range": [24.0, 28.0],
+               "lon_range": [-100.0, -50.0], "min_coverage": 0.5,
+               "min_score_report": 0.0, "max_spots": 20}
+    candidates = [
+        {"id": "west-out", "name": "West outside", "kind": "inlet", "lat": 25.0, "lon": -100.01},
+        {"id": "west-edge", "name": "West boundary", "kind": "inlet", "lat": 25.0, "lon": -100.0},
+        {"id": "inside", "name": "Inside", "kind": "inlet", "lat": 25.0, "lon": -80.0},
+        {"id": "east-edge", "name": "East boundary", "kind": "inlet", "lat": 25.0, "lon": -50.0},
+        {"id": "east-out", "name": "East outside", "kind": "inlet", "lat": 25.0, "lon": -49.99},
+    ]
+    result = site_pipeline.score_sites(profile, candidates, {"layers": {}}, {})
+    assert seen == ["West boundary", "Inside", "East boundary"]
+    assert [item["title"].split(" (")[0] for item in result["items"]] == seen
+
+
+def test_named_site_profiles_without_longitude_range_keep_existing_eligibility(monkeypatch):
+    from pipeline import sites as site_pipeline
+
+    seen = []
+    def fake_score_site(profile, site, ctx, reg):
+        seen.append(site["name"])
+        return {"score": 0.8, "coverage": 1.0, "active_factor_count": 3,
+                "evaluated_factor_count": 3, "factor_diagnostics": [],
+                "reasons": [], "rows": [], "missing": []}
+
+    monkeypatch.setattr(site_pipeline, "score_site", fake_score_site)
+    profile = {"site_kinds": ["inlet"], "min_coverage": 0.5,
+               "min_score_report": 0.0, "max_spots": 20}
+    candidates = [
+        {"id": "west", "name": "Western site", "kind": "inlet", "lat": 25.0, "lon": -124.0},
+        {"id": "east", "name": "Eastern site", "kind": "inlet", "lat": 25.0, "lon": -70.0},
+    ]
+    result = site_pipeline.score_sites(profile, candidates, {"layers": {}}, {})
+    assert seen == ["Western site", "Eastern site"]
+    assert len(result["items"]) == 2
