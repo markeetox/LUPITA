@@ -1,3 +1,7 @@
+## Current blocker | 2026-12-01
+
+White Grunt RVC manual extraction [46670842814](https://github.com/markeetox/LUPITA/actions/runs/46670842814) failed with HTTP 400 at the NOAA request stage. Corrected ERDDAP URL encoding in `scripts/audit_white_grunt_rvc.py` and updated tests. Python CI [46671192714](https://github.com/markeetox/LUPITA/actions/runs/46671192714) is validating the fix. Re-run the manual extraction after CI passes. No raw observations extracted and no production model/scoring changes.
+
 # Current verified update | 2026-12-01 | White Grunt RVC extraction preflight
 
 The White Grunt adult reef/hardbottom pilot remains research-only. Rechecked NOAA NCEI metadata for `CRCP_Reef_Fish_Surveys_Florida`: coverage is 2014-05-06 through 2024-11-26; `STATION_NR` identifies the secondary sampling unit within a primary sample unit; `NUM` is the count of individuals of a species/length in an SSU; `DEPTH` is the instrument depth; and `RUGOSITY_CD` is populated for SEFCRI only. Source: https://www.ncei.noaa.gov/erddap/tabledap/CRCP_Reef_Fish_Surveys_Florida.html.
