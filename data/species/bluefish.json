@@ -46,7 +46,7 @@
       "active": true,
       "value_status": "partly_sourced",
       "value_notes": "Partly sourced. NOAA essential-fish-habitat material reports adults usually above roughly 14–16°C and observed tolerance spanning about 11.8–30.4°C; NOAA also describes temperature-associated seasonal migration. This supports broad thermal occurrence context, not the exact 18–25°C ideal interval or a locally calibrated South Florida SST preference.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for Bluefish.",
+      "reason_template": "Water is {value} C, within the configured temperature band for Bluefish.",
       "sources": [
         "https://repository.library.noaa.gov/view/noaa/22659/noaa_22659_DS1.pdf",
         "https://www.fisheries.noaa.gov/species/bluefish"

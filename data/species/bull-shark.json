@@ -43,7 +43,7 @@
       "active": true,
       "value_status": "partly_sourced",
       "value_notes": "Partly sourced with important life-stage limits. A University of Miami Biscayne Bay telemetry study reports a local 24–26°C association/preference for tagged bull sharks; a separate juvenile study describes different high-temperature habitat associations. Adult/subadult and juvenile results are not interchangeable. The configured 22–31°C ideal interval is broader than the local telemetry result and is not a calibrated catch or suitability curve.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for Bull shark.",
+      "reason_template": "Water is {value} C, within the configured temperature band for Bull shark.",
       "sources": [
         "https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/03/Rider-et-al_2021_Bull-Shark-Movements_Aquatic-Ecology.pdf",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10940676/"

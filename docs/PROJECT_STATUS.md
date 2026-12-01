@@ -1,3 +1,9 @@
+## 2026-12-01 | Named-site SST explanation language clarified
+
+Reviewed all 20 temperature-only named-site profiles after the evidence-status/source update. The profile audit confirms 1 `sourced` (Spanish mackerel), 14 `partly_sourced`, and 5 `provisional`. The 19 partial/provisional profiles still described an eligible SST value as being within a “preferred thermal range,” which overstated what their evidence establishes. Updated only those 19 `reason_template` strings to say “within the configured temperature band.” Spanish mackerel retains its preferred-range wording because its species-specific NOAA and ASMFC references closely support the configured band.
+
+No factor ranges or ideal intervals, source lists, value statuses/notes, weights, active flags, gates, required flags, confidence behavior, scoring, or site eligibility changed. This is explanatory copy only. Next: inspect the automatic Python CI run and confirm all 20 profile JSONs pass validation.
+
 ## 2026-12-01 | Parent validation runner test
 
 Existing White Grunt RVC audit run [46737132153](https://github.com/markeetox/LUPITA/actions/runs/46737132153) completed on `main`. ERDDAP extraction succeeded (5,250 rows; 2,066 SSUs; 944 positive; 1,122 zero-only candidates), but all three official parent CSV downloads (2014, 2016, 2021) timed out after three attempts. The validator report is `overall_status=failed`, `successful_year_count=0`, `failed_year_count=3`. GitHub's green workflow status reflects successful job completion/artifact upload, not successful parent validation. Artifact: [white-grunt-rvc-audit](https://github.com/markeetox/LUPITA/actions/runs/46737132153/artifacts/15535368837). All 1,122 candidates remain provisional. No source URLs, validator logic, workflow, or production model changed. Details in [retrieval report](WHITE_GRUNT_PARENT_SSU_VALIDATION_RETRIEVAL_2026-12-01.md).

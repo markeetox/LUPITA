@@ -46,7 +46,7 @@
       "active": true,
       "value_status": "partly_sourced",
       "value_notes": "Partly sourced with a life-stage caveat. NOAA biological material reports spawning temperatures around 10–23°C, with peak spawning near 15–20°C. This overlaps the configured ideal interval but describes spawning, not year-round adult habitat preference. Atlantic and Gulf populations also differ; the numeric band is not validated for all named sites.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for Striped bass.",
+      "reason_template": "Water is {value} C, within the configured temperature band for Striped bass.",
       "sources": [
         "https://repository.library.noaa.gov/view/noaa/2955/noaa_2955_DS1.pdf",
         "https://www.fws.gov/species/striped-bass-morone-saxatilis"

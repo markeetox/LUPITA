@@ -45,7 +45,7 @@
       "active": true,
       "value_status": "partly_sourced",
       "value_notes": "Partly sourced. Gulf of Mexico life-history and EFH documents report adult lane snapper occurrence around 16–29°C and cold-related mortality around 8–10°C. This supports broad adult thermal context, but does not establish the configured 22–29°C ideal interval or a South Florida surface-temperature response curve.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for Lane snapper.",
+      "reason_template": "Water is {value} C, within the configured temperature band for Lane snapper.",
       "sources": [
         "https://www.govinfo.gov/content/pkg/GOVPUB-I-bf4c67cc4207c6e1ea2af8e6166ac54f/pdf/GOVPUB-I-bf4c67cc4207c6e1ea2af8e6166ac54f.pdf",
         "https://www.fws.gov/doiddata/dwh-ar-documents/4103/DWH-ARZ010938.pdf"

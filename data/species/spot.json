@@ -46,7 +46,7 @@
       "active": true,
       "value_status": "partly_sourced",
       "value_notes": "Partly sourced for broad occurrence and a regional bottom-temperature association, not for a locally calibrated SST suitability curve. A 1967–1969 offshore Mississippi study recorded 6,457 spot, observed specimens at bottom temperatures of about 14.1–29.5°C, and reported greatest apparent temperature preference/catch association around 19.0–21.9°C. This is useful evidence that overlaps the configured 16–26°C ideal interval, but it is old, offshore, Mississippi-specific, and based on bottom rather than surface temperature. NOAA's southeastern U.S. coastal survey and the Florida Museum collection profile document a broader Florida distribution, including South Florida, while USGS/FishBase summaries repeat an older statement that spot are absent from southern Florida. Treat southern Florida site applicability as uncertain and verify local occurrence before relying on this factor.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for Spot.",
+      "reason_template": "Water is {value} C, within the configured temperature band for Spot.",
       "sources": [
         "https://repository.library.noaa.gov/view/noaa/5876/noaa_5876_DS1.pdf",
         "https://aquila.usm.edu/gcr/vol4/iss1/1/",

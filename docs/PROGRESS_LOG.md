@@ -1331,3 +1331,10 @@ Positive-only point-in-polygon overlay against one canonical FWC Level 1 geometr
 Important provenance gap: none of the eight returned source-map footprint records has the exact source label `SE Florida NSU, v2015`. This needs resolution before making claims about the mapped source's footprint, scale, or vintage. The overlay establishes spatial intersection only, not independent habitat validation or fish preference. Positive-only survey points cannot establish absence, occupancy probability, prevalence, or suitability. The 1,122 zero-only candidates remain excluded pending parent SSU validation. Artificial reef deployment points were not used as habitat polygons or occupancy evidence.
 
 No production model factors, scores, weights, gates, thresholds, species profiles, NOAA endpoints, or predictions changed. Next: resolve source provenance and independently validate survey effort/zero SSUs before considering any presence/absence comparison or model design.
+
+
+## 2026-12-01 | Named-site SST reason wording made evidence-safe
+
+Audited the 20 named-site SST profiles. Evidence classifications on `main` are 1 sourced, 14 partly_sourced, and 5 provisional. Updated the reason templates for the 19 partly_sourced/provisional profiles so they describe the value as within the configured temperature band rather than claiming a preferred thermal range. Retained preferred-range wording for Spanish mackerel, whose species-specific NOAA/ASMFC evidence closely supports the configured range and ideal interval.
+
+This changes display explanation text only. No ranges, ideal bands, factor weights, active/gate/required flags, sources, evidence notes, confidence, scoring, or eligibility changed. Verify the automatic Python CI run and profile validator.

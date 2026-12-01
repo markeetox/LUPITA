@@ -45,7 +45,7 @@
       "active": true,
       "value_status": "partly_sourced",
       "value_notes": "Partly sourced. NOAA life-history material reports adult summer temperatures around 7–25°C; ASMFC reports scup are most frequently encountered around 12.8–25°C. This supports broad adult occurrence, not the exact 12–20°C ideal interval. Scup are primarily a northern/mid-Atlantic species, so named-site geographic applicability must be considered.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for Scup.",
+      "reason_template": "Water is {value} C, within the configured temperature band for Scup.",
       "sources": [
         "https://repository.library.noaa.gov/view/noaa/3154/noaa_3154_DS1.pdf",
         "https://asmfc.org/species/scup/"

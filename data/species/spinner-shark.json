@@ -43,7 +43,7 @@
       "active": true,
       "value_status": "provisional",
       "value_notes": "Provisional. The NOAA/NMFS Florida nursery survey has only three young-of-year observations and one juvenile observation for spinner shark, with no adults in the cited table. A separate habitat model concerns juvenile sharks. These small, stage-specific data do not validate a broad adult named-site SST range or the configured 22–30°C ideal interval.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for Spinner shark.",
+      "reason_template": "Water is {value} C, within the configured temperature band for Spinner shark.",
       "sources": [
         "https://repository.library.noaa.gov/view/noaa/49034/noaa_49034_DS1.pdf",
         "https://onlinelibrary.wiley.com/doi/10.1111/maec.12151"

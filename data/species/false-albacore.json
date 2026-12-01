@@ -45,7 +45,7 @@
       "active": true,
       "value_status": "provisional",
       "value_notes": "Provisional. FishBase reports a model-derived preferred-temperature estimate (about 11.5–27.8°C; mean 23.3°C) based on spatial cells. This is a distribution/model association, not an independent physiological preference study or South Florida calibration. It does not validate the configured 30°C upper limit or exact 20–27°C ideal interval.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for False albacore.",
+      "reason_template": "Water is {value} C, within the configured temperature band for False albacore.",
       "sources": [
         "https://www.fishbase.org/country/CountrySpeciesSummary.php?c_code=620&id=97"
       ],

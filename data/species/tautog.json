@@ -44,7 +44,7 @@
       "active": true,
       "value_status": "provisional",
       "value_notes": "Provisional. Massachusetts DMF describes inshore/offshore migration cues near 8.9°C and 11.1°C; these are seasonal movement thresholds, not a preferred or optimal thermal range. Tautog abundance is strongly northern, and this source does not validate the configured SST band for South Florida named sites.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for Tautog.",
+      "reason_template": "Water is {value} C, within the configured temperature band for Tautog.",
       "sources": [
         "https://www.mass.gov/info-details/learn-about-tautog"
       ],

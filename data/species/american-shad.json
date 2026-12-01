@@ -45,7 +45,7 @@
       "active": true,
       "value_status": "provisional",
       "value_notes": "Provisional only. USFWS reports a peak spawning temperature near 18.5°C; Ontario Fishes lists 13–18°C preferred and 12–21°C spawning temperatures in a freshwater/river context. These stage- and habitat-specific observations do not validate a year-round coastal marine SST suitability band for named inlet sites.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for American shad.",
+      "reason_template": "Water is {value} C, within the configured temperature band for American shad.",
       "sources": [
         "https://www.fws.gov/species/american-shad-alosa-sapidissima",
         "https://www.ontariofishes.ca/fish_detail.php?FID=15"

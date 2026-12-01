@@ -43,7 +43,7 @@
       "active": true,
       "value_status": "partly_sourced",
       "value_notes": "Partly sourced. NOAA/NMFS Florida nursery-ground survey reports field temperatures by life stage in the northern Gulf of Florida, with broad overlap of the configured range. The study area is not South Florida, and observed nursery/field temperatures do not independently validate the configured 22–30°C ideal interval or an adult local SST response.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for Blacktip shark.",
+      "reason_template": "Water is {value} C, within the configured temperature band for Blacktip shark.",
       "sources": [
         "https://repository.library.noaa.gov/view/noaa/56522/noaa_56522_DS1.pdf",
         "https://myfwc.com/research/saltwater/sharks-rays/shark-species/blacktip/"

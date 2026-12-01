@@ -46,7 +46,7 @@
       "active": true,
       "value_status": "partly_sourced",
       "value_notes": "Partly sourced for seasonal occupancy, not preference. NOAA describes temperature-associated inshore/offshore migration; a species synthesis reports inshore occurrence around 9–27°C and offshore winter occurrence around 4–13°C. These seasonal observations do not validate the configured 14–22°C ideal interval as a general preference or local catch curve.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for Summer flounder.",
+      "reason_template": "Water is {value} C, within the configured temperature band for Summer flounder.",
       "sources": [
         "https://www.fisheries.noaa.gov/species/summer-flounder/science",
         "https://animaldiversity.org/accounts/Paralichthys_dentatus/",

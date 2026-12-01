@@ -46,7 +46,7 @@
       "active": true,
       "value_status": "partly_sourced",
       "value_notes": "Partly sourced and regionally relevant. SCCF-RECON reports preferred temperatures around 20.6–26.7°C, seeking cooler water during hotter conditions and possible cold-related mortality below about 8.9°C. This supports the central portion of the configured ideal band, but not the full 18–28°C interval or a controlled thermal-performance curve.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for Spotted seatrout.",
+      "reason_template": "Water is {value} C, within the configured temperature band for Spotted seatrout.",
       "sources": [
         "https://recon.sccf.org/sport-fishing/spotted-seatrout",
         "https://www.epa.gov/sites/default/files/2020-08/documents/uaa-vol123.pdf"

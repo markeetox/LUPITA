@@ -45,7 +45,7 @@
       "active": true,
       "value_status": "partly_sourced",
       "value_notes": "Partly sourced. UF/IFAS reports bottom-water occurrence temperatures of about 9–32°C and greatest abundance above 24°C; NOAA/NCEI describes temperature-associated seasonal inshore/offshore movement. Bottom temperature is not interchangeable with the model's SST input, and these sources do not validate the configured 16–26°C ideal interval or a local South Florida response curve.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for Atlantic croaker.",
+      "reason_template": "Water is {value} C, within the configured temperature band for Atlantic croaker.",
       "sources": [
         "https://ask.ifas.ufl.edu/publication/FA148",
         "https://www.ncei.noaa.gov/waf/data-atlas-waf/products/html/lmrPlates/AtlanticCroakerLayerGuidance.htm"

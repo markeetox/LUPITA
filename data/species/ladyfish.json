@@ -44,7 +44,7 @@
       "active": true,
       "value_status": "partly_sourced",
       "value_notes": "Partly sourced for broad occurrence/tolerance context only. Florida Museum describes ladyfish as thermophilic, notes cold-related fish kills, and records collections across roughly 11–35°C. Collection temperatures do not establish a preferred or optimal range, so the configured 22–30°C ideal interval remains unvalidated.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for Ladyfish.",
+      "reason_template": "Water is {value} C, within the configured temperature band for Ladyfish.",
       "sources": [
         "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish/"
       ],

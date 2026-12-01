@@ -43,7 +43,7 @@
       "active": true,
       "value_status": "provisional",
       "value_notes": "Provisional. Florida Museum reports larval occurrence commonly above about 28.8°C, while species accounts describe tropical/subtropical habitat. Larval temperatures and broad biogeography do not validate the configured adult year-round 20–32°C range or 24–30°C ideal interval.",
-      "reason_template": "Water is {value} C, within the preferred thermal range for Tripletail.",
+      "reason_template": "Water is {value} C, within the configured temperature band for Tripletail.",
       "sources": [
         "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/",
         "https://tpwd.texas.gov/huntwild/wild/species/tripletail/"
