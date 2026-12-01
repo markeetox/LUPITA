@@ -1,3 +1,15 @@
+## 2026-12-01 | Named-site longitude eligibility filter corrected
+
+Implemented the approved minimal production correction in `pipeline/sites.py`: `score_sites()` now applies each profile's configured `lon_range` in addition to its existing `site_kinds` and `lat_range` filters. Longitude bounds are inclusive, matching the latitude-boundary behavior. Profiles with no `lon_range` retain their prior eligibility behavior.
+
+Added regression tests in `tests/test_species_v2.py` covering west/east out-of-range candidates, both exact boundary values, an in-range candidate, and a profile without a longitude restriction. The tests isolate eligibility by replacing the scoring function, so they verify filtering rather than biological score behavior.
+
+Commits: implementation `ff706114fc925216ef4fbd40333210e27c7eb2ba`; regression tests `bc7f4c5eac6c2a246d7d92960f7b2142e30efd42`.
+
+Expected impact: the 52 out-of-range species-site rows identified in the 2026-11-30 published snapshot should no longer be eligible when the current profile bounds are applied. This must be confirmed by the next regenerated data export; the old published `data` branch snapshot is not changed by this `main`-branch code correction alone.
+
+No profile ranges, factors, weights, gates, source endpoints, NOAA ingestion, or habitat-scoring behavior were changed. Next: verify CI, regenerate the named-site predictions through the existing data-export workflow, and compare per-species site counts against the prior 185-row snapshot. Continue White Grunt geometry and validation research independently.
+
 ## 2026-12-01 | White Grunt audit run #46709459973: legacy archive probe timed out; alternate NOAA distribution route identified
 
 Manual workflow [46709459973](https://github.com/markeetox/LUPITA/actions/runs/46709459973) completed with failure at the isolated 2021 legacy archive probe. ERDDAP extraction succeeded again with 5,250 rows, 2,066 SSUs, 944 positive SSUs, and 1,122 zero-only candidate SSUs. The probe's HTTP read timed out after its 25-second timeout; it did not establish that the URL is invalid. Parent comparison was skipped by design because the probe input was enabled. Artifact [15522140064](https://github.com/markeetox/LUPITA/actions/runs/46709459973/artifacts/15522140064) uploaded successfully.
