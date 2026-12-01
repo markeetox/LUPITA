@@ -186,3 +186,8 @@ If the source uses the older spelling in its scientific-name field, pass `--alte
 - The next data step is to obtain the analysis-ready CSVs in a permitted environment, verify `SPECIES_CD` from the official species code dictionary (do not assume the generated code), inspect zero records and survey-unit joins, then produce a row-level White Grunt validation inventory.
 
 No production model, profile, site geometry, score, factor, or weight was changed.
+
+
+## ERDDAP CSV parser correction | 2026-12-01
+
+A code review found that ERDDAP `.csv` responses contain two header rows: variable names followed by units. The extractor previously passed the entire response directly to `csv.DictReader`, which would incorrectly interpret the units row as a fish observation and could contaminate counts, station grouping, and ranges. Updated `scripts/audit_white_grunt_rvc.py` to parse and validate the units row before constructing records, and added regression tests for normal and malformed units rows. NOAA metadata confirms `NUM` is the number of individuals of a species/length in a secondary sampling unit, `STATION_NR` identifies the secondary unit within a primary unit, and `RUGOSITY_CD` applies to SEFCRI only. NOAA ERDDAP metadata lists coverage 2014-05-06 through 2024-11-26 and the SEFCRI region. Source: https://www.ncei.noaa.gov/erddap/tabledap/CRCP_Reef_Fish_Surveys_Florida.html. CI validation is pending; no row-level fish observations have yet been extracted and no production model or score was changed.
