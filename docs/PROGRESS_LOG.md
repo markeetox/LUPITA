@@ -1038,3 +1038,12 @@ Manual run [46684710115](https://github.com/markeetox/LUPITA/actions/runs/466847
 Updated `scripts/validate_white_grunt_parent_rvc.py` with up to five attempts for transient HTTP statuses (408/425/429/500/502/503/504) and network/time-out failures; honors Retry-After when supplied, otherwise uses bounded exponential backoff; downloads to a `.part` file and atomically renames only after a complete transfer. Non-retryable HTTP errors stop immediately. Added regression tests covering retry-after-502 and no-retry-on-404.
 
 Commits: [da82b6c](https://github.com/markeetox/LUPITA/commit/da82b6cf8e909665e13cf1123666b4911792b27e), [d583cd2](https://github.com/markeetox/LUPITA/commit/d583cd271b7270ce57e4741088f9002e50bd7df0). CI [46686517851](https://github.com/markeetox/LUPITA/actions/runs/46686517851) was pending at log time. Research-only change; no production data or scoring behavior changed.
+
+## 2026-12-01 | White Grunt parent validator: per-year failure isolation
+
+The manual run [46687823731](https://github.com/markeetox/LUPITA/actions/runs/46687823731) extracted the consolidated ERDDAP data and uploaded the audit artifact, but the parent comparison stopped at the 2014 NOAA archive download (repeated HTTP 502 responses followed by a redirect loop). Previously, that first failure aborted the remaining years.
+
+Refactored `validate_white_grunt_parent_rvc.py` to isolate download, parse, and comparison errors per year. The validator continues through 2016 and 2021 even when 2014 fails, retains every successful year result, and writes a structured `source_errors` list. Overall status is explicitly `complete`, `partial`, or `failed`. A failed source remains unvalidated and is not interpreted as a non-detection.
+
+Added tests for partial success (2014 fails while 2016 and 2021 continue), complete success, and total failure. Commits: `85a58f0` (implementation), `52a64ac` (tests), `52354a4` (status documentation). CI has not yet been run for this change. Next: run the existing Python CI workflow, then rerun the existing manual White Grunt audit and inspect the resulting artifact. The 1,122 consolidated zero-only SSUs remain candidate non-detections until matched to explicit target-species zero rows in parent data. No production data or scoring changed.
+
