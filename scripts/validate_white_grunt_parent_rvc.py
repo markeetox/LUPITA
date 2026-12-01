@@ -40,13 +40,22 @@ def int_field(row: dict, name: str) -> int:
     return int(value)
 
 
-def ssu_key(row: dict) -> tuple:
+def identifier_field(row: dict, name: str) -> str:
+    """Preserve NOAA sampling-unit identifiers, which may be alphanumeric."""
+    value = (row.get(name) or "").strip().upper()
+    if not value:
+        raise ValueError(f"Missing required identifier {name}")
+    return value
+
+
+def ssu_key(row: dict, year_field: str = "Year") -> tuple:
     region = norm_code(row.get("REGION", ""))
     if region in {"SECFRI", "SEFCRI"}:
         region = "SEFCRI"
     return (
-        int_field(row, "Year"), int_field(row, "Month"), int_field(row, "DAY"),
-        int_field(row, "PRIMARY_SAMPLE_UNIT"), int_field(row, "STATION_NR"), region,
+        int_field(row, year_field), int_field(row, "Month"), int_field(row, "DAY"),
+        identifier_field(row, "PRIMARY_SAMPLE_UNIT"),
+        identifier_field(row, "STATION_NR"), region,
     )
 
 
@@ -95,8 +104,8 @@ def load_erddap(path: Path) -> dict:
         for row in reader:
             key = (
                 int_field(row, "YEAR"), int_field(row, "MONTH"), int_field(row, "DAY"),
-                int_field(row, "PRIMARY_SAMPLE_UNIT"), int_field(row, "STATION_NR"),
-                "SEFCRI",
+                identifier_field(row, "PRIMARY_SAMPLE_UNIT"),
+                identifier_field(row, "STATION_NR"), "SEFCRI",
             )
             totals[key] += num(row["NUM"])
     return totals
