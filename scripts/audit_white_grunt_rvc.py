@@ -163,11 +163,38 @@ def summarize_rows(rows: list[dict], *, query: dict | None = None) -> dict:
     return result
 
 
+def parse_erddap_csv(payload: str) -> list[dict]:
+    """Parse ERDDAP .csv output, excluding its mandatory second-line units row."""
+    reader = csv.reader(io.StringIO(payload))
+    headers = next(reader, None)
+    if not headers:
+        return []
+    units = next(reader, None)
+    if units is None:
+        raise ValueError("ERDDAP CSV is missing its second-line units row")
+    if len(units) != len(headers):
+        raise ValueError(
+            f"ERDDAP CSV units row has {len(units)} columns; expected {len(headers)}"
+        )
+
+    rows = []
+    for line_number, values in enumerate(reader, start=3):
+        if not values or all(value == "" for value in values):
+            continue
+        if len(values) != len(headers):
+            raise ValueError(
+                f"ERDDAP CSV data row {line_number} has {len(values)} columns; "
+                f"expected {len(headers)}"
+            )
+        rows.append(dict(zip(headers, values)))
+    return rows
+
+
 def download_csv(url: str) -> list[dict]:
-    """Download one constrained ERDDAP CSV response."""
+    """Download and parse one constrained ERDDAP CSV response."""
     with urlopen(url, timeout=120) as response:
         payload = response.read().decode("utf-8-sig")
-    return list(csv.DictReader(io.StringIO(payload)))
+    return parse_erddap_csv(payload)
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:
