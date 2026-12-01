@@ -201,6 +201,52 @@ def compare(parent: dict, erddap: dict) -> dict:
     }
 
 
+def validate_sources(
+    erddap: dict,
+    output_dir: Path,
+    sources: dict | None = None,
+    downloader=None,
+) -> tuple[list[dict], list[dict], str]:
+    """Validate each year independently so one unavailable NOAA file cannot erase other results."""
+    sources = SOURCES if sources is None else sources
+    downloader = download if downloader is None else downloader
+    results = []
+    source_errors = []
+
+    for year, (url, filename) in sources.items():
+        path = output_dir / filename
+        try:
+            downloader(url, path)
+            parent = analyze_parent(year, path)
+            result = compare(parent, erddap)
+            result.update({
+                key: value for key, value in parent.items()
+                if key not in {"universe", "positive", "explicit_zero", "target_rows"}
+            })
+            results.append(result)
+        except Exception as error:
+            source_errors.append({
+                "year": year,
+                "url": url,
+                "filename": filename,
+                "error_type": type(error).__name__,
+                "error": str(error),
+            })
+            print(
+                f"Parent validation failed for {year} ({filename}): "
+                f"{type(error).__name__}: {error}",
+                flush=True,
+            )
+
+    if results and source_errors:
+        status = "partial"
+    elif results:
+        status = "complete"
+    else:
+        status = "failed"
+    return results, source_errors, status
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--erddap-csv", type=Path, required=True)
@@ -208,25 +254,26 @@ def main() -> None:
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     erddap = load_erddap(args.erddap_csv)
-    results = []
-    for year, (url, filename) in SOURCES.items():
-        path = args.output_dir / filename
-        download(url, path)
-        parent = analyze_parent(year, path)
-        result = compare(parent, erddap)
-        result.update({k: v for k, v in parent.items() if k not in {"universe", "positive", "explicit_zero", "target_rows"}})
-        results.append(result)
+    results, source_errors, status = validate_sources(erddap, args.output_dir)
     report = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "purpose": "Year-specific parent-file validation of White Grunt zero-only SSUs; not a production model input.",
         "target_species_code_normalized": TARGET_CODE,
         "sources": {str(year): {"url": url, "filename": name} for year, (url, name) in SOURCES.items()},
+        "overall_status": status,
+        "successful_year_count": len(results),
+        "failed_year_count": len(source_errors),
         "results": results,
-        "overall_interpretation": "Do not promote any zero-only SSU to a validated non-detection unless the parent analysis-ready file contains the same SSU key and an explicit target-species row whose NUM total is zero.",
+        "source_errors": source_errors,
+        "overall_interpretation": "Do not promote any zero-only SSU to a validated non-detection unless the parent analysis-ready file contains the same SSU key and an explicit target-species row whose NUM total is zero. A failed or unavailable year remains unvalidated; successful years do not imply validation for other years.",
     }
     output = args.output_dir / "white_grunt_parent_zero_validation.json"
     output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()
 
 
 if __name__ == "__main__":
