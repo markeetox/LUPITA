@@ -42,6 +42,11 @@ def probe(url: str, max_bytes: int = MAX_BYTES, opener=None) -> dict:
         sample = response.read(max_bytes)
 
     text = sample.decode("utf-8-sig", errors="replace")
+    if status not in {200, 206}:
+        raise ValueError(f"Unexpected HTTP status: {status}")
+    if "text/html" in content_type.lower() or text.lstrip().lower().startswith(("<!doctype html", "<html")):
+        raise ValueError(f"Archive returned HTML, not CSV (Content-Type: {content_type})")
+
     rows = csv.reader(io.StringIO(text))
     try:
         header = next(rows)
@@ -50,10 +55,6 @@ def probe(url: str, max_bytes: int = MAX_BYTES, opener=None) -> dict:
         raise ValueError("Response did not contain a CSV header and first data row") from error
 
     missing = sorted(REQUIRED_COLUMNS - {column.strip() for column in header})
-    if status not in {200, 206}:
-        raise ValueError(f"Unexpected HTTP status: {status}")
-    if "text/html" in content_type.lower() or text.lstrip().lower().startswith(("<!doctype html", "<html")):
-        raise ValueError(f"Archive returned HTML, not CSV (Content-Type: {content_type})")
     if missing:
         raise ValueError(f"CSV header missing required columns: {missing}")
     if len(first_row) != len(header):
