@@ -239,3 +239,20 @@ Sources:
 - NCRMP/RVC analysis-ready methodology discussion: https://sedarweb.org/documents/sedar-103-rd-06-sedar-80-wp-02-national-coral-reef-monitoring-programs-reef-fish-visual-census-metadata-for-the-u-s-caribbean/
 - NCRMP 2024 RVC protocol: https://repository.library.noaa.gov/view/noaa/60872/noaa_60872_DS1.pdf
 
+
+## 8. Re-run artifact and zero-semantics follow-up | 2026-12-01
+
+The corrected extractor was rerun manually and the resulting artifact was downloaded and checked: [workflow 46675924219](https://github.com/markeetox/LUPITA/actions/runs/46675924219), artifact ID `15502838583` (temporary; expires 2026-12-15). The CSV contains 5,250 rows, matching the JSON summary. The corrected JSON reports:
+
+- 2,066 SSUs, grouped by primary sample unit, station number, survey date, and region.
+- 944 positive SSUs and 1,122 zero-only candidate SSUs.
+- 2,640 fractional `NUM` rows; `sum_num=3876.34` is a derived abundance-value sum, not a literal fish count.
+- All SSU grouping identifiers are present on every row.
+- `RUGOSITY_CD` is missing on all 833 rows from 2024.
+
+### Zero-row interpretation: still provisional
+
+The current NOAA ERDDAP schema defines `NUM` as the number of individuals of a species and length observed in an SSU, and identifies `STATION_NR` as the secondary sampling unit within a primary sampling unit. The SEFCRI 2012–2016 report describes a two-stage design: 100 m PSU/site cells, second-stage randomized locations, and arithmetic averaging of adjacent buddy-team counts. General NCRMP/RVC analysis-ready documentation states that zero values are included for species not observed. These sources support the interpretation of explicit zero rows as meaningful in RVC analysis-ready products, but they do not yet establish that the consolidated Florida ERDDAP table applies identical zero-row construction across every year represented here (2014, 2016, 2021, 2022, 2024).
+
+Therefore, the 1,122 zero-only SSUs remain **candidate surveyed non-detections**, not validated absences. The next check is a year-by-year join against the parent SEFCRI analysis-ready datasets and sample/grid universe, with the dataset-specific data dictionary and processing notes. Do not infer absences from missing rows. No scoring, species profile, or production behavior changed.
+
