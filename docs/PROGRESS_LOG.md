@@ -1,3 +1,22 @@
+## 2026-12-01 | White Grunt RVC row-level audit inspected
+
+Inspected the downloaded NOAA ERDDAP artifact from [run 46703339084](https://github.com/markeetox/LUPITA/actions/runs/46703339084), plus the parent-validation JSON. Added [WHITE_GRUNT_RVC_ROW_AUDIT_2026-12-01.md](docs/WHITE_GRUNT_RVC_ROW_AUDIT_2026-12-01.md).
+
+Verified extract summary:
+- 5,250 rows; 2,066 SSUs; 944 positive SSUs; 1,122 zero-only candidate SSUs.
+- Years in source YEAR: 2014, 2016, 2021, 2022, 2024; dates 2014-05-06 through 2024-11-15.
+- 11 named survey habitat classes plus 9 SSUs with blank/unknown class.
+- Fractional NUM values are present (2,640 rows); summed NUM is an analysis-ready abundance value, not a literal fish total.
+- The helper `sample_year` field is inconsistent with source YEAR (zero/missing values and 677 mismatches); do not use it for grouping until its meaning is resolved.
+
+Critical validation result: the parent-file report from run 46703339084 has overall_status `failed`, 0 successful years, and 3 failures (2014/2016/2021) caused by NOAA read timeouts. The workflow conclusion was green because it handled the source errors and uploaded the report, not because validation passed. Later run [46709459973](https://github.com/markeetox/LUPITA/actions/runs/46709459973) repeated extraction but failed at the optional legacy archive probe and skipped parent comparison.
+
+Therefore all 1,122 zero-only SSUs remain unvalidated. Positive observations can support descriptive presence analysis, but no absence labels, negative training examples, prevalence rates, or scoring weights are derived. ERDDAP habitat labels are kept distinct from FWC Unified Reef Map classes.
+
+Latest Python CI [46730058369](https://github.com/markeetox/LUPITA/actions/runs/46730058369) passed, including full tests and species-audit artifact generation. Audit summary: 130/130 profiles structurally valid, 0 compatibility issues, 127 NEEDS MODEL REBUILD, 3 NEEDS RESEARCH, 23 temperature-only pilots, 68 elevated active-evidence profiles.
+
+Next: research-only FWC natural reef/hardbottom, artificial reef, seagrass, and sediment geometry inventory with source IDs/provenance/scale/CRS; then descriptive spatial comparison against positive White Grunt SSUs. No profile, score, factor, weight, gate, NOAA production endpoint, or published output changed.
+
 ## 2026-12-01 | Named-site longitude eligibility filter corrected
 
 Implemented the approved minimal production correction in `pipeline/sites.py`: `score_sites()` now applies each profile's configured `lon_range` in addition to its existing `site_kinds` and `lat_range` filters. Longitude bounds are inclusive, matching the latitude-boundary behavior. Profiles with no `lon_range` retain their prior eligibility behavior.
