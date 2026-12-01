@@ -1,3 +1,14 @@
+
+
+## Existing Actions runner test: run 46737132153 (2026-12-01)
+
+The existing `White Grunt RVC audit` workflow was manually dispatched on `main` at commit `15b7544698d6c9c96d0833253a2b094b52490530`. GitHub marked the workflow/job as `success`, because the workflow completed and uploaded its research artifact; the parent validation report itself is `overall_status: failed`.
+
+The ERDDAP extraction succeeded and reproduced 5,250 rows, 2,066 SSUs, 944 positive SSUs, and 1,122 zero-only candidates. The validator attempted all three official parent CSVs (2014, 2016, 2021), each three times, and each failed with a read timeout. The report recorded `successful_year_count: 0`, `failed_year_count: 3`, and no validated results. The optional 2021 legacy archive probe was skipped as configured.
+
+Artifact: [white-grunt-rvc-audit, artifact 15535368837](https://github.com/markeetox/LUPITA/actions/runs/46737132153/artifacts/15535368837). Job log: [run 46737132153](https://github.com/markeetox/LUPITA/actions/runs/46737132153).
+
+Interpretation: this is a clean reproduction of the NOAA retrieval blocker from the GitHub-hosted runner, not a successful zero-semantics validation. Do not change the three source URLs based on timeouts alone; do not treat any of the 1,122 zero-only SSUs as validated absences. The ERDDAP observation extraction remains usable for positive-only descriptive overlay work, subject to its existing limitations.
 # White Grunt parent SSU validation: source and retrieval audit
 
 **Date:** 2026-12-01  
