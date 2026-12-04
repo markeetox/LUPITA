@@ -1459,3 +1459,6 @@ The first shadow phase is raw, unweighted, evidence-tagged observations. It does
 Incorporated Robichaud et al. (2026), a newer telemetry study linking Florida Keys Permit aggregation sites and nearby flats across Lower, Middle, and Upper Keys (2017–2021). It reports a spawning-season functional network that is smaller than non-spawning habitat networks, 66 direct reef-to-flat transitions by 26 fish (65 in May), and 22 unique site-flat pairs in a 14-day association analysis. The study identifies named aggregation nodes including Biscayne Reef and associated flats including Biscayne Flats.
 
 Permit shadow design is now explicitly a seasonal, regionally structured habitat-network problem, not independent flat/reef scores. Named nodes are research candidates only; no coordinates are being inferred from figures. Receiver metadata, supplement data, or authoritative spatial geometries must ground every new site before it is added. The 4.8x seasonal contrast and May transition count are study-specific movement findings, not suitability weights or catch probabilities.
+
+
+Python CI #683 passed after the FWC habitat diagnostic integration: **384 tests passed, 0 failed, 115 warnings**. Run: https://github.com/markeetox/LUPITA/actions/runs/47409311421
