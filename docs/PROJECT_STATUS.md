@@ -1235,3 +1235,16 @@ Permit shadow design is now explicitly a seasonal, regionally structured habitat
 
 
 Python CI #683 passed after the FWC habitat diagnostic integration: **384 tests passed, 0 failed, 115 warnings**. Run: https://github.com/markeetox/LUPITA/actions/runs/47409311421
+
+
+## 2026-12-04 | Pull Ocean Data #265 verifies published FWC habitat diagnostics; environmental grid support is sparse
+
+Inspected [Pull Ocean Data run #265](https://github.com/markeetox/LUPITA/actions/runs/47412956970), dispatched against main commit `8c1d517c758d41bd1072e4aa8d52bd9fe40b64ae`. The workflow completed, ran the full test suite (**384 passed, 0 failed, 115 warnings**), regenerated predictions, and published the new diagnostics to the `data` branch (publication commit `01098e1`). The published `latest.json` contains `research_diagnostics.named_site_layer_coverage` with all 15 pilot sites and all nine environmental layers.
+
+FWC Unified Reef Map v2.2 is loaded and all 15 sites have mapped Level 0 habitat coverage. Coverage ranges from 32.84% (Boynton Inlet) to 99.90% (Featherbed Bank). Site-specific seagrass, soft-bottom, hard-bottom, dredged, and artificial category coverage is retained; unmapped area remains unknown. This confirms the new FWC diagnostic is published and usable as descriptive habitat context.
+
+The environmental grid diagnostic exposes a major scale limitation: only five of the 15 sites contain any sampled SST/depth/current cells, generally a single grid cell. Ten sites have no grid-cell centers inside their site buffers across all nine layers. Chlorophyll has no within-buffer samples at any site. These are sampling-support limitations, not environmental or habitat absences. The grids' aligned spacing is several kilometres for SST/bathymetry and about 19–21 km for primary chlorophyll; the current site buffers are much smaller. Do not treat one-cell values as stable site distributions or infer local gradients from them.
+
+The pipeline health is `degraded`, not fully healthy: predictions refreshed, zero critical issues, current layer partial; chlorophyll is stale by 391.9 hours and currents delayed by 67.9 hours. NOAA HF Radar primary dataset `ucsdHfrE2` returned HTTP 404 (unknown dataset ID); timestamp-qualified satellite altimetry fallback `nesdisSSH1day` was used for currents. The optional-source issue did not block publication. The GitHub Pages action's initial `git remote rm origin` message (“No such remote”) is harmless initialization noise: it immediately adds the remote, commits, and successfully pushes the `data` branch.
+
+Next: retain FWC habitat as the first measurable local Bonefish flat-context observation; do not use sparse one-cell environmental samples as local predictors. Design a separate, explicitly distance-tagged regional environmental-context sampler (or use coarser spatial units) before treating SST/current/chlorophyll as site-level evidence. This is research-only. No production score, weight, gate, threshold, endpoint, or prediction behavior changed.
