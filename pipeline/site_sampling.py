@@ -164,7 +164,7 @@ def build_named_site_layer_diagnostics(
 
     chl_raw = layers.get("chl_raw")
     if chl_raw is not None:
-        chl_values, chl_lats, chl_lons = chl_raw
+        chl_lats, chl_lons, chl_values = chl_raw
         chl_grid_role = "primary_source_grid_before_alignment"
     else:
         chl_values, chl_lats, chl_lons = layers.get("chlorophyll"), lats, lons
