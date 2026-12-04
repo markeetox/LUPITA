@@ -40,7 +40,7 @@ def test_nearest_regional_context_rejects_malformed_grid():
 
 def test_bonefish_shadow_keeps_dimensions_unweighted_and_unknowns_explicit():
     diagnostics = {"sites": [{
-        "name": "Test Flat", "kind": "flat", "radius_km": 1.5,
+        "name": "Test Flat", "kind": "flat", "lat": 25.01, "lon": -80.09, "radius_km": 1.5,
         "benthic_habitat": {"status": "mapped", "mapped_coverage": 0.9,
                             "categories": {"seagrass": 0.5, "soft_bottom": 0.4}},
         "layers": {"depth_m": {"status": "unknown", "reason": "no_grid_cell_centers_inside_site_buffer"}},
