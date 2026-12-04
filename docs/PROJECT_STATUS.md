@@ -1141,3 +1141,12 @@ The package documents fields including `PRIMARY_SAMPLE_UNIT`, `YEAR`, `MONTH`, `
 The new host could not be fetched from the current web/container environment; local DNS failed before an HTTP request. This is not evidence that NOAA's host is down. Workflow run #15 did not test the migrated host. Documented in [WHITE_GRUNT_NOAA_RVC_API_MIGRATION_2026-12-04.md](WHITE_GRUNT_NOAA_RVC_API_MIGRATION_2026-12-04.md).
 
 **Next:** with approval, add a non-blocking bounded probe for the documented 2014, 2016, and 2021 SEFCRI sample ZIP routes to the existing audit workflow. Do not change validator URLs, matching rules, date handling, or production sources until downloads and schema/SSU semantics are verified. All 1,122 zero-only candidates remain provisional. No production model or prediction behavior changed.
+
+
+## NOAA RVC migrated API diagnostic implemented | 2026-12-04
+
+Added research-only script `scripts/probe_noaa_rvc_api.py` and regression tests `tests/test_probe_noaa_rvc_api.py`. The script requests the NOAA package-documented SEFCRI sample ZIP for 2014, 2016, and 2021, caps each archive at 250 MiB, saves successful ZIPs as workflow artifacts, inventories archive members/CSV headers/row counts/region counts, and reports White Grunt (`HAEPLUM`) row counts and observed `NUM` values. It records failures per year without aborting the diagnostic. It does not classify absences or adapt the validator.
+
+Integrated the diagnostic and its focused pytest into the existing manual White Grunt RVC audit workflow as non-blocking steps. Existing NCEI parent validation remains unchanged. Trigger the existing **White Grunt RVC audit** workflow manually with the standard SEFCRI/2014–2024 inputs; leave the legacy-archive-only toggle off. Inspect the `noaa-api-probe.json` report and any downloaded ZIPs in the artifact. The job may still report failure later if the legacy NCEI parent validator times out; that does not erase the new diagnostic result.
+
+No production source, scoring, model, prediction, or NOAA endpoint was changed. The 1,122 zero-only candidates remain provisional pending explicit parent SSU validation and date-key equivalence checks.
