@@ -1,3 +1,17 @@
+## 2026-12-04 | Expanded NOAA RVC API coverage and documented NUM semantics
+
+Expanded scripts/probe_noaa_rvc_api.py from three anchor years to the full 2014–2024 window. The output now reports each downloaded year's sample SSU universe, White Grunt SSU coverage, positive SSUs, explicit zero-only SSUs, missing target rows, and invalid NUM values. Invalid target NUM values are kept unknown. Added focused tests for the SSU summary and fail-closed handling.
+
+Source review of NOAA InPort item 8585 confirms that analysis-ready RVC files are produced after QA/QC, replicate samples are averaged at the SSU, and zeros are added for unobserved species. InPort item 69165 defines YEAR as calendar year and NUM as the number of individuals by species and length at an SSU. SEDAR 80 RVC-SPC metadata describes diver-pair averaging across length bins, explaining why fractional NUM values are valid. This confirms general field semantics but does not identify the cause of the 2021 discrepancy.
+
+Verified run #19 raw logs and artifact: the ERDDAP extraction command returned HTTP 404 and exit code 1; the Actions step summary reports conclusion=success only because continue-on-error is enabled. No ERDDAP CSV was included in the artifact, and the legacy parent validator was skipped. The migrated API diagnostic passed. The API's example PSU 3004 / station 1 / 2021-08-19 has NUM 0.5, 0.5, 0 across length bins and sample_year=2020 while YEAR=2021. NOAA documents YEAR as calendar year; use YEAR/MONTH/DAY for matching and do not use sample_year as the key.
+
+The 94 SSUs whose 2021 positive/zero-only classifications disagree remain unresolved. Do not promote them to absences or adapt the validator to select one source until the archived NCEI analysis-ready file or NOAA source-version confirmation resolves the discrepancy. No production/model/scoring/source endpoint changed.
+
+Code commits: probe 72569c85552620e57ca61e8eeca6148c8f1c751e; tests 4961e621d044363acd55d158cfd34c5c5af19011. Documentation commits: evidence report fb7b93b5e283247d34383720dc815224cd10b7d5; project status 2554bb483d9a0c9ef9505dd2c5d545de673aad51.
+
+Next: run the expanded probe using the existing manual White Grunt RVC audit workflow and inspect 2014–2024 coverage and failures. Then obtain the exact archived 2021 NCEI analysis-ready file or confirmation from the NOAA data steward before any absence-label validation.
+
 ## 2026-12-04 | White Grunt migrated NOAA API run #19 reviewed
 
 Inspected [workflow run 47381225091](https://github.com/markeetox/LUPITA/actions/runs/47381225091), job logs, and artifact [15864660719](https://github.com/markeetox/LUPITA/actions/runs/47381225091/artifacts/15864660719). The workflow completed successfully: ERDDAP extraction still returned HTTP 404, but the workflow continued; pytest installation and the migrated API diagnostic test passed; the migrated NOAA RVC API probe downloaded and inspected the 2014, 2016, and 2021 SEFCRI sample ZIPs. Legacy NCEI parent CSV probes timed out, and the legacy parent validator was skipped because ERDDAP extraction did not succeed.
