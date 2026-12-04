@@ -1383,3 +1383,12 @@ Inspected manual workflow run #17 (`47360847371`). The first step, `Extract NOAA
 Updated `.github/workflows/white-grunt-rvc-audit.yml` on `main` (commit `5abbb33fbe9be2b5e0f648bdadbbb1eaff3376dd`): ERDDAP extraction now has `continue-on-error: true` and a step ID; the parent validator runs only when ERDDAP extraction succeeds. The migrated API test/probe now proceed independently, and artifacts still upload. No new workflow/branch was created. No NOAA endpoint, source-selection logic, validator, SSU matching, date handling, zero semantics, model, scoring, or prediction behavior changed.
 
 Next: rerun the existing manual workflow with SEFCRI, 2014–2024, and legacy-archive-only disabled. Inspect the migrated API report and ZIPs. ERDDAP 404 remains an unresolved legacy-source issue; successful diagnostic retrieval would not by itself establish complete SSU coverage or explicit-zero semantics. The 1,122 zero-only SSUs remain provisional.
+
+
+## 2026-12-04 | Run #18 diagnosis and pytest dependency fix
+
+Inspected workflow run `47361827167` (run #18). ERDDAP extraction failed again with HTTP 404, but the workflow correctly continued after the previous change. Parent-source diagnostic ran: 2014 and 2016 NCEI CSV probes timed out; 2021 returned a slow HTTP 302 redirect and its ranged GET timed out. This does not establish whether the archive content is valid.
+
+The migrated NOAA API test step failed before running tests because GitHub runner Python did not have pytest installed (`/opt/hostedtoolcache/Python/3.12.16/x64/bin/python: No module named pytest`). Consequently the migrated API probe was skipped. Fixed `.github/workflows/white-grunt-rvc-audit.yml` on `main`, commit `fd04c0fa142506c7c97b1414d587b67aea6eeeb6`, by explicitly installing pytest before the test step. No scientific source, data interpretation, SSU rules, production model, scoring, or predictions changed.
+
+Next: rerun the existing workflow and inspect the migrated API report and sample ZIPs. Keep the 1,122 zero-only SSU candidates provisional until parent completeness and explicit-zero semantics are demonstrated.
