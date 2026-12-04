@@ -91,6 +91,11 @@ def inspect_zip(body: bytes, year: int, output_dir: Path) -> dict:
                 target_rows_without_ssu_key = 0
                 target_num_positive_rows = 0
                 target_num_zero_rows = 0
+                sample_year_value_counts = Counter()
+                sample_year_zero_rows = 0
+                sample_year_missing_rows = 0
+                sample_year_mismatch_rows = 0
+                sample_year_invalid_rows = 0
                 examples = {}
                 key_columns = (
                     "PRIMARYSAMPLEUNIT", "STATIONNR", "YEAR",
@@ -109,6 +114,24 @@ def inspect_zip(body: bytes, year: int, output_dir: Path) -> dict:
                     species = (row.get(species_field) or "").strip() if species_field else ""
                     if species_field:
                         species_counts[species] += 1
+
+                    sample_year_field = normalized.get("SAMPLEYEAR")
+                    year_field = normalized.get("YEAR")
+                    if sample_year_field:
+                        sample_year_text = (row.get(sample_year_field) or "").strip()
+                        if not sample_year_text:
+                            sample_year_missing_rows += 1
+                        else:
+                            sample_year_value_counts[sample_year_text] += 1
+                            try:
+                                sample_year_number = float(sample_year_text)
+                                survey_year_number = float((row.get(year_field) or "").strip()) if year_field else None
+                                if sample_year_number == 0:
+                                    sample_year_zero_rows += 1
+                                elif survey_year_number is None or sample_year_number != survey_year_number:
+                                    sample_year_mismatch_rows += 1
+                            except (TypeError, ValueError):
+                                sample_year_invalid_rows += 1
 
                     key = None
                     if can_build_ssu_key:
@@ -178,6 +201,15 @@ def inspect_zip(body: bytes, year: int, output_dir: Path) -> dict:
                             "PRIMARYSAMPLEUNIT", "STATIONNR", "YEAR", "MONTH", "DAY",
                             "SPECIESCD", "NUM", "REGION"
                         )
+                    },
+                    "sample_year_quality": {
+                        "field_present": "SAMPLEYEAR" in normalized,
+                        "value_counts": dict(sample_year_value_counts),
+                        "zero_row_count": sample_year_zero_rows,
+                        "missing_row_count": sample_year_missing_rows,
+                        "mismatch_with_YEAR_row_count": sample_year_mismatch_rows,
+                        "invalid_row_count": sample_year_invalid_rows,
+                        "keying_rule": "Use YEAR/MONTH/DAY for the survey date; sample_year is an auxiliary field and is not used in SSU keys.",
                     },
                     "ssu_summary": {
                         "parent_ssu_universe_count": universe_count,
