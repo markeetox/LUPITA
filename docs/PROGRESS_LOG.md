@@ -1374,3 +1374,12 @@ Implemented `scripts/probe_noaa_rvc_api.py` and `tests/test_probe_noaa_rvc_api.p
 Integrated focused pytest and the diagnostic as non-blocking steps in the existing manual White Grunt RVC audit workflow. No new workflow or branch. The existing NCEI validator remains unchanged. Next: manually run **White Grunt RVC audit** with default SEFCRI and 2014–2024 inputs, keeping the legacy-archive-only toggle off; inspect `noaa-api-probe.json` and downloaded ZIPs in the artifact. A later failure in the existing NCEI validator may still make the overall job red while the API diagnostic artifact remains useful.
 
 No production model, scoring, prediction, source-selection, or validation matching behavior changed. The 1,122 zero-only SSUs remain provisional.
+
+
+## 2026-12-04 | White Grunt audit workflow failure isolated and control flow repaired
+
+Inspected manual workflow run #17 (`47360847371`). The first step, `Extract NOAA RVC observations`, failed with `RuntimeError: No rows retrieved for requested scientific name(s). Last network/query error: HTTP Error 404` from the existing NCEI ERDDAP query. Because the step was blocking, GitHub skipped the migrated NOAA API test and probe. The independent Python tests for the new diagnostic passed in run `47360152959`.
+
+Updated `.github/workflows/white-grunt-rvc-audit.yml` on `main` (commit `5abbb33fbe9be2b5e0f648bdadbbb1eaff3376dd`): ERDDAP extraction now has `continue-on-error: true` and a step ID; the parent validator runs only when ERDDAP extraction succeeds. The migrated API test/probe now proceed independently, and artifacts still upload. No new workflow/branch was created. No NOAA endpoint, source-selection logic, validator, SSU matching, date handling, zero semantics, model, scoring, or prediction behavior changed.
+
+Next: rerun the existing manual workflow with SEFCRI, 2014–2024, and legacy-archive-only disabled. Inspect the migrated API report and ZIPs. ERDDAP 404 remains an unresolved legacy-source issue; successful diagnostic retrieval would not by itself establish complete SSU coverage or explicit-zero semantics. The 1,122 zero-only SSUs remain provisional.
