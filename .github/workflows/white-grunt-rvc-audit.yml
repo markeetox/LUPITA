@@ -82,6 +82,11 @@ jobs:
           python scripts/probe_white_grunt_parent_sources.py \
             --output artifacts/white-grunt-rvc/parent-source-probe.json
 
+      - name: Test migrated NOAA API diagnostic
+        if: ${{ !inputs.probe_2021_legacy_archive }}
+        run: |
+          python -m pytest -q tests/test_probe_noaa_rvc_api.py
+
       - name: Probe migrated NOAA RVC analysis-ready API
         if: ${{ !inputs.probe_2021_legacy_archive }}
         continue-on-error: true
