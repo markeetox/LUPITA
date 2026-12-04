@@ -603,3 +603,6 @@ Acceptance sequence:
 5. Then begin Permit's seasonal habitat-network sample design; use only authoritative spatial geometries, never figure-estimated coordinates.
 
 No new workflow or branch was created. No production scoring, species profiles, NOAA endpoints or source acquisition settings changed.
+
+
+**CI follow-up:** Initial runs #685 and #686 each had 388 passed / 1 failed because the synthetic test site lacked latitude/longitude. Corrected the fixture and added a coordinate regression test. The corrected commit still needs a confirmed green Python CI run. Do not close this milestone until that run and a published `latest.json` inspection are complete.
