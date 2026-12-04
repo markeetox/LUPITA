@@ -1159,3 +1159,12 @@ Manual run #17 failed before the migrated NOAA RVC API diagnostic could execute.
 Updated `.github/workflows/white-grunt-rvc-audit.yml` so the ERDDAP extraction is an independent, continue-on-error step. The parent validator now runs only when that extraction succeeds. The migrated API test and probe can therefore execute even when the old ERDDAP route returns 404, and the artifact upload still runs. This changes workflow control flow only: no source URL, data interpretation, SSU matching, zero semantics, validator logic, or production model behavior changed.
 
 **Next:** rerun the existing White Grunt RVC audit workflow with the same SEFCRI/2014–2024 inputs and legacy-archive-only toggle disabled. Inspect the `noaa-api-probe.json` report and downloaded ZIPs. A successful workflow run will mean the diagnostic completed, not that the API data has been approved for parent validation. The 1,122 zero-only SSU candidates remain provisional.
+
+
+## White Grunt audit run #18: ERDDAP isolated, test dependency missing | 2026-12-04
+
+Run #18 (`47361827167`) confirmed the prior workflow-control repair worked: the ERDDAP extraction still returned HTTP 404, but because it is non-blocking the workflow continued. The official NCEI parent-source diagnostic also ran and recorded request timeouts for 2014/2016 and a slow 302 redirect followed by timeout behavior for 2021. These are retrieval diagnostics only; they do not validate archive contents or SSU zero semantics.
+
+The migrated NOAA API probe did **not** execute. The workflow stopped at its preceding test step because the runner did not have `pytest` installed (`No module named pytest`). The probe was skipped as a consequence. Added an explicit `python -m pip install pytest` step before the focused test. Workflow-only fix; no scientific interpretation, source endpoint, validator, model, scoring, or prediction behavior changed.
+
+**Next:** rerun the existing workflow. Confirm the focused test passes and inspect `noaa-api-probe.json` plus the downloaded sample ZIP artifacts. ERDDAP remains unavailable through its current query route; parent archive retrieval remains slow/unreliable. The 1,122 zero-only SSU candidates remain provisional.
