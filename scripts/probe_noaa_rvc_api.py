@@ -15,12 +15,12 @@ import time
 import urllib.error
 import urllib.request
 import zipfile
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-BASE_URL = "https://ncrmp-data-entry.fisheries.noaa.gov/rvc_analysis20/"
-YEARS = (2014, 2016, 2021)
+BASE_URL = "https://ncrmp-data-entry.fisheries.noaa.gov/rvc_analysis20"
+YEARS = tuple(range(2014, 2025))
 REGION = "SEFCRI"
 TIMEOUT_SECONDS = 120
 MAX_ZIP_BYTES = 250 * 1024 * 1024
@@ -64,6 +64,7 @@ def request_bytes(url: str, *, timeout: int = TIMEOUT_SECONDS) -> tuple[bytes, d
 
 
 def inspect_zip(body: bytes, year: int, output_dir: Path) -> dict:
+    """Inspect one year file and summarize explicit target-species SSU rows."""
     zip_path = output_dir / f"noaa_rvc_{REGION.lower()}_{year}_samples.zip"
     zip_path.write_bytes(body)
     with zipfile.ZipFile(io.BytesIO(body)) as archive:
@@ -83,8 +84,21 @@ def inspect_zip(body: bytes, year: int, output_dir: Path) -> dict:
                 region_counts = Counter()
                 species_counts = Counter()
                 target_num_counts = Counter()
-                target_num_values = set()
+                target_ssu_values = defaultdict(list)
+                ssu_universe = set()
+                invalid_ssu_key_rows = 0
+                invalid_target_num_rows = 0
+                target_rows_without_ssu_key = 0
+                target_num_positive_rows = 0
+                target_num_zero_rows = 0
                 examples = {}
+                key_columns = (
+                    "PRIMARYSAMPLEUNIT", "STATIONNR", "YEAR",
+                    "MONTH", "DAY", "REGION",
+                )
+                key_fields_present = {field: field in normalized for field in key_columns}
+                can_build_ssu_key = all(key_fields_present.values())
+
                 for row in reader:
                     row_count += 1
                     region_field = normalized.get("REGION")
@@ -92,17 +106,63 @@ def inspect_zip(body: bytes, year: int, output_dir: Path) -> dict:
                     num_field = normalized.get("NUM")
                     if region_field:
                         region_counts[(row.get(region_field) or "").strip()] += 1
+                    species = (row.get(species_field) or "").strip() if species_field else ""
                     if species_field:
-                        species = (row.get(species_field) or "").strip()
                         species_counts[species] += 1
-                        if norm(species) == TARGET_CODE:
-                            value = (row.get(num_field) or "").strip() if num_field else ""
-                            target_num_counts[value] += 1
-                            target_num_values.add(value)
-                            for key in ("YEAR", "MONTH", "DAY", "PRIMARYSAMPLEUNIT", "STATIONNR", "REGION", "NUM"):
-                                actual = normalized.get(key)
-                                if actual and key not in examples:
-                                    examples[key] = row.get(actual)
+
+                    key = None
+                    if can_build_ssu_key:
+                        key_values = tuple((row.get(normalized[field]) or "").strip() for field in key_columns)
+                        if all(key_values):
+                            key = key_values
+                            ssu_universe.add(key)
+                        else:
+                            invalid_ssu_key_rows += 1
+
+                    if norm(species) != TARGET_CODE:
+                        continue
+
+                    value_text = (row.get(num_field) or "").strip() if num_field else ""
+                    target_num_counts[value_text] += 1
+                    if key is None:
+                        target_rows_without_ssu_key += 1
+                    else:
+                        try:
+                            value = float(value_text)
+                            if not (value >= 0 and value < float("inf")):
+                                raise ValueError("NUM must be finite and non-negative")
+                            target_ssu_values[key].append(value)
+                        except (TypeError, ValueError):
+                            target_ssu_values[key].append(None)
+                            invalid_target_num_rows += 1
+
+                    if value_text == "0":
+                        target_num_zero_rows += 1
+                    else:
+                        try:
+                            if float(value_text) > 0:
+                                target_num_positive_rows += 1
+                        except (TypeError, ValueError):
+                            pass
+
+                    for key_name in ("YEAR", "MONTH", "DAY", "PRIMARYSAMPLEUNIT", "STATIONNR", "REGION", "NUM"):
+                        actual = normalized.get(key_name)
+                        if actual and key_name not in examples:
+                            examples[key_name] = row.get(actual)
+
+                target_positive_ssus = 0
+                target_zero_only_ssus = 0
+                target_unknown_ssus = 0
+                for values in target_ssu_values.values():
+                    if any(value is None for value in values):
+                        target_unknown_ssus += 1
+                    elif any(value > 0 for value in values):
+                        target_positive_ssus += 1
+                    elif values and all(value == 0 for value in values):
+                        target_zero_only_ssus += 1
+
+                target_ssu_count = len(target_ssu_values)
+                universe_count = len(ssu_universe)
                 report["csv_files"].append({
                     "member": member.filename,
                     "headers": headers,
@@ -113,15 +173,37 @@ def inspect_zip(body: bytes, year: int, output_dir: Path) -> dict:
                     "white_grunt_NUM_value_counts": dict(target_num_counts),
                     "white_grunt_field_examples": examples,
                     "key_fields_present": {
-                        field: field in normalized for field in (
+                        field: key_fields_present.get(field, field in normalized)
+                        for field in (
                             "PRIMARYSAMPLEUNIT", "STATIONNR", "YEAR", "MONTH", "DAY",
                             "SPECIESCD", "NUM", "REGION"
                         )
                     },
+                    "ssu_summary": {
+                        "parent_ssu_universe_count": universe_count,
+                        "target_species_ssu_count": target_ssu_count,
+                        "target_species_ssu_coverage_pct": (
+                            round(100 * target_ssu_count / universe_count, 3)
+                            if universe_count else None
+                        ),
+                        "target_positive_ssu_count": target_positive_ssus,
+                        "target_explicit_zero_only_ssu_count": target_zero_only_ssus,
+                        "target_unknown_num_ssu_count": target_unknown_ssus,
+                        "target_missing_row_ssu_count": max(0, universe_count - target_ssu_count),
+                        "target_rows_without_valid_ssu_key": target_rows_without_ssu_key,
+                        "invalid_ssu_key_rows": invalid_ssu_key_rows,
+                        "invalid_target_num_rows": invalid_target_num_rows,
+                        "target_positive_num_row_count": target_num_positive_rows,
+                        "target_zero_num_row_count": target_num_zero_rows,
+                        "interpretation": (
+                            "Explicit target-species zero-only SSUs are candidate non-detections, "
+                            "not validated absences. Confirm the exact source version and QA/QC "
+                            "semantics before using them as labels."
+                        ),
+                    },
                 })
     report["saved_zip"] = str(zip_path)
     return report
-
 
 def run(output_dir: Path, years=YEARS, downloader=request_bytes) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
