@@ -82,6 +82,14 @@ jobs:
           python scripts/probe_white_grunt_parent_sources.py \
             --output artifacts/white-grunt-rvc/parent-source-probe.json
 
+      - name: Probe migrated NOAA RVC analysis-ready API
+        if: ${{ !inputs.probe_2021_legacy_archive }}
+        continue-on-error: true
+        run: |
+          python scripts/probe_noaa_rvc_api.py \
+            --output-dir artifacts/white-grunt-rvc/noaa-api \
+            --output artifacts/white-grunt-rvc/noaa-api-probe.json
+
       - name: Validate SSU zero semantics against NOAA parent datasets
         if: ${{ !inputs.probe_2021_legacy_archive }}
         run: |
