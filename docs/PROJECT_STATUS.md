@@ -1218,3 +1218,10 @@ Python CI after the shadow site-diagnostic implementation passed: [run #682](htt
 Extended the research-only site inventory to include the existing FWC Unified Reef Map v2.2 summaries for every South Florida inlet/cut/flat pilot site, not only sites that survive the current production SST screen. The run now samples the FWC polygons once, reuses that same site-habitat mapping for both the diagnostic and production output, and records per-site mapped coverage, broad Level 0 category coverage/composition, source version/release, class field, and sampling resolution.
 
 Unavailable FWC input remains `unknown`; a loaded map with no polygon intersection remains `unmapped` with its existing unknown-not-absent note. This is descriptive habitat context only. It does not add a factor, suitability score, threshold, weight, gate, or eligibility rule. The diagnostic remains under `latest.json` research diagnostics.
+
+ 
+## 2026-12-04 | First South Florida shadow-model specification
+
+Added [SOUTH_FLORIDA_SHADOW_MODEL_SPEC_2026-12-04.md](SOUTH_FLORIDA_SHADOW_MODEL_SPEC_2026-12-04.md). Bonefish is first, with shallow-flat foraging, channel/refuge, spawning movement, and thermal context kept separate. Permit is second, with shallow-flat foraging separated from deeper reef-tract occupancy/spawning; the current site set is explicitly insufficient for the reef dimension. White Grunt follows as separate adult reef and juvenile inshore habitat contexts.
+
+The first shadow phase is raw, unweighted, evidence-tagged observations. It does not produce suitability scores or change production. The next acceptance gate is to inspect the first Pull Ocean Data publication generated after the all-site FWC + nine-layer diagnostics commit, then build the measured dimension matrix. Permit reef-tract sample sites must be added before that model dimension can be evaluated.
