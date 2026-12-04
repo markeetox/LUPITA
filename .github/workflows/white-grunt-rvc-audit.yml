@@ -50,7 +50,12 @@ jobs:
         with:
           python-version: "3.12"
 
+      # ERDDAP extraction and the migrated NOAA API probe are independent
+      # retrieval paths. A failure in the legacy path must not suppress the
+      # diagnostic intended to test the replacement path.
       - name: Extract NOAA RVC observations
+        id: extract_erddap
+        continue-on-error: true
         env:
           REGION: ${{ inputs.region }}
           SCIENTIFIC_NAME: ${{ inputs.scientific_name }}
@@ -96,7 +101,7 @@ jobs:
             --output artifacts/white-grunt-rvc/noaa-api-probe.json
 
       - name: Validate SSU zero semantics against NOAA parent datasets
-        if: ${{ !inputs.probe_2021_legacy_archive }}
+        if: ${{ !inputs.probe_2021_legacy_archive && steps.extract_erddap.outcome == 'success' }}
         run: |
           python scripts/validate_white_grunt_parent_rvc.py \
             --erddap-csv artifacts/white-grunt-rvc/white_grunt_rvc_rows.csv \
