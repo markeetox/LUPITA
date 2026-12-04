@@ -1354,3 +1354,14 @@ This changes display explanation text only. No ranges, ideal bands, factor weigh
 Extended the existing manual White Grunt RVC workflow with a non-blocking diagnostic step. New script `scripts/probe_white_grunt_parent_sources.py` performs HEAD and bounded 1 KiB ranged GET probes for the three official NCEI parent CSV URLs and the catalogued 2016 accession TAR package. It records status, relevant headers, final URL, elapsed time, and first-byte timing without downloading the full files. Added offline regression tests in `tests/test_white_grunt_parent_source_probe.py`.
 
 NOAA InPort item 66424 documents the 2016 TAR URL and 127.988 MB package size: https://www.fisheries.noaa.gov/inport/item/66424/full-list. A successful response is not proof the TAR contains the needed CSV; archive contents and schema must be checked before use. The diagnostic step is continue-on-error and does not alter the validator or source URLs. All 1,122 zero-only SSUs remain provisional. Next: run the existing workflow and inspect its probe report.
+
+
+## 2026-12-04 | NOAA RVC analysis-ready API migration identified
+
+Inspected the NOAA-SEFSC maintained `jeremiaheb/rvc` package after the older RVC portal/NCEI routes could not be retrieved. Its current README documents a February 2026 server move and version 2.0.0; its current `R/api.R` sets the default server to `https://ncrmp-data-entry.fisheries.noaa.gov/rvc_analysis20/` and constructs analysis-ready sample downloads at `/samples/index.zip?year={YEAR}&region={REGION}`. It also documents stratum, benthic, and taxonomic routes. This is the first concrete alternate route supported by the maintained NOAA data-manager package, rather than a guessed endpoint.
+
+The sample-data documentation lists `PRIMARY_SAMPLE_UNIT`, `YEAR`, `MONTH`, `DAY` (EST), `STATION_NR`, `SPECIES_CD`, `NUM`, and `REGION`. This appears structurally relevant to the existing parent validator, but exact headers and date semantics differ in presentation from its expected `Year`/`Month` fields and must be verified against downloaded payloads. The API route does not by itself establish complete SSU coverage or explicit White Grunt zero semantics.
+
+Direct retrieval was not possible from this execution environment: local DNS failed before an HTTP request, and the web fetcher could not access the host. This is not proof the NOAA server is unavailable. No validator/source URL, workflow, production endpoint, model, score, or prediction behavior was changed. See [WHITE_GRUNT_NOAA_RVC_API_MIGRATION_2026-12-04.md](WHITE_GRUNT_NOAA_RVC_API_MIGRATION_2026-12-04.md).
+
+Next: request approval to add a non-blocking bounded probe of the 2014/2016/2021 SEFCRI sample ZIP requests to the existing workflow. If retrieved, inspect ZIP contents, exact headers, date semantics, SSU universe, species code, and `NUM` behavior before any validator adaptation. The 1,122 zero-only candidates remain provisional.
