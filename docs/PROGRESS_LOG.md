@@ -1429,3 +1429,12 @@ Added `build_named_site_layer_diagnostics` to `pipeline/site_sampling.py` and at
 Optimized the existing sampler to crop grid axes to each site buffer before distance calculations. Added focused regression tests for equivalent sampling results, site filtering, native chlorophyll sampling, and unknown inputs. The diagnostics are research-only: they do not change `fish.json`, API v1, factor activation, scoring, confidence, eligibility, or ranking. Missing data remains unknown. NOAA source endpoints and production acquisition behavior are unchanged.
 
 Next: verify Python CI, then inspect the next existing Pull Ocean Data run's `latest.json` artifact/publication for the new per-site coverage matrix. Use the results to decide which factors are genuinely measurable at site scale before building the first multi-factor shadow profiles.
+
+
+## 2026-12-04 | NOAA RVC run #20 decision and model-development continuation
+
+Reviewed the all-years migrated NOAA API probe. Seven of eleven years downloaded; all seven had 100% White Grunt target SSU coverage (3,064 parent SSUs; 1,478 positive; 1,586 explicit zero-only candidates; zero missing target rows, invalid keys, invalid NUM values, or unknown target NUM SSUs). Four years returned HTTP 404 from this endpoint. The 2021 migrated API/legacy ERDDAP NUM mismatch affects 94 SSUs and remains unresolved; legacy ERDDAP still returns 404 and parent archive requests still time out.
+
+At the owner's direction, documented these source-lineage issues for later and moved on. They do not block descriptive habitat diagnostics or shadow-model design. The disputed 2021 zero-only labels remain excluded from absence calibration; no missing rows are zeros. Full detail and limits: [WHITE_GRUNT_NOAA_RVC_API_RUN_20_2026-12-04.md](WHITE_GRUNT_NOAA_RVC_API_RUN_20_2026-12-04.md).
+
+The first site-layer diagnostic implementation passed Python CI #682: 382 passed, 0 failed, 115 warnings. Next: inspect the next existing Pull Ocean Data publication for the 15-site, nine-layer coverage inventory; use it to constrain Bonefish/Permit shadow-model inputs. No production factor, score, weight, gate, threshold, or prediction behavior changed.

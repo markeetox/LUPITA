@@ -1202,3 +1202,12 @@ Added a non-scoring site-by-layer coverage inventory for the 15 South Florida in
 The diagnostics are attached only to `data/live/latest.json` under `research_diagnostics.named_site_layer_coverage`. They are explicitly research-only and do not feed `fish.json`, API v1, factor scoring, confidence, site eligibility, or publication ranking. Missing or unmapped inputs remain unknown. The sampler crops grid axes to each site buffer before calculating distances to keep the audit bounded.
 
 Focused tests cover buffer statistics, South Florida site/kind filtering, native chlorophyll grid selection, and unknown-layer behavior. Next: inspect the automatic Python CI run, then review the next existing Pull Ocean Data output for per-site coverage and resolution. NOAA chlorophyll/ETOPO retrieval issues remain documented for later; this change does not modify their endpoints or retry behavior.
+
+
+## 2026-12-04 | NOAA RVC run #20 reviewed; lineage work deferred
+
+Reviewed [White Grunt RVC audit run #20](https://github.com/markeetox/LUPITA/actions/runs/47403980536) and retained its detailed results in [WHITE_GRUNT_NOAA_RVC_API_RUN_20_2026-12-04.md](WHITE_GRUNT_NOAA_RVC_API_RUN_20_2026-12-04.md). The migrated API returned seven of eleven requested years (2014, 2015, 2016, 2018, 2021, 2022, 2024). Each successful year had 100% target-species SSU coverage: 3,064 SSUs total, 1,478 positive and 1,586 explicit zero-only candidates; zero missing target rows, invalid keys, invalid NUM rows, or unknown target NUM SSUs. Years 2017, 2019, 2020, and 2023 returned HTTP 404 from this route.
+
+The 2021 migrated API versus legacy ERDDAP NUM discrepancy remains unresolved: 94 SSUs change from legacy zero-only to migrated API positive. Legacy ERDDAP extraction still returns 404 and official NCEI parent archive retrieval still times out. Per owner decision, this source-lineage work is deferred and will not block model development. Do not use disputed 2021 zero-only rows as confirmed absences or calibrate absence response from them. The four unavailable years are not evidence of no surveys.
+
+Python CI after the shadow site-diagnostic implementation passed: [run #682](https://github.com/markeetox/LUPITA/actions/runs/47406406400), **382 passed, 0 failed**, 115 warnings. The new South Florida named-site coverage diagnostics remain research-only and do not change production scores or eligibility.

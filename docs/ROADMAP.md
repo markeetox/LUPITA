@@ -559,3 +559,12 @@ The diagnostic is attached only to `latest.json` under `research_diagnostics.nam
 3. Separate source coverage from usable site-scale resolution; an aligned grid cell is not evidence of native resolution.
 4. Compare Bonefish and Permit candidate dimensions against their source evidence and life-stage scopes.
 5. Build the first multi-factor shadow profiles only from supported, measurable factors. Do not activate unvalidated scoring or promote outputs.
+
+
+## 2026-12-04 | NOAA RVC source-lineage work deferred by owner decision
+
+The all-years migrated NOAA RVC API probe (run #20) downloaded seven of eleven years. Every successful year had complete target-species SSU row coverage, but the 2021 migrated API/legacy ERDDAP NUM discrepancy remains unresolved, four years returned HTTP 404 from the queried route, and legacy ERDDAP/parent archive retrieval remain unreliable. Full annual counts, discrepancy details, and safe-use rules are recorded in [WHITE_GRUNT_NOAA_RVC_API_RUN_20_2026-12-04.md](WHITE_GRUNT_NOAA_RVC_API_RUN_20_2026-12-04.md).
+
+Per owner decision, defer this source-lineage investigation and continue model-development work. Do not use disputed 2021 zero-only records as confirmed absences, infer absence from missing rows, or claim complete annual coverage. This deferral permits descriptive analysis and shadow-model construction only; it does not authorize production scoring changes.
+
+The new site-by-layer diagnostics passed Python CI #682 (382 passed, 0 failed). Next: inspect the next existing Pull Ocean Data output for South Florida site-level layer coverage, then use those measured coverage/resolution results and the Bonefish/Permit evidence matrices to design the first shadow models.
