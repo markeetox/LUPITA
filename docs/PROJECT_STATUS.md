@@ -1130,3 +1130,14 @@ Next: descriptive spatial overlay of positive White Grunt SSUs only against one 
 A research-only point-in-polygon comparison matched all 944 positive White Grunt SSUs to exactly one FWC Unified Reef Map Level 1 polygon. FWC classes: Aggregate Reef 393, Ridge 294, Pavement 136, Individual/Aggregated Patch Reef 73, Unconsolidated Sediment 43, and Scattered Coral/Rock in Unconsolidated Sediment 5. All matched polygons carry source attribution `SE Florida NSU, v2015`; the returned source-footprint inventory has no exact matching source label, so provenance/footprint metadata must be resolved before any vintage or scale claim. The original SEFCRI habitat field remains separate from FWC classes.
 
 This is a descriptive overlay of positive survey locations, not independent validation, habitat preference, occupancy, absence, or suitability. The 1,122 zero-only SSU candidates remain excluded pending parent SSU validation. Full methods and cross-tab: [WHITE_GRUNT_FWC_POSITIVE_SSU_OVERLAY_2026-12-01.md](WHITE_GRUNT_FWC_POSITIVE_SSU_OVERLAY_2026-12-01.md). No production scoring or prediction behavior changed.
+
+
+## NOAA RVC API migration discovered | 2026-12-04
+
+The NOAA-SEFSC maintained RVC R package documents a February 2026 server migration. Its current `R/api.R` sets the default data server to `https://ncrmp-data-entry.fisheries.noaa.gov/rvc_analysis20/` and documents year/region analysis-ready sample ZIP requests at `/samples/index.zip?year={YEAR}&region={REGION}`. The package README identifies version 2.0.0 and instructs users to reinstall after the server move. This is a stronger candidate than repeatedly retrying the older NCEI archive URLs, but it is not yet a validated replacement source.
+
+The package documents fields including `PRIMARY_SAMPLE_UNIT`, `YEAR`, `MONTH`, `DAY` (EST), `STATION_NR`, `SPECIES_CD`, `NUM`, and `REGION`. The existing LUPITA validator expects the corresponding year/month/day fields with different capitalization and compares the SSU date key. Exact headers, timezone/date equivalence, complete SSU universe, and explicit zero-row semantics must be verified from actual year-specific payloads before adapting the validator.
+
+The new host could not be fetched from the current web/container environment; local DNS failed before an HTTP request. This is not evidence that NOAA's host is down. Workflow run #15 did not test the migrated host. Documented in [WHITE_GRUNT_NOAA_RVC_API_MIGRATION_2026-12-04.md](WHITE_GRUNT_NOAA_RVC_API_MIGRATION_2026-12-04.md).
+
+**Next:** with approval, add a non-blocking bounded probe for the documented 2014, 2016, and 2021 SEFCRI sample ZIP routes to the existing audit workflow. Do not change validator URLs, matching rules, date handling, or production sources until downloads and schema/SSU semantics are verified. All 1,122 zero-only candidates remain provisional. No production model or prediction behavior changed.
