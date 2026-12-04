@@ -1,3 +1,17 @@
+## 2026-12-04 | White Grunt migrated NOAA API run #19 reviewed
+
+Inspected [workflow run 47381225091](https://github.com/markeetox/LUPITA/actions/runs/47381225091), job logs, and artifact [15864660719](https://github.com/markeetox/LUPITA/actions/runs/47381225091/artifacts/15864660719). The workflow completed successfully: ERDDAP extraction still returned HTTP 404, but the workflow continued; pytest installation and the migrated API diagnostic test passed; the migrated NOAA RVC API probe downloaded and inspected the 2014, 2016, and 2021 SEFCRI sample ZIPs. Legacy NCEI parent CSV probes timed out, and the legacy parent validator was skipped because ERDDAP extraction did not succeed.
+
+The migrated API returned HTTP 200 for all three years. CSV row counts were 287,786 (2014), 190,423 (2016), and 170,580 (2021); White Grunt rows were 1,356, 1,480, and 797. The source code appears as `HAE PLUM`; the probe's normalization to `HAEPLUM` correctly captures it. Required PSU/station/date/species/NUM/region fields were present with no nulls in the tested files.
+
+Crosswalked the complete API CSVs against the previously saved 5,250-row ERDDAP White Grunt extract. Composite SSU keys (PSU, station, calendar date, region) match exactly for all 605 2014 SSUs, 570 2016 SSUs, and 305 2021 SSUs. There were no API-only or ERDDAP-only keys. YEAR/MONTH/DAY reproduces the ERDDAP Date_UTC calendar date exactly for every matched key. Every unique SSU in each complete API file has an explicit White Grunt row.
+
+Critical discrepancy: positive/zero-only SSU classifications agree for all 2014 and 2016 SSUs (2014: 261 positive / 344 zero-only; 2016: 298 positive / 272 zero-only). In 2021, the API has 164 positive / 141 zero-only, while ERDDAP has 70 positive / 235 zero-only. There are 94 SSUs classified zero-only by ERDDAP but positive by the migrated API, with no reverse disagreements. The row counts and keys match; NUM differs. Example PSU 3004, station 1, 2021-08-19: API NUM values are 0.5, 0.5, 0 across length rows, while ERDDAP reports 0, 0, 0 for the same rows. Cause is not established; do not infer whether this is a revision, processing difference, or representation issue.
+
+Full methods, tables, and limits: [WHITE_GRUNT_NOAA_RVC_API_RUN_2026-12-04.md](WHITE_GRUNT_NOAA_RVC_API_RUN_2026-12-04.md).
+
+Next: investigate NOAA's 2021 NUM discrepancy and confirm analysis-ready explicit-zero semantics; extend the crosswalk to the remaining years in 2014–2024; only then adapt the research-only parent validator. No production source, scoring, species profile, model, habitat factor, or prediction output changed. Do not treat the disputed 2021 ERDDAP zero-only SSUs as absences.
+
 ## 2026-12-01 | White Grunt parent retrieval run #15
 
 Inspected [workflow run 46749959377](https://github.com/markeetox/LUPITA/actions/runs/46749959377), its logs, and artifact [15542428616](https://github.com/markeetox/LUPITA/actions/runs/46749959377/artifacts/15542428616). The corrected diagnostic script now executes. ERDDAP extraction reproduced 5,250 rows, 2,066 SSUs, 944 positive SSUs, and 1,122 zero-only candidates. All four diagnostic targets (2014 CSV, 2016 CSV, 2021 CSV, and 2016 TAR) timed out on HEAD and bounded ranged GET requests. The parent validator independently retried all three CSVs three times; all failed with read timeouts. Workflow conclusion `success` means the job completed and artifact uploaded; internal parent-validation status is `failed` with 0/3 years validated.
