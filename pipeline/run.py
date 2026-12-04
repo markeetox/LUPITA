@@ -17,6 +17,7 @@ from pipeline.layers import load_layers
 from pipeline.predict import build_fish_json
 from pipeline.run_v1 import pull_buoys, summarize_grid
 from pipeline.site_sampling import build_named_site_layer_diagnostics
+from pipeline.bonefish_shadow import build_bonefish_shadow_observations
 from pipeline.habitat import sample_sites as sample_benthic_sites
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -536,12 +537,28 @@ def main() -> None:
     cl_loaded = bool(layers and layers.get("closure_checked"))
     cl_json = closures_mod.to_geojson((layers or {}).get("closure_areas", []), cl_cfg.get("source_label", "NOAA MPA Inventory"), cl_loaded, now)
 
+    data_quality = build_data_quality(layers, sources, errors, now_dt)
+    try:
+        bonefish_shadow = build_bonefish_shadow_observations(
+            site_layer_diagnostics, layers, data_quality, generated_utc=now)
+    except Exception as exc:
+        # Shadow diagnostics are isolated: they must never block production predictions.
+        bonefish_shadow = {
+            "schema_version": 1, "species": "Albula vulpes",
+            "model_stage": "research_shadow_observations", "status": "failed",
+            "generated_utc": now, "site_count": 0, "sites": [],
+            "error": str(exc), "production_consumed": False,
+        }
+
     latest = {"generated_utc": now, "region": sources["region"]["name"], "buoys": buoys,
               "sst": sst, "chlorophyll": chl, "structure": (layers or {}).get("structure_stats"),
               "habitat": (layers or {}).get("habitat_info"),
               "bathymetry": (layers or {}).get("bathymetry_info"),
-              "research_diagnostics": {"named_site_layer_coverage": site_layer_diagnostics},
-              "data_quality": build_data_quality(layers, sources, errors, now_dt),
+              "research_diagnostics": {
+                  "named_site_layer_coverage": site_layer_diagnostics,
+                  "bonefish_shadow_observations": bonefish_shadow,
+              },
+              "data_quality": data_quality,
               "closures": {"loaded": cl_loaded, "areas": len(cl_json["features"])},
               "conditions": {**timing.summary(conditions), "sea": seastate.summary(buoys, conditions)}, "fish_updated": fish is not None, "errors": errors}
     latest["pipeline_health"] = build_pipeline_health(latest["data_quality"], fish is not None, errors)
