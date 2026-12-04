@@ -1197,7 +1197,7 @@ Next: investigate the 2021 NUM discrepancy and NOAA's analysis-ready zero semant
 
 ## 2026-12-04 | South Florida named-site layer diagnostics added in shadow mode
 
-Added a non-scoring site-by-layer coverage inventory for the 15 South Florida inlet, cut, and flat locations used by the Bonefish/Permit pilot. It samples SST, SST gradient, chlorophyll, chlorophyll gradient, bathymetry, bottom slope, bottom curvature, current speed, and current convergence inside each configured site radius. Chlorophyll uses its native primary source grid when available; other fields retain their actual grid role and source metadata. Aligned grid spacing is reported separately from native source resolution and configured stride.
+Added a non-scoring site-by-layer coverage inventory for the 15 South Florida inlet, cut, and flat locations used by the Bonefish/Permit pilot. It samples SST, SST gradient, chlorophyll, chlorophyll gradient, bathymetry, bottom slope, bottom curvature, current speed, and current convergence inside each configured site radius. Chlorophyll uses its primary source grid before SST alignment when available; other fields retain their actual grid role and source metadata. Aligned grid spacing is reported separately from native source resolution and configured stride.
 
 The diagnostics are attached only to `data/live/latest.json` under `research_diagnostics.named_site_layer_coverage`. They are explicitly research-only and do not feed `fish.json`, API v1, factor scoring, confidence, site eligibility, or publication ranking. Missing or unmapped inputs remain unknown. The sampler crops grid axes to each site buffer before calculating distances to keep the audit bounded.
 

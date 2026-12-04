@@ -165,7 +165,7 @@ def build_named_site_layer_diagnostics(
     chl_raw = layers.get("chl_raw")
     if chl_raw is not None:
         chl_values, chl_lats, chl_lons = chl_raw
-        chl_grid_role = "native_primary_source_grid"
+        chl_grid_role = "primary_source_grid_before_alignment"
     else:
         chl_values, chl_lats, chl_lons = layers.get("chlorophyll"), lats, lons
         chl_grid_role = "aligned_final_grid; may include gap-filled estimates"
@@ -173,7 +173,7 @@ def build_named_site_layer_diagnostics(
     specs = {
         "sst_c": (layers.get("sst_c"), lats, lons,
                   meta(datasets.get("sst") or erddap.get("sst", {}).get("dataset"), times.get("sst"),
-                       "satellite_surface_temperature_grid", erddap.get("sst"), grid_role="production_aligned_grid")),
+                       "satellite_surface_temperature_grid", erddap.get("sst"), grid_role="sst_reference_grid")),
         "sst_gradient": (layers.get("sst_gradient"), lats, lons,
                          meta("derived from SST", times.get("sst"), "derived",
                               erddap.get("sst"), derived_from=["sst_c"])),

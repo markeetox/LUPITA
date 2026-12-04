@@ -123,7 +123,7 @@ def test_named_site_diagnostics_are_research_only_and_filter_to_south_florida():
     assert result["sites"][0]["layers"]["sst_c"]["source"]["dataset"] == "test-sst"
 
 
-def test_chlorophyll_diagnostics_use_native_primary_grid_when_available():
+def test_chlorophyll_diagnostics_use_primary_grid_before_alignment():
     from pipeline.site_sampling import build_named_site_layer_diagnostics
 
     site = {"name": "Test Flat", "kind": "flat", "lat": 25.0, "lon": -80.0, "radius_km": 2.0}
@@ -139,7 +139,7 @@ def test_chlorophyll_diagnostics_use_native_primary_grid_when_available():
     }
     result = build_named_site_layer_diagnostics([site], layers)
     sample = result["sites"][0]["layers"]["chlorophyll"]
-    assert sample["source"]["grid_role"] == "native_primary_source_grid"
+    assert sample["source"]["grid_role"] == "primary_source_grid_before_alignment"
     assert sample["source"]["dataset"] == "native-chl"
     assert sample["statistics"]["median"] == 2.0
 
