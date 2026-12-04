@@ -1462,3 +1462,12 @@ Permit shadow design is now explicitly a seasonal, regionally structured habitat
 
 
 Python CI #683 passed after the FWC habitat diagnostic integration: **384 tests passed, 0 failed, 115 warnings**. Run: https://github.com/markeetox/LUPITA/actions/runs/47409311421
+
+
+## 2026-12-04 | Pull Ocean Data #265 published diagnostics; site-scale grid resolution assessed
+
+Verified [run #265](https://github.com/markeetox/LUPITA/actions/runs/47412956970) and the resulting `data/latest.json`. The run used main commit `8c1d517`, passed **384 tests**, refreshed predictions, and published the 15-site/nine-layer diagnostic inventory to the `data` branch (commit `01098e1`). FWC URM v2.2 habitat coverage is mapped for all 15 pilot sites (32.84%–99.90%); category coverage and unknown unmapped area are preserved.
+
+Key limitation: only five sites have any within-buffer environmental grid samples, mostly one cell; ten have no cell centers in their buffers for any of the nine layers. Primary chlorophyll has no within-buffer samples at any site. Current SST/bathymetry/chlorophyll aligned spacing is much larger than the 1.5 km pilot buffers. Treat this as insufficient spatial support, not absence. One-cell percentiles are not meaningful site distributions. The pipeline is degraded but published: predictions refreshed, no critical issues, currents use altimetry fallback after HF Radar `ucsdHfrE2` HTTP 404, chlorophyll 391.9 hours old, currents 67.9 hours old.
+
+Next: use the FWC mapped habitat summaries as descriptive local Bonefish flat-context evidence, and design a distinct distance-tagged regional-context treatment for coarse SST/current/chlorophyll grids. Keep all of this outside production scoring until independently validated. No production model behavior changed.
