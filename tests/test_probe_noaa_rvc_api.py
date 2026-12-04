@@ -9,11 +9,11 @@ def make_zip():
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         archive.writestr(
             "samples.csv",
-            "PRIMARY_SAMPLE_UNIT,STATION_NR,YEAR,MONTH,DAY,SPECIES_CD,NUM,REGION\n"
-            "PSU1,1,2014,5,10,HAEPLUM,0,SEFCRI\n"
-            "PSU1,1,2014,5,10,SERVO,2,SEFCRI\n"
-            "PSU2,1,2014,5,11,HAE PLUM,0.5,SEFCRI\n"
-            "PSU3,1,2014,5,12,SERVO,2,SEFCRI\n"
+            "PRIMARY_SAMPLE_UNIT,STATION_NR,YEAR,MONTH,DAY,SPECIES_CD,NUM,REGION,sample_year\n"
+            "PSU1,1,2014,5,10,HAEPLUM,0,SEFCRI,2014\n"
+            "PSU1,1,2014,5,10,SERVO,2,SEFCRI,2014\n"
+            "PSU2,1,2014,5,11,HAE PLUM,0.5,SEFCRI,2013\n"
+            "PSU3,1,2014,5,12,SERVO,2,SEFCRI,2014\n"
         )
     return buffer.getvalue()
 
@@ -31,6 +31,8 @@ def test_inspect_zip_reports_schema_and_ssu_zero_coverage(tmp_path):
     assert item["ssu_summary"]["target_positive_ssu_count"] == 1
     assert item["ssu_summary"]["target_explicit_zero_only_ssu_count"] == 1
     assert item["ssu_summary"]["target_missing_row_ssu_count"] == 1
+    assert item["sample_year_quality"]["field_present"] is True
+    assert item["sample_year_quality"]["mismatch_with_YEAR_row_count"] == 1
     assert (tmp_path / "noaa_rvc_sefcri_2014_samples.zip").exists()
 
 
