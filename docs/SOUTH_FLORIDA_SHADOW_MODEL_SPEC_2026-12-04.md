@@ -112,3 +112,26 @@ The Florida Museum and NOAA South Atlantic EFH sources support these broad habit
 - FWC Level 0 classes are broad map labels, not species-specific habitat suitability.
 - Current convergence is not a prey sensor; chlorophyll is not a prey sensor.
 - Habitat suitability, occupancy, feeding activity, and catch probability are different targets.
+
+## New Permit evidence incorporated: 2026 functional habitat-network study
+
+A newer peer-reviewed study materially strengthens the Permit model design and should supersede any assumption that Permit can be represented as a list of independent reef/flat scores:
+
+Robichaud et al. (2026), *Functional connectivity of habitat networks for Permit (Trachinotus falcatus) in the Florida Keys*, Estuarine, Coastal and Shelf Science 343, 110251. DOI: https://doi.org/10.1016/j.ecss.2026.110251
+
+The study analyzed 45 Permit tracked across the Lower, Middle, and Upper Keys during 2017–2021. It links offshore aggregation sites to nearby flats, finds spawning-season functional habitat networks average 4.8 times smaller than non-spawning-season networks, and documents direct reef-to-flat transitions concentrated in May. The study's figure identifies aggregation-site nodes including Western Dry Rocks, Marquesas Reef, Key West Reef Tract, Marathon Reef, Islamorada Reef, and Biscayne Reef, among others. It also identifies associated flats nodes including Lower Keys Lakes East/West, Lower Keys Atlantic Flats, Bahia Honda, Marquesas Flats, Middle Keys Flats, Islamorada Flats, Biscayne Flats, and Everglades.
+
+**Model-design consequence:** Permit should be treated as a seasonal, regionally structured habitat-network problem, not as independent flat and reef suitability scores. A reef node's relevance depends partly on its connected flats and the seasonal movement network. The Upper Keys network includes Biscayne Flats and Everglades connections in the study's reported network, making the Biscayne/Upper Keys interface particularly relevant to LUPITA's South Florida-first scope.
+
+**Do not yet add these nodes to `config/places.json`.** The article figure and text provide names and network relationships, but the coordinates and exact geometries must be sourced from receiver metadata, the study's supplementary data, or authoritative spatial layers. Do not estimate point coordinates from a figure. The current 15 inshore sites remain a flats/inlet context set and do not become reef-tract sample sites merely because the paper names a reef node.
+
+New evidence to retain for a future shadow network:
+- Seasonal contrast: spawning-season network area was smaller; non-spawning functional habitat area averaged 4.8x the spawning-season area.
+- Direct transitions: 26 fish made 66 consecutive reef-to-flat transitions; 65 occurred in May.
+- Fourteen-day association analysis identified 23 fish connected to 22 unique reef-site/flat pairs.
+- Six network communities reflected regional structure; proximity and local flats availability mattered.
+- Regional results differ; small Middle Keys sample size and uneven receiver coverage must remain explicit caveats.
+
+These are study-specific movement/connectivity results, not catch probabilities or universal seasonal multipliers. Do not use 4.8x as a suitability weight or 65/66 as a general May probability.
+
+Source: https://www.sciencedirect.com/science/article/pii/S0272771426005512

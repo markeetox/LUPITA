@@ -1225,3 +1225,10 @@ Unavailable FWC input remains `unknown`; a loaded map with no polygon intersecti
 Added [SOUTH_FLORIDA_SHADOW_MODEL_SPEC_2026-12-04.md](SOUTH_FLORIDA_SHADOW_MODEL_SPEC_2026-12-04.md). Bonefish is first, with shallow-flat foraging, channel/refuge, spawning movement, and thermal context kept separate. Permit is second, with shallow-flat foraging separated from deeper reef-tract occupancy/spawning; the current site set is explicitly insufficient for the reef dimension. White Grunt follows as separate adult reef and juvenile inshore habitat contexts.
 
 The first shadow phase is raw, unweighted, evidence-tagged observations. It does not produce suitability scores or change production. The next acceptance gate is to inspect the first Pull Ocean Data publication generated after the all-site FWC + nine-layer diagnostics commit, then build the measured dimension matrix. Permit reef-tract sample sites must be added before that model dimension can be evaluated.
+
+ 
+## 2026-12-04 | Permit shadow design upgraded to a seasonal habitat-network model
+
+Incorporated Robichaud et al. (2026), a newer telemetry study linking Florida Keys Permit aggregation sites and nearby flats across Lower, Middle, and Upper Keys (2017–2021). It reports a spawning-season functional network that is smaller than non-spawning habitat networks, 66 direct reef-to-flat transitions by 26 fish (65 in May), and 22 unique site-flat pairs in a 14-day association analysis. The study identifies named aggregation nodes including Biscayne Reef and associated flats including Biscayne Flats.
+
+Permit shadow design is now explicitly a seasonal, regionally structured habitat-network problem, not independent flat/reef scores. Named nodes are research candidates only; no coordinates are being inferred from figures. Receiver metadata, supplement data, or authoritative spatial geometries must ground every new site before it is added. The 4.8x seasonal contrast and May transition count are study-specific movement findings, not suitability weights or catch probabilities.

@@ -582,3 +582,10 @@ This remains descriptive and shadow-only. Missing FWC input is unknown; a succes
 Added [SOUTH_FLORIDA_SHADOW_MODEL_SPEC_2026-12-04.md](SOUTH_FLORIDA_SHADOW_MODEL_SPEC_2026-12-04.md). Bonefish is first, with shallow-flat foraging, channel/refuge, spawning movement, and thermal context kept separate. Permit is second, with shallow-flat foraging separated from deeper reef-tract occupancy/spawning; the current site set is explicitly insufficient for the reef dimension. White Grunt follows as separate adult reef and juvenile inshore habitat contexts.
 
 The first shadow phase is raw, unweighted, evidence-tagged observations. It does not produce suitability scores or change production. The next acceptance gate is to inspect the first Pull Ocean Data publication generated after the all-site FWC + nine-layer diagnostics commit, then build the measured dimension matrix. Permit reef-tract sample sites must be added before that model dimension can be evaluated.
+
+ 
+## 2026-12-04 | Permit habitat-network evidence update (Robichaud et al. 2026)
+
+Added a new peer-reviewed telemetry study to the Permit shadow-model design. It links FRT aggregation sites and flats across the Lower, Middle, and Upper Keys; reports seasonal network contraction during spawning, 66 direct reef-to-flat transitions (65 in May), and 22 unique site-flat pairs under a 14-day association method. Named Upper Keys nodes include Biscayne Reef and Biscayne Flats. See the updated [South Florida shadow-model specification](SOUTH_FLORIDA_SHADOW_MODEL_SPEC_2026-12-04.md).
+
+This changes the Permit research architecture: represent seasonal, regionally structured habitat connectivity rather than independent point scores. Do not convert study-specific movement statistics into suitability weights or probabilities. Do not add named nodes until exact coordinates/geometries are grounded in receiver metadata, supplementary data, or authoritative spatial sources.
