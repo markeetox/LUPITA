@@ -589,3 +589,17 @@ The first shadow phase is raw, unweighted, evidence-tagged observations. It does
 Added a new peer-reviewed telemetry study to the Permit shadow-model design. It links FRT aggregation sites and flats across the Lower, Middle, and Upper Keys; reports seasonal network contraction during spawning, 66 direct reef-to-flat transitions (65 in May), and 22 unique site-flat pairs under a 14-day association method. Named Upper Keys nodes include Biscayne Reef and Biscayne Flats. See the updated [South Florida shadow-model specification](SOUTH_FLORIDA_SHADOW_MODEL_SPEC_2026-12-04.md).
 
 This changes the Permit research architecture: represent seasonal, regionally structured habitat connectivity rather than independent point scores. Do not convert study-specific movement statistics into suitability weights or probabilities. Do not add named nodes until exact coordinates/geometries are grounded in receiver metadata, supplementary data, or authoritative spatial sources.
+
+
+## 2026-12-04 | Active milestone: Bonefish shadow observations
+
+**Status:** First research-only implementation added on `main`. `pipeline/bonefish_shadow.py` builds per-site raw observations and `pipeline/run.py` publishes them under `latest.json → research_diagnostics.bonefish_shadow_observations`. SST, primary chlorophyll and surface-current speed use nearest finite cells as regional context, never as local site measurements. Distance, grid spacing, cell diagonal, provenance/freshness and 0.5x/1.0x/1.5x diagonal sensitivity are exposed. FWC Level 0 seagrass/soft-bottom coverage is the measurable local shallow-flat context. Channel/refuge remains unestablished; spawning remains a seasonal life-history note. No scores, weights, probabilities, ranks or production consumption.
+
+Acceptance sequence:
+1. Confirm CI #685 and focused Bonefish tests.
+2. Inspect the next existing Pull Ocean Data publication for all 15 site rows and regional-context provenance.
+3. Review distance/window sensitivity per layer; do not select a scientific radius merely from convenience.
+4. Validate Bonefish observations against independent effort-aware data or telemetry before discussing calibration.
+5. Then begin Permit's seasonal habitat-network sample design; use only authoritative spatial geometries, never figure-estimated coordinates.
+
+No new workflow or branch was created. No production scoring, species profiles, NOAA endpoints or source acquisition settings changed.
