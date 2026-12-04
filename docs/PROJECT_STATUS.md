@@ -1150,3 +1150,12 @@ Added research-only script `scripts/probe_noaa_rvc_api.py` and regression tests 
 Integrated the diagnostic and its focused pytest into the existing manual White Grunt RVC audit workflow as non-blocking steps. Existing NCEI parent validation remains unchanged. Trigger the existing **White Grunt RVC audit** workflow manually with the standard SEFCRI/2014–2024 inputs; leave the legacy-archive-only toggle off. Inspect the `noaa-api-probe.json` report and any downloaded ZIPs in the artifact. The job may still report failure later if the legacy NCEI parent validator times out; that does not erase the new diagnostic result.
 
 No production source, scoring, model, prediction, or NOAA endpoint was changed. The 1,122 zero-only candidates remain provisional pending explicit parent SSU validation and date-key equivalence checks.
+
+
+## White Grunt audit workflow decoupled from legacy ERDDAP failure | 2026-12-04
+
+Manual run #17 failed before the migrated NOAA RVC API diagnostic could execute. The first step, `Extract NOAA RVC observations`, failed while querying the existing NCEI ERDDAP dataset with HTTP 404; GitHub then skipped all subsequent steps, including the new API probe. This is a retrieval failure from the legacy ERDDAP path, not a failure of the new diagnostic. The separate Python test workflow passed.
+
+Updated `.github/workflows/white-grunt-rvc-audit.yml` so the ERDDAP extraction is an independent, continue-on-error step. The parent validator now runs only when that extraction succeeds. The migrated API test and probe can therefore execute even when the old ERDDAP route returns 404, and the artifact upload still runs. This changes workflow control flow only: no source URL, data interpretation, SSU matching, zero semantics, validator logic, or production model behavior changed.
+
+**Next:** rerun the existing White Grunt RVC audit workflow with the same SEFCRI/2014–2024 inputs and legacy-archive-only toggle disabled. Inspect the `noaa-api-probe.json` report and downloaded ZIPs. A successful workflow run will mean the diagnostic completed, not that the API data has been approved for parent validation. The 1,122 zero-only SSU candidates remain provisional.
