@@ -1481,3 +1481,12 @@ See [BONEFISH_SHADOW_OBSERVATIONS_2026-12-04.md](BONEFISH_SHADOW_OBSERVATIONS_20
 
 
 CI follow-up: runs #685 and #686 each reported 388 passed and one failed because the synthetic Bonefish test fixture omitted `lat`/`lon`; the sampler correctly treated coordinates as invalid. Added coordinates to the fixture and a dedicated regional-context coordinate regression test (`9c95a2e0b6724881ca6a762d6599b5876787fdd9`, `cc1fb012f940811923585a41e1a0c140945198b8`). The corrected commit has not yet been confirmed by a successful CI run. Keep the milestone open until test verification and first live publication review.
+
+
+## 2026-12-04 | Bonefish shadow CI green; awaiting live publication
+
+- Corrected the test fixture's missing coordinates and added a coordinate regression test.
+- Python CI #687: **389 passed**, 115 warnings. CI #688: **390 passed**, 115 warnings; all workflow steps completed. https://github.com/markeetox/LUPITA/actions/runs/47419833104
+- Reviewed `pipeline/layers.py` and `pipeline/site_sampling.py`: SST and current arrays share the SST reference grid after resampling; primary chlorophyll preserves its independent source grid through `chl_raw`. Bonefish regional context samples each using the matching coordinate axes.
+- Current `data/latest.json` is still the earlier 19:54 UTC publication and does not yet verify the new Bonefish object. Existing Pull Ocean Data workflow runs hourly at minute 10 UTC; verify the first post-integration publication and inspect all 15 sites before closing the milestone.
+- No new workflow/branch; no NOAA endpoint, acquisition, production scoring or prediction behavior changes.
