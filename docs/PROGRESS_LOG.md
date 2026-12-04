@@ -8,7 +8,7 @@ Verified run #19 raw logs and artifact: the ERDDAP extraction command returned H
 
 The 94 SSUs whose 2021 positive/zero-only classifications disagree remain unresolved. Do not promote them to absences or adapt the validator to select one source until the archived NCEI analysis-ready file or NOAA source-version confirmation resolves the discrepancy. No production/model/scoring/source endpoint changed.
 
-Code commits: probe 72569c85552620e57ca61e8eeca6148c8f1c751e; tests 4961e621d044363acd55d158cfd34c5c5af19011. Documentation commits: evidence report fb7b93b5e283247d34383720dc815224cd10b7d5; project status 2554bb483d9a0c9ef9505dd2c5d545de673aad51.
+Code commits: probe 72569c85552620e57ca61e8eeca6148c8f1c751e; tests 4961e621d044363acd55d158cfd34c5c5af19011. Python tests workflow #675 ([run 47398118441](https://github.com/markeetox/LUPITA/actions/runs/47398118441)) passed with 376 tests, 0 failures, and 115 warnings; JavaScript syntax checks and species profile audit passed. The live 2014–2024 API acquisition is still pending manual dispatch. Documentation commits: evidence report fb7b93b5e283247d34383720dc815224cd10b7d5; project status 2554bb483d9a0c9ef9505dd2c5d545de673aad51.
 
 Next: run the expanded probe using the existing manual White Grunt RVC audit workflow and inspect 2014–2024 coverage and failures. Then obtain the exact archived 2021 NCEI analysis-ready file or confirmation from the NOAA data steward before any absence-label validation.
 
