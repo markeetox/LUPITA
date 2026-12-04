@@ -606,3 +606,6 @@ No new workflow or branch was created. No production scoring, species profiles, 
 
 
 **CI follow-up:** Initial runs #685 and #686 each had 388 passed / 1 failed because the synthetic test site lacked latitude/longitude. Corrected the fixture and added a coordinate regression test. The corrected commit still needs a confirmed green Python CI run. Do not close this milestone until that run and a published `latest.json` inspection are complete.
+
+
+**Verification update:** Bonefish shadow implementation has green Python CI: #687 (389 passed) and #688 (390 passed; 115 warnings), including species profile audit. Source-grid wiring was checked: SST/current use SST-aligned coordinates, while primary chlorophyll uses its retained raw source grid and coordinates. The data branch still contains the pre-integration 19:54 UTC snapshot, so the final acceptance gate is the next hourly Pull Ocean Data publication. Inspect the published Bonefish object for all 15 sites, expected source provenance, distances, freshness and unknowns. Only then mark the milestone complete and move to Permit network geometry.
