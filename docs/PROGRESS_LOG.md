@@ -1471,3 +1471,10 @@ Verified [run #265](https://github.com/markeetox/LUPITA/actions/runs/47412956970
 Key limitation: only five sites have any within-buffer environmental grid samples, mostly one cell; ten have no cell centers in their buffers for any of the nine layers. Primary chlorophyll has no within-buffer samples at any site. Current SST/bathymetry/chlorophyll aligned spacing is much larger than the 1.5 km pilot buffers. Treat this as insufficient spatial support, not absence. One-cell percentiles are not meaningful site distributions. The pipeline is degraded but published: predictions refreshed, no critical issues, currents use altimetry fallback after HF Radar `ucsdHfrE2` HTTP 404, chlorophyll 391.9 hours old, currents 67.9 hours old.
 
 Next: use the FWC mapped habitat summaries as descriptive local Bonefish flat-context evidence, and design a distinct distance-tagged regional-context treatment for coarse SST/current/chlorophyll grids. Keep all of this outside production scoring until independently validated. No production model behavior changed.
+
+
+## 2026-12-04 | Bonefish shadow observations implemented
+
+Added `pipeline/bonefish_shadow.py` and focused tests. The module publishes raw, unweighted Bonefish observations for the South Florida pilot sites. FWC seagrass/soft-bottom coverage is retained as broad shallow-flat context; channel/refuge remains unestablished; spawning is a life-history note; SST, primary chlorophyll and surface current are nearest-cell regional context with distance and resolution-window sensitivity. The new object is attached to `latest.json` under `research_diagnostics` only. It is explicitly not consumed by production scoring or API outputs. No site buffers were expanded, no interpolation performed, and no NOAA endpoints/settings or production model parameters changed. CI run #685 is being checked; inspect its result and then review the next existing Pull Ocean Data publication.
+
+See [BONEFISH_SHADOW_OBSERVATIONS_2026-12-04.md](BONEFISH_SHADOW_OBSERVATIONS_2026-12-04.md).
