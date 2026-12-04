@@ -69,7 +69,7 @@ def sample_site_grid_layer(
         result["status"] = "invalid"
         result["reason"] = "grid_shape_mismatch"
         return result
-    if not len(lat_axis) or not len(lon_axis) or not np.isfinite(site.get("lat")) or not np.isfinite(site.get("lon")):
+    if not len(lat_axis) or not len(lon_axis):
         result["status"] = "invalid"
         result["reason"] = "invalid_site_or_grid_coordinates"
         return result

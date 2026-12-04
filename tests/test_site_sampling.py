@@ -153,3 +153,13 @@ def test_unavailable_named_site_layers_remain_unknown_not_zero():
         assert sample["status"] == "unknown"
         assert sample["statistics"] is None
         assert sample["valid_coverage"] is None
+
+
+def test_invalid_site_coordinates_return_unknown_diagnostic_status_without_exception():
+    values, lats, lons = _grid()
+    result = sample_site_grid_layer(
+        {"name": "Invalid", "lat": None, "lon": "not-a-coordinate"},
+        values, lats, lons,
+    )
+    assert result["status"] == "invalid"
+    assert result["reason"] == "invalid_site_or_grid_coordinates"
