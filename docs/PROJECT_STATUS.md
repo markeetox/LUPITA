@@ -1,3 +1,17 @@
+## 2026-12-04 | White Grunt RVC API audit expanded to 2014–2024
+
+Expanded the research-only migrated NOAA API probe to all years 2014–2024. Per-year diagnostics now inventory the full sample SSU universe, White Grunt SSU coverage, positive SSUs, explicit zero-only SSUs, missing target rows, and invalid NUM values. Invalid values remain unknown rather than being treated as zeros. Focused tests cover coverage, explicit-zero classification, and fail-closed invalid values.
+
+Official NOAA metadata confirms that RVC analysis-ready files are QA/QC-completed, replicate observations are averaged at the SSU, and zero rows are added for unobserved species. NUM is abundance at a species/length/SSU level, and fractional values can result from diver-pair length-frequency processing. This establishes the general meaning of the fields but does not resolve the 2021 source-content disagreement.
+
+Run #19 log correction: the ERDDAP extraction step's raw log shows HTTP 404 and exit code 1; the Actions job summary labels the step conclusion=success because continue-on-error is set. The artifact has no ERDDAP CSV. The legacy parent validator did not run. The migrated API probe and its tests did pass.
+
+**Blocker:** 94 2021 SSUs are positive in the migrated API but zero-only in the prior ERDDAP extract. Their keys and dates match. The exact source-version/QA-QC difference is not established. Keep these SSUs unresolved and do not use them as validated absences. sample_year also disagrees with YEAR on some 2021 rows; use NOAA's documented calendar YEAR plus MONTH/DAY for keys, not sample_year.
+
+Next: run the expanded 2014–2024 probe through the existing manual White Grunt RVC audit workflow; inspect year coverage and failures; retrieve the exact archived 2021 NCEI file or obtain NOAA confirmation of the migrated API revision; then adapt the research-only validator. No production source, species profile, scoring, model, factor, endpoint, or prediction output changed.
+
+Code commits: probe 72569c85552620e57ca61e8eeca6148c8f1c751e; tests 4961e621d044363acd55d158cfd34c5c5af19011.
+
 ## 2026-12-01 | White Grunt parent retrieval run #15: diagnostic fixed; NOAA archive still times out
 
 The fixed source diagnostic ran successfully in [White Grunt RVC audit run #15](https://github.com/markeetox/LUPITA/actions/runs/46749959377) on commit `1b8b530c5ff9ccc59e65216aebcfb126cffb94c4`. The job completed and uploaded artifact [15542428616](https://github.com/markeetox/LUPITA/actions/runs/46749959377/artifacts/15542428616), but parent validation itself failed: all HEAD/ranged-GET probes against the 2014, 2016, and 2021 NCEI CSVs and the catalogued 2016 TAR timed out at approximately 20 seconds; all three full CSV downloads also failed after three attempts. ERDDAP extraction reproduced 5,250 rows, 2,066 SSUs, 944 positive SSUs, and 1,122 zero-only candidates. The import-path issue is closed; retrieval is the remaining blocker.
