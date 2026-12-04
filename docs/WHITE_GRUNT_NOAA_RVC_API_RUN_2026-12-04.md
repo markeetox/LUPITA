@@ -77,3 +77,6 @@ Sources:
 - NOAA InPort RVC lineage and QA/QC description: https://www.fisheries.noaa.gov/inport/item/8585
 - NOAA InPort 2021 SEFCRI analysis-ready field definitions and distribution: https://www.fisheries.noaa.gov/inport/item/69165/full-list
 - SEDAR 80 RVC-SPC analysis-ready dataset methodology: https://sedarweb.org/documents/sedar-103-rd-06-sedar-80-wp-02-national-coral-reef-monitoring-programs-reef-fish-visual-census-metadata-for-the-u-s-caribbean/
+
+
+The expanded probe's optional sample_year QA counters were added after the initial all-year change. They report value counts, zero/missing/invalid values, and rows where sample_year differs from YEAR. sample_year remains an auxiliary diagnostic and is never used to build SSU keys. Follow-up Python tests workflow #678 ([run 47398503352](https://github.com/markeetox/LUPITA/actions/runs/47398503352)) passed with 377 tests, 0 failures, and 115 warnings. The live 2014–2024 API acquisition remains pending manual dispatch.
