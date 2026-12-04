@@ -1168,3 +1168,14 @@ Run #18 (`47361827167`) confirmed the prior workflow-control repair worked: the 
 The migrated NOAA API probe did **not** execute. The workflow stopped at its preceding test step because the runner did not have `pytest` installed (`No module named pytest`). The probe was skipped as a consequence. Added an explicit `python -m pip install pytest` step before the focused test. Workflow-only fix; no scientific interpretation, source endpoint, validator, model, scoring, or prediction behavior changed.
 
 **Next:** rerun the existing workflow. Confirm the focused test passes and inspect `noaa-api-probe.json` plus the downloaded sample ZIP artifacts. ERDDAP remains unavailable through its current query route; parent archive retrieval remains slow/unreliable. The 1,122 zero-only SSU candidates remain provisional.
+
+
+## White Grunt migrated NOAA API run #19 reviewed | 2026-12-04
+
+The corrected existing workflow ran successfully and the migrated NOAA RVC API probe downloaded/inspected SEFCRI 2014, 2016, and 2021 ZIPs (HTTP 200). The legacy ERDDAP extraction still returned HTTP 404; legacy NCEI parent CSV probes timed out. The migrated API test passed and its probe ran independently. Full evidence: [WHITE_GRUNT_NOAA_RVC_API_RUN_2026-12-04.md](WHITE_GRUNT_NOAA_RVC_API_RUN_2026-12-04.md).
+
+The three migrated API files contain 287,786 / 190,423 / 170,580 rows and 1,356 / 1,480 / 797 White Grunt rows for 2014 / 2016 / 2021. API composite SSU keys (PSU, station, calendar date, region) match the previous ERDDAP extract exactly for all 605 / 570 / 305 SSUs in those years. Every SSU in each full parent CSV has an explicit White Grunt row. API dates match ERDDAP Date_UTC calendar dates exactly for these tested years.
+
+Important: NUM classification agrees for all 2014 and 2016 SSUs (344 and 272 zero-only; 261 and 298 positive). In 2021, API has 141 zero-only and 164 positive SSUs, while ERDDAP has 235 zero-only and 70 positive; 94 SSUs change from ERDDAP zero-only to API positive. The same keys and row counts exist, so this is a NUM/source-content disagreement, not a key-coverage issue. Cause is unresolved. Do not use the disputed 2021 ERDDAP zero labels as absences or silently choose one version.
+
+Next: investigate the 2021 NUM discrepancy and NOAA's analysis-ready zero semantics; then compare the remaining 2014–2024 years through the migrated API. Only then adapt the research-only parent validator. No production model, profile, scoring, NOAA endpoint, or prediction behavior changed.
