@@ -11,6 +11,8 @@ import math
 
 import numpy as np
 
+from pipeline.habitat import sample_sites as sample_benthic_sites
+
 
 def _grid_spacing_m(lats: np.ndarray, lons: np.ndarray, latitude: float) -> dict:
     """Return aligned-grid spacing; this is not necessarily native source resolution."""
@@ -140,6 +142,7 @@ def build_named_site_layer_diagnostics(
     generated_utc: str | None = None,
     region_bounds: tuple[float, float, float, float] = (24.0, 28.0, -83.0, -79.0),
     site_kinds: tuple[str, ...] = ("inlet", "cut", "flat"),
+    site_habitat: dict | None = None,
 ) -> dict:
     """Build a South Florida site-by-layer coverage inventory without scoring."""
     sources = sources or {}
@@ -215,6 +218,18 @@ def build_named_site_layer_diagnostics(
         and lat_min <= float(site.get("lat", float("nan"))) <= lat_max
         and lon_min <= float(site.get("lon", float("nan"))) <= lon_max
     ]
+    habitat_info = layers.get("habitat_info") or {}
+    habitat_available = bool(habitat_info) and site_habitat is not None
+    habitat_source = {
+        "status": "loaded" if habitat_available else "unknown",
+        "dataset": habitat_info.get("dataset"),
+        "version": habitat_info.get("version"),
+        "release_date": habitat_info.get("release_date"),
+        "class_field": habitat_info.get("class_field"),
+        "sample_resolution_m": int(float(habitat_info.get("sample_cell_km", 0.25)) * 1000)
+            if habitat_available else None,
+        "coverage_semantics": "Mapped category cover describes classified map coverage only; unmapped portions are unknown, not habitat absence."
+    }
     site_rows = []
     for site in selected_sites:
         row = {
@@ -224,6 +239,15 @@ def build_named_site_layer_diagnostics(
             "lon": float(site["lon"]),
             "radius_km": float(site.get("radius_km", 1.5)),
             "layers": {},
+            "benthic_habitat": (
+                (site_habitat or {}).get(str(site.get("id") or site.get("name")), {
+                    "status": "unknown",
+                    "note": "FWC benthic habitat layer unavailable; habitat remains unknown."
+                }) if habitat_available else {
+                    "status": "unknown",
+                    "note": "FWC benthic habitat layer unavailable; habitat remains unknown."
+                }
+            ),
         }
         for param, (values, grid_lats, grid_lons, source) in specs.items():
             row["layers"][param] = sample_site_grid_layer(site, values, grid_lats, grid_lons, source=source)
@@ -237,6 +261,7 @@ def build_named_site_layer_diagnostics(
         "site_kinds": list(site_kinds),
         "site_count": len(site_rows),
         "layer_names": list(specs),
+        "benthic_habitat_source": habitat_source,
         "sites": site_rows,
         "interpretation": "Coverage and descriptive value distributions only. Grid spacing is not native source resolution. Missing cells and unmapped areas are unknown, not absence. No thresholds, weights, suitability scores, or model rankings are calculated.",
     }

@@ -163,3 +163,42 @@ def test_invalid_site_coordinates_return_unknown_diagnostic_status_without_excep
     )
     assert result["status"] == "invalid"
     assert result["reason"] == "invalid_site_or_grid_coordinates"
+
+
+def test_named_site_diagnostics_include_existing_fwc_habitat_without_scoring():
+    from pipeline.site_sampling import build_named_site_layer_diagnostics
+
+    site = {"name": "Safety Valve Flats", "kind": "flat", "lat": 25.67, "lon": -80.165}
+    habitat = {
+        "Safety Valve Flats": {
+            "status": "mapped", "mapped_coverage": 0.92,
+            "categories": {"seagrass": 0.754, "soft_bottom": 0.166},
+            "composition": {"seagrass": 0.82, "soft_bottom": 0.18},
+            "sample_resolution_m": 250,
+        }
+    }
+    layers = {
+        "lats": np.array([25.67]), "lons": np.array([-80.165]),
+        "habitat_info": {
+            "dataset": "FWC Unified Reef Map", "version": "2.2",
+            "release_date": "2025-01", "class_field": "FIRST_ClassLv0",
+            "sample_cell_km": 0.25,
+        },
+        "habitat_polygons": [],
+    }
+    result = build_named_site_layer_diagnostics([site], layers, site_habitat=habitat)
+    row = result["sites"][0]
+    assert row["benthic_habitat"]["mapped_coverage"] == 0.92
+    assert row["benthic_habitat"]["composition"]["seagrass"] == 0.82
+    assert result["benthic_habitat_source"]["dataset"] == "FWC Unified Reef Map"
+    assert result["benthic_habitat_source"]["sample_resolution_m"] == 250
+    assert "scores" not in row["benthic_habitat"]
+
+
+def test_unavailable_fwc_habitat_remains_unknown_not_unmapped_absence():
+    from pipeline.site_sampling import build_named_site_layer_diagnostics
+
+    site = {"name": "Unknown Flat", "kind": "flat", "lat": 25.0, "lon": -80.0}
+    result = build_named_site_layer_diagnostics([site], {"lats": np.array([25.0]), "lons": np.array([-80.0])})
+    assert result["sites"][0]["benthic_habitat"]["status"] == "unknown"
+    assert result["benthic_habitat_source"]["status"] == "unknown"

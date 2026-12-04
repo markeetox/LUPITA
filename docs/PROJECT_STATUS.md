@@ -1211,3 +1211,10 @@ Reviewed [White Grunt RVC audit run #20](https://github.com/markeetox/LUPITA/act
 The 2021 migrated API versus legacy ERDDAP NUM discrepancy remains unresolved: 94 SSUs change from legacy zero-only to migrated API positive. Legacy ERDDAP extraction still returns 404 and official NCEI parent archive retrieval still times out. Per owner decision, this source-lineage work is deferred and will not block model development. Do not use disputed 2021 zero-only rows as confirmed absences or calibrate absence response from them. The four unavailable years are not evidence of no surveys.
 
 Python CI after the shadow site-diagnostic implementation passed: [run #682](https://github.com/markeetox/LUPITA/actions/runs/47406406400), **382 passed, 0 failed**, 115 warnings. The new South Florida named-site coverage diagnostics remain research-only and do not change production scores or eligibility.
+
+
+## 2026-12-04 | FWC benthic habitat joined to all South Florida pilot-site diagnostics
+
+Extended the research-only site inventory to include the existing FWC Unified Reef Map v2.2 summaries for every South Florida inlet/cut/flat pilot site, not only sites that survive the current production SST screen. The run now samples the FWC polygons once, reuses that same site-habitat mapping for both the diagnostic and production output, and records per-site mapped coverage, broad Level 0 category coverage/composition, source version/release, class field, and sampling resolution.
+
+Unavailable FWC input remains `unknown`; a loaded map with no polygon intersection remains `unmapped` with its existing unknown-not-absent note. This is descriptive habitat context only. It does not add a factor, suitability score, threshold, weight, gate, or eligibility rule. The diagnostic remains under `latest.json` research diagnostics.

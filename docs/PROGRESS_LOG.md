@@ -1438,3 +1438,10 @@ Reviewed the all-years migrated NOAA API probe. Seven of eleven years downloaded
 At the owner's direction, documented these source-lineage issues for later and moved on. They do not block descriptive habitat diagnostics or shadow-model design. The disputed 2021 zero-only labels remain excluded from absence calibration; no missing rows are zeros. Full detail and limits: [WHITE_GRUNT_NOAA_RVC_API_RUN_20_2026-12-04.md](WHITE_GRUNT_NOAA_RVC_API_RUN_20_2026-12-04.md).
 
 The first site-layer diagnostic implementation passed Python CI #682: 382 passed, 0 failed, 115 warnings. Next: inspect the next existing Pull Ocean Data publication for the 15-site, nine-layer coverage inventory; use it to constrain Bonefish/Permit shadow-model inputs. No production factor, score, weight, gate, threshold, or prediction behavior changed.
+
+
+## 2026-12-04 | FWC benthic habitat joined to all South Florida pilot-site diagnostics
+
+Extended the research-only site inventory to include the existing FWC Unified Reef Map v2.2 summaries for every South Florida inlet/cut/flat pilot site, not only sites that survive the current production SST screen. The run now samples the FWC polygons once, reuses that same site-habitat mapping for both the diagnostic and production output, and records per-site mapped coverage, broad Level 0 category coverage/composition, source version/release, class field, and sampling resolution.
+
+Unavailable FWC input remains `unknown`; a loaded map with no polygon intersection remains `unmapped` with its existing unknown-not-absent note. This is descriptive habitat context only. It does not add a factor, suitability score, threshold, weight, gate, or eligibility rule. The diagnostic remains under `latest.json` research diagnostics.

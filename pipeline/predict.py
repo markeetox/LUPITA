@@ -355,17 +355,18 @@ def _factor_diagnostics(profile, scored, cell):
     return rows
 
 
-def build_fish_json(layers, buoys, profiles, registry, generated_utc, places=None, conditions=None, heat=None):
+def build_fish_json(layers, buoys, profiles, registry, generated_utc, places=None, conditions=None, heat=None, site_habitat=None):
     reg = {p["key"]: p for p in registry["parameters"]}
     if conditions:
         layers = {**layers, "month": conditions["now"].astimezone(sites_mod.LOCAL).month}   # for seasonal factors
     lats, lons = layers["lats"], layers["lons"]
     species_out, spots_out = [], []
     habitat_cfg = layers.get("habitat_info") or {}
-    site_habitat = habitat_mod.sample_sites(
-        layers.get("habitat_polygons", []), places or [],
-        class_field=habitat_cfg.get("class_field", "FIRST_ClassLv0"),
-        cell_km=habitat_cfg.get("sample_cell_km", 0.25))
+    if site_habitat is None:
+        site_habitat = habitat_mod.sample_sites(
+            layers.get("habitat_polygons", []), places or [],
+            class_field=habitat_cfg.get("class_field", "FIRST_ClassLv0"),
+            cell_km=habitat_cfg.get("sample_cell_km", 0.25))
     for profile in profiles:
         sid, name = profile["id"], profile["common_name"]
         entry = {"id": sid, "name": name, "sci": profile["scientific_name"],

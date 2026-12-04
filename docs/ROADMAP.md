@@ -568,3 +568,10 @@ The all-years migrated NOAA RVC API probe (run #20) downloaded seven of eleven y
 Per owner decision, defer this source-lineage investigation and continue model-development work. Do not use disputed 2021 zero-only records as confirmed absences, infer absence from missing rows, or claim complete annual coverage. This deferral permits descriptive analysis and shadow-model construction only; it does not authorize production scoring changes.
 
 The new site-by-layer diagnostics passed Python CI #682 (382 passed, 0 failed). Next: inspect the next existing Pull Ocean Data output for South Florida site-level layer coverage, then use those measured coverage/resolution results and the Bonefish/Permit evidence matrices to design the first shadow models.
+
+
+## 2026-12-04 | All-site FWC habitat context added to shadow diagnostic
+
+Joined the already-ingested FWC Unified Reef Map v2.2 site summaries to the 15-site South Florida research diagnostic. Every pilot site can now be reviewed independently of the production SST ranking, with mapped coverage, Level 0 category coverage/composition, map version/release, class field, and 250 m sampling resolution metadata. The same habitat sample mapping is reused by the production prediction builder to avoid duplicate polygon sampling.
+
+This remains descriptive and shadow-only. Missing FWC input is unknown; a successfully loaded map with no polygon intersection is unmapped, not confirmed habitat absence. No model factors or production behavior changed.

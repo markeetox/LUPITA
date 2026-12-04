@@ -17,6 +17,7 @@ from pipeline.layers import load_layers
 from pipeline.predict import build_fish_json
 from pipeline.run_v1 import pull_buoys, summarize_grid
 from pipeline.site_sampling import build_named_site_layer_diagnostics
+from pipeline.habitat import sample_sites as sample_benthic_sites
 
 ROOT = Path(__file__).resolve().parent.parent
 log = logging.getLogger("run")
@@ -477,11 +478,18 @@ def main() -> None:
     except Exception as exc:
         errors.append(f"ocean data pull: {exc}")
 
+    site_habitat = None
     site_layer_diagnostics = {"status": "unavailable", "reason": "environmental_layers_unavailable"}
     if layers is not None:
         try:
+            habitat_cfg = layers.get("habitat_info") or {}
+            if habitat_cfg:
+                site_habitat = sample_benthic_sites(
+                    layers.get("habitat_polygons", []), places,
+                    class_field=habitat_cfg.get("class_field", "FIRST_ClassLv0"),
+                    cell_km=habitat_cfg.get("sample_cell_km", 0.25))
             site_layer_diagnostics = build_named_site_layer_diagnostics(
-                places, layers, sources, generated_utc=now)
+                places, layers, sources, generated_utc=now, site_habitat=site_habitat)
         except Exception as exc:
             # Research diagnostics must never block or downgrade production predictions.
             site_layer_diagnostics = {"status": "failed", "error": str(exc),
@@ -500,7 +508,7 @@ def main() -> None:
                 clats, clons, cgrid = layers["chl_raw"]
                 chl = _grid_report(cfg["chlorophyll"], layers["times"]["chlorophyll"], clats, clons, cgrid)
             heat: dict = {}
-            fish = build_fish_json(layers, buoys, profiles, registry, now, places, conditions, heat)
+            fish = build_fish_json(layers, buoys, profiles, registry, now, places, conditions, heat, site_habitat)
             prediction_data_quality = build_data_quality(layers, sources, errors, now_dt)
             freshness_layers = prediction_data_quality.get("layers", {})
             attach_factor_source_diagnostics(fish, prediction_data_quality)

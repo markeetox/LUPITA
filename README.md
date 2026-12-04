@@ -32,7 +32,7 @@ Keep production changes separate from research-only work. Do not promote candida
 - `pipeline/`: environmental data ingestion, grid construction, scoring, prediction, and API generation.
 - `data/spatial/`: curated spatial catalog and named-water source geometry.
 - `data/spatial/research/`: source-preserving NOAA/FWC/FDEP/county research datasets, derived comparison layers, and audit outputs.
-- `scripts/`: repeatable GIS extraction, curation, topology/audit tools, and read-only NOAA HF Radar product comparisons.\n- `pipeline/site_sampling.py`: non-scoring site-by-layer coverage diagnostics for model development; unknown inputs remain unknown and are never converted into suitability scores.
+- `scripts/`: repeatable GIS extraction, curation, topology/audit tools, and read-only NOAA HF Radar product comparisons.\n- `pipeline/site_sampling.py`: non-scoring South Florida site-by-layer diagnostics, including FWC benthic habitat coverage; unknown inputs remain unknown and are never converted into suitability scores.
 - `tests/`: prediction, data-contract, extraction, and spatial QA tests.
 - `web/`: MapLibre fishing map client with live species areas, heat overlays, buoy observations, closures, Gulf Stream context, source-freshness diagnostics, and factor-level explanations.
 - `.github/workflows/`: scheduled production refresh/export, lightweight PR validation, and manual-only source-acquisition workflows.
