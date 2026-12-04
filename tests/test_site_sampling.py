@@ -83,3 +83,73 @@ def test_shape_mismatch_is_invalid_not_silently_resampled():
 
     assert result["status"] == "invalid"
     assert result["reason"] == "grid_shape_mismatch"
+
+
+def test_grid_sampling_crops_axes_without_changing_buffer_statistics():
+    values, lats, lons = _grid()
+    site = {"name": "Cropped", "lat": 25.01, "lon": -80.01, "radius_km": 1.7}
+    result = sample_site_grid_layer(site, values, lats, lons)
+    assert result["status"] == "sampled"
+    assert result["total_cells"] == 9
+    assert result["valid_cells"] == 8
+    assert result["statistics"]["median"] == 5.0
+
+
+def test_named_site_diagnostics_are_research_only_and_filter_to_south_florida():
+    from pipeline.site_sampling import build_named_site_layer_diagnostics
+
+    values, lats, lons = _grid()
+    sites = [
+        {"name": "Government Cut", "kind": "inlet", "lat": 25.01, "lon": -80.01, "radius_km": 1.7},
+        {"name": "Safety Valve Flats", "kind": "flat", "lat": 25.01, "lon": -80.01, "radius_km": 1.7},
+        {"name": "West Coast", "kind": "inlet", "lat": 27.0, "lon": -90.0, "radius_km": 1.7},
+        {"name": "Bridge", "kind": "channel_bridge", "lat": 25.01, "lon": -80.01, "radius_km": 1.7},
+    ]
+    layers = {
+        "lats": lats, "lons": lons, "sst_c": values,
+        "times": {"sst": "2026-12-04T12:00:00Z"},
+        "datasets": {"sst": "test-sst"},
+    }
+    result = build_named_site_layer_diagnostics(
+        sites, layers, {"erddap": {"sst": {"stride": {"latitude": 5, "longitude": 5}}}},
+        generated_utc="2026-12-04T12:00:00Z",
+    )
+    assert result["status"] == "complete"
+    assert result["site_count"] == 2
+    assert {row["name"] for row in result["sites"]} == {"Government Cut", "Safety Valve Flats"}
+    assert result["purpose"].startswith("research_only")
+    assert "scores" not in result
+    assert "weight" not in result
+    assert result["sites"][0]["layers"]["sst_c"]["source"]["dataset"] == "test-sst"
+
+
+def test_chlorophyll_diagnostics_use_native_primary_grid_when_available():
+    from pipeline.site_sampling import build_named_site_layer_diagnostics
+
+    site = {"name": "Test Flat", "kind": "flat", "lat": 25.0, "lon": -80.0, "radius_km": 2.0}
+    native_lats = np.array([24.99, 25.0, 25.01])
+    native_lons = np.array([-80.01, -80.0, -79.99])
+    native = np.full((3, 3), 2.0)
+    aligned = np.full((2, 2), 99.0)
+    layers = {
+        "lats": np.array([24.9, 25.1]), "lons": np.array([-80.1, -79.9]),
+        "sst_c": aligned, "chlorophyll": aligned, "chl_raw": (native_lats, native_lons, native),
+        "chlorophyll_info": {"primary_dataset": "native-chl", "primary_time": "2026-12-04T10:00:00Z"},
+        "times": {}, "datasets": {},
+    }
+    result = build_named_site_layer_diagnostics([site], layers)
+    sample = result["sites"][0]["layers"]["chlorophyll"]
+    assert sample["source"]["grid_role"] == "native_primary_source_grid"
+    assert sample["source"]["dataset"] == "native-chl"
+    assert sample["statistics"]["median"] == 2.0
+
+
+def test_unavailable_named_site_layers_remain_unknown_not_zero():
+    from pipeline.site_sampling import build_named_site_layer_diagnostics
+
+    site = {"name": "No Data Flat", "kind": "flat", "lat": 25.0, "lon": -80.0}
+    result = build_named_site_layer_diagnostics([site], {"lats": np.array([25.0]), "lons": np.array([-80.0])})
+    for sample in result["sites"][0]["layers"].values():
+        assert sample["status"] == "unknown"
+        assert sample["statistics"] is None
+        assert sample["valid_coverage"] is None

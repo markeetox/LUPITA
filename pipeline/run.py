@@ -16,6 +16,7 @@ from pipeline.conditions import load_conditions
 from pipeline.layers import load_layers
 from pipeline.predict import build_fish_json
 from pipeline.run_v1 import pull_buoys, summarize_grid
+from pipeline.site_sampling import build_named_site_layer_diagnostics
 
 ROOT = Path(__file__).resolve().parent.parent
 log = logging.getLogger("run")
@@ -476,6 +477,16 @@ def main() -> None:
     except Exception as exc:
         errors.append(f"ocean data pull: {exc}")
 
+    site_layer_diagnostics = {"status": "unavailable", "reason": "environmental_layers_unavailable"}
+    if layers is not None:
+        try:
+            site_layer_diagnostics = build_named_site_layer_diagnostics(
+                places, layers, sources, generated_utc=now)
+        except Exception as exc:
+            # Research diagnostics must never block or downgrade production predictions.
+            site_layer_diagnostics = {"status": "failed", "error": str(exc),
+                                      "purpose": "research_only; production scoring unaffected"}
+
     sst = chl = None
     fish = None
     heat_json = None
@@ -521,6 +532,7 @@ def main() -> None:
               "sst": sst, "chlorophyll": chl, "structure": (layers or {}).get("structure_stats"),
               "habitat": (layers or {}).get("habitat_info"),
               "bathymetry": (layers or {}).get("bathymetry_info"),
+              "research_diagnostics": {"named_site_layer_coverage": site_layer_diagnostics},
               "data_quality": build_data_quality(layers, sources, errors, now_dt),
               "closures": {"loaded": cl_loaded, "areas": len(cl_json["features"])},
               "conditions": {**timing.summary(conditions), "sea": seastate.summary(buoys, conditions)}, "fish_updated": fish is not None, "errors": errors}

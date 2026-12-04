@@ -1,6 +1,6 @@
 # LUPITA engineering roadmap
 
-**Last updated:** 2026-11-22 | **Code:** `main` | **Generated-data export:** `data` only
+**Last updated:** 2026-12-04 | **Code:** `main` | **Generated-data export:** `data` only
 
 This is the handoff record for future sessions. Read it with [Project Status](PROJECT_STATUS.md) and [Progress Log](PROGRESS_LOG.md). Do not restart completed work or repeat expensive research workflows without a specific reason.
 
@@ -545,3 +545,17 @@ Confirmed daily `tob` sea-bottom potential temperature in the official Copernicu
 
 ### Browser smoke workflow runner pin (2026-11-22)
 Pin `.github/workflows/frontend-live-smoke.yml` to `ubuntu-24.04` for Playwright 1.55.0 compatibility. The failed run #45045780761 did not execute browser assertions; rerun and review screenshots/results before marking desktop/mobile QA complete.
+
+
+## 2026-12-04 | Named-site data plumbing: non-scoring layer coverage inventory
+
+Implemented a research-only site-by-layer coverage diagnostic for the 15 South Florida inlet/cut/flat pilot sites. It samples SST, SST gradient, chlorophyll, chlorophyll gradient, ETOPO depth, bottom slope/curvature, current speed, and current convergence inside each configured site radius. Chlorophyll uses its native primary grid when available; all outputs retain source identity, timestamps, configured stride, aligned-grid spacing, and missing-data semantics. The grid sampler now crops to the local site buffer before computing distances.
+
+The diagnostic is attached only to `latest.json` under `research_diagnostics.named_site_layer_coverage`. It is not consumed by scoring and does not alter `fish.json`, API v1, confidence, eligibility, weights, gates, thresholds, or publication ranking. No NOAA endpoint or acquisition setting changed.
+
+**Next acceptance criteria**
+1. Verify focused tests and full Python CI.
+2. Inspect the next existing Pull Ocean Data output for all 15 sites and nine candidate layers.
+3. Separate source coverage from usable site-scale resolution; an aligned grid cell is not evidence of native resolution.
+4. Compare Bonefish and Permit candidate dimensions against their source evidence and life-stage scopes.
+5. Build the first multi-factor shadow profiles only from supported, measurable factors. Do not activate unvalidated scoring or promote outputs.

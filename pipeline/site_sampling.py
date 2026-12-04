@@ -74,13 +74,34 @@ def sample_site_grid_layer(
         result["reason"] = "invalid_site_or_grid_coordinates"
         return result
 
-    lat, lon = float(site["lat"]), float(site["lon"])
+    try:
+        lat, lon = float(site["lat"]), float(site["lon"])
+    except (KeyError, TypeError, ValueError):
+        result["status"] = "invalid"
+        result["reason"] = "invalid_site_or_grid_coordinates"
+        return result
+    if not math.isfinite(lat) or not math.isfinite(lon):
+        result["status"] = "invalid"
+        result["reason"] = "invalid_site_or_grid_coordinates"
+        return result
+
     cos_lat = max(0.0, math.cos(math.radians(lat)))
-    yy, xx = np.meshgrid(lat_axis, lon_axis, indexing="ij")
+    lat_delta = radius / 111.32
+    lon_delta = radius / max(1e-9, 111.32 * cos_lat)
+    i_idx = np.flatnonzero(np.abs(lat_axis - lat) <= lat_delta)
+    j_idx = np.flatnonzero(np.abs(lon_axis - lon) <= lon_delta)
+    result["aligned_grid_spacing"] = _grid_spacing_m(lat_axis, lon_axis, lat)
+    if not len(i_idx) or not len(j_idx):
+        result["reason"] = "no_grid_cell_centers_inside_site_buffer"
+        return result
+
+    local_lats, local_lons = lat_axis[i_idx], lon_axis[j_idx]
+    local_data = data[np.ix_(i_idx, j_idx)]
+    yy, xx = np.meshgrid(local_lats, local_lons, indexing="ij")
     distance = np.sqrt(((yy - lat) * 111.32) ** 2 + ((xx - lon) * 111.32 * cos_lat) ** 2)
     inside = distance <= radius
     total = int(inside.sum())
-    valid = inside & np.isfinite(data)
+    valid = inside & np.isfinite(local_data)
     count = int(valid.sum())
     result.update(
         total_cells=total,
@@ -96,7 +117,7 @@ def sample_site_grid_layer(
         result["reason"] = "no_valid_layer_cells_inside_site_buffer"
         return result
 
-    samples = data[valid]
+    samples = local_data[valid]
     nearest_distance = float(np.min(distance[valid]))
     result.update(
         status="sampled",
@@ -110,3 +131,112 @@ def sample_site_grid_layer(
         },
     )
     return result
+
+def build_named_site_layer_diagnostics(
+    sites: list[dict],
+    layers: dict,
+    sources: dict | None = None,
+    *,
+    generated_utc: str | None = None,
+    region_bounds: tuple[float, float, float, float] = (24.0, 28.0, -83.0, -79.0),
+    site_kinds: tuple[str, ...] = ("inlet", "cut", "flat"),
+) -> dict:
+    """Build a South Florida site-by-layer coverage inventory without scoring."""
+    sources = sources or {}
+    erddap = sources.get("erddap", {})
+    lats, lons = layers.get("lats"), layers.get("lons")
+    times, datasets = layers.get("times") or {}, layers.get("datasets") or {}
+    bathy_info = layers.get("bathymetry_info") or {}
+    chl_info = layers.get("chlorophyll_info") or {}
+    current_info = layers.get("currents_info") or {}
+
+    def meta(dataset, observed_at, source_kind, config=None, **extra):
+        config = config or {}
+        value = {
+            "dataset": dataset,
+            "observed_at": observed_at,
+            "source_kind": source_kind,
+            "configured_stride": config.get("stride"),
+            "native_resolution_note": config.get("note"),
+        }
+        value.update(extra)
+        return value
+
+    chl_raw = layers.get("chl_raw")
+    if chl_raw is not None:
+        chl_values, chl_lats, chl_lons = chl_raw
+        chl_grid_role = "native_primary_source_grid"
+    else:
+        chl_values, chl_lats, chl_lons = layers.get("chlorophyll"), lats, lons
+        chl_grid_role = "aligned_final_grid; may include gap-filled estimates"
+
+    specs = {
+        "sst_c": (layers.get("sst_c"), lats, lons,
+                  meta(datasets.get("sst") or erddap.get("sst", {}).get("dataset"), times.get("sst"),
+                       "satellite_surface_temperature_grid", erddap.get("sst"), grid_role="production_aligned_grid")),
+        "sst_gradient": (layers.get("sst_gradient"), lats, lons,
+                         meta("derived from SST", times.get("sst"), "derived",
+                              erddap.get("sst"), derived_from=["sst_c"])),
+        "chlorophyll": (chl_values, chl_lats, chl_lons,
+                        meta(chl_info.get("primary_dataset") or datasets.get("chlorophyll") or erddap.get("chlorophyll", {}).get("dataset"),
+                             chl_info.get("primary_time") or times.get("chlorophyll"),
+                             "satellite_chlorophyll_grid", erddap.get("chlorophyll"),
+                             grid_role=chl_grid_role, gapfilled_used=bool(chl_info.get("gapfilled_used")))),
+        "chl_gradient": (layers.get("chl_gradient"), lats, lons,
+                         meta("derived from aligned chlorophyll", times.get("chlorophyll"), "derived",
+                              erddap.get("chlorophyll"), derived_from=["chlorophyll"])),
+        "depth_m": (layers.get("depth_m"), lats, lons,
+                    meta(bathy_info.get("dataset") or erddap.get("bathymetry", {}).get("dataset"), None,
+                         "static_bathymetry", erddap.get("bathymetry"), static=True,
+                         source_grid_shape=bathy_info.get("source_grid_shape"),
+                         aligned_grid_shape=bathy_info.get("aligned_grid_shape"))),
+        "bottom_slope": (layers.get("bottom_slope"), lats, lons,
+                         meta("derived from ETOPO bathymetry", None, "derived_static",
+                              erddap.get("bathymetry"), static=True, derived_from=["depth_m"])),
+        "bottom_curvature": (layers.get("bottom_curvature"), lats, lons,
+                             meta("derived from ETOPO bathymetry", None, "derived_static",
+                                  erddap.get("bathymetry"), static=True, derived_from=["depth_m"])),
+        "current_speed": (layers.get("current_speed"), lats, lons,
+                          meta(datasets.get("currents"), times.get("currents"), "modeled_surface_current",
+                               erddap.get("currents"), selected_source=current_info.get("selected_source"),
+                               blend_mode=current_info.get("blend_mode"),
+                               primary=current_info.get("primary"), fallback=current_info.get("fallback"))),
+        "current_convergence": (layers.get("current_convergence"), lats, lons,
+                                meta("derived from current vectors", times.get("currents"), "derived",
+                                     erddap.get("currents"), derived_from=["current_speed"],
+                                     selected_source=current_info.get("selected_source"),
+                                     blend_mode=current_info.get("blend_mode"))),
+    }
+
+    lat_min, lat_max, lon_min, lon_max = region_bounds
+    selected_sites = [
+        site for site in sites
+        if site.get("kind") in site_kinds
+        and lat_min <= float(site.get("lat", float("nan"))) <= lat_max
+        and lon_min <= float(site.get("lon", float("nan"))) <= lon_max
+    ]
+    site_rows = []
+    for site in selected_sites:
+        row = {
+            "name": site.get("name") or site.get("id") or "unnamed site",
+            "kind": site.get("kind"),
+            "lat": float(site["lat"]),
+            "lon": float(site["lon"]),
+            "radius_km": float(site.get("radius_km", 1.5)),
+            "layers": {},
+        }
+        for param, (values, grid_lats, grid_lons, source) in specs.items():
+            row["layers"][param] = sample_site_grid_layer(site, values, grid_lats, grid_lons, source=source)
+        site_rows.append(row)
+
+    return {
+        "status": "complete" if site_rows else "unavailable",
+        "purpose": "research_only_site_layer_coverage; no suitability scoring or production eligibility changes",
+        "generated_utc": generated_utc,
+        "region_bounds": {"lat": [lat_min, lat_max], "lon": [lon_min, lon_max]},
+        "site_kinds": list(site_kinds),
+        "site_count": len(site_rows),
+        "layer_names": list(specs),
+        "sites": site_rows,
+        "interpretation": "Coverage and descriptive value distributions only. Grid spacing is not native source resolution. Missing cells and unmapped areas are unknown, not absence. No thresholds, weights, suitability scores, or model rankings are calculated.",
+    }

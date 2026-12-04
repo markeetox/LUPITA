@@ -1193,3 +1193,12 @@ The three migrated API files contain 287,786 / 190,423 / 170,580 rows and 1,356 
 Important: NUM classification agrees for all 2014 and 2016 SSUs (344 and 272 zero-only; 261 and 298 positive). In 2021, API has 141 zero-only and 164 positive SSUs, while ERDDAP has 235 zero-only and 70 positive; 94 SSUs change from ERDDAP zero-only to API positive. The same keys and row counts exist, so this is a NUM/source-content disagreement, not a key-coverage issue. Cause is unresolved. Do not use the disputed 2021 ERDDAP zero labels as absences or silently choose one version.
 
 Next: investigate the 2021 NUM discrepancy and NOAA's analysis-ready zero semantics; then compare the remaining 2014–2024 years through the migrated API. Only then adapt the research-only parent validator. No production model, profile, scoring, NOAA endpoint, or prediction behavior changed.
+
+
+## 2026-12-04 | South Florida named-site layer diagnostics added in shadow mode
+
+Added a non-scoring site-by-layer coverage inventory for the 15 South Florida inlet, cut, and flat locations used by the Bonefish/Permit pilot. It samples SST, SST gradient, chlorophyll, chlorophyll gradient, bathymetry, bottom slope, bottom curvature, current speed, and current convergence inside each configured site radius. Chlorophyll uses its native primary source grid when available; other fields retain their actual grid role and source metadata. Aligned grid spacing is reported separately from native source resolution and configured stride.
+
+The diagnostics are attached only to `data/live/latest.json` under `research_diagnostics.named_site_layer_coverage`. They are explicitly research-only and do not feed `fish.json`, API v1, factor scoring, confidence, site eligibility, or publication ranking. Missing or unmapped inputs remain unknown. The sampler crops grid axes to each site buffer before calculating distances to keep the audit bounded.
+
+Focused tests cover buffer statistics, South Florida site/kind filtering, native chlorophyll grid selection, and unknown-layer behavior. Next: inspect the automatic Python CI run, then review the next existing Pull Ocean Data output for per-site coverage and resolution. NOAA chlorophyll/ETOPO retrieval issues remain documented for later; this change does not modify their endpoints or retry behavior.

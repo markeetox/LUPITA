@@ -1420,3 +1420,12 @@ Inspected workflow run `47361827167` (run #18). ERDDAP extraction failed again w
 The migrated NOAA API test step failed before running tests because GitHub runner Python did not have pytest installed (`/opt/hostedtoolcache/Python/3.12.16/x64/bin/python: No module named pytest`). Consequently the migrated API probe was skipped. Fixed `.github/workflows/white-grunt-rvc-audit.yml` on `main`, commit `fd04c0fa142506c7c97b1414d587b67aea6eeeb6`, by explicitly installing pytest before the test step. No scientific source, data interpretation, SSU rules, production model, scoring, or predictions changed.
 
 Next: rerun the existing workflow and inspect the migrated API report and sample ZIPs. Keep the 1,122 zero-only SSU candidates provisional until parent completeness and explicit-zero semantics are demonstrated.
+
+
+## 2026-12-04 | Non-scoring South Florida named-site layer diagnostics
+
+Added `build_named_site_layer_diagnostics` to `pipeline/site_sampling.py` and attached its output to `latest.json` under `research_diagnostics.named_site_layer_coverage`. The inventory is scoped to the 15 South Florida inlet/cut/flat sites and reports per-buffer support for SST, SST gradient, chlorophyll, chlorophyll gradient, bathymetry, bottom slope, bottom curvature, current speed, and current convergence. Native chlorophyll primary-grid samples are preferred over the resampled SST-aligned field; source dataset, timestamp, configured stride, static/dynamic role, and current-source metadata are retained.
+
+Optimized the existing sampler to crop grid axes to each site buffer before distance calculations. Added focused regression tests for equivalent sampling results, site filtering, native chlorophyll sampling, and unknown inputs. The diagnostics are research-only: they do not change `fish.json`, API v1, factor activation, scoring, confidence, eligibility, or ranking. Missing data remains unknown. NOAA source endpoints and production acquisition behavior are unchanged.
+
+Next: verify Python CI, then inspect the next existing Pull Ocean Data run's `latest.json` artifact/publication for the new per-site coverage matrix. Use the results to decide which factors are genuinely measurable at site scale before building the first multi-factor shadow profiles.

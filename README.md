@@ -32,7 +32,7 @@ Keep production changes separate from research-only work. Do not promote candida
 - `pipeline/`: environmental data ingestion, grid construction, scoring, prediction, and API generation.
 - `data/spatial/`: curated spatial catalog and named-water source geometry.
 - `data/spatial/research/`: source-preserving NOAA/FWC/FDEP/county research datasets, derived comparison layers, and audit outputs.
-- `scripts/`: repeatable GIS extraction, curation, topology/audit tools, and read-only NOAA HF Radar product comparisons.
+- `scripts/`: repeatable GIS extraction, curation, topology/audit tools, and read-only NOAA HF Radar product comparisons.\n- `pipeline/site_sampling.py`: non-scoring site-by-layer coverage diagnostics for model development; unknown inputs remain unknown and are never converted into suitability scores.
 - `tests/`: prediction, data-contract, extraction, and spatial QA tests.
 - `web/`: MapLibre fishing map client with live species areas, heat overlays, buoy observations, closures, Gulf Stream context, source-freshness diagnostics, and factor-level explanations.
 - `.github/workflows/`: scheduled production refresh/export, lightweight PR validation, and manual-only source-acquisition workflows.
@@ -68,7 +68,7 @@ The map score is a habitat-match score, **not catch probability**. Model confide
 5. Run only the workflows affected by the change. Use the full Python suite for broad integration milestones or pre-merge validation, not every research iteration.
    - The focused Biscayne landmark workflow is `.github/workflows/biscayne-landmark-evidence.yml`; it compiles its extraction/reconciliation scripts and tests before tests or network extraction.
    - Expensive FWC/NOAA discovery and geometry extraction workflows are manually triggered only. PR automation validates code and tests; it must not launch repeated source acquisition or write extraction outputs back to a PR branch.
-6. Record outputs, source provenance, uncertainty, and limitations. Keep candidate and verified states explicit.
+6. Record outputs, source provenance, uncertainty, and limitations. Keep candidate and verified states explicit. The pipeline's `latest.json` also carries research-only named-site layer coverage diagnostics; these do not feed species scores or eligibility.
 7. Update this README, Project Status, and Progress Log in the same commit as each implementation batch.
 
 
