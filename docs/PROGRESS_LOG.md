@@ -1365,3 +1365,12 @@ The sample-data documentation lists `PRIMARY_SAMPLE_UNIT`, `YEAR`, `MONTH`, `DAY
 Direct retrieval was not possible from this execution environment: local DNS failed before an HTTP request, and the web fetcher could not access the host. This is not proof the NOAA server is unavailable. No validator/source URL, workflow, production endpoint, model, score, or prediction behavior was changed. See [WHITE_GRUNT_NOAA_RVC_API_MIGRATION_2026-12-04.md](WHITE_GRUNT_NOAA_RVC_API_MIGRATION_2026-12-04.md).
 
 Next: request approval to add a non-blocking bounded probe of the 2014/2016/2021 SEFCRI sample ZIP requests to the existing workflow. If retrieved, inspect ZIP contents, exact headers, date semantics, SSU universe, species code, and `NUM` behavior before any validator adaptation. The 1,122 zero-only candidates remain provisional.
+
+
+## 2026-12-04 | Migrated NOAA RVC API diagnostic implemented
+
+Implemented `scripts/probe_noaa_rvc_api.py` and `tests/test_probe_noaa_rvc_api.py`. The diagnostic requests the NOAA RVC package-documented 2014/2016/2021 SEFCRI sample ZIPs, enforces a 250 MiB per-archive cap and 120-second request timeout, preserves successful ZIPs as artifacts, and inventories CSV archive members, exact headers, row counts, region counts, White Grunt code row counts, and observed target `NUM` values. Each year records its own retrieval/inspection failure. The report explicitly warns that matching fields or successful downloads do not prove complete SSU universe, date equivalence, or explicit-zero semantics.
+
+Integrated focused pytest and the diagnostic as non-blocking steps in the existing manual White Grunt RVC audit workflow. No new workflow or branch. The existing NCEI validator remains unchanged. Next: manually run **White Grunt RVC audit** with default SEFCRI and 2014–2024 inputs, keeping the legacy-archive-only toggle off; inspect `noaa-api-probe.json` and downloaded ZIPs in the artifact. A later failure in the existing NCEI validator may still make the overall job red while the API diagnostic artifact remains useful.
+
+No production model, scoring, prediction, source-selection, or validation matching behavior changed. The 1,122 zero-only SSUs remain provisional.
