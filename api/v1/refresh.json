@@ -1,0 +1,21 @@
+{
+  "api_version": 1,
+  "generated_utc": "2026-12-05T17:04:49.126259+00:00",
+  "status": "failed",
+  "prediction_refreshed": false,
+  "prediction_snapshot": {
+    "status": "last_known_good",
+    "generated_utc": "2026-12-05T07:29:29.954637+00:00",
+    "source": "previous_data_branch"
+  },
+  "critical_issues": [
+    "Required SST layer is failed.",
+    "Prediction outputs were not refreshed."
+  ],
+  "optional_layer_issues": [],
+  "freshness_issues": [],
+  "errors": [
+    "layers sst: ERDDAP grid request failed: https://coastwatch.pfeg.noaa.gov/erddap: ConnectionError: Request to https://coastwatch.pfeg.noaa.gov/erddap/griddap/jplMURSST41.csv?analysed_sst[(last)][(15):5:(60)][(-138):5:(-50)] failed after 4/4 attempts: HTTPSConnectionPool(host='coastwatch.pfeg.noaa.gov', port=443): Max retries exceeded with url: /erddap/griddap/jplMURSST41.csv?analysed_sst%5B(last)%5D%5B(15):5:(60)%5D%5B(-138):5:(-50)%5D (Caused by NewConnectionError(\"HTTPSConnection(host='coastwatch.pfeg.noaa.gov', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://upwell.pfeg.noaa.gov/erddap: ConnectionError: Request to https://upwell.pfeg.noaa.gov/erddap/griddap/jplMURSST41.csv?analysed_sst[(last)][(15):5:(60)][(-138):5:(-50)] failed after 4/4 attempts: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+    "kept the last published predictions: satellite temperature could not be loaded"
+  ]
+}
