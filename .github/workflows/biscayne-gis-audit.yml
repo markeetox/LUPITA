@@ -34,6 +34,12 @@ jobs:
       - name: Audit South Florida FWC habitat sources (research only)
         continue-on-error: true
         run: python scripts/audit_fwc_south_florida_habitat_sources.py --output-dir artifacts/fwc-south-florida-habitat
+      - name: Inventory FWC Permit reef-tract habitat polygons (research only)
+        continue-on-error: true
+        run: python scripts/audit_fwc_permit_reef_habitat.py --output-dir artifacts/permit-fwc-reef-habitat
+      - name: Audit USGS Florida Reef Tract lidar metadata and archive headers
+        continue-on-error: true
+        run: python scripts/audit_usgs_frt_lidar_metadata.py --output-dir artifacts/usgs-frt-lidar-metadata
       - name: Rebase generated outputs onto latest research branch
         if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
         env:
@@ -80,6 +86,8 @@ jobs:
           path: |
             artifacts/biscayne-gis/
             artifacts/fwc-south-florida-habitat/
+            artifacts/permit-fwc-reef-habitat/
+            artifacts/usgs-frt-lidar-metadata/
             data/spatial/biscayne-subregion-habitat-audit.json
             data/spatial/biscayne-tidal-flat-patches.geojson
           if-no-files-found: warn
