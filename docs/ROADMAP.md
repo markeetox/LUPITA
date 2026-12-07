@@ -637,3 +637,5 @@ Next acceptance sequence:
 3. Review FWC source-map footprints and detailed polygons against lidar coverage; retain provider identity and do not count overlapping reef-detail features twice.
 4. Build a reef-tract habitat sampling frame only from validated polygons. Keep this separate from Permit aggregation nodes, which still require study/receiver evidence.
 5. No Permit network edges until movement evidence supports them; proximity alone is not a confirmed transition.
+
+**Tooling CI:** Python CI #693 passed with 400 tests, 115 warnings. The first metadata-parser test exposed and corrected a datum-token regex issue. Live extraction is still pending: manually run the existing GIS audit workflow and inspect its review artifact before using any FWC polygon or lidar data.
