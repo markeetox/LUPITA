@@ -622,3 +622,5 @@ Next acceptance sequence:
 3. Inspect actual USGS/NOAA lidar tiles, acquisition dates, CRS/vertical datum, coverage, and resolution.
 4. Admit only source-grounded geometries, keeping aggregation nodes, habitat polygons, and flats as distinct types.
 5. Build a raw, unweighted seasonal network inventory only after geometry review. No scores, ranks, probabilities, or production integration.
+
+**FWC schema finding:** The live URM v2.2 polygon layer exposes provider lineage and detailed ClassLv1–ClassLv4 attributes, including multiple reef-form classes. Next FWC task is a bounded spatial feature query for the South Florida / Keys reef-tract envelope, retaining original source/class fields and checking geometry validity/coverage. This creates habitat sampling units only; it does not identify Permit aggregation nodes. No geometry has yet been extracted or admitted.
