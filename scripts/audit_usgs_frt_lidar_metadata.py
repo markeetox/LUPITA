@@ -70,8 +70,8 @@ def parse_metadata(html: str, base_url: str = METADATA_URL) -> dict[str, Any]:
         flags=re.IGNORECASE,
     )
     bin_size = re.search(r"Bin Size:\s*([\d.]+)", text, flags=re.IGNORECASE)
-    horizontal_datum = re.search(r"Horizontal Datum:\s*([A-Z0-9 ()]+)", text, flags=re.IGNORECASE)
-    vertical_datum = re.search(r"Vertical Datum:\s*([A-Z0-9 ()]+)", text, flags=re.IGNORECASE)
+    horizontal_datum = re.search(r"Horizontal Datum:\s*([A-Z0-9]+)", text, flags=re.IGNORECASE)
+    vertical_datum = re.search(r"Vertical Datum:\s*([A-Z0-9]+)", text, flags=re.IGNORECASE)
     return {
         "title": "Seafloor Elevation and Volume Change Analyses from 2016 to 2019 Along the Florida Reef Tract, USA",
         "doi": "10.5066/P9CHC95D",
