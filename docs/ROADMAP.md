@@ -624,3 +624,16 @@ Next acceptance sequence:
 5. Build a raw, unweighted seasonal network inventory only after geometry review. No scores, ranks, probabilities, or production integration.
 
 **FWC schema finding:** The live URM v2.2 polygon layer exposes provider lineage and detailed ClassLv1–ClassLv4 attributes, including multiple reef-form classes. Next FWC task is a bounded spatial feature query for the South Florida / Keys reef-tract envelope, retaining original source/class fields and checking geometry validity/coverage. This creates habitat sampling units only; it does not identify Permit aggregation nodes. No geometry has yet been extracted or admitted.
+
+### Permit geometry work update: extraction tooling added
+
+Two research-only audits are now wired into the existing manual Biscayne Bay GIS geometry audit workflow:
+- FWC URM v2.2: source footprints, reef zones, unified Level 1 detailed habitat polygons, and a separately reported overlapping reef-detail view over the published USGS FRT lidar extent.
+- USGS FRT lidar: metadata and archive-header inventory without downloading large raster archives.
+
+Next acceptance sequence:
+1. Run the existing Biscayne Bay GIS geometry audit workflow manually and inspect the FWC artifact for pagination completeness, feature counts, source-map distribution, Level 1 class distributions, and geometry validation.
+2. Inspect USGS archive headers and then list archive members before selecting any raster tile. Confirm CRS, vertical datum, pixel size, nodata, acquisition epoch, tile bounds, and vertical uncertainty from actual raster metadata.
+3. Review FWC source-map footprints and detailed polygons against lidar coverage; retain provider identity and do not count overlapping reef-detail features twice.
+4. Build a reef-tract habitat sampling frame only from validated polygons. Keep this separate from Permit aggregation nodes, which still require study/receiver evidence.
+5. No Permit network edges until movement evidence supports them; proximity alone is not a confirmed transition.
