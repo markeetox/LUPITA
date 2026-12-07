@@ -219,3 +219,7 @@ See [the full species evidence audit](docs/SPECIES_EVIDENCE_AUDIT_2026-11-17.md)
 ## Controlled model-rebuild planning
 
 See [the Phase 0 model-rebuild plan](docs/MODEL_REBUILD_PLAN_2026-11-17.md). The first audit found 25 grid profiles without latitude restrictions. Taxonomic metadata has been normalized for Eastern North Pacific opah and Dungeness crab; Southern flounder and White sturgeon remain explicit regional/ecological scope decisions. No scoring or numeric model changes were made.
+
+## South Florida shadow-model research (2026-12-07)
+
+The Bonefish research-only shadow observations are implemented and verified in the live data/latest.json publication for all 15 South Florida pilot sites. See [Bonefish shadow observations](docs/BONEFISH_SHADOW_OBSERVATIONS_2026-12-04.md) and the [Permit network geometry source audit](docs/PERMIT_NETWORK_GEOMETRY_SOURCE_AUDIT_2026-12-07.md). Permit remains a seasonal habitat-network research model; no offshore aggregation coordinates have been added without authoritative evidence. Shadow outputs do not feed production scoring, eligibility, confidence, rankings, or catch-probability claims.
