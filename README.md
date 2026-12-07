@@ -223,3 +223,7 @@ See [the Phase 0 model-rebuild plan](docs/MODEL_REBUILD_PLAN_2026-11-17.md). The
 ## South Florida shadow-model research (2026-12-07)
 
 The Bonefish research-only shadow observations are implemented and verified in the live data/latest.json publication for all 15 South Florida pilot sites. See [Bonefish shadow observations](docs/BONEFISH_SHADOW_OBSERVATIONS_2026-12-04.md) and the [Permit network geometry source audit](docs/PERMIT_NETWORK_GEOMETRY_SOURCE_AUDIT_2026-12-07.md). Permit remains a seasonal habitat-network research model; no offshore aggregation coordinates have been added without authoritative evidence. Shadow outputs do not feed production scoring, eligibility, confidence, rankings, or catch-probability claims.
+
+## Permit seasonal habitat-network research (2026-12-07)
+
+The active Permit research track now includes a research-only FWC Unified Reef Map v2.2 Level 1 inventory over the published USGS Florida Reef Tract lidar coverage envelope, plus a read-only USGS lidar metadata/archive-header audit. The existing manual Biscayne GIS audit workflow runs both and uploads their artifacts. These outputs define habitat sampling context only: they do not identify Permit aggregation sites or establish reef-to-flat movement. See [Permit network geometry source audit](docs/PERMIT_NETWORK_GEOMETRY_SOURCE_AUDIT_2026-12-07.md). No production model inputs or predictions are changed.
