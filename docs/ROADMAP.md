@@ -1,6 +1,6 @@
 # LUPITA engineering roadmap
 
-**Last updated:** 2026-12-04 | **Code:** `main` | **Generated-data export:** `data` only
+**Last updated:** 2026-12-07 | **Code:** `main` | **Generated-data export:** `data` only
 
 This is the handoff record for future sessions. Read it with [Project Status](PROJECT_STATUS.md) and [Progress Log](PROGRESS_LOG.md). Do not restart completed work or repeat expensive research workflows without a specific reason.
 
@@ -609,3 +609,16 @@ No new workflow or branch was created. No production scoring, species profiles, 
 
 
 **Verification update:** Bonefish shadow implementation has green Python CI: #687 (389 passed) and #688 (390 passed; 115 warnings), including species profile audit. Source-grid wiring was checked: SST/current use SST-aligned coordinates, while primary chlorophyll uses its retained raw source grid and coordinates. The data branch still contains the pre-integration 19:54 UTC snapshot, so the final acceptance gate is the next hourly Pull Ocean Data publication. Inspect the published Bonefish object for all 15 sites, expected source provenance, distances, freshness and unknowns. Only then mark the milestone complete and move to Permit network geometry.
+
+## 2026-12-07 | Bonefish publication acceptance complete; Permit geometry audit
+
+**Bonefish status:** implementation and live publication acceptance are complete. Pull Ocean Data #274 published research_diagnostics.bonefish_shadow_observations for all 15 sites. FWC, SST and chlorophyll observations are present as described context; chlorophyll is stale and far-field at some sites; HF Radar remains unavailable and is represented as unknown. Pipeline health is degraded but predictions refreshed. This is a publication/integration check, not validation of predictive performance.
+
+**Active research milestone: Permit seasonal habitat-network geometry.** Source audit is recorded in [PERMIT_NETWORK_GEOMETRY_SOURCE_AUDIT_2026-12-07.md](PERMIT_NETWORK_GEOMETRY_SOURCE_AUDIT_2026-12-07.md). Do not add aggregation nodes yet: the 2026 telemetry study data are available on request; NOAA InPort's superficially relevant coordinate table is snapper/grouper-complex data, not Permit. FWC URM v2.2 may define habitat sampling polygons but does not establish Permit aggregation use. USGS/NOAA topobathy lidar may support depth characterization after actual tile and datum review.
+
+Next acceptance sequence:
+1. Request permitted receiver/site metadata from Robichaud et al. (2026) authors.
+2. Inspect detailed FWC URM habitat classes and source-map lineage for reef-tract habitat sampling units.
+3. Inspect actual USGS/NOAA lidar tiles, acquisition dates, CRS/vertical datum, coverage, and resolution.
+4. Admit only source-grounded geometries, keeping aggregation nodes, habitat polygons, and flats as distinct types.
+5. Build a raw, unweighted seasonal network inventory only after geometry review. No scores, ranks, probabilities, or production integration.
