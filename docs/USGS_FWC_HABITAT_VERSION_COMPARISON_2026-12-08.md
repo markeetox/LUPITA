@@ -325,3 +325,54 @@ Source-footprint intersections are retained per record as lineage context. Footp
 **Verification:** Python CI run #735 (run ID 48122882236) passed **426 tests, 0 failures**. Full GIS audit #185 completed successfully; the artifact output reports 22 invalid historical records and all 22 repaired diagnostic copies valid/non-empty. This supersedes the earlier pending-verification note above.
 
 No source geometries, FWC class labels, production habitat layers, Permit network evidence, species profiles, scoring, predictions, or NOAA acquisition settings were changed.
+
+## 2026-12-08 source-date and mapping-method lineage review
+
+Reviewed the 22 invalid historical USGS records from GIS audit #185 (artifact 16197772040) against the FWC v2.2 Source Map Footprints layer, then reviewed the source-specific FWC/NOAA/NPS/NSU metadata and the FWC 2016 Mapping Guide. This is a provenance review, not a new habitat-condition assessment.
+
+### Source-footprint intersections
+
+The 22 repaired historical records have the following non-exclusive source-footprint intersections. One historical polygon can cross multiple source footprints, so these counts must not be added as if the records belonged to separate source maps.
+
+| FWC source-footprint label | Historical records intersected | Footprint Date_Range | Footprint MinMapUnit |
+|---|---:|---|---|
+| Florida Keys NOAA | 21 of 22 | 2006–2011 | 1 acre MMU |
+| Biscayne Bay NPS | 8 of 22 | 2005–2013 | 0.5 acre MMU |
+| Biscayne/Miami-Dade NSU | 5 of 22 | 2002–2009 | 1 acre MMU |
+| Marquesas FWC | 5 of 22 | 2006–2011 | 1 acre MMU |
+| Broward-Miami NSU | 3 of 22 | 2002–2009 | 1 acre MMU |
+| Hawk Channel FWC | 1 of 22 | 2012–2015 | 1 acre MMU |
+
+These are spatial intersections with the current FWC v2.2 source-footprint layer. They do not prove that each historical polygon came exclusively from that provider or that its exact acquisition date equals the footprint Date_Range. The footprint records are broad provenance metadata; some source projects are composites and the footprints overlap.
+
+### Source-specific methods and metadata
+
+- **Florida Keys NOAA:** The footprint lists 2006–2011 and 1 acre. NOAA's source metadata describes a map content period of 2007–2012, IKONOS imagery from 2005–2007 and orthorectified aerial photography from 2009–2010. It describes visual on-screen interpretation, image correction for atmospheric/water-column effects, deglinting and pan-sharpening, digitizing at 1:6,000 or closer, and field checks using tethered video, snorkeling, free-diving or a look box. The detailed metadata gives a 4,047 m² MMU for most features and 625 m² for individual patch reefs. These dates/units differ in scope from the broad footprint fields and are preserved as separate metadata statements.
+- **Biscayne Bay NPS:** The footprint lists 2005–2013 and 0.5 acre. The NPS Map Merge metadata describes an inshore PhotoScience map produced in 2009 and an offshore map originally produced by Avineon in 2008, refined by the South Florida/Caribbean Network in 2011. Two accuracy evaluations reported overall accuracy above 80%; the same metadata reports horizontal accuracy of 101–200 m and says feature completeness was not tested. The FWC 2016 Mapping Guide separately summarizes the NPS source as roughly 1 acre with all discernible patch reefs. The differing footprint and partner-guide MMU statements are not silently reconciled.
+- **NSU Southeast Florida:** The two intersected NSU footprints each list 2002–2009 and 1 acre. However, the Southeast Florida composite metadata describes a broader 2002–2012 content period, 1:1,000 digitizing and a 0.1 ha MMU for its nearshore product, using 2013 aerial imagery, 2008 Broward lidar and 2009 NOAA bathymetry alongside earlier regional mapping. The FWC v2.0 source inventory also lists separate NSU source datasets (including Broward County 2004, North Miami-Dade 2009 and a Southeast Florida 2015 update). Therefore the broad NSU footprint label is not a unique map-product identifier and its 1-acre attribute should not be treated as a universal MMU for every NSU input.
+- **Marquesas FWC:** The footprint lists 2006–2011 and 1 acre. The source metadata identifies IKONOS imagery collected March 4–October 7, 2006, interpreted in a two-phase process and field-calibrated using GPS-integrated drop video, snorkeling and SCUBA. The FWC 2016 guide reports about 1 acre for general features and 0.154 acre for patch reefs. The footprint's 1-acre field does not capture that patch-reef exception.
+- **Hawk Channel FWC:** The footprint lists 2012–2015 and 1 acre. The source map metadata is dated 2014 and describes photo-interpretation primarily from side-scan sonar (2012/2013), WorldView-2 imagery (2010–2013), NOAA lidar (2012) and aerial photography. It explicitly says accuracy had not been assessed. Its source metadata lists 1 acre MMU and 0.154 acre for patch reefs.
+
+### Why the version comparison needs these caveats
+
+FWC's 2016 Mapping Guide says partner maps vary considerably in source imagery, scale and MMU; these differences create inconsistent linework and classification at map seams. It specifically notes that scale/MMU can change whether seagrass is represented as discontinuous coverage or subdivided into continuous patches and sediment, and that patch-reef delineation can change between individual and aggregated reef classes. It also states that there was no overall accuracy estimate for the entire URM at the time of the guide.
+
+The FWC URM v2.0 metadata says source maps are cross-walked into a Unified Classification, and that overlapping projects are spatially edited to create seamless transitions. Its process history records edits to seams, geometry and classification as new source maps were integrated. Thus a USGS HabitatClips v2.0 class-dissolved polygon is not simply an untouched polygon from one provider. Its spatial intersection with a v2.2 source footprint is evidence of geographic source association, not definitive per-feature provenance.
+
+The FWC v2.2 feature source field and the Source Map Footprints layer use provider labels that are not always identical (for example, the feature source label `Keys NOAA` versus the footprint label `Florida Keys NOAA`). The diagnostic preserves both verbatim and does not infer aliases. Source-specific overlaps, where added by the updated diagnostic, are dissolved within each original source/class pair; overlapping sources/classes can still make the rows non-additive.
+
+### Interpretation
+
+The invalid historical polygons are distributed across multiple source projects and mapping methods, not one uniform survey. Their near-complete same-class overlap with FWC v2.2 after temporary geometry repair is consistent with spatial representation in the newer map, but it does not establish present-day habitat condition, ecological change, or fish use. The source dates are historical image/map provenance, not current observation dates.
+
+References reviewed:
+- FWC Mapping Guide for Partners of the Florida Reef Tract (December 2016): https://archive.myfwc.com/Archive/Research/GIS/unifiedreefmap-mappingguide.pdf
+- FWC Unified Florida Coral Reef Tract Map v2.0 metadata: https://archive.myfwc.com/Archive/Research/GIS/metadata-urmv20.pdf
+- FWC Source Map Footprints layer (v2.2): https://gis.myfwc.com/hosting/rest/services/Projects_FWC/UnifiedReefMapProject_v2_2/MapServer/0
+- NOAA Florida Keys benthic map metadata: https://archive.myfwc.com/Archive/Research/GIS/metadata-keys-noaa.pdf
+- Biscayne National Park Map Merge metadata: https://archive.myfwc.com/Archive/Research/GIS/metadata-biscaynebay-nps.pdf
+- NSU Southeast Florida benthic habitat metadata: https://archive.myfwc.com/Archive/Research/GIS/se-fl-benthic-habitats.pdf
+- Marquesas/Quicksands FWC metadata: https://archive.myfwc.com/Archive/Research/GIS/metadata-marquesas-fwc.pdf
+- Hawk Channel FWC metadata: https://archive.myfwc.com/Archive/Research/GIS/metadata-hawkchannel-fwc.pdf
+
+No source geometry, habitat classification, production data, Permit network, species profile, score, probability, ranking, prediction or NOAA acquisition setting was changed.
