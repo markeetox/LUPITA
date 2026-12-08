@@ -1745,5 +1745,5 @@ This output is lineage and comparison diagnostics only. It does not alter source
 - Retain its Source field and unified class hierarchy; source service metadata describes a 2009 PhotoScience inshore map merged with 2008 Avineon offshore mapping refined in 2011, 10 m geometry simplification, and dissolve by Source/PercentBioCover/ClassLv3/ClassLv4.
 - Explicitly treat Layer 3 as an overlapping component view; do not add its counts or area to unified Level 1 totals.
 - Added regression coverage and wired the test/script into the existing GIS workflow.
-- Python CI #740 and GIS audit #188 are running. Do not claim source counts or alias resolution until the artifact is inspected.
+- Python CI #740 (run ID 48145607925): **427 passed, 0 failed, 115 warnings**. GIS audit #188 (run ID 48145656954) is running. Do not claim source counts or alias resolution until the artifact is inspected.
 - No production habitat, Permit network, scoring, predictions, or NOAA settings changed.
