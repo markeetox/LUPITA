@@ -848,3 +848,16 @@ This output is lineage and comparison diagnostics only. It does not alter source
 1. Preserve both source labels verbatim and keep exact alias unresolved.
 2. Keep Layer 3 research-only; do not infer Permit occupancy, aggregation, or movement from mapped habitat.
 3. Return focus to validating the complete LUPITA data pipeline and the two-branch architecture: `main` for code/runtime, `data` for generated exports.
+
+
+## Production pipeline reliability gate | 2026-12-08
+
+**Blocking issue:** published `data/latest.json` (2026-12-08 16:34:13 UTC) reports failed refresh because required MUR SST (`jplMURSST41`) returned HTTP 403 from both configured NOAA ERDDAP hosts; the runner IP is explicitly reported as blacklisted. Last-known-good predictions were preserved, but they are not freshly generated.
+
+1. Manually run the existing `Diagnose SST ERDDAP access` workflow to test both hosts with metadata, small South Florida, and production-size queries.
+2. If both remain blocked, request NOAA to remove the runner IP from the blacklist; assess whether hourly identical broad-grid requests need a better approved request/caching strategy.
+3. Independently evaluate an equivalent surface-SST source only if NOAA access cannot be restored; do not substitute bottom-temperature data for SST.
+4. After an approved fix, verify multiple scheduled/manual pipeline cycles, fresh timestamps, `pipeline_health=healthy`, prediction refresh, and successful `data` branch publication.
+5. Preserve the two-branch architecture: `main` for code/runtime/config/tests; `data` for generated exports only.
+
+No endpoint, request cadence/bounds, health gate, model scoring, or prediction behavior is changed by this research gate.
