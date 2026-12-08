@@ -1320,3 +1320,18 @@ The GIS audit [#47997995739](https://github.com/markeetox/LUPITA/actions/runs/47
 The larger `2016_2019_LidarFiles.zip` and `2016_2019_ProcessedTINs.zip` inventories failed with `BadZipFile: File is not a zip file`. The first failure occurred before any range bytes were counted; the second occurred after 22 bytes. These are not successful inventories and do not establish that the archives are invalid. The likely issue is that Python's `zipfile` end-of-central-directory probe can swallow an underlying range I/O error and report a misleading BadZipFile exception.
 
 Added transport-error wrapping in `scripts/inventory_usgs_frt_zip_members.py` (commit `0442d45c40a82a15455b4b149cb5939927b4f617`) and a regression test ensuring the underlying range I/O failure is preserved (commit `15396ca03f9da867cc5c6144d9e1295fd6ce923c`). The Python suite passed 405 tests. The subsequent GIS audit runs are checking the improved diagnostic; inspect their ZIP inventory output before deciding whether to change the range reader or use a different central-directory parser. No raster tiles or depth values are admitted yet.
+
+
+## 2026-12-08 | USGS ZIP inventory follow-up
+
+GIS audit [#47999624399](https://github.com/markeetox/LUPITA/actions/runs/47999624399) completed successfully and uploaded artifact [16140709043](https://github.com/markeetox/LUPITA/actions/runs/47999624399/artifacts/16140709043). The earlier ZIP inventory diagnosis is now superseded:
+
+- `HabitatClips.zip`: 43 members inventoried; 4,677 bytes transferred in 3 requests.
+- `2016_2019_ProcessedTINs.zip`: **67 members inventoried successfully**; 7,876 bytes transferred in 4 requests. Five block folders each contain small `metadata.xml` and `prj.adf` sidecars alongside large TIN structures.
+- `2016_2019_LidarFiles.zip`: inventory still incomplete. The actual error is a timeout reading the final 22 bytes (`3454578614-3454578635`) of the 3.45 GB archive. This is an upstream range-request timeout, not evidence of ZIP corruption.
+
+The inventory downloaded no member payloads and extracted nothing. Full findings: [USGS FRT ZIP inventory follow-up](USGS_FRT_ZIP_INVENTORY_FOLLOWUP_2026-12-08.md).
+
+Added a research-only, range-backed sidecar extractor restricted to the five `metadata.xml` and five `prj.adf` files in the ProcessedTIN archive. It refuses files over 64 KiB and caps total range transfer at 2 MiB. Tests and workflow wiring are committed; Python CI #700 and GIS audit #148 were pending at the time of this update. No TIN elevation payloads, raster values, or depth surfaces have been admitted.
+
+No production scoring, model parameters, predictions, NOAA endpoints, or acquisition settings changed.
