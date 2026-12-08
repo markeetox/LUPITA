@@ -3,3 +3,4 @@
 shapely>=2.0
 pyproj>=3.6
 pyshp>=2.3
+geopandas>=1.0
