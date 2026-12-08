@@ -7,6 +7,7 @@ on:
       - "data/species/**"
       - "data/parameters.json"
       - "requirements.txt"
+      - "requirements-research.txt"
       - "web/**"
       - "scripts/frontend_live_smoke.mjs"
       - "scripts/extract_noaa_southern_flounder.py"
