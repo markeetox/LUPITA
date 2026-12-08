@@ -1718,3 +1718,13 @@ This output is lineage and comparison diagnostics only. It does not alter source
 - Preserved footprint Date_Range and MinMapUnit as broad provenance metadata, not exact per-feature acquisition dates.
 - Reviewed source-specific mapping metadata: NOAA IKONOS/aerial interpretation and field validation; NPS inshore/offshore map merge; NSU composite with varied source imagery/MMUs; Marquesas IKONOS plus drop-video/snorkel/SCUBA field calibration; Hawk Channel side-scan sonar/WorldView-2/lidar, with accuracy not assessed.
 - FWC Mapping Guide documents MMU/scale and classification inconsistencies; URM v2.0 integration includes crosswalk and seam/geometry/class edits. No ecological-change inference or production changes.
+
+
+## 2026-12-08 | Verify source/class lineage diagnostic (GIS audit #187)
+
+- GIS audit #187 completed successfully on commit `3fcf89f2408a2e2f71af9217f6270f8dec6f0e97`; artifact **16206148006** inspected.
+- Verified all 22 historical invalid-record entries include FWC v2.2 overlap groups by exact source and class, with valid and repaired-invalid geometry contributions reported separately.
+- Largest summed per-record source/class overlaps: Keys NOAA / Unconsolidated Sediment 155.969924 km²; Keys NOAA / Seagrass (Continuous) 145.524600 km²; Keys NOAA / Seagrass (Discontinuous) 70.237146 km²; Biscayne East NPS / Seagrass (Continuous) 46.044126 km²; SE Florida NSU, v2015 / Unconsolidated Sediment 32.977351 km². These sums are explicitly non-additive and are not global unique area.
+- Verified bounded TIFF inspection completed but still reports `header_only_ifd_beyond_prefix` for both BigTIFF files; first IFDs are beyond the 4 MiB decompression prefix. No TIFF tags, raster samples, full stream, or whole-member CRC were read.
+- GIS audit #186 failed on a transient HTTP Range timeout during TIFF inspection and subsequent artifact-finalization HTML/non-JSON responses; #187 reran successfully. No geometry-comparison failure.
+- No source geometry, production habitat, Permit network, species profile, scoring, prediction, or NOAA acquisition settings changed.
