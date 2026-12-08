@@ -1553,3 +1553,20 @@ The current workflow requests a broad North America grid (15–60°N, 138–50°
 Next operational gate: run the existing manual-only `Diagnose SST ERDDAP access` workflow (`.github/workflows/diagnose-sst.yml`) to compare metadata, a small South Florida request, and the exact production-size request against both hosts. Then either request NOAA removal of the GitHub runner IP from the blacklist (the ERDDAP response lists `erd.data@noaa.gov`) or evaluate a scientifically equivalent alternative SST source through a separate research/validation step. Do not substitute Copernicus bottom-temperature data for MUR surface SST, alter source endpoints, change request bounds/cadence, or weaken the required-SST health gate without explicit approval and evidence. The current published predictions are last-known-good, not a fresh successful prediction cycle.
 
 Repository architecture check: GitHub currently lists exactly two branches, `main` and `data`. Keep `main` authoritative for code/config/tests and `data` as generated JSON/API publication only.
+
+
+## 2026-12-08 | Unified coastal fishing access research started
+
+Started the South Florida coastal shore-fishing source inventory on `main`. Product decision: shore access is not a separate species catalog or map. LUPITA will retain one canonical species system across all environments, with access sites, habitat context, environmental observations, species evidence and restrictions linked as distinct evidence entities. The same species may be relevant to multiple access types and environments; access filters affect reachable opportunities, not the species catalog.
+
+Created:
+- `data/spatial/coastal-fishing-access-sources.json`: versioned research source registry and evidence/non-inference rules.
+- `docs/coastal-fishing-access-research-plan-2026-12.md`: architecture decision, source inventory, South Florida extraction order and acceptance gates.
+
+Official source discovery:
+- FWC Florida Fishing Pier Finder: statewide public fishing piers, jetties, fishing-specific bridges and fishing fingers; filters include county, city, feature type and pier-license provision. The public ArcGIS web map is identified, but its underlying feature service/schema and raw records have not yet been verified.
+- Florida DEP Coastal Access Guide: statewide public coastal access and facility context. Public beach access is not proof that fishing is permitted.
+- FWC Where to Saltwater Fish: regional named fishing destinations, species and seasonal guidance; not exhaustive and not site-specific catch evidence.
+- FWC Boating and Angling Guides: regional maps, fishing piers, ramps and regulations, including Biscayne Bay, Florida Keys, Lake Worth Lagoon and Treasure Coast.
+
+Next: inspect the FWC Pier Finder and DEP map service metadata; extract South Florida records with original source IDs; crosswalk bridges against existing NOAA geometry; verify fishing permission independently; then build a candidate inventory. No coordinates or fish-presence claims have been invented. No species profiles, scoring, predictions, production API, map behavior, NOAA configuration or `data` branch exports were changed.
