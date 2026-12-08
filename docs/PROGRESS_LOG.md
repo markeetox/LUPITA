@@ -1670,3 +1670,12 @@ Corrected local calculation on GIS #48096391177 inputs: historical unique area 3
 Corrected implementation and non-contiguous-index test committed; latest full GIS artifact run is queued for independent verification.
 
 Python CI #48101861783 passed 424 tests, 0 failures, 115 warnings on the corrected index-preserving unique-area calculation.
+
+
+## 2026-12-08 | Corrected GIS unique-area run verified
+
+[Biscayne Bay GIS audit #48101861767](https://github.com/markeetox/LUPITA/actions/runs/48101861767) completed successfully on corrected commit `955b521ac505cd364aff07c4ac3a9a57897b6d82`. Inspected artifact **16187249701** and its workflow-produced comparison JSON.
+
+Verified: historical unique area **377.410355 km²**; FWC valid unique area within the broad five-block bounding-box envelope **2,658.825290 km²**; global dissolved common overlap **290.130364 km²**; pairwise overlay sum **290.130374 km²** (difference approximately **9.9 m²**); **14,585** positive-area pairs. The pairwise sum is effectively equal to the dissolved global overlap for these inputs.
+
+Historical Seagrass Continuous remains **98.101728 km²**, with **13.396638 km² (13.6559%)** overlapping valid FWC v2.2 geometry. Treat this as a source/map-version coverage discrepancy, not ecological change. FWC area is clipped to a broad bounding-box envelope, not exact lidar footprint. Invalid geometries remain excluded from unique-area baseline; repair sensitivity remains separate. No production or prediction behavior changed.
