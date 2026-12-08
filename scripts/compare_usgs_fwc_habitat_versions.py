@@ -204,6 +204,20 @@ def compare_layers(
                 sensitivity_positive_pairs += int(np.count_nonzero(areas > 0))
                 sensitivity_pairwise_area += float(np.sum(areas))
 
+    def repair_area_summary(rows):
+        absolute_deltas = [abs(item["area_delta_km2"]) for item in rows]
+        percent_deltas = [
+            abs(item["area_delta_pct_of_original"])
+            for item in rows
+            if item["area_delta_pct_of_original"] is not None
+        ]
+        return {
+            "feature_count": len(rows),
+            "net_area_delta_km2": sum(item["area_delta_km2"] for item in rows),
+            "max_absolute_feature_area_delta_km2": max(absolute_deltas, default=0.0),
+            "max_absolute_feature_area_delta_pct": max(percent_deltas, default=0.0),
+        }
+
     repair_sensitivity = {
         "status": "complete_with_failures" if hist_repair_failed or fwc_repair_failed else "complete",
         "method": "shapely.make_valid; diagnostic copy only; source geometries unchanged",
@@ -212,6 +226,8 @@ def compare_layers(
         "fwc_invalid_candidate_repair_count": len(fwc_repair_rows),
         "historical_repair_failures": hist_repair_failed,
         "fwc_repair_failures": fwc_repair_failed,
+        "historical_area_change_summary": repair_area_summary(hist_repair_rows),
+        "fwc_area_change_summary": repair_area_summary(fwc_repair_rows),
         "historical_repairs": hist_repair_rows,
         "fwc_repairs": fwc_repair_rows,
         "repaired_overlay": {
@@ -220,11 +236,13 @@ def compare_layers(
             "intersection_pairs": int(sensitivity_pair_count),
             "positive_area_intersection_pairs": int(sensitivity_positive_pairs),
             "pairwise_intersection_area_km2": sensitivity_pairwise_area / 1_000_000,
-            "delta_from_unrepaired_valid_baseline_km2": (
+            "delta_from_valid_only_baseline_km2": (
                 sensitivity_pairwise_area / 1_000_000 - sum(pair_areas) / 1_000_000
             ),
             "area_accounting_note": (
                 "Sensitivity overlay is a pairwise sum, not dissolved unique coverage. "
+                "Its delta includes previously excluded invalid features now admitted after make_valid; "
+                "it does not represent area growth from repair alone. Consult per-feature area deltas. "
                 "It is not a corrected truth layer and is never written to production."
             ),
         },
