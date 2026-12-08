@@ -280,3 +280,15 @@ Expanded the South Florida coastal research inventory after reviewing FWC's Flor
 - The species descriptions remain regional biological context and are not attached to individual piers or fishing structures.
 - Updated regression tests to verify candidate counts, survey-date provenance, source discrepancy preservation and canonical species-file links.
 - No production species profile content, prediction/scoring behavior, API output, NOAA configuration or `data` branch exports changed.
+
+
+## 2026-12-08 | FWC Keys map locator coordinates and historical survey audit
+
+Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and their Map It links:
+- Added 20 source map locator points from the FWC Map It link `ll` parameters to the Monroe County candidate records. They are explicitly marked `source_map_locator_only`; they are not surveyed structure footprints or exact casting positions.
+- Verified per-record historical survey dates: 18 pages report October 2010; Missouri-Ohio Channel and Little Duck-Missouri Channel report April 2011.
+- Preserved six FWC index-vs-detail mile-marker discrepancies: Park Channel, Niles Channel East, Pine Channel West, Spanish Harbor, Toms Harbor Cut and Long Key Viaduct.
+- Current access status remains `requires_current_verification` for all 20 sites. The historical survey fields must not be displayed as current operating hours, fees, parking or accessibility.
+- The South Florida candidate inventory remains 36 named destinations, with 20 Monroe records now carrying source map locator points.
+- Canonical species crosswalk remains 33 regional guidance occurrences linked to 18 existing profile files; four generic/unmatched names remain unlinked.
+- No source map locator was promoted to production geometry; no production model, species profile content, API output, predictions, NOAA configuration or `data` exports changed.
