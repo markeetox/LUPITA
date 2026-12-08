@@ -239,6 +239,7 @@ def _historical_invalid_lineage_diagnostics(
     invalid = historical.loc[~historical.geometry.is_valid]
     fwc_geometries = []
     fwc_classes = []
+    fwc_sources = []
     fwc_is_repaired = []
     for _, row in fwc_candidates.iterrows():
         geometry = row.geometry
@@ -253,6 +254,9 @@ def _historical_invalid_lineage_diagnostics(
         fwc_classes.append(
             str(row[fwc_class_field]) if pd.notna(row[fwc_class_field]) else "<null>"
         )
+        fwc_sources.append(
+            str(row["FIRST_Source"]) if "FIRST_Source" in row and pd.notna(row["FIRST_Source"]) else "<null>"
+        )
         fwc_is_repaired.append(repaired_flag)
 
     tree = STRtree(np.asarray(fwc_geometries, dtype=object)) if fwc_geometries else None
@@ -265,6 +269,9 @@ def _historical_invalid_lineage_diagnostics(
             footprint_rows.append({
                 "objectid": int(row["OBJECTID"]) if "OBJECTID" in row and pd.notna(row["OBJECTID"]) else None,
                 "source": str(row["Source"]) if "Source" in row and pd.notna(row["Source"]) else "<null>",
+                "date_range": str(row["Date_Range"]) if "Date_Range" in row and pd.notna(row["Date_Range"]) else None,
+                "minimum_mapping_unit": str(row["MinMapUnit"]) if "MinMapUnit" in row and pd.notna(row["MinMapUnit"]) else None,
+                "legend": str(row["Legend"]) if "Legend" in row and pd.notna(row["Legend"]) else None,
                 "geometry": row.geometry,
                 "valid": bool(shapely.is_valid(row.geometry)),
             })
@@ -281,10 +288,14 @@ def _historical_invalid_lineage_diagnostics(
             positions = [int(value) for value in tree.query(repaired, predicate="intersects")]
             intersecting_fwc_feature_count = len(positions)
             by_class = collections.defaultdict(lambda: {"valid": [], "repaired": [], "feature_count": 0})
+            by_source_class = collections.defaultdict(lambda: {"valid": [], "repaired": [], "feature_count": 0})
             for position in positions:
                 bucket = "repaired" if fwc_is_repaired[position] else "valid"
                 by_class[fwc_classes[position]][bucket].append(fwc_geometries[position])
                 by_class[fwc_classes[position]]["feature_count"] += 1
+                source_class_key = (fwc_sources[position], fwc_classes[position])
+                by_source_class[source_class_key][bucket].append(fwc_geometries[position])
+                by_source_class[source_class_key]["feature_count"] += 1
             for fwc_class, groups in sorted(by_class.items()):
                 valid_union = (
                     shapely.union_all(np.asarray(groups["valid"], dtype=object))
@@ -302,6 +313,32 @@ def _historical_invalid_lineage_diagnostics(
                 combined_overlap = float(shapely.area(shapely.intersection(repaired, combined_union)))
                 if combined_overlap > 0:
                     class_overlaps.append({
+                        "fwc_v22_class": fwc_class,
+                        "intersecting_feature_count": int(groups["feature_count"]),
+                        "valid_fwc_unique_overlap_km2": valid_overlap / 1_000_000,
+                        "repaired_invalid_fwc_unique_overlap_km2": repaired_overlap / 1_000_000,
+                        "combined_fwc_unique_overlap_km2": combined_overlap / 1_000_000,
+                    })
+
+            source_class_overlaps = []
+            for (fwc_source, fwc_class), groups in sorted(by_source_class.items()):
+                valid_union = (
+                    shapely.union_all(np.asarray(groups["valid"], dtype=object))
+                    if groups["valid"] else shapely.GeometryCollection()
+                )
+                repaired_union = (
+                    shapely.union_all(np.asarray(groups["repaired"], dtype=object))
+                    if groups["repaired"] else shapely.GeometryCollection()
+                )
+                combined_union = shapely.union_all(np.asarray(
+                    groups["valid"] + groups["repaired"], dtype=object
+                ))
+                valid_overlap = float(shapely.area(shapely.intersection(repaired, valid_union)))
+                repaired_overlap = float(shapely.area(shapely.intersection(repaired, repaired_union)))
+                combined_overlap = float(shapely.area(shapely.intersection(repaired, combined_union)))
+                if combined_overlap > 0:
+                    source_class_overlaps.append({
+                        "fwc_v22_source": fwc_source,
                         "fwc_v22_class": fwc_class,
                         "intersecting_feature_count": int(groups["feature_count"]),
                         "valid_fwc_unique_overlap_km2": valid_overlap / 1_000_000,
@@ -326,6 +363,9 @@ def _historical_invalid_lineage_diagnostics(
                 footprint_overlaps.append({
                     "source_footprint_objectid": footprint["objectid"],
                     "footprint_source": footprint["source"],
+                    "source_date_range": footprint["date_range"],
+                    "minimum_mapping_unit": footprint["minimum_mapping_unit"],
+                    "source_legend": footprint["legend"],
                     "overlap_km2": overlap_area / 1_000_000,
                     "overlap_pct_of_repaired_historical_feature": (
                         100.0 * overlap_area / float(shapely.area(repaired))
@@ -349,6 +389,7 @@ def _historical_invalid_lineage_diagnostics(
             "intersecting_fwc_feature_count": intersecting_fwc_feature_count,
             "fwc_unique_overlap_all_classes_km2": all_fwc_overlap / 1_000_000,
             "fwc_class_overlaps": class_overlaps,
+            "fwc_source_class_overlaps": source_class_overlaps if tree is not None and repaired_valid and not repaired_empty else [],
             "source_footprint_overlaps": footprint_overlaps,
             "interpretation_note": (
                 "Per-class overlap is dissolved within each FWC class but may overlap "
