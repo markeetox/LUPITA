@@ -89,14 +89,14 @@
         "regional discovery leads"
       ],
       "coverage": "Statewide Florida with regional examples",
-      "geometry_status": "16 South Florida named destination candidates persisted without coordinates; site verification pending",
+      "geometry_status": "36 named South Florida candidates persisted: 16 from regional destination guidance and 20 Monroe County fishing pier/bridge entries from the Keys guide; coordinates and current site verification pending",
       "access_evidence_status": "fishing_destination_guidance_not_a_complete_access_or_permission_register",
       "limitations": [
         "FWC states its list is not exhaustive.",
         "Species and seasonal statements are regional guidance, not site-specific catch records or probabilities.",
         "Do not assign precise coordinates from names alone."
       ],
-      "next_action": "Verify each named destination's geometry, managing authority, current fishing permission, and access details; preserve FWC species and habitat guidance at regional scope until site-specific evidence exists.",
+      "next_action": "Verify current conditions and access for each named destination; retain regional species and habitat guidance separately from site-specific evidence.",
       "references": [
         "https://myfwc.com/fishing/saltwater/outreach/wheretofish/"
       ]
@@ -158,6 +158,34 @@
       "references": [
         "https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/COASTAL_ENV_PERM/MapServer/7",
         "https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/COASTAL_ENV_PERM/MapServer/layers"
+      ]
+    },
+    {
+      "id": "fwc-florida-keys-fishing-piers-and-sport-fish",
+      "publisher": "Florida Fish and Wildlife Conservation Commission, Fish and Wildlife Research Institute",
+      "title": "Boating and Angling Guide to the Florida Keys: Fishing Piers and Popular Sport Fish",
+      "source_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers.html",
+      "species_context_url": "https://gis.myfwc.com/boating_guides/florida_keys/pages/sport_fish.html",
+      "source_type": "official_regional_fishing_structure_directory_and_species_habitat_guidance",
+      "intended_use": [
+        "named fishing piers and fishing bridges in Monroe County",
+        "published location references and structure types",
+        "managing-entity and facility attributes where listed",
+        "regional species habitat descriptions spanning inshore, nearshore and offshore environments"
+      ],
+      "coverage": "Upper, Middle and Lower Florida Keys; 20 named fishing pier/bridge entries in the guide",
+      "geometry_status": "20 named records persisted without coordinates; individual pages identified; current geocoding and field verification pending",
+      "access_evidence_status": "FWC fishing-structure listing with historic per-site survey details; current conditions and permissions require re-verification",
+      "limitations": [
+        "FWC individual pages state that the structure information reflects the survey date and may have changed since then; many listed survey dates are October 2010.",
+        "Some FWC index and individual-page mile-marker references differ; discrepancies are preserved rather than silently reconciled.",
+        "A guide listing does not establish current open status, safe access, or current hours and fees.",
+        "Regional fish habitat descriptions are not site-specific species observations or catch records."
+      ],
+      "next_action": "Cross-check each structure's current managing authority, access rules, closure status and geometry; reconcile mile-marker discrepancies with authoritative current sources.",
+      "references": [
+        "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers.html",
+        "https://gis.myfwc.com/boating_guides/florida_keys/pages/sport_fish.html"
       ]
     }
   ],
