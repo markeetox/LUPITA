@@ -57,3 +57,28 @@ At report time, Python CI #700 was still running and GIS audit #148 was queued b
 - FWC mapped habitat remains habitat context, not proof of Permit use.
 - Historical USGS measurements remain historical and spatially partial.
 - Production prediction behavior, scoring, thresholds, NOAA endpoints, and acquisition settings remain unchanged.
+
+
+## Superseding verification: all three ZIP inventories now complete
+
+A subsequent GIS audit, [run #47999628547](https://github.com/markeetox/LUPITA/actions/runs/47999628547), completed successfully and uploaded artifact [16141034105](https://github.com/markeetox/LUPITA/actions/runs/47999628547/artifacts/16141034105). Its inventory JSON was downloaded and inspected.
+
+The earlier LidarFiles final-range timeout was transient. In this later run, **all three central-directory inventories completed**:
+
+| Archive | Members | Range requests | Transferred bytes | Status |
+|---|---:|---:|---:|---|
+| `HabitatClips.zip` | 43 | 3 | 4,677 | Complete |
+| `2016_2019_LidarFiles.zip` | 60 | 3 | 5,390 | Complete |
+| `2016_2019_ProcessedTINs.zip` | 67 | 4 | 7,876 | Complete |
+
+The LidarFiles archive contains two very large GeoTIFF elevation surfaces:
+- `2016_GM_NAD83_NSRS2011_clipped_to_2016_2019_intersect.tif`: 2,871,219,393 uncompressed bytes.
+- `2019_GM_NAD83_NSRS2011_clipped_to_2016_2019_intersect.tif`: 2,824,722,299 uncompressed bytes.
+
+Each has small associated `.tfw`, `.aux.xml`, and `.xml` sidecars, plus overview files. The archive also contains an edited lidar footprint shapefile and removed-polygon shapefiles. ProcessedTIN has 67 members across five block folders, with five each of `metadata.xml` and `prj.adf`, plus large TIN data structures.
+
+The inventory remains metadata-only: no member contents were downloaded or extracted. Therefore, filenames and archive sizes do not establish actual raster CRS, geotransform, nodata, vertical uncertainty, or usable elevation coverage. The previous section's LidarFiles timeout describes an earlier run and is superseded by this successful inventory.
+
+The next controlled inspection should extract only small sidecars from both archives:
+1. ProcessedTIN: the ten `metadata.xml` and `prj.adf` files (already implemented and awaiting live workflow artifact).
+2. LidarFiles: two `.tfw`, two `.aux.xml`, and two `.xml` sidecars, subject to strict per-file and total byte limits. Do not extract the multi-gigabyte GeoTIFFs or overview payloads.
