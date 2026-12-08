@@ -1530,7 +1530,7 @@ Created `scripts/inventory_usgs_frt_zip_members.py` and added it to the existing
 
 Default guardrails: 64 MiB maximum per range and 128 MiB cumulative transfer per archive. Archive-specific failures are captured in the JSON report; they do not fail the broader GIS audit. The workflow timeout is now 35 minutes and the ZIP inventory folder is included in the existing review artifact.
 
-Commits: script `86bdfd52a9693c6c1e6b8bc2cfec73bccf9a861f`; workflow `0d0b3862fe347f228fccd3aa34ebbc38c00de93d`.
+Commits: script `86bdfd52a9693c6c1e6b8bc2cfec73bccf9a861f`; focused tests `c5a55504d85210713d4a3a07387af0d1005e821a`; workflow `0d0b3862fe347f228fccd3aa34ebbc38c00de93d`; test wiring `0292c5da94f08daf0c70188efad194a55cac1e43`.
 
-The workflow has not yet been dispatched, so no ZIP member list or raster tile has been verified. Next: run the existing manual GIS audit, inspect the central-directory inventory, select candidate tile members by geographic coverage, then inspect raster metadata before any depth extraction. No production model or prediction behavior changed.
+Added four focused tests covering central-directory-only reads, exact Content-Range validation, and both transfer limits. The workflow has not yet been dispatched, so those tests have not yet run in Actions and no ZIP member list or raster tile has been verified. Next: run the existing manual GIS audit, inspect the central-directory inventory, select candidate tile members by geographic coverage, then inspect raster metadata before any depth extraction. No production model or prediction behavior changed.
 
