@@ -174,15 +174,18 @@
         "regional species habitat descriptions spanning inshore, nearshore and offshore environments"
       ],
       "coverage": "Upper, Middle and Lower Florida Keys; 20 named fishing pier/bridge entries in the guide",
-      "geometry_status": "20 named records persisted without coordinates; individual pages identified; current geocoding and field verification pending",
+      "geometry_status": "20 named records persisted with FWC Map It locator coordinates; these are map centers, not surveyed structure footprints",
       "access_evidence_status": "FWC fishing-structure listing with historic per-site survey details; current conditions and permissions require re-verification",
       "limitations": [
         "FWC individual pages state that the structure information reflects the survey date and may have changed since then; many listed survey dates are October 2010.",
         "Some FWC index and individual-page mile-marker references differ; discrepancies are preserved rather than silently reconciled.",
         "A guide listing does not establish current open status, safe access, or current hours and fees.",
-        "Regional fish habitat descriptions are not site-specific species observations or catch records."
+        "Regional fish habitat descriptions are not site-specific species observations or catch records.",
+        "Map It link coordinates are retained as source locator points only; they must not be treated as surveyed pier/bridge footprints or exact casting positions.",
+        "Individual detail pages report 18 October 2010 surveys and two April 2011 surveys; all are historical and current site conditions require verification.",
+        "Six index-vs-detail mile-marker discrepancies are preserved for follow-up."
       ],
-      "next_action": "Cross-check each structure's current managing authority, access rules, closure status and geometry; reconcile mile-marker discrepancies with authoritative current sources.",
+      "next_action": "Cross-check Map It locator points against authoritative current geometry; resolve six mile-marker discrepancies; verify current managing authority, access rules and closure status.",
       "references": [
         "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers.html",
         "https://gis.myfwc.com/boating_guides/florida_keys/pages/sport_fish.html"
