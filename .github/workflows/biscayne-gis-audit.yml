@@ -13,6 +13,7 @@ on:
       - "tests/test_usgs_zip_inventory.py"
       - "tests/test_usgs_tin_sidecars.py"
       - "tests/test_usgs_lidar_sidecars.py"
+      - "requirements.txt"
 
 permissions:
   contents: write
