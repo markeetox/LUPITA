@@ -117,3 +117,22 @@ Runs #154–#156 were cancelled while pending because this workflow shares one c
 ### Remaining raster-header gate
 
 The .tif members themselves are also ZIP method 9 (Deflate64), not stored members. Their compressed sizes are approximately 1.38 GB and 1.33 GB. A random HTTP range into the outer ZIP member does not map to a random byte range in the decompressed TIFF. The current inflate64 API is whole-buffer, not a documented incremental streaming interface. Do not download/decompress either multi-gigabyte TIFF merely to inspect its IFD. The sidecar evidence is useful but is not a substitute for a verified TIFF-header read. Next investigate a genuinely bounded streaming Deflate64 reader or an authoritative separately hosted equivalent; until then, retain the 2016 vertical-CRS discrepancy and keep these rasters out of model inputs.
+
+
+## GIS audit #163: bounded GeoTIFF header inspection completed
+
+GIS audit [#163](https://github.com/markeetox/LUPITA/actions/runs/48055365157) on `main` commit `6570a1862bf61a4b5d5d00ddaa2dc25e5295c0b8` completed successfully. Unlike #161, this run included the actual header-inspection step; unlike #162, it completed the sidecar extraction without the earlier transient range timeout. The uploaded artifact [16164034872](https://github.com/markeetox/LUPITA/actions/runs/48055365157/artifacts/16164034872) was downloaded and inspected.
+
+The inspector read only 38,332 bytes across 9 HTTP range requests. For each raster it consumed 16,384 compressed bytes and produced a bounded decompressed prefix (1,878,184 bytes for 2016; 1,854,553 bytes for 2019). Both TIFF headers identify little-endian BigTIFF. The first IFD offsets are 2,843,731,386 bytes (2016; 99.042636% into the 2,871,219,393-byte member) and 2,797,234,134 bytes (2019; 99.026872% into the 2,824,722,299-byte member). Both IFDs are beyond the 4 MiB decompressed-prefix limit.
+
+**Interpretation:** this is a successful bounded header-only inspection, not an IFD inspection. No raster samples were read; neither full GeoTIFF nor overview was downloaded; the Deflate64 stream was not completed and whole-member CRCs were not verified. The IFD tag directory, tile/strip offsets and counts, and actual raster sample access remain unverified. Do not claim the TIFF internals are fully validated or use these rasters as model inputs.
+
+The sidecar evidence remains as previously recorded: 1 m grid/world files; 2016 XML vertical CRS unresolved versus dataset-level NAVD88/GEOID12B processing record; 2019 XML explicitly NAVD88 (VCS WKID 5703). Preserve the 2016 discrepancy.
+
+The same artifact confirms all five ProcessedTIN metadata/projection sidecars were extracted and CRC-verified. Their projection sidecars specify NAD83(2011) / UTM Zone 17N; metadata records ArcGIS CreateTin lineage in March 2021. This does not validate the large TIN elevation structures or establish their vertical reference, point spacing, coverage, or suitability for current-condition depth.
+
+The workflow's extraction, geometry audits, candidate validation and artifact upload passed. The push-triggered candidate persistence step was skipped, so this run did not create a new candidate-data commit. No production model, score, source endpoint, prediction, or data export changed.
+
+### Next gate
+
+Do not increase the TIFF prefix/decompression budget to chase the IFD: its location is about 99% through each multi-gigabyte uncompressed member, so reaching it would require effectively processing the full stream. Next, assess whether the smaller HabitatClips data or the ProcessedTIN structures provide a separately inspectable, documented route to authoritative depth/elevation metadata. Before any elevation values are used, establish horizontal and vertical reference, source epoch, spatial extent, nodata, resolution/point spacing, and uncertainty from the actual data structures or authoritative metadata. Keep all results research-only.
