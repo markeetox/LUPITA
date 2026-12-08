@@ -1580,3 +1580,8 @@ Added `scripts/extract_usgs_frt_lidar_sidecars.py` and `tests/test_usgs_lidar_si
 
 
 **Correction / follow-up:** GIS audit #149 [reported success](https://github.com/markeetox/LUPITA/actions/runs/48001834068), but its logs show both sidecar extractor commands failed with `ModuleNotFoundError: No module named 'scripts'`. The steps were configured with `continue-on-error: true`, so the overall green result was misleading; the uploaded artifact has no TIN/lidar sidecar output. Fixed direct-execution imports in `658d376` and `14e2bd8`; made ZIP inventory and both sidecar extraction steps blocking in `7044b02`. Corrective GIS audit [#152](https://github.com/markeetox/LUPITA/actions/runs/48003436517) is pending. No sidecar metadata has yet been accepted or elevation/TIN payload downloaded.
+
+
+**2026-12-08 GIS audit #157:** bounded Deflate64 extraction succeeded for all six LidarFiles sidecars, with CRC32 verified (13,855 bytes / 21 range requests). Metadata reports 1 m grids, NAD83(2011)/UTM 17N, 32-bit float single-band TIFFs, and common coverage extent. 2019 file metadata identifies NAVD88 (VCS 5703); 2016 XML identifies vertical datum unknown, conflicting with the USGS dataset-level process record that says both epochs retained NAVD88/GEOID12B. This discrepancy is explicitly unresolved. No TIFF/overview payload was downloaded or used. Candidate build and validation passed, but push-triggered run skipped manual-dispatch/PR-only persistence. See the detailed USGS archive report.
+
+**Workflow queue note:** runs #154–#156 were cancelled while pending as newer pushes replaced the single pending run in the shared concurrency group. They were not extraction failures. Retain serialization to prevent duplicate large audits and batch related commits.
