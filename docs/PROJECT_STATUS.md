@@ -1527,3 +1527,11 @@ Attribution status:
 - Keys NOAA is retained separately from the footprint label Florida Keys NOAA; source correspondence is supported, but no alias normalization is applied.
 
 The detailed evidence/limits table and official URLs are in docs/USGS_FWC_HABITAT_VERSION_COMPARISON_2026-12-08.md. Next gate: obtain an authoritative source-label crosswalk or source geodatabase/project metadata before assigning exact aliases to unresolved provider labels. No production or source data changed.
+
+## 2026-12-08: Biscayne National Park detailed source layer added to research inventory
+
+Extended the existing FWC research inventory with MapServer Layer 3, the BNP Detailed Reef Map Level 1 component layer. The extractor retains the layer's Source field and FIRST_ClassLv0–FIRST_ClassLv4 values. FWC describes this component as a 2009 PhotoScience inshore map merged with an offshore Avineon map from 2008 refined by the South Florida/Caribbean Network in 2011; the inshore portion had two accuracy evaluations, and the service reports 10 m Douglas-Peucker simplification and dissolve by Source, PercentBioCover, ClassLv3 and ClassLv4.
+
+Layer 3 overlaps the unified Level 1 layer and is a separate component view; its counts/areas must never be added to Level 7 totals. This extraction is intended to inspect exact component Source values and investigate unresolved Biscayne source-label attribution, not to assign aliases by assumption.
+
+Code commit: ae03938641b368986c95f3c5dd90a312cf00792b. Regression test commit: db42f811be9045db094aa18decd0dc21a9850b05. GIS workflow wiring commit: 203adaea59dba836521a357b759cad111304fb5b. Python CI #740 and GIS audit #188 are running; source counts and extraction success remain pending artifact verification. No production data or model behavior changed.
