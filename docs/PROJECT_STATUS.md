@@ -1361,3 +1361,12 @@ The inspector read 38,332 bytes over 9 HTTP range requests. Both TIFFs identify 
 The same artifact confirms all five ProcessedTIN metadata/projection sidecars extracted and CRC-verified; their projection sidecars specify NAD83(2011) / UTM Zone 17N, and metadata records ArcGIS CreateTin lineage in March 2021. This is not validation of the large TIN elevation structures or their vertical reference/accuracy. Preserve the previously documented 2016 vertical-CRS discrepancy; 2019 sidecar metadata explicitly reports NAVD88 (VCS WKID 5703).
 
 Next: assess the smaller HabitatClips archive and whether ProcessedTIN structures offer a bounded, documented way to validate elevation metadata. Do not expand TIFF decompression to chase IFDs near the end of multi-gigabyte streams. No production model, scoring, NOAA source, prediction, or export changed.
+
+
+## 2026-12-08 | USGS HabitatClips and ProcessedTIN lineage checkpoint
+
+Official USGS catalog metadata identifies HabitatClips as the original FWC Unified Florida Reef Tract Map v2.0 clipped to the intersection footprint of the 2016/2019 DEMs, with additional unclassified polygons where DEM coverage extended beyond the source habitat map. It is therefore a historical analysis mask/habitat-context layer, not a new independent survey or current map. Preserve the v2.0 lineage and treat unclassified polygons as coverage mismatch, not biological habitat. [USGS catalog metadata](https://cmgds.marine.usgs.gov/catalog/spcmsc/Seafloor_Elevation_Change_Analysis_from_2016_to_2019_along_the_Florida_Reef_Tract_USA.html).
+
+The five ProcessedTIN metadata sidecars show Delaunay CreateTin lineage from `Diff_m Mass_Points` inputs (March 2021). Given the release's 2016–2019 elevation-change purpose, these TINs are likely difference surfaces, not absolute depth. Do not use their Z values as bathymetry unless data structure/field semantics independently establish otherwise.
+
+Added a bounded 43-member HabitatClips extractor and tests. Python CI #718 ([run 48058110837](https://github.com/markeetox/LUPITA/actions/runs/48058110837)) passed: 420 tests, 0 failures, 115 warnings. GIS audit #169 ([run 48058110885](https://github.com/markeetox/LUPITA/actions/runs/48058110885)) is still running; inspect its artifact before accepting extracted geometry details. No production/model/scoring/source/prediction/export changes.
