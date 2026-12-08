@@ -94,3 +94,26 @@ Corrective commits on `main`:
 - `7044b02dc9b945a58c77c62cbc1570db1e7cf01d`: remove `continue-on-error` from ZIP inventory and both sidecar extraction steps, so a failure blocks the GIS audit rather than producing a misleading green result.
 
 Corrective GIS audit [#152](https://github.com/markeetox/LUPITA/actions/runs/48003436517) was triggered from the workflow fix and is pending at this report update. Its artifact must be inspected for both `tin-sidecar-metadata.json` and `lidar-sidecar-metadata.json` before claiming extraction success. The successful geometry/candidate portions of run #149 remain valid; only its two sidecar extraction steps failed. No raster or TIN payload was downloaded, and no elevation data is admitted for model use.
+
+
+## 2026-12-08 GIS audit #157: Deflate64 sidecars verified
+
+GIS audit [#157](https://github.com/markeetox/LUPITA/actions/runs/48006502356), artifact [16142729446](https://github.com/markeetox/LUPITA/actions/runs/48006502356/artifacts/16142729446), completed successfully. The artifact was downloaded and inspected, not accepted from the green workflow status alone.
+
+- All six exact LidarFiles sidecars were extracted from ZIP compression method 9 (Deflate64).
+- All six payloads passed CRC32 validation.
+- Transfer: 13,855 bytes across 21 HTTP range requests; no GeoTIFF or .ovr member payload was downloaded.
+- Both .tfw world files report 1 m square pixels, no rotation, upper-left pixel center X=403914.5 m / Y=2853442.5 m.
+- Both XML metadata files report NAD83(2011) / UTM Zone 17N, 32-bit floating-point single-band continuous TIFF, LZW internal compression, 1 m grid spacing, common native extent X=403914–591579 m / Y=2703580–2853443 m, 187,665 columns by 149,863 rows.
+- The 2016 XML reports NoData=-32767 and elevation range -22.26 to -0.03 m, but its embedded vertical coordinate WKT says vertical datum unknown and has no VCS WKID.
+- The 2019 XML reports NoData=-3.4028231e+38, elevation range -22.02 to -0.01 m, and NAVD88 height (VCS WKID 5703).
+- The 2016 vertical-CRS metadata conflicts with the USGS dataset-level processing record, which says both 2016 and 2019 lidar were kept in NAVD88 with GEOID12B after horizontal transformation to NAD83(NSRS2011). Preserve this as an unresolved file-level metadata discrepancy; do not silently infer or normalize it.
+- The .aux.xml histograms/statistics are descriptive metadata, not validation of per-cell values, vertical accuracy, or suitability for Permit reef-tract connectivity.
+
+The GIS candidate builder and validation also passed in #157 (3 subregions, 14 named chart contexts, 219 tidal-flat source patches; 13 candidate/spatial tests passed). The push-triggered run correctly skipped its manual-dispatch/PR-only rebase and persistence steps; it uploaded the generated research outputs in the artifact but did not create a new commit from that run. No production inputs or model behavior changed.
+
+Runs #154–#156 were cancelled while pending because this workflow shares one concurrency group; newer pending pushes replaced older queued runs. This was queue coalescing, not three additional extraction failures. Keep the concurrency guard to avoid redundant simultaneous 284 MB GIS audits; batch related commits before triggering the workflow.
+
+### Remaining raster-header gate
+
+The .tif members themselves are also ZIP method 9 (Deflate64), not stored members. Their compressed sizes are approximately 1.38 GB and 1.33 GB. A random HTTP range into the outer ZIP member does not map to a random byte range in the decompressed TIFF. The current inflate64 API is whole-buffer, not a documented incremental streaming interface. Do not download/decompress either multi-gigabyte TIFF merely to inspect its IFD. The sidecar evidence is useful but is not a substitute for a verified TIFF-header read. Next investigate a genuinely bounded streaming Deflate64 reader or an authoritative separately hosted equivalent; until then, retain the 2016 vertical-CRS discrepancy and keep these rasters out of model inputs.
