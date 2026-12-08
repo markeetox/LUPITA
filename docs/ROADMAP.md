@@ -12,6 +12,19 @@ This is the handoff record for future sessions. Read it with [Project Status](PR
 - Make production changes directly on `main` in coherent batches. Update README, Project Status, Progress Log and this roadmap.
 - Run focused tests first, full tests for integration milestones, and no unrelated NOAA/FWC extraction workflows.
 
+## Next research gate: USGS ZIP member inventory
+
+**Implemented, awaiting execution:** the existing manual `Biscayne Bay GIS geometry audit` now runs `scripts/inventory_usgs_frt_zip_members.py` against the 22.8 MB HabitatClips archive and the two multi-GB lidar/TIN archives. It reads ZIP central directories only via bounded HTTP Range requests (64 MiB per request; 128 MiB cumulative per archive by default), records member metadata, and never downloads or extracts member contents. Per-archive failures are diagnostic and non-blocking.
+
+1. Dispatch the existing Biscayne Bay GIS audit workflow and inspect `artifacts/usgs-frt-zip-inventory/zip-member-inventory.json`.
+2. Identify likely South Florida/Biscayne/Keys tile members from filenames and directory metadata; do not assume filenames alone establish coverage.
+3. Inspect selected raster/TIN headers for CRS, horizontal/vertical datum, pixel size, nodata, acquisition epoch, tile bounds, and vertical uncertainty.
+4. Compare verified tile footprints with FWC source footprints and Level 1 habitat polygons.
+5. Build a research-only sampling frame only after spatial metadata is validated. Do not create Permit occupancy/aggregation nodes or movement edges without independent receiver/study evidence.
+6. Keep all outputs out of production scoring and prediction inputs until reviewed and approved.
+
+Commits: inventory script `86bdfd52a9693c6c1e6b8bc2cfec73bccf9a861f`; workflow integration `0d0b3862fe347f228fccd3aa34ebbc38c00de93d`.
+
 ## Active milestone: front-end results and explainability
 
 **Status:** the diagnostics/nearby-conditions batch is deployed, and the species-conditioned opportunity shortlist plus API-v1 compatibility path are implemented on `main`. The page now falls back to the published `api/v1/index.json` when the legacy root `fish.json` is empty/unavailable, then loads only the detail JSON for selected species. This restores access to the published prediction areas without downloading all 130 species detail files on first load. The shortlist shows up to three highest habitat-match areas per selected species in the current region, breaks equal scores by distance from map center, and opens the existing area detail sheet. It keeps habitat-match score, model confidence, declared profile evidence and measured buoy inputs distinct, and explicitly states that habitat match is not catch probability and that prediction-time measurements differ from current nearby buoy readings. Latest web change: `77b92b3603a11f1d3eb741655f17aa0321c7e70f` (Vercel deployment successful); API adapter: `805535ae01f7e5d5bd2b967aa65624cbdc101d83`; adapter tests: `f06a44db267bb95eaec68f2899e86381fe65fa6e`. Vercel reports success for the final web commit. Python CI run [45037594236](https://github.com/markeetox/LUPITA/actions/runs/45037594236) passed: both JavaScript syntax checks passed, **329 Python tests passed, 0 failed, 115 warnings**, and the species audit artifact was generated (130 structurally valid profiles, 0 compatibility issues, 130 still requiring research/model rebuilding).
