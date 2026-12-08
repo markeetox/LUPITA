@@ -230,6 +230,117 @@ def compare_layers(
         },
     }
 
+    # Dissolved unique-area accounting is a separate diagnostic from the
+    # pairwise overlay above. FWC candidates are clipped to the same union of
+    # USGS block bounding boxes before their unique mapped coverage is measured.
+    block_extent_union = shapely.union_all(np.asarray(block_boxes, dtype=object))
+
+    def dissolve_by_class(frame: gpd.GeoDataFrame, class_field: str):
+        dissolved = {}
+        for label, group in frame.groupby(class_field, dropna=False, sort=True):
+            geometries = np.asarray(group.geometry.to_numpy(), dtype=object)
+            unioned = shapely.union_all(geometries)
+            dissolved[str(label) if pd.notna(label) else "<null>"] = unioned
+        return dissolved
+
+    historical_by_class_union = dissolve_by_class(hist_valid, historical_class_field)
+
+    fwc_clipped_geometries = shapely.intersection(
+        np.asarray(fwc_valid.geometry.to_numpy(), dtype=object),
+        block_extent_union,
+    )
+    fwc_clipped_frame = fwc_valid.copy()
+    fwc_clipped_frame.geometry = gpd.GeoSeries(fwc_clipped_geometries, crs=target_crs)
+    fwc_clipped_frame = fwc_clipped_frame.loc[
+        (~fwc_clipped_frame.geometry.is_empty)
+        & (fwc_clipped_frame.geometry.area > 0)
+        & fwc_clipped_frame.geometry.is_valid
+    ].copy()
+    fwc_by_class_union = dissolve_by_class(fwc_clipped_frame, fwc_class_field)
+
+    historical_union = shapely.union_all(
+        np.asarray(list(historical_by_class_union.values()), dtype=object)
+    ) if historical_by_class_union else shapely.GeometryCollection()
+    fwc_union = shapely.union_all(
+        np.asarray(list(fwc_by_class_union.values()), dtype=object)
+    ) if fwc_by_class_union else shapely.GeometryCollection()
+    unique_common_union = shapely.intersection(historical_union, fwc_union)
+
+    historical_unique_class_rows = []
+    for label, geometry in sorted(historical_by_class_union.items()):
+        overlap = shapely.intersection(geometry, fwc_union)
+        source_area = float(shapely.area(geometry))
+        overlap_area = float(shapely.area(overlap))
+        historical_unique_class_rows.append({
+            "historical_class": label,
+            "unique_dissolved_area_km2": source_area / 1_000_000,
+            "unique_overlap_with_all_fwc_classes_km2": overlap_area / 1_000_000,
+            "overlap_pct_of_unique_historical_class_area": (
+                100.0 * overlap_area / source_area if source_area else None
+            ),
+            "union_geometry_type": geometry.geom_type,
+            "union_valid": bool(shapely.is_valid(geometry)),
+        })
+
+    fwc_unique_class_rows = []
+    for label, geometry in sorted(fwc_by_class_union.items()):
+        overlap = shapely.intersection(geometry, historical_union)
+        source_area = float(shapely.area(geometry))
+        overlap_area = float(shapely.area(overlap))
+        fwc_unique_class_rows.append({
+            "fwc_v22_class": label,
+            "unique_dissolved_area_within_block_extent_union_km2": source_area / 1_000_000,
+            "unique_overlap_with_all_historical_classes_km2": overlap_area / 1_000_000,
+            "overlap_pct_of_unique_fwc_class_area": (
+                100.0 * overlap_area / source_area if source_area else None
+            ),
+            "union_geometry_type": geometry.geom_type,
+            "union_valid": bool(shapely.is_valid(geometry)),
+        })
+
+    unique_class_pair_rows = []
+    for hist_label, hist_geometry in sorted(historical_by_class_union.items()):
+        for fwc_label, fwc_geometry in sorted(fwc_by_class_union.items()):
+            overlap = shapely.intersection(hist_geometry, fwc_geometry)
+            overlap_area = float(shapely.area(overlap))
+            if overlap_area > 0:
+                unique_class_pair_rows.append({
+                    "historical_class": hist_label,
+                    "fwc_v22_class": fwc_label,
+                    "unique_pair_intersection_area_km2": overlap_area / 1_000_000,
+                    "intersection_geometry_type": overlap.geom_type,
+                    "intersection_valid": bool(shapely.is_valid(overlap)),
+                })
+
+    unique_area_accounting = {
+        "status": "complete",
+        "method": (
+            "Shapely union_all by original class, then global unions; FWC valid "
+            "candidate geometries clipped to the union of the five USGS block "
+            "bounding boxes before class dissolution."
+        ),
+        "historical_valid_unique_union_area_km2": float(shapely.area(historical_union)) / 1_000_000,
+        "fwc_valid_unique_union_area_within_block_extent_union_km2": float(shapely.area(fwc_union)) / 1_000_000,
+        "unique_common_overlap_area_km2": float(shapely.area(unique_common_union)) / 1_000_000,
+        "historical_union_geometry_type": historical_union.geom_type,
+        "historical_union_valid": bool(shapely.is_valid(historical_union)),
+        "fwc_union_geometry_type": fwc_union.geom_type,
+        "fwc_union_valid": bool(shapely.is_valid(fwc_union)),
+        "common_union_geometry_type": unique_common_union.geom_type,
+        "common_union_valid": bool(shapely.is_valid(unique_common_union)),
+        "fwc_clipped_feature_count_with_positive_valid_area": int(len(fwc_clipped_frame)),
+        "historical_unique_area_by_class": historical_unique_class_rows,
+        "fwc_unique_area_by_class": fwc_unique_class_rows,
+        "unique_class_pair_intersections": unique_class_pair_rows,
+        "accounting_limits": [
+            "Global unique common overlap is dissolved once and is the non-double-counted overlap measure.",
+            "Class-specific rows are unique within each class, but different classes may overlap spatially; do not sum class rows as a global unique total.",
+            "Class-pair intersections are unique within each dissolved class pair, but may overlap across different class pairs; do not sum them as a global unique total.",
+            "FWC unique area is clipped to the union of USGS block bounding boxes, a broad comparison envelope rather than an exact lidar footprint polygon.",
+            "Invalid source geometries remain excluded; geometry-repair sensitivity is reported separately."
+        ],
+    }
+
     return {
         "status": "complete",
         "purpose": "research-only spatial comparison; no production use",
@@ -259,12 +370,13 @@ def compare_layers(
         "class_summary": class_rows,
         "class_crosswalk": crosswalk,
         "geometry_repair_sensitivity": repair_sensitivity,
+        "unique_area_accounting": unique_area_accounting,
         "interpretation_limits": [
             "Historical records are multipart class-dissolved aggregates, not independent patches.",
             "FWC mapped classes are not evidence of fish occupancy, aggregation, or movement.",
             "Class labels are preserved verbatim; exact-label equality is not a semantic crosswalk.",
             "No suitability, probability, ranking, network edge, or production input is created.",
-            "Geometry repair sensitivity and dissolved unique-area accounting remain separate follow-up gates.",
+            "Geometry repair sensitivity and dissolved unique-area accounting are reported as separate diagnostics.",
         ],
     }
 
