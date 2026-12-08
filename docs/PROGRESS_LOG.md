@@ -1650,3 +1650,11 @@ Invalid geometries remain excluded from this unique-area calculation; repair sen
 Reviewed official FWC Mapping Guide (2016), URM v2.0 User Guide, and v2.2 metadata. Confirmed the comparison field `ClassLv2` is Unified Classification Level 2. FWC metadata cautions that cross-time map comparisons may be affected by mapping conventions, data collection, and processing differences; URM is not survey data. Mapping Guide documents scale/MMU sensitivity for seagrass and patch reefs and inconsistent hardbottom class assignment.
 
 Added a conservative four-pair label crosswalk to the habitat comparison report: Dredged Excavated ↔ Dredged/Excavated; Seagrass Continuous ↔ Seagrass (Continuous); Seagrass Discontinuous ↔ Seagrass (Discontinuous); Scattered Coral or Rock in Unconsolidated Sediment ↔ Scattered Coral/Rock in Unconsolidated Sediment. Other non-identical classes remain unmapped without direct definition support. `Unclassified` and `Not Classified` remain separate.
+
+## 2026-12-08 | Actual geometry-repair sensitivity results
+
+GIS audit #48096391177 / artifact 16184583910 completed successfully. Valid-only baseline: 14,585 positive-area pairs, 290.130374 km² pairwise area. Shapely `make_valid` succeeded on all 22 historical invalid records and 89 FWC invalid candidates; all became valid/non-empty, zero failures. All invalidity reasons were ring self-intersections. Historical MultiPolygons remained MultiPolygons; FWC Polygons remained Polygons.
+
+Individual area deltas were negligible floating-point differences (historical net +1.3977e-12 km²; FWC net -1.1317e-11 km²). Repaired-inclusive overlay: 35,033 positive-area pairs, 940.117157 km² pairwise area, +649.986783 km² versus valid-only baseline. This is caused by including formerly excluded invalid features, not area growth from repair. Pairwise sums can double-count and are not unique habitat area. See report.
+
+Unique-area calculation has passed an earlier 424-test run; latest attribution refinement and full current GIS audit remain pending.
