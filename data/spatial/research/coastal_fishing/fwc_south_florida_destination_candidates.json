@@ -141,7 +141,19 @@
       "source_location_reference": "Atlantic Blvd. and White St., Key West",
       "fwc_listing_type": "fishing pier",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "2010-10 reported on the individual FWC detail page"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -81.788954,
+          24.54805
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10"
     },
     {
       "id": "fwc-monroe-shark-key-bridge",
@@ -153,7 +165,19 @@
       "source_location_reference": "Overseas Hwy., MM 11.5",
       "fwc_listing_type": "fishing bridge",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "2010-10 reported on the individual FWC detail page"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -81.640647,
+          24.60438
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10"
     },
     {
       "id": "fwc-monroe-park-channel-bridge",
@@ -165,8 +189,20 @@
       "source_location_reference": "US-1, MM 18.5 in index; MM 18 in individual detail page",
       "fwc_listing_type": "fishing bridge",
       "current_access_status": "requires_current_verification",
-      "source_discrepancy": "FWC index and individual detail page differ on mile-marker reference; preserve both until resolved.",
-      "survey_date_status": "2010-10 reported on the individual FWC detail page"
+      "source_discrepancy": "FWC index lists US-1 MM 18.5; individual detail page lists MM 18.",
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -81.540994,
+          24.654428
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10"
     },
     {
       "id": "fwc-monroe-bow-channel-bridge",
@@ -178,7 +214,19 @@
       "source_location_reference": "US-1, MM 20",
       "fwc_listing_type": "fishing bridge",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "2010-10 reported on the individual FWC detail page"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -81.516811,
+          24.661755
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10"
     },
     {
       "id": "fwc-monroe-kemp-channel-pier",
@@ -190,7 +238,19 @@
       "source_location_reference": "US-1, MM 23.5",
       "fwc_listing_type": "fishing pier",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "2010-10 reported on the individual FWC detail page"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -81.465259,
+          24.662492
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10"
     },
     {
       "id": "fwc-monroe-niles-channel-west",
@@ -202,7 +262,19 @@
       "source_location_reference": "US-1, MM 25",
       "fwc_listing_type": "fishing pier",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "2010-10 reported on the individual FWC detail page"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -81.429548,
+          24.660532
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10"
     },
     {
       "id": "fwc-monroe-niles-channel-east",
@@ -214,7 +286,20 @@
       "source_location_reference": "US-1, MM 25",
       "fwc_listing_type": "fishing pier",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "individual detail page identified; survey date not yet extracted"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -81.429548,
+          24.660532
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10",
+      "source_discrepancy": "FWC index lists US-1 MM 25; individual detail page lists MM 26."
     },
     {
       "id": "fwc-monroe-pine-channel-west",
@@ -226,7 +311,20 @@
       "source_location_reference": "US-1, MM 29",
       "fwc_listing_type": "fishing pier",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "individual detail page identified; survey date not yet extracted"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -81.384675,
+          24.666884
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10",
+      "source_discrepancy": "FWC index lists US-1 MM 29; individual detail page lists MM 28.5."
     },
     {
       "id": "fwc-monroe-pine-channel-east",
@@ -238,7 +336,19 @@
       "source_location_reference": "US-1, MM 29",
       "fwc_listing_type": "fishing pier",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "individual detail page identified; survey date not yet extracted"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -81.384675,
+          24.666884
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10"
     },
     {
       "id": "fwc-monroe-spanish-harbor-pier",
@@ -250,8 +360,20 @@
       "source_location_reference": "US-1, MM 33.5 in index; MM 34 in individual detail page",
       "fwc_listing_type": "fishing pier",
       "current_access_status": "requires_current_verification",
-      "source_discrepancy": "FWC index and individual detail page differ on mile-marker reference; preserve both until resolved.",
-      "survey_date_status": "2010-10 reported on the individual FWC detail page"
+      "source_discrepancy": "FWC index lists US-1 MM 33.5; individual detail page lists MM 34.",
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -81.319505,
+          24.649121
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10"
     },
     {
       "id": "fwc-monroe-ohio-bahia-honda-bridge",
@@ -263,7 +385,19 @@
       "source_location_reference": "US-1, MM 38.5",
       "fwc_listing_type": "fishing bridge",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "individual detail page identified; survey date not yet extracted"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -81.249722,
+          24.670516
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10"
     },
     {
       "id": "fwc-monroe-missouri-ohio-bridge",
@@ -275,7 +409,19 @@
       "source_location_reference": "US-1, MM 39",
       "fwc_listing_type": "fishing bridge",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "individual detail page identified; survey date not yet extracted"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -81.242024,
+          24.674776
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2011-04"
     },
     {
       "id": "fwc-monroe-little-duck-missouri-bridge",
@@ -287,7 +433,19 @@
       "source_location_reference": "US-1, MM 39.5",
       "fwc_listing_type": "fishing bridge",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "individual detail page identified; survey date not yet extracted"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -81.234938,
+          24.678876
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2011-04"
     },
     {
       "id": "fwc-monroe-old-seven-mile-bridge-west",
@@ -299,7 +457,19 @@
       "source_location_reference": "US-1, MM 40",
       "fwc_listing_type": "fishing pier/bridge entry",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "individual detail page identified; survey date not yet extracted"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -81.227385,
+          24.682527
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10"
     },
     {
       "id": "fwc-monroe-sombrero-beach",
@@ -311,7 +481,19 @@
       "source_location_reference": "End of Sombrero Beach Rd., Marathon",
       "fwc_listing_type": "fishing pier/shore destination entry",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "individual detail page identified; survey date not yet extracted"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -81.087255,
+          24.69208
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10"
     },
     {
       "id": "fwc-monroe-toms-harbor-channel-bridge",
@@ -323,7 +505,19 @@
       "source_location_reference": "US-1, MM 61",
       "fwc_listing_type": "fishing bridge",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "individual detail page identified; survey date not yet extracted"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -80.92231,
+          24.777486
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10"
     },
     {
       "id": "fwc-monroe-toms-harbor-cut-bridge",
@@ -335,7 +529,20 @@
       "source_location_reference": "US-1, MM 61.5",
       "fwc_listing_type": "fishing bridge",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "individual detail page identified; survey date not yet extracted"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -80.90883,
+          24.782074
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10",
+      "source_discrepancy": "FWC index lists US-1 MM 61.5; individual detail page lists MM 62."
     },
     {
       "id": "fwc-monroe-long-key-viaduct",
@@ -347,8 +554,20 @@
       "source_location_reference": "US-1, MM 63.25-MM 65.25 in index; MM 63-MM 65.5 in individual detail page",
       "fwc_listing_type": "fishing bridge",
       "current_access_status": "requires_current_verification",
-      "source_discrepancy": "FWC index and individual detail page differ on mile-marker range; preserve both until resolved.",
-      "survey_date_status": "2010-10 reported on the individual FWC detail page"
+      "source_discrepancy": "FWC index lists MM 63.25-MM 65.25; individual detail page lists MM 63 and MM 65.5.",
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -80.868087,
+          24.79702
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10"
     },
     {
       "id": "fwc-monroe-channel-five-west",
@@ -360,7 +579,19 @@
       "source_location_reference": "US-1, MM 71",
       "fwc_listing_type": "fishing pier",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "2010-10 reported on the individual FWC detail page"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -80.780824,
+          24.839774
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10"
     },
     {
       "id": "fwc-monroe-channel-two-bridge",
@@ -372,7 +603,19 @@
       "source_location_reference": "US-1, MM 73",
       "fwc_listing_type": "fishing bridge",
       "current_access_status": "requires_current_verification",
-      "survey_date_status": "2010-10 reported on the individual FWC detail page"
+      "survey_date_status": "verified_on_individual_FWC_detail_page",
+      "source_map_reference_point": {
+        "type": "Point",
+        "coordinates": [
+          -80.750552,
+          24.843284
+        ],
+        "source": "FWC individual detail page Map It link ll parameter",
+        "coordinate_order": "longitude_latitude",
+        "geometry_status": "source_map_locator_only",
+        "limitation": "Map center/locator supplied by the FWC Map It link; not a surveyed structure footprint or independently surveyed fishing position."
+      },
+      "survey_date": "2010-10"
     }
   ],
   "regional_species_context": [
@@ -705,5 +948,7 @@
       "Snappers"
     ],
     "note": "Links establish canonical profile identity only. FWC regional habitat/season descriptions remain regional evidence and are not assigned to individual destination records."
-  }
+  },
+  "coordinate_policy": "The 20 Monroe County coordinates are copied from the ll parameter of each FWC individual detail page's Map It link. They are source map locator points, not surveyed pier/bridge geometries. Preserve them as source_map_reference_point and do not treat them as exact fishing positions or footprints.",
+  "survey_policy": "All 20 individual FWC detail pages have been reviewed for survey date. Eighteen report October 2010; Missouri-Ohio and Little Duck-Missouri report April 2011. FWC warns conditions may have changed since survey."
 }
