@@ -165,7 +165,7 @@ This crosswalk is research documentation only. It does not alter source attribut
 
 ## 2026-12-08 actual geometry-repair sensitivity results
 
-Inspected GIS audit #163? No: the geometry-repair experiment was run in **Biscayne Bay GIS audit #48096391177**, artifact **16184583910** (commit `4d878508f6634c561672ecbaf70efd0961693048`). The audit completed successfully and the comparison output reported:
+The geometry-repair experiment was run in **Biscayne Bay GIS audit #48096391177**, artifact **16184583910** (commit `4d878508f6634c561672ecbaf70efd0961693048`). The audit completed successfully and the comparison output reported:
 
 - Baseline valid-only overlay: 14,585 positive-area pairs; 290.130374 km² summed pairwise area.
 - Invalid features repaired in diagnostic copies: 22 historical USGS and 89 FWC v2.2 candidates.
