@@ -1,3 +1,16 @@
+## 2026-12-08 | FDEP coastal inlet extraction reviewed
+
+Manually dispatched [Coastal inlet source audit run #13](https://github.com/markeetox/LUPITA/actions/runs/48162602147) on `main` at `ff9dc407c88b7d19196c28aceba2b417f5777dbb`. The workflow completed successfully; all 15 focused tests passed, the extraction completed, and artifact `coastal-inlet-research` (ID `16220305187`) was uploaded.
+
+The artifact contains 24 DEP Coastal Inlet Management reference points in one page. Source metadata and all source OBJECTIDs were retained; all 24 features passed Point-geometry, source-ID and WGS84 coordinate checks. County counts: Collier 8, Lee 5, Dade 4, Palm Beach 4, Broward 2 and Martin 1. Management attributes: 18 `Yes`, 6 `No`.
+
+The requested county list in the report is descriptive metadata; the actual extraction is an envelope query, not a county-filtered query. The envelope therefore returns Collier, Lee and Martin records as well. No Monroe County feature was returned. Miami-Dade is labelled `Dade` in the DEP source. The four Dade points are Bakers Haulover Inlet, Government Cut, Norris Cut and Bear Cut; Broward points are Hillsboro Inlet and Port Everglades Entrance.
+
+These are DEP inlet-management reference points only. They do not establish public access, fishing permission, safe access, navigation boundaries, habitat suitability, fish presence or connectivity. Keep the artifact research-only and do not feed it to production scoring or predictions.
+
+Next: inspect the FWC Florida Fishing Pier Finder's ArcGIS item and operational service/layer schema, then extract South Florida fishing structures with original IDs and attributes. Separately identify the DEP Coastal Access Guide's raw data endpoint. Cross-check candidates with current managing-authority rules before any access record is promoted.
+
+
 ## 2026-12-08 | Bounded USGS ZIP member inventory added
 
 Added `scripts/inventory_usgs_frt_zip_members.py` and extended the existing manual Biscayne GIS audit workflow to inventory the central directories of the USGS HabitatClips, 2016/2019 LidarFiles, and ProcessedTINs ZIP archives using HTTP byte ranges. The tool performs HEAD validation, requires explicit 206 responses and exact Content-Range headers, and records member paths, compressed/uncompressed sizes, CRC32, and local-header offsets. It does not download or extract member contents.
