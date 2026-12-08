@@ -695,3 +695,6 @@ No production scoring, weights, gates, thresholds, prediction behavior, or NOAA 
 
 
 **Workflow integrity correction (2026-12-08):** GIS audit #149 showed an overall success while both new sidecar extraction steps failed because direct script imports could not resolve the `scripts` package. Those steps had `continue-on-error`, masking the failure. Fixed both imports and made ZIP inventory + sidecar extraction blocking. Corrective GIS audit [#152](https://github.com/markeetox/LUPITA/actions/runs/48003436517) is pending. Do not proceed to raster-header inspection or interpret TIN/lidar metadata until its artifact contains verified sidecar outputs.
+
+
+**Latest verified gate (GIS audit #157):** all six Deflate64 lidar sidecars extracted and CRC-verified with only 13,855 transferred bytes. Metadata indicates 1 m cells, NAD83(2011)/UTM 17N, single-band 32-bit float TIFFs, and shared coverage extent. The 2016 XML's unknown vertical datum conflicts with the dataset-level USGS processing record and remains unresolved; 2019 XML specifies NAVD88. Do not use the raster in model inputs yet. No TIFF/overview payload was downloaded. The next gate is to find a safe bounded way to inspect the actual TIFF header or a separately hosted authoritative equivalent without downloading/decompressing gigabytes. See the detailed USGS archive report.
