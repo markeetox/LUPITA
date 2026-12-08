@@ -13,7 +13,7 @@ concurrency:
 jobs:
   extract-and-validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,6 +40,9 @@ jobs:
       - name: Audit USGS Florida Reef Tract lidar metadata and archive headers
         continue-on-error: true
         run: python scripts/audit_usgs_frt_lidar_metadata.py --output-dir artifacts/usgs-frt-lidar-metadata
+      - name: Inventory USGS ZIP central directories using bounded HTTP ranges
+        continue-on-error: true
+        run: python scripts/inventory_usgs_frt_zip_members.py --output-dir artifacts/usgs-frt-zip-inventory --max-total-mb-per-archive 128
       - name: Rebase generated outputs onto latest research branch
         if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
         env:
@@ -88,6 +91,7 @@ jobs:
             artifacts/fwc-south-florida-habitat/
             artifacts/permit-fwc-reef-habitat/
             artifacts/usgs-frt-lidar-metadata/
+            artifacts/usgs-frt-zip-inventory/
             data/spatial/biscayne-subregion-habitat-audit.json
             data/spatial/biscayne-tidal-flat-patches.geojson
           if-no-files-found: warn
