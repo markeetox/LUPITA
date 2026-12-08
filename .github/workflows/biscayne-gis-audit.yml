@@ -12,7 +12,9 @@ on:
       - "scripts/extract_usgs_frt_lidar_sidecars.py"
       - "scripts/inspect_usgs_frt_geotiff_prefix.py"
       - "scripts/extract_usgs_frt_habitat_clips.py"
+      - "scripts/compare_usgs_fwc_habitat_versions.py"
       - "tests/test_usgs_habitat_clips.py"
+      - "tests/test_usgs_fwc_habitat_comparison.py"
       - "tests/test_usgs_zip_inventory.py"
       - "tests/test_usgs_tin_sidecars.py"
       - "tests/test_usgs_geotiff_prefix.py"
@@ -43,7 +45,7 @@ jobs:
       - name: Install research geometry dependencies
         run: python -m pip install shapely pyproj
       - name: Run extraction and candidate-builder tests
-        run: python -m pytest -q tests/test_biscayne_gis_extraction.py tests/test_biscayne_subregion_candidates.py tests/test_usgs_zip_inventory.py tests/test_usgs_tin_sidecars.py tests/test_usgs_lidar_sidecars.py tests/test_usgs_geotiff_prefix.py tests/test_usgs_habitat_clips.py
+        run: python -m pytest -q tests/test_biscayne_gis_extraction.py tests/test_biscayne_subregion_candidates.py tests/test_usgs_zip_inventory.py tests/test_usgs_tin_sidecars.py tests/test_usgs_lidar_sidecars.py tests/test_usgs_geotiff_prefix.py tests/test_usgs_habitat_clips.py tests/test_usgs_fwc_habitat_comparison.py
       - name: Extract FWC source and benthic geometries
         run: python scripts/extract_biscayne_bay_gis.py --output-dir artifacts/biscayne-gis
       - name: Audit South Florida FWC habitat sources (research only)
@@ -63,6 +65,8 @@ jobs:
         run: python scripts/extract_usgs_frt_lidar_sidecars.py --output-dir artifacts/usgs-frt-lidar-sidecars --max-total-mb 1
       - name: Extract and inspect bounded USGS HabitatClips archive (research only)
         run: python scripts/extract_usgs_frt_habitat_clips.py --output-dir artifacts/usgs-frt-habitat-clips --max-total-mb 32
+      - name: Compare historical USGS v2.0 lineage with FWC v2.2 (research only)
+        run: python scripts/compare_usgs_fwc_habitat_versions.py --habitat-clips-dir artifacts/usgs-frt-habitat-clips --fwc-v22 artifacts/permit-fwc-reef-habitat/unified_level_1.geojson --output-dir artifacts/usgs-frt-habitat-comparison
       - name: Inspect bounded Deflate64 GeoTIFF headers and first IFDs
         run: python scripts/inspect_usgs_frt_geotiff_prefix.py --output-dir artifacts/usgs-frt-tiff-header --max-total-mb 4
       - name: Rebase generated outputs onto latest research branch
@@ -118,6 +122,7 @@ jobs:
             artifacts/usgs-frt-lidar-sidecars/
             artifacts/usgs-frt-tiff-header/
             artifacts/usgs-frt-habitat-clips/
+            artifacts/usgs-frt-habitat-comparison/
             data/spatial/biscayne-subregion-habitat-audit.json
             data/spatial/biscayne-tidal-flat-patches.geojson
           if-no-files-found: warn
