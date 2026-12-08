@@ -721,3 +721,12 @@ After artifact inspection, compare the historical v2.0 clip with the separately 
 **Verified in GIS audit #169.** The 43-member allowlist extraction completed with CRC verification. Five block shapefiles use NAD83(2011) / UTM zone 17N and contain 73 `ClassLv2` records. These are multipart dissolved class aggregates, not individual habitat patches (31,871 parts; 2,663,207 vertices). Metadata establishes FWC-FWRI Unified Reef Map v2.0 Class Level 2 lineage, merged with USGS footprint-derived `Unclassified` polygons and clipped to the 2016/2019 lidar footprint intersection. Preserve `Unclassified` separately from `Not Classified`.
 
 **Next:** build a research-only spatial comparison between these historical v2.0 block aggregates and the already inventoried FWC v2.2 polygons. First verify coordinate transformations, block coverage, geometry validity and overlap accounting; then report class crosswalks and areas with source versions kept explicit. Do not call geometry records patches, do not infer current habitat or fish use, and do not use the comparison in production scoring. The 2016 vertical CRS discrepancy remains unresolved and is not addressed by this habitat overlay.
+
+
+## 2026-12-08 | Historical HabitatClips v2.0 lineage vs FWC v2.2 comparison
+
+**Baseline implemented; full GIS audit #171 running.** Added research-only comparison script, tests, workflow step, and artifact output. The Python test stage passed after installing GeoPandas in the workflow. Independent reproduction from artifact #169 gives 73 historical records (51 valid, 22 invalid), 27,512 FWC v2.2 features within the union of five USGS block extents (89 invalid, 27,423 valid), and 14,585 positive-area feature-pair intersections. Summed pairwise intersection area is 290.1304 km²; it is not dissolved unique coverage. The preliminary 19,706-pair count was not reproduced and is superseded.
+
+Largest discrepancy: historical Seagrass Continuous area 98.1017 km² vs 13.3966 km² pairwise intersection with valid v2.2 features. Treat this as a map-version/coverage question, not ecological change. Preserve Unclassified separately from Not Classified. No geometry repair or class normalization was applied.
+
+Next gates: inspect #171 artifact; add bounded geometry-repair sensitivity with area deltas; compute dissolved unique coverage by class/source; then review class definitions and investigate the seagrass discrepancy. All work remains research-only, with no production scoring or Permit fish-use/network claims.
