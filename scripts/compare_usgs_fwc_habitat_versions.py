@@ -14,6 +14,7 @@ from pathlib import Path
 
 import geopandas as gpd
 import numpy as np
+import pandas as pd
 import shapely
 from shapely import box
 from shapely.strtree import STRtree
@@ -45,6 +46,8 @@ def compare_layers(
         raise ValueError("Both input layers must declare a CRS.")
     if historical_class_field not in historical or fwc_class_field not in fwc:
         raise ValueError("Required class field is missing.")
+    if "block" not in historical:
+        raise ValueError("Historical input must preserve its USGS block identifier.")
     if historical.geometry.is_empty.any() or fwc.geometry.is_empty.any():
         raise ValueError("Empty geometries must be handled before comparison.")
 
@@ -180,7 +183,7 @@ def load_historical(directory: Path) -> gpd.GeoDataFrame:
     if len(frames) != 5:
         raise ValueError(f"Expected five USGS block shapefiles; found {len(frames)}.")
     return gpd.GeoDataFrame(
-        gpd.pd.concat(frames, ignore_index=True), crs=frames[0].crs
+        pd.concat(frames, ignore_index=True), crs=frames[0].crs
     )
 
 
