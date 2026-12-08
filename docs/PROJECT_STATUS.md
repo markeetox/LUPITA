@@ -1433,3 +1433,5 @@ Individual geometry area changes were effectively floating-point noise: historic
 This difference is an inclusion effect from previously excluded invalid features, not area created by repair. Pairwise areas may double-count overlaps and are not unique coverage. FWC invalid candidates are concentrated in Unconsolidated Sediment (35), Seagrass (Continuous) (27), and Seagrass (Discontinuous) (17). See the comparison report for full details.
 
 Latest attribution-summary refinement is committed; Python CI #48100236714 and GIS audit #48100236776 are pending. Unique-area accounting implementation has a passing 424-test run (#48098593055), but actual source-layer unique-area figures are not yet available.
+
+Latest Python CI #48100236714 passed **424 tests, 0 failures, 115 warnings** on commit `926d99c517033663710e46c2eb5e0b4d99e68730`, including the new repair-attribution summary test. Latest GIS audit #48100236776 is queued behind an earlier audit and will validate the current unique-area and repair-attribution output.
