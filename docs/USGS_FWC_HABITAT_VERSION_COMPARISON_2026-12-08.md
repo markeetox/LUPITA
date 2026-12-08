@@ -314,7 +314,7 @@ Every repaired historical record intersects at least one FWC v2.2 candidate. Und
 | Seagrass Discontinuous | 3 | 96.581897 |
 | Spur and Groove | 1 | 9.444001 |
 | Unconsolidated Sediment | 4 | 213.756145 |
-| **Total** | **22** | **362.804?** |
+| **Total** | **22** | **563.584689** |
 
 The per-class area column is the sum of the 22 repaired historical feature areas grouped by source class; it is not a dissolved, globally unique area and may double-count overlap between historical records. The diagnostic also shows substantial overlap contributions from FWC features that were themselves invalid and only included after temporary repair. Summed per historical record within matching classes, these repaired-FWC contributions are approximately **161.839 km²** for Seagrass (Continuous), **77.064 km²** for Unconsolidated Sediment, and **5.397 km²** for Seagrass (Discontinuous), with smaller contributions in scattered coral/rock, pavement with seagrass, and pavement. These per-record sums are not global unique coverage and must not be added across historical records.
 
