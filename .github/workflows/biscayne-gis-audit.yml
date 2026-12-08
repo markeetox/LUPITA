@@ -10,9 +10,11 @@ on:
       - "scripts/inventory_usgs_frt_zip_members.py"
       - "scripts/extract_usgs_frt_tin_sidecars.py"
       - "scripts/extract_usgs_frt_lidar_sidecars.py"
+      - "scripts/inspect_usgs_frt_geotiff_prefix.py"
       - "tests/test_usgs_zip_inventory.py"
       - "tests/test_usgs_tin_sidecars.py"
       - "tests/test_usgs_lidar_sidecars.py"
+      - "tests/test_usgs_geotiff_prefix.py"
       - "requirements.txt"
 
 permissions:
