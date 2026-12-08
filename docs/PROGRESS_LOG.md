@@ -1568,3 +1568,6 @@ No member payloads were downloaded during central-directory inventory. The earli
 Added `scripts/extract_usgs_frt_tin_sidecars.py`, restricted to the ten small per-block `metadata.xml` and `prj.adf` files. Guardrails: exact path allowlist, 64 KiB per member, 2 MiB cumulative transfer. Added `tests/test_usgs_tin_sidecars.py` and wired the diagnostic into the existing GIS audit. Commits: script `1b9fc9ce`, tests `46c4a285`, workflow `18e92d57`. Documentation report: [USGS_FRT_ZIP_INVENTORY_FOLLOWUP_2026-12-08.md](USGS_FRT_ZIP_INVENTORY_FOLLOWUP_2026-12-08.md).
 
 Python CI #700 and GIS audit #148 were still pending at this log update. Do not treat sidecar metadata as inspected until the workflow artifact is available and reviewed. No large TIN/elevation members, raster values, or depth surfaces have been admitted. No Permit aggregation nodes/edges or production model changes.
+
+
+**Verification update:** Python CI [#48000975479](https://github.com/markeetox/LUPITA/actions/runs/48000975479) passed **408 tests**, 115 warnings. JavaScript syntax check passed. Species audit inspected 130 profiles: 130 structurally valid, zero model compatibility issues, and 130 still needing research/model rebuilding. The sidecar extraction's live execution remains pending GIS audit #148.
