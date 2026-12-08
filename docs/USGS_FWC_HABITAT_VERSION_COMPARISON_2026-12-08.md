@@ -134,3 +134,31 @@ Per-class outputs report unique area within each class and overlap with the oppo
 Invalid source geometries remain excluded. Geometry repair sensitivity remains separate. FWC clipping uses the union of USGS block bounding boxes, which is a broad envelope rather than an exact lidar footprint polygon. The new regression test uses overlapping polygons to verify that two 10,000 m² features with 5,000 m² overlap dissolve to 15,000 m², and that the pairwise sum is larger than the global unique overlap.
 
 Implementation is committed on `main`; Python CI and the full GIS artifact run for this latest version are pending. No numerical results from the real source layers are claimed yet.
+
+## 2026-12-08 source-definition review: conservative class crosswalk
+
+Reviewed the FWC 2016 Mapping Guide for Partners, the FWC URM v2.0 User Guide, and the official FWC URM v2.2 metadata. The v2.2 metadata defines `ClassLv2` as Unified Classification Level 2, matching the Level 2 field used in this comparison. The v2.2 metadata also warns that comparison across different time periods may be inaccurate because mapping conventions, data collection, and computer processes can differ; it states that URM is not a survey dataset.
+
+The FWC mapping guide explicitly documents scale/MMU sensitivity for patch-reef grouping and seagrass delineation, and notes that hardbottom classes such as pavement, aggregate reef, and patch reef have not always been mapped consistently. It defines continuous seagrass as at least 90% cover and discontinuous seagrass as 10–90% cover. It also defines scattered coral/rock in unconsolidated sediment as primarily sand with scattered small rocks or coral heads below the individual patch-reef mapping threshold.
+
+Conservative crosswalk decisions for the observed label variants:
+
+| Historical USGS HabitatClips label | FWC v2.2 ClassLv2 label | Decision | Basis |
+|---|---|---|---|
+| Dredged Excavated | Dredged/Excavated | Supported label variant | Same Unified Classification class; punctuation-only label difference |
+| Seagrass Continuous | Seagrass (Continuous) | Supported semantic label variant | FWC guide defines continuous seagrass as ≥90% substrate cover |
+| Seagrass Discontinuous | Seagrass (Discontinuous) | Supported semantic label variant | FWC guide defines intermittent seagrass as 10–90% cover |
+| Scattered Coral or Rock in Unconsolidated Sediment | Scattered Coral/Rock in Unconsolidated Sediment | Supported semantic label variant | FWC guide describes the same sand-dominant habitat with scattered small rocks/coral below individual-patch scale |
+
+These are label/definition crosswalks, not proof that the mapped polygons are spatially or temporally equivalent. They do not remove the need to retain original source, map version, and class labels.
+
+No automatic crosswalk is assigned for `Colonized Pavement`, `Pavement with Seagrass`, `Pavement with Sand Channels`, `Reef Rubble with Seagrass`, or other non-identical classes without a specific source-definition match. In particular, do not collapse `Pavement with Seagrass` into `Pavement`: the FWC guide explains that hardbottom and seagrass dominance can lead to different class assignments and modifiers.
+
+Keep `Unclassified` and `Not Classified` separate. The USGS HabitatClips lineage defines `Unclassified` as areas outside the v2.0 source-map coverage, whereas `Not Classified` represents habitat area lacking a classification. Neither is a habitat type and neither should be used as a fish-absence label.
+
+Sources:
+- FWC, *Mapping Guide for Partners of the Florida Reef Tract* (December 2016): https://archive.myfwc.com/Archive/Research/GIS/unifiedreefmap-mappingguide.pdf
+- FWC, *Users Guide to the Unified Florida Reef Tract Map, Version 2.0* (December 2016): https://archive.myfwc.com/Archive/Research/GIS/unifiedreefmap-usersguide-version20.pdf
+- FWC-FWRI, *Unified Reef Map v2.2* metadata (released January 2025): https://www.arcgis.com/sharing/rest/content/items/6f4c1a90afc84222945874345fb092a2/info/metadata/metadata.xml?format=default&output=html
+
+This crosswalk is research documentation only. It does not alter source attributes, overlay geometry, production habitat layers, Permit evidence, or model behavior.
