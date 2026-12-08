@@ -1452,3 +1452,20 @@ Therefore the pairwise sum is effectively the same as global unique overlap for 
 The corrected code and regression test are committed. Latest GIS audit for the fixed implementation is queued; local calculations will be checked against its workflow artifact before final sign-off.
 
 Python CI #48101861783 passed **424 tests, 0 failures, 115 warnings** on the corrected non-contiguous-index implementation.
+
+
+## 2026-12-08 | Corrected USGS/FWC unique-area comparison verified
+
+The corrected non-contiguous-index implementation completed successfully in [Biscayne Bay GIS audit #48101861767](https://github.com/markeetox/LUPITA/actions/runs/48101861767), run #179, on commit `955b521ac505cd364aff07c4ac3a9a57897b6d82`. Downloaded and inspected review artifact 16187249701, including the workflow-produced comparison JSON.
+
+Workflow-verified values:
+- Historical USGS valid-geometry dissolved unique area: **377.410355 km²**.
+- FWC v2.2 valid-geometry dissolved unique area within the union of five USGS block bounding boxes: **2,658.825290 km²**. This is a broad bounding-box envelope, not the exact lidar footprint.
+- Global dissolved common overlap: **290.130364 km²**.
+- Valid-only pairwise sum: **290.130374 km²**, only about **9.9 m²** above the global dissolved overlap for this input set.
+- **14,585** positive-area feature-pair intersections.
+- Historical Seagrass Continuous: **98.101728 km²** unique area; **13.396638 km² (13.6559%)** overlaps the valid FWC v2.2 union.
+
+The workflow output confirms the index-alignment fix and local calculations. The repair sensitivity diagnostic also confirms 111 successful diagnostic-copy repairs (22 historical, 89 FWC), zero failures, and only floating-point-scale per-feature area changes. Repaired-inclusive pairwise totals remain a separate sensitivity result, not the unique-area baseline.
+
+The complete class-pair matrix is retained in `artifacts/usgs-frt-habitat-comparison/habitat-v20-v22-comparison.json` in the artifact. Class-level rows are non-additive across classes. The Seagrass Continuous discrepancy remains a map-version/source-coverage investigation, not evidence of ecological change. No production inputs or model behavior changed.
