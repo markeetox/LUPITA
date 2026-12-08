@@ -391,49 +391,69 @@
       "inshore_coastal_species": [
         {
           "species_name": "Bonefish",
-          "seasonal_guidance": "Early summer"
+          "seasonal_guidance": "Early summer",
+          "species_profile_id": "bonefish",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Catfish",
-          "seasonal_guidance": "Year-round"
+          "seasonal_guidance": "Year-round",
+          "profile_link_status": "no_exact_species_profile_mapping"
         },
         {
           "species_name": "Mangrove snapper",
-          "seasonal_guidance": "Year-round"
+          "seasonal_guidance": "Year-round",
+          "species_profile_id": "mangrove-snapper",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Red drum",
-          "seasonal_guidance": "Summer-fall"
+          "seasonal_guidance": "Summer-fall",
+          "species_profile_id": "red-drum",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Sheepshead",
-          "seasonal_guidance": "Year-round"
+          "seasonal_guidance": "Year-round",
+          "species_profile_id": "sheepshead",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Snook",
-          "seasonal_guidance": "Mid to late summer"
+          "seasonal_guidance": "Mid to late summer",
+          "species_profile_id": "snook",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         }
       ],
       "offshore_species_guidance": [
         {
           "species_name": "Dolphinfish",
-          "seasonal_guidance": "Early summer"
+          "seasonal_guidance": "Early summer",
+          "species_profile_id": "mahi-mahi",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "King mackerel",
-          "seasonal_guidance": "Winter-summer"
+          "seasonal_guidance": "Winter-summer",
+          "species_profile_id": "king-mackerel",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Permit",
-          "seasonal_guidance": "Spring-fall"
+          "seasonal_guidance": "Spring-fall",
+          "species_profile_id": "permit",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Sailfish",
-          "seasonal_guidance": "Late summer-fall"
+          "seasonal_guidance": "Late summer-fall",
+          "species_profile_id": "sailfish",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Snappers",
-          "seasonal_guidance": "Late winter-fall"
+          "seasonal_guidance": "Late winter-fall",
+          "profile_link_status": "no_exact_species_profile_mapping"
         }
       ],
       "evidence_scope": "Regional FWC guidance only; not linked to individual destinations."
@@ -454,53 +474,75 @@
       "inshore_coastal_species": [
         {
           "species_name": "Black drum",
-          "seasonal_guidance": "Winter-early spring"
+          "seasonal_guidance": "Winter-early spring",
+          "profile_link_status": "no_exact_species_profile_mapping"
         },
         {
           "species_name": "Catfish",
-          "seasonal_guidance": "Year-round"
+          "seasonal_guidance": "Year-round",
+          "profile_link_status": "no_exact_species_profile_mapping"
         },
         {
           "species_name": "Crevalle jack",
-          "seasonal_guidance": "Spring-summer"
+          "seasonal_guidance": "Spring-summer",
+          "species_profile_id": "jack-crevalle",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Mangrove snapper",
-          "seasonal_guidance": "Year-round"
+          "seasonal_guidance": "Year-round",
+          "species_profile_id": "mangrove-snapper",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Sheepshead",
-          "seasonal_guidance": "Year-round"
+          "seasonal_guidance": "Year-round",
+          "species_profile_id": "sheepshead",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Snook",
-          "seasonal_guidance": "Spring-mid summer"
+          "seasonal_guidance": "Spring-mid summer",
+          "species_profile_id": "snook",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Tarpon",
-          "seasonal_guidance": "Spring-summer"
+          "seasonal_guidance": "Spring-summer",
+          "species_profile_id": "tarpon",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         }
       ],
       "offshore_species_guidance": [
         {
           "species_name": "Bonefish",
-          "seasonal_guidance": "Spring-mid summer"
+          "seasonal_guidance": "Spring-mid summer",
+          "species_profile_id": "bonefish",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Dolphinfish",
-          "seasonal_guidance": "Early summer"
+          "seasonal_guidance": "Early summer",
+          "species_profile_id": "mahi-mahi",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Kingfish",
-          "seasonal_guidance": "Fall-spring"
+          "seasonal_guidance": "Fall-spring",
+          "species_profile_id": "king-mackerel",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Permit",
-          "seasonal_guidance": "Spring-fall"
+          "seasonal_guidance": "Spring-fall",
+          "species_profile_id": "permit",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Sailfish",
-          "seasonal_guidance": "Late summer-fall"
+          "seasonal_guidance": "Late summer-fall",
+          "species_profile_id": "sailfish",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         }
       ],
       "evidence_scope": "Regional FWC guidance only; not linked to individual destinations."
@@ -528,63 +570,92 @@
       "species_habitat_guidance": [
         {
           "species_name": "Snook",
-          "source_description": "Canals, tidal creeks, and other deep warm waters in cool months; near tidal passes and mangrove fringe at high tide."
+          "source_description": "Canals, tidal creeks, and other deep warm waters in cool months; near tidal passes and mangrove fringe at high tide.",
+          "species_profile_id": "snook",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Tarpon",
-          "source_description": "Found mostly inshore near bridges, pilings, rock walls, harbors, around structures, and on flats."
+          "source_description": "Found mostly inshore near bridges, pilings, rock walls, harbors, around structures, and on flats.",
+          "species_profile_id": "tarpon",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Permit",
-          "source_description": "Offshore on wrecks and debris, inshore on grass flats, sand flats, and in channels; most abundant in south Florida."
+          "source_description": "Offshore on wrecks and debris, inshore on grass flats, sand flats, and in channels; most abundant in south Florida.",
+          "species_profile_id": "permit",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Florida Pompano",
-          "source_description": "Inshore and nearshore waters, especially along sandy beaches, oyster bars, and grass beds."
+          "source_description": "Inshore and nearshore waters, especially along sandy beaches, oyster bars, and grass beds.",
+          "species_profile_id": "florida-pompano",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Spanish Mackerel",
-          "source_description": "Inshore, nearshore, and offshore over grass beds and reefs."
+          "source_description": "Inshore, nearshore, and offshore over grass beds and reefs.",
+          "species_profile_id": "spanish-mackerel",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Bonefish",
-          "source_description": "Primarily inshore; found in shallow water over grass flats and sometimes white sand."
+          "source_description": "Primarily inshore; found in shallow water over grass flats and sometimes white sand.",
+          "species_profile_id": "bonefish",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "King Mackerel",
-          "source_description": "Nearshore and offshore; occasionally taken from piers running into deep water."
+          "source_description": "Nearshore and offshore; occasionally taken from piers running into deep water.",
+          "species_profile_id": "king-mackerel",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Red Drum",
-          "source_description": "Inshore near grass beds, oyster bars, and dock pilings; deeper channels during the warmest and coolest months."
+          "source_description": "Inshore near grass beds, oyster bars, and dock pilings; deeper channels during the warmest and coolest months.",
+          "species_profile_id": "red-drum",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Goliath Grouper",
-          "source_description": "Nearshore around docks and deep holes on ledges; young often occur in estuaries, especially around oyster bars."
+          "source_description": "Nearshore around docks and deep holes on ledges; young often occur in estuaries, especially around oyster bars.",
+          "profile_link_status": "no_exact_species_profile_mapping"
         },
         {
           "species_name": "Gag Grouper",
-          "source_description": "Adults offshore over rocks and reefs; juveniles occur in seagrass beds inshore."
+          "source_description": "Adults offshore over rocks and reefs; juveniles occur in seagrass beds inshore.",
+          "species_profile_id": "gag-grouper",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Black Grouper",
-          "source_description": "Adults associated with offshore rocky bottoms, reefs, and drop-off walls; young may occur inshore in shallow water."
+          "source_description": "Adults associated with offshore rocky bottoms, reefs, and drop-off walls; young may occur inshore in shallow water.",
+          "species_profile_id": "black-grouper",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Mangrove Snapper",
-          "source_description": "Juveniles in tidal creeks, mangroves, and grass beds; adults generally nearshore or offshore on coral or rocky reefs."
+          "source_description": "Juveniles in tidal creeks, mangroves, and grass beds; adults generally nearshore or offshore on coral or rocky reefs.",
+          "species_profile_id": "mangrove-snapper",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Mutton Snapper",
-          "source_description": "Inshore associated with grass beds, mangroves, and canals; larger adults found on offshore reefs."
+          "source_description": "Inshore associated with grass beds, mangroves, and canals; larger adults found on offshore reefs.",
+          "species_profile_id": "mutton-snapper",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Lane Snapper",
-          "source_description": "Juveniles inshore over grass beds or shallow reefs; adults offshore."
+          "source_description": "Juveniles inshore over grass beds or shallow reefs; adults offshore.",
+          "species_profile_id": "lane-snapper",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         },
         {
           "species_name": "Yellowtail Snapper",
-          "source_description": "Juveniles inshore over grass beds and back reefs; adults nearshore or offshore over sandy areas near reefs."
+          "source_description": "Juveniles inshore over grass beds and back reefs; adults nearshore or offshore over sandy areas near reefs.",
+          "species_profile_id": "yellowtail-snapper",
+          "profile_link_status": "exact_filename_match_pending_profile_content_review"
         }
       ],
       "evidence_scope": "Regional FWC guidance (Florida Keys) only. These descriptions demonstrate that some species use multiple environments; they are not site-specific catch records, occupancy observations, seasonal windows, or prediction thresholds."
@@ -622,5 +693,17 @@
       "accessed_utc": "2026-12-08T21:03:32Z",
       "source_scope": "Regional habitat and environment descriptions for selected Florida Keys sport fish; not site-specific observations."
     }
-  ]
+  ],
+  "species_integration": {
+    "canonical_profile_root": "data/species/",
+    "linking_rule": "Only exact filename matches are assigned species_profile_id. Generic groups or names without an exact profile remain unlinked and must not be silently mapped.",
+    "exact_filename_match_count": 33,
+    "unlinked_names": [
+      "Black drum",
+      "Catfish",
+      "Goliath Grouper",
+      "Snappers"
+    ],
+    "note": "Links establish canonical profile identity only. FWC regional habitat/season descriptions remain regional evidence and are not assigned to individual destination records."
+  }
 }
