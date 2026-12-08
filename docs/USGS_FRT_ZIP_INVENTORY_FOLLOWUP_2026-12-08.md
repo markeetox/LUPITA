@@ -82,3 +82,15 @@ The inventory remains metadata-only: no member contents were downloaded or extra
 The next controlled inspection should extract only small sidecars from both archives:
 1. ProcessedTIN: the ten `metadata.xml` and `prj.adf` files (already implemented and awaiting live workflow artifact).
 2. LidarFiles: two `.tfw`, two `.aux.xml`, and two `.xml` sidecars, subject to strict per-file and total byte limits. Do not extract the multi-gigabyte GeoTIFFs or overview payloads.
+
+
+## 2026-12-08 live sidecar workflow correction
+
+GIS audit [#149](https://github.com/markeetox/LUPITA/actions/runs/48001834068) reported an overall successful conclusion, but inspection of its job log showed that both sidecar extraction commands actually exited with code 1: direct script execution could not resolve the package-qualified import `scripts.inventory_usgs_frt_zip_members`. The workflow had `continue-on-error: true` on these extraction steps, so the overall job continued and uploaded an artifact without either sidecar output directory. **No TIN or lidar sidecar content was extracted in run #149.** The artifact must not be treated as a successful metadata inspection.
+
+Corrective commits on `main`:
+- `658d376896a347c1e2ff3c45690e590098528620`: make the TIN extractor import the shared module correctly when run directly or imported in tests.
+- `14e2bd836011fd62368157c1f68c328cb06fe821`: same direct-execution/import fix for the lidar extractor.
+- `7044b02dc9b945a58c77c62cbc1570db1e7cf01d`: remove `continue-on-error` from ZIP inventory and both sidecar extraction steps, so a failure blocks the GIS audit rather than producing a misleading green result.
+
+Corrective GIS audit [#152](https://github.com/markeetox/LUPITA/actions/runs/48003436517) was triggered from the workflow fix and is pending at this report update. Its artifact must be inspected for both `tin-sidecar-metadata.json` and `lidar-sidecar-metadata.json` before claiming extraction success. The successful geometry/candidate portions of run #149 remain valid; only its two sidecar extraction steps failed. No raster or TIN payload was downloaded, and no elevation data is admitted for model use.
