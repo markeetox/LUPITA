@@ -1,3 +1,13 @@
+## 2026-12-08 | Bounded USGS ZIP member inventory added
+
+Added `scripts/inventory_usgs_frt_zip_members.py` and extended the existing manual Biscayne GIS audit workflow to inventory the central directories of the USGS HabitatClips, 2016/2019 LidarFiles, and ProcessedTINs ZIP archives using HTTP byte ranges. The tool performs HEAD validation, requires explicit 206 responses and exact Content-Range headers, and records member paths, compressed/uncompressed sizes, CRC32, and local-header offsets. It does not download or extract member contents.
+
+Safety limits: maximum 64 MiB per individual range and 128 MiB cumulative transfer per archive by default. Per-archive failures are recorded and do not block the GIS candidate audit. The artifact now includes `artifacts/usgs-frt-zip-inventory/zip-member-inventory.json` and a readable text inventory. The existing workflow timeout was increased from 25 to 35 minutes to allow the bounded directory requests.
+
+Commits: inventory script `86bdfd52a9693c6c1e6b8bc2cfec73bccf9a861f`; workflow integration `0d0b3862fe347f228fccd3aa34ebbc38c00de93d`.
+
+**Verification pending:** the updated workflow has not yet been dispatched. Once run, inspect the three inventories, identify candidate lidar/TIN tile members, and only then fetch small header/metadata ranges or selected tiles. No raster values, Permit habitat-use claims, aggregation nodes, network edges, production inputs, scores, weights, profiles, or predictions have been changed.
+
 ## 2026-12-08 | Permit FWC geometry and USGS archive audit reviewed
 
 Manually dispatched the existing Biscayne Bay GIS geometry audit: [run 47946717081](https://github.com/markeetox/LUPITA/actions/runs/47946717081). The workflow completed successfully and uploaded artifact [biscayne-bay-gis-review](https://github.com/markeetox/LUPITA/actions/runs/47946717081/artifacts/16117126408) (284 MB). All extraction, candidate-builder, validation, and persistence steps completed.
