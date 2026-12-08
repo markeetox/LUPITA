@@ -14,11 +14,18 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-from scripts.inventory_usgs_frt_zip_members import (
-    HttpRangeFile,
-    RequestBudget,
-    RangeRequestError,
-)
+if __package__:
+    from scripts.inventory_usgs_frt_zip_members import (
+        HttpRangeFile,
+        RequestBudget,
+        RangeRequestError,
+    )
+else:  # Direct execution: Python places scripts/ rather than the repo root on sys.path.
+    from inventory_usgs_frt_zip_members import (
+        HttpRangeFile,
+        RequestBudget,
+        RangeRequestError,
+    )
 
 ARCHIVE_URL = (
     "https://coastal.er.usgs.gov/data-release/doi-P9CHC95D/"
