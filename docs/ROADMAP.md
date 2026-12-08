@@ -689,3 +689,6 @@ No production scoring, weights, gates, thresholds, prediction behavior, or NOAA 
 
 
 **Archive inventory update (2026-12-08):** all three USGS archive central directories are now successfully inventoried in GIS audit [#47999628547](https://github.com/markeetox/LUPITA/actions/runs/47999628547): HabitatClips 43 members, LidarFiles 60, ProcessedTIN 67. The prior LidarFiles timeout was transient. LidarFiles contains 2016/2019 GeoTIFF elevation members of approximately 2.87 GB and 2.82 GB uncompressed, plus small sidecars. No member contents have yet been extracted. Next inspect only bounded metadata/georeferencing sidecars before deciding whether any elevation data merits further handling. See [the detailed inventory report](USGS_FRT_ZIP_INVENTORY_FOLLOWUP_2026-12-08.md).
+
+
+**Next bounded metadata inspection:** a second extractor now targets only the six small LidarFiles GeoTIFF sidecars (two world files, two auxiliary XML files, two metadata XML files), with a strict 1 MiB total transfer budget. The processed-TIN extractor remains limited to ten small per-block metadata/projection files. Both are wired into the GIS audit; Python CI #702 and GIS audit #149 are pending. Inspect actual sidecar contents before deciding whether to handle any TIN/elevation payloads.
