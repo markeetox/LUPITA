@@ -1781,3 +1781,16 @@ This output is lineage and comparison diagnostics only. It does not alter source
 - Identified FWC Where to Saltwater Fish and regional Boating and Angling Guides as named-destination/species/seasonal discovery sources, not site-specific catch observations.
 - Next: inspect official map item/service metadata; extract Miami-Dade, Broward, Palm Beach and Monroe candidate records; crosswalk existing bridge geometry; verify fishing permission with each managing authority.
 - Research-only. No site coordinates, fish-presence claims, species profile changes, production scores, model weights, API output, predictions or `data` branch exports were created or changed.
+
+
+## 2026-12-08 | Coastal destination candidates and DEP inlet extraction path
+
+- Added 16 named South Florida fishing destination candidates from FWC's official regional guide: four Miami-Dade, two Broward and ten Palm Beach. They are name-only research candidates; no coordinates, access permissions or site-level species claims were inferred.
+- Preserved FWC species/season and habitat guidance for Miami-Dade/Broward and Palm Beach at regional scope. The same species system remains applicable across inshore/coastal and offshore environments; regional guidance is not attached to each named destination.
+- Identified and inspected the official FDEP Coastal Inlet Management service: `OpenData/COASTAL_ENV_PERM/MapServer/7`, service item `0fe5371c83184a3a84918f6d0dcb42f9`. The layer is point geometry with source fields including OBJECTID, INLET_NAME, COUNTY, MANAGED_INLET, INLET_MGMT_PLAN and IMP_APPROVED_DATE.
+- Added `scripts/audit_dep_coastal_inlets.py` for bounded South Florida extraction, source metadata capture, original ID/attribute preservation, pagination, WGS84 geometry validation and explicit interpretation limits.
+- Added `.github/workflows/coastal-inlet-audit.yml`: focused tests run on relevant pushes to `main`; manual dispatch performs extraction and uploads the GeoJSON/report artifact.
+- Added `tests/test_dep_coastal_inlets.py` for geometry, coordinate, source-ID and evidence-scope validation.
+- Updated `data/spatial/coastal-fishing-access-sources.json` with the verified FDEP endpoint and current extraction status.
+- Extraction is not yet executed. No inlet record counts or downloaded features are claimed pending the manual workflow artifact.
+- No production species profiles, scoring, prediction behavior, API, NOAA settings or `data` branch publication changed.
