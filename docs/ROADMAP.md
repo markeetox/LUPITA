@@ -714,3 +714,10 @@ Next: inspect the small HabitatClips archive and evaluate whether ProcessedTIN s
 Important lineage: official USGS metadata says the HabitatClips map is FWC Unified Reef Map v2.0 clipped to the 2016/2019 DEM intersection footprint, with added unclassified polygons where the DEM extends beyond the map. This is historical analysis context, not a current habitat survey. The ProcessedTIN sidecars reference `Diff_m Mass_Points`; assume no absolute-depth use until TIN semantics are verified.
 
 After artifact inspection, compare the historical v2.0 clip with the separately inventoried FWC v2.2 map while preserving source version, block, class, and unclassified/unknown distinctions. Keep all outputs research-only.
+
+
+## Completed: HabitatClips bounded extraction and artifact inspection
+
+**Verified in GIS audit #169.** The 43-member allowlist extraction completed with CRC verification. Five block shapefiles use NAD83(2011) / UTM zone 17N and contain 73 `ClassLv2` records. These are multipart dissolved class aggregates, not individual habitat patches (31,871 parts; 2,663,207 vertices). Metadata establishes FWC-FWRI Unified Reef Map v2.0 Class Level 2 lineage, merged with USGS footprint-derived `Unclassified` polygons and clipped to the 2016/2019 lidar footprint intersection. Preserve `Unclassified` separately from `Not Classified`.
+
+**Next:** build a research-only spatial comparison between these historical v2.0 block aggregates and the already inventoried FWC v2.2 polygons. First verify coordinate transformations, block coverage, geometry validity and overlap accounting; then report class crosswalks and areas with source versions kept explicit. Do not call geometry records patches, do not infer current habitat or fish use, and do not use the comparison in production scoring. The 2016 vertical CRS discrepancy remains unresolved and is not addressed by this habitat overlay.
