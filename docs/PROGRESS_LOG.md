@@ -1603,3 +1603,10 @@ Added `scripts/extract_usgs_frt_habitat_clips.py` with an exact 43-member allowl
 Official USGS metadata says HabitatClips is the FWC Unified Reef Map v2.0 clipped to the 2016/2019 DEM intersection footprint, with extra unclassified polygons for DEM coverage outside the map. Treat it as a historical analysis mask, not a current independent habitat map. ProcessedTIN lineage references `Diff_m Mass_Points`; treat it as likely elevation-change TIN, not absolute bathymetry, pending data-structure validation.
 
 Next: inspect #169 artifact for block shapefile extents, attribute schemas, and metadata; then compare its historical v2.0 coverage with the FWC v2.2 habitat inventory without conflating classes or treating unclassified coverage as absence. No production inputs or model behavior changed.
+
+
+## 2026-12-08 | GIS audit #169: HabitatClips extraction verified
+
+GIS audit #169 completed successfully. Artifact `16167455643` confirms all 43 allowlisted HabitatClips members extracted and CRC-verified. Five polygon shapefiles are NAD83(2011) / UTM zone 17N. Their DBFs contain 73 class-dissolved multipart features, not 73 habitat patches; the files contain 31,871 geometry parts and 2,663,207 vertices. Processing metadata documents merge, clip and dissolve by `ClassLv2` into five analysis blocks.
+
+Source lineage is FWC-FWRI Unified Florida Reef Tract Map v2.0 Class Level 2 plus a USGS footprint-derived `Unclassified` category, clipped to the 2016/2019 lidar footprint intersection. `Unclassified` means outside v2.0 map coverage and is distinct from `Not Classified`. This historical derivative is not a current habitat survey or fish-use evidence. No v2.2 overlay has yet been performed. Candidate persistence was skipped; no data outputs committed. Production behavior unchanged.
