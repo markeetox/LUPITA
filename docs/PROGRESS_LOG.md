@@ -1710,3 +1710,11 @@ This output is lineage and comparison diagnostics only. It does not alter source
 - Every repaired historical record intersects FWC v2.2 candidates and has near-complete same-class overlap at displayed precision.
 - Repaired-invalid FWC candidates materially affect some historical overlays, especially Seagrass (Continuous), Unconsolidated Sediment, and Seagrass (Discontinuous). Per-record overlap sums are not global unique coverage and must not be added across records.
 - Python CI #735: 426 passed, 0 failed. No production/source geometry/model/prediction changes.
+
+
+## 2026-12-08 | Source-date and mapping-method lineage review
+
+- Reviewed all 22 invalid historical records against FWC v2.2 source-map footprints. Footprint intersections are non-exclusive: Florida Keys NOAA 21 records; Biscayne Bay NPS 8; Biscayne/Miami-Dade NSU 5; Marquesas FWC 5; Broward-Miami NSU 3; Hawk Channel FWC 1.
+- Preserved footprint Date_Range and MinMapUnit as broad provenance metadata, not exact per-feature acquisition dates.
+- Reviewed source-specific mapping metadata: NOAA IKONOS/aerial interpretation and field validation; NPS inshore/offshore map merge; NSU composite with varied source imagery/MMUs; Marquesas IKONOS plus drop-video/snorkel/SCUBA field calibration; Hawk Channel side-scan sonar/WorldView-2/lidar, with accuracy not assessed.
+- FWC Mapping Guide documents MMU/scale and classification inconsistencies; URM v2.0 integration includes crosswalk and seam/geometry/class edits. No ecological-change inference or production changes.
