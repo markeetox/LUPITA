@@ -786,3 +786,12 @@ Verified results: historical dissolved unique area **377.410355 km²**; FWC v2.2
 Historical Seagrass Continuous remains **98.101728 km²**, with **13.396638 km² (13.6559%)** overlapping valid FWC v2.2 geometry. This is a map-version/source-coverage discrepancy to investigate, not ecological change. Next research task: trace the source-map footprints, contributing source identifiers, acquisition dates and class lineage behind the Seagrass Continuous difference. Preserve original labels and source provenance; do not normalize unsupported classes or infer fish use.
 
 The geometry-repair sensitivity output remains separate from the valid-only unique-area baseline. No production habitat layer, Permit network, species profile, score, probability, ranking, or prediction input was changed.
+
+
+## 2026-12-08 | Seagrass Continuous source-lineage correction
+
+Targeted source-lineage analysis found that the historical USGS Seagrass Continuous polygon (Block03; **98.101728 km²**) lies entirely inside the FWC Florida Keys NOAA source footprint (2006–2011; 1 acre MMU). The FWC v2.2 valid-only overlap of **13.6559%** was incomplete because it excluded invalid geometries.
+
+FWC feature OBJECTID **27246** (Keys NOAA; Level 4 Sand, Seagrass (Continuous)) is invalid due to a ring self-intersection. Its diagnostic make_valid copy preserves area to floating-point precision and contributes **84.705094 km²** of overlap. Valid FWC features contribute **13.396618 km²**; combined unique overlap after diagnostic repair is **98.101712 km²**, approximately **99.9999845%** of the historical class area. This corrects the earlier interpretation: the apparent map-version gap is largely an invalid-geometry exclusion effect, not evidence of ecological change.
+
+A repeatable source-lineage diagnostic and source-footprint input were added to the existing GIS workflow. Python CI #733 passed 425 tests, 0 failures. GIS audit #48112068145 is pending independent artifact verification. Next: inspect the new workflow JSON, confirm source and footprint attribution, then retain the corrected interpretation in the comparison report. No production model or data changes.

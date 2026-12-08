@@ -226,3 +226,56 @@ The same artifact independently confirms the repair-sensitivity diagnostic: 22 h
 **Interpretation boundaries remain unchanged:** invalid source geometries are excluded from the unique-area baseline; class-specific and class-pair areas are not additive across classes; source class labels remain preserved; no fish occupancy, Permit aggregation, movement, suitability, score, probability, ranking, or production input is inferred or created. No production data, species profile, NOAA acquisition setting, prediction, score, weight, gate, or threshold was changed.
 
 The earlier local-only and queued-verification statements in this report are superseded by this completed workflow verification. Python CI #48101861783 had already passed 424 tests, 0 failures, 115 warnings.
+
+
+## 2026-12-08 source-lineage correction: Seagrass Continuous
+
+The earlier **13.6559%** figure is correct only for the valid-only FWC v2.2 geometry baseline. It is not a complete source-lineage comparison because the baseline deliberately excludes invalid source geometries. A targeted follow-up against the inspected GIS audit #179 artifact identifies one invalid FWC feature that accounts for most of the apparent gap.
+
+### Historical geometry and source footprint
+
+- The historical USGS Seagrass Continuous class is one valid multipart record in **Block03**, with **98.101727708 km²** of dissolved area.
+- The record's full area intersects the FWC source-map footprint **Florida Keys NOAA** (footprint OBJECTID 5).
+- That footprint records a source date range of **2006–2011** and a **1 acre MMU**.
+- The footprint overlap is **98.101727708 km² (100%)** of the historical class geometry.
+- The FWC v2.2 feature source label is **Keys NOAA**. The footprint label is **Florida Keys NOAA**. They are retained verbatim; the spatial relationship is documented without silently normalizing the labels.
+
+### FWC v2.2 feature lineage
+
+Within the union of the five USGS block bounding boxes, the FWC candidate set contains **2,578** Seagrass (Continuous) features: **2,551 valid** and **27 invalid**.
+
+The relevant source is Keys NOAA. Its valid FWC continuous-seagrass features intersect the historical geometry in **14 valid features**, with **13.396618148 km²** of dissolved unique overlap.
+
+One additional Keys NOAA feature is invalid:
+
+| Attribute | Value |
+|---|---|
+| FWC OBJECTID | **27246** |
+| Source row index in extracted GeoJSON | 24663 |
+| ClassLv0 | Seagrass |
+| ClassLv1 / ClassLv2 / ClassLv3 | Seagrass (Continuous) |
+| ClassLv4 | Sand, Seagrass (Continuous) |
+| Original validity | Ring Self-intersection |
+| Original area | 432.449910108 km² |
+| Repaired area (diagnostic copy) | 432.449910108 km² |
+| Area delta | −9.4771 × 10⁻¹² km² |
+| Repaired geometry overlap with historical class | **84.705094341 km²** |
+
+The feature is a Polygon before and after make_valid; the repaired geometry is valid and non-empty. Its area is preserved to floating-point precision. The repaired feature is not evidence that the repair reconstructs the intended ecological boundary; it only makes a bounded overlay sensitivity calculation possible.
+
+### Reconciled overlap accounting
+
+| Measure | Unique overlap |
+|---|---:|
+| Valid FWC Keys NOAA continuous-seagrass features | 13.396618148 km² |
+| Invalid FWC feature after diagnostic repair | 84.705094341 km² |
+| Combined valid + repaired diagnostic geometry | **98.101712489 km²** |
+| Historical USGS class area | 98.101727708 km² |
+
+The combined diagnostic overlap covers approximately **99.9999845%** of the historical class area. The remaining difference is about **15.2 m²**. Invalid-feature overlap is calculated after temporary repair and dissolved before intersection; it is not added as a raw feature-area sum.
+
+**Interpretation correction:** the previous 13.6559% valid-only result must not be described as evidence that the newer map omitted or lost roughly 86% of this seagrass area. Most of that difference is explained by one invalid FWC v2.2 polygon excluded from the baseline. The historical polygon and the FWC source footprint align spatially, and the source footprint identifies 2006–2011 mapping lineage. The 2025 v2.2 release date is not a new survey date. These records do not establish present-day habitat condition or ecological change.
+
+A repeatable seagrass_source_lineage diagnostic was added to the comparison script. It preserves original FWC source/class fields, reports invalid feature IDs and repair sensitivity separately, and compares source-footprint metadata against the historical class. The GIS workflow now passes the source-footprints GeoJSON into the script. Python CI #733 passed **425 tests, 0 failures, 115 warnings**. Full GIS audit #48112068145 is pending at the time of this update; its artifact must independently confirm the new JSON output before the workflow result is called verified.
+
+No source geometry was modified. No habitat layer, production input, Permit network, species profile, score, probability, ranking, prediction, or NOAA acquisition setting changed.

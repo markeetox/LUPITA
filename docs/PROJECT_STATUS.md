@@ -1469,3 +1469,16 @@ Workflow-verified values:
 The workflow output confirms the index-alignment fix and local calculations. The repair sensitivity diagnostic also confirms 111 successful diagnostic-copy repairs (22 historical, 89 FWC), zero failures, and only floating-point-scale per-feature area changes. Repaired-inclusive pairwise totals remain a separate sensitivity result, not the unique-area baseline.
 
 The complete class-pair matrix is retained in `artifacts/usgs-frt-habitat-comparison/habitat-v20-v22-comparison.json` in the artifact. Class-level rows are non-additive across classes. The Seagrass Continuous discrepancy remains a map-version/source-coverage investigation, not evidence of ecological change. No production inputs or model behavior changed.
+
+
+## 2026-12-08 | Seagrass Continuous source-lineage correction
+
+A targeted follow-up of GIS artifact #179 traced the historical USGS Seagrass Continuous multipart record (Block03, **98.101727708 km²**) to the FWC **Florida Keys NOAA** source-map footprint (2006–2011; 1 acre MMU), which covers 100% of that historical geometry.
+
+The FWC v2.2 valid-only baseline overlap of **13.396618 km² (13.6559%)** was incomplete for interpretation because one invalid FWC Keys NOAA feature had been excluded. FWC OBJECTID **27246** (Sand, Seagrass (Continuous), source row index 24663) is a ring-self-intersection polygon. Its original area is 432.449910108 km²; make_valid changes its area only by floating-point noise, while its repaired diagnostic copy overlaps **84.705094 km²** of the historical class. Combining valid FWC geometry with that repaired diagnostic copy produces **98.101712 km²** unique overlap, approximately 99.9999845% of the historical class area (about 15.2 m² short).
+
+This supersedes the earlier interpretation of the 13.6559% valid-only overlap as a broad map-version/source-coverage gap. The dominant difference is explained by one invalid FWC polygon excluded from the baseline. The FWC feature source label Keys NOAA and footprint source label Florida Keys NOAA remain verbatim and are not automatically normalized. The footprint's 2006–2011 date range is source lineage metadata, not a 2025 survey date.
+
+Added repeatable source-lineage diagnostics to scripts/compare_usgs_fwc_habitat_versions.py, passed the source-footprints GeoJSON through .github/workflows/biscayne-gis-audit.yml, and added a regression test. Python CI #733 passed **425 tests, 0 failures, 115 warnings**. Full GIS audit #48112068145 is pending independent artifact verification.
+
+All repair work remains in temporary diagnostic copies. No source geometry, production habitat, Permit network, species profile, scoring, prediction, or NOAA acquisition behavior changed.

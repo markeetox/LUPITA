@@ -1679,3 +1679,14 @@ Python CI #48101861783 passed 424 tests, 0 failures, 115 warnings on the correct
 Verified: historical unique area **377.410355 km²**; FWC valid unique area within the broad five-block bounding-box envelope **2,658.825290 km²**; global dissolved common overlap **290.130364 km²**; pairwise overlay sum **290.130374 km²** (difference approximately **9.9 m²**); **14,585** positive-area pairs. The pairwise sum is effectively equal to the dissolved global overlap for these inputs.
 
 Historical Seagrass Continuous remains **98.101728 km²**, with **13.396638 km² (13.6559%)** overlapping valid FWC v2.2 geometry. Treat this as a source/map-version coverage discrepancy, not ecological change. FWC area is clipped to a broad bounding-box envelope, not exact lidar footprint. Invalid geometries remain excluded from unique-area baseline; repair sensitivity remains separate. No production or prediction behavior changed.
+
+
+## 2026-12-08 | Seagrass Continuous source-lineage correction
+
+Traced the historical USGS Seagrass Continuous class (one valid Block03 multipart record, **98.101727708 km²**) to the FWC Florida Keys NOAA source-map footprint. That footprint's recorded source date range is **2006–2011**, its MMU is **1 acre**, and it intersects 100% of the historical class geometry.
+
+The earlier valid-only overlap of **13.396618 km² (13.6559%)** was incomplete for interpretation because invalid FWC source geometries were excluded. Identified FWC v2.2 OBJECTID **27246**, source Keys NOAA, class Seagrass (Continuous), Level 4 Sand, Seagrass (Continuous), with a ring self-intersection. Temporary make_valid changes its 432.449910108 km² area only at floating-point precision. Its repaired diagnostic copy overlaps **84.705094 km²** of the historical class. Valid + repaired diagnostic FWC geometry yields **98.101712 km²** unique overlap, approximately **99.9999845%** of the historical class (about 15.2 m² short).
+
+The 13.6559% figure remains the valid-only baseline statistic, not a measure of total mapped overlap after repair sensitivity. The source footprint is 2006–2011 lineage, not a new 2025 survey. Preserve Keys NOAA and Florida Keys NOAA as separate original labels; their spatial correspondence is documented, not normalized.
+
+Added a repeatable seagrass_source_lineage JSON section and passed source-footprint input through the existing GIS workflow. Added regression coverage. Python CI #733 passed **425 tests, 0 failures, 115 warnings**. Full GIS audit #48112068145 is pending artifact verification. No production data or model behavior changed.
