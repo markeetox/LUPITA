@@ -1553,3 +1553,18 @@ Added four focused tests covering central-directory-only reads, exact Content-Ra
 - `2016_2019_ProcessedTINs.zip`: inventory failed with BadZipFile after 22 bytes were counted.
 - No member payloads downloaded or extracted. Neither large archive has a verified member list or raster header.
 - Added explicit HTTP range I/O error wrapping and a regression test (commits `0442d45c40a82a15455b4b149cb5939927b4f617` and `15396ca03f9da867cc5c6144d9e1295fd6ce923c`). Re-run GIS inventory output is pending; do not claim the large archive inventory is fixed until the new error/result is inspected.
+
+
+## 2026-12-08 | USGS ZIP inventory diagnosis and TIN sidecar extraction
+
+GIS audit [#47999624399](https://github.com/markeetox/LUPITA/actions/runs/47999624399) completed successfully; artifact [16140709043](https://github.com/markeetox/LUPITA/actions/runs/47999624399/artifacts/16140709043) was downloaded and inspected.
+
+- `HabitatClips.zip`: complete, 43 members, 4,677 transferred bytes / 3 range requests.
+- `2016_2019_ProcessedTINs.zip`: complete, 67 members, 7,876 transferred bytes / 4 range requests. Five block folders contain small `metadata.xml` and `prj.adf` sidecars plus large TIN structures.
+- `2016_2019_LidarFiles.zip`: still incomplete. Improved error reporting identifies a timeout on the final 22-byte range request at byte offsets 3,454,578,614–3,454,578,635. This is a transport failure, not proof of archive corruption.
+
+No member payloads were downloaded during central-directory inventory. The earlier claim that both large archives failed is superseded: ProcessedTIN is now inventoried successfully; only LidarFiles remains unresolved.
+
+Added `scripts/extract_usgs_frt_tin_sidecars.py`, restricted to the ten small per-block `metadata.xml` and `prj.adf` files. Guardrails: exact path allowlist, 64 KiB per member, 2 MiB cumulative transfer. Added `tests/test_usgs_tin_sidecars.py` and wired the diagnostic into the existing GIS audit. Commits: script `1b9fc9ce`, tests `46c4a285`, workflow `18e92d57`. Documentation report: [USGS_FRT_ZIP_INVENTORY_FOLLOWUP_2026-12-08.md](USGS_FRT_ZIP_INVENTORY_FOLLOWUP_2026-12-08.md).
+
+Python CI #700 and GIS audit #148 were still pending at this log update. Do not treat sidecar metadata as inspected until the workflow artifact is available and reviewed. No large TIN/elevation members, raster values, or depth surfaces have been admitted. No Permit aggregation nodes/edges or production model changes.
