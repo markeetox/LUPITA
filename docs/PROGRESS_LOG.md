@@ -1644,3 +1644,9 @@ Added a bow-tie regression test verifying repair area change and sensitivity ove
 Implemented a separate unique-area diagnostic: dissolve valid historical and FWC geometries by original class; calculate global source unions and one global dissolved common-overlap area; emit per-class unique coverage and dissolved class-pair intersections with non-additivity warnings. FWC valid candidates are clipped to the union of the five USGS block bounding boxes before dissolution. This broad envelope is not an exact lidar footprint polygon.
 
 Invalid geometries remain excluded from this unique-area calculation; repair sensitivity stays separate. Added overlapping-polygon regression coverage: 2 × 10,000 m² polygons overlapping by 5,000 m² must dissolve to 15,000 m², while pairwise overlay remains larger. Python CI #48098593055 and GIS audit #48098592742 are pending. No actual GIS source measurements yet.
+
+## 2026-12-08 | FWC class-definition review
+
+Reviewed official FWC Mapping Guide (2016), URM v2.0 User Guide, and v2.2 metadata. Confirmed the comparison field `ClassLv2` is Unified Classification Level 2. FWC metadata cautions that cross-time map comparisons may be affected by mapping conventions, data collection, and processing differences; URM is not survey data. Mapping Guide documents scale/MMU sensitivity for seagrass and patch reefs and inconsistent hardbottom class assignment.
+
+Added a conservative four-pair label crosswalk to the habitat comparison report: Dredged Excavated ↔ Dredged/Excavated; Seagrass Continuous ↔ Seagrass (Continuous); Seagrass Discontinuous ↔ Seagrass (Discontinuous); Scattered Coral or Rock in Unconsolidated Sediment ↔ Scattered Coral/Rock in Unconsolidated Sediment. Other non-identical classes remain unmapped without direct definition support. `Unclassified` and `Not Classified` remain separate.
