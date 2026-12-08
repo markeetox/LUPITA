@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "catalog_id": "south-florida-coastal-fishing-access-source-inventory",
+  "status": "research_source_registry",
+  "region": "south_florida",
+  "created_utc": "2026-12-08T21:01:14Z",
+  "purpose": "Track authoritative sources for coastal shore-fishing access discovery. This registry is not a list of approved fishing locations and contains no inferred coordinates or fish-presence claims.",
+  "integration_contract": {
+    "species_system": "Use the existing canonical data/species profiles across all regions and environments. Access sites do not own or restrict the canonical species list.",
+    "map_model": "Render access, habitat, environmental observations, closures, and species opportunities as connected layers in the same map and query experience.",
+    "evidence_linkage": "Associate species with places only through explicit species-site evidence or validated habitat/environment model results. Keep access evidence separate from ecological evidence.",
+    "production_status": "Research-only. No production scoring, weights, species profiles, prediction outputs, API contracts, or access permissions are changed."
+  },
+  "source_classes": [
+    {
+      "id": "fwc-fishing-pier-finder",
+      "publisher": "Florida Fish and Wildlife Conservation Commission",
+      "title": "Florida Fishing Pier Finder",
+      "source_url": "https://myfwc.maps.arcgis.com/apps/webappviewer/index.html?id=bd38784e43d74550b682e448ef1f7a71",
+      "landing_page": "https://myfwc.com/research/gis/fisheries/",
+      "source_type": "official_fishing_access_inventory",
+      "intended_use": [
+        "public fishing piers",
+        "jetties",
+        "fishing-specific bridges",
+        "fishing fingers"
+      ],
+      "known_fields_or_filters": [
+        "county",
+        "feature name",
+        "city",
+        "feature type",
+        "whether pier owner provides a fishing license"
+      ],
+      "coverage": "Statewide Florida; South Florida subset to be extracted and verified",
+      "geometry_status": "source_service_not_yet_identified",
+      "access_evidence_status": "official_fishing_access_inventory_but_each_record_and_current_operating_conditions_require_review",
+      "limitations": [
+        "The public web map is identified, but its underlying queryable feature service and export schema have not yet been verified.",
+        "Do not infer beach fishing permission from this pier/structure inventory.",
+        "A listed fishing structure does not establish target-species presence or current catch conditions."
+      ],
+      "next_action": "Inspect ArcGIS item metadata, operational layers, service URLs, layer schemas, and South Florida records before extraction.",
+      "source_notes": "FWC describes the finder as covering publicly accessible fishing piers, jetties, fishing-specific bridges and fishing fingers. Its filters include county, feature name, city, feature type and pier-license provision.",
+      "references": [
+        "https://myfwc.com/research/gis/fisheries/",
+        "https://myfwc.com/news/all-news/pier-finder-521/"
+      ]
+    },
+    {
+      "id": "fdep-coastal-access-guide",
+      "publisher": "Florida Department of Environmental Protection, Florida Coastal Management Program",
+      "title": "Florida Coastal Access Guide",
+      "source_url": "https://floridadep.gov/rcp/coastal-access-guide/content/florida-coastal-access-guide",
+      "access_map_url": "https://ca.dep.state.fl.us/",
+      "source_type": "official_public_coastal_access_inventory",
+      "intended_use": [
+        "public beach access",
+        "shoreline access context",
+        "parking",
+        "accessibility",
+        "facilities",
+        "fees"
+      ],
+      "coverage": "Florida coastline, including Atlantic coast and South Florida",
+      "geometry_status": "official_interactive_map_identified_raw_layer_pending",
+      "access_evidence_status": "public_coastal_access_only_not_fishing_permission",
+      "limitations": [
+        "Public beach access does not establish that fishing is permitted at that access point.",
+        "Site-specific municipal, county, state-park, swimming-zone, wildlife, and time restrictions must be checked independently.",
+        "Raw feature-service endpoint and update cadence remain to be verified."
+      ],
+      "next_action": "Identify the official map's underlying access layer and cross-check candidate sites against local rules and managing-agency pages.",
+      "references": [
+        "https://floridadep.gov/rcp/coastal-access-guide/content/florida-coastal-access-guide",
+        "https://floridadep.gov/comm/comm/content/florida-beach-access"
+      ]
+    },
+    {
+      "id": "fwc-where-to-saltwater-fish",
+      "publisher": "Florida Fish and Wildlife Conservation Commission",
+      "title": "Where to Saltwater Fish",
+      "source_url": "https://myfwc.com/fishing/saltwater/outreach/wheretofish/",
+      "source_type": "official_regional_fishing_guidance",
+      "intended_use": [
+        "named fishing destinations",
+        "documented commonly caught species",
+        "seasonal context",
+        "regional discovery leads"
+      ],
+      "coverage": "Statewide Florida with regional examples",
+      "geometry_status": "named_locations_require_independent_geocoding_and_validation",
+      "access_evidence_status": "fishing_destination_guidance_not_a_complete_access_or_permission_register",
+      "limitations": [
+        "FWC states its list is not exhaustive.",
+        "Species and seasonal statements are regional guidance, not site-specific catch records or probabilities.",
+        "Do not assign precise coordinates from names alone."
+      ],
+      "next_action": "Extract South Florida named destinations and cross-reference each with official access and managing-agency sources.",
+      "references": [
+        "https://myfwc.com/fishing/saltwater/outreach/wheretofish/"
+      ]
+    },
+    {
+      "id": "fwc-boating-angling-guides",
+      "publisher": "Florida Fish and Wildlife Conservation Commission, Fish and Wildlife Research Institute",
+      "title": "Boating and Angling Guides",
+      "source_url": "https://myfwc.com/research/gis/boating-guides/",
+      "source_type": "official_regional_angler_guide",
+      "intended_use": [
+        "regional fishing access maps",
+        "pier and ramp context",
+        "local regulations",
+        "regional habitat and fishing guidance"
+      ],
+      "coverage": "Includes Biscayne Bay, Florida Keys, Lake Worth Lagoon, Treasure Coast and other Florida regions",
+      "geometry_status": "individual_guide_maps_require_extraction_and_source_review",
+      "access_evidence_status": "guide_specific_and_not_a_substitute_for_current_site_rules",
+      "limitations": [
+        "Guide publication dates and local coverage vary.",
+        "Printed or static maps may not reflect current closures, fees, or operating conditions.",
+        "Species references remain guidance unless supported by site-specific observations or research."
+      ],
+      "next_action": "Review Biscayne Bay, Florida Keys, Lake Worth Lagoon and Treasure Coast guides for candidate site and species references.",
+      "references": [
+        "https://myfwc.com/research/gis/boating-guides/"
+      ]
+    }
+  ],
+  "planned_location_classes": [
+    "beach_surf_access",
+    "shoreline_access",
+    "fishing_pier",
+    "fishing_bridge",
+    "jetty",
+    "inlet_or_pass_access",
+    "causeway_fishing_access"
+  ],
+  "required_location_fields_before_promotion": [
+    "stable_id",
+    "canonical_name",
+    "location_type",
+    "geometry",
+    "geometry_source_and_source_id",
+    "geometry_status",
+    "managing_authority",
+    "access_status",
+    "fishing_permission_status",
+    "permission_source_and_checked_date",
+    "hours_and_closure_notes",
+    "parking_and_fee_status",
+    "accessibility_notes",
+    "source_provenance",
+    "last_verified_utc"
+  ],
+  "evidence_status_vocabulary": [
+    "verified",
+    "supported",
+    "provisional",
+    "unknown",
+    "restricted",
+    "closed"
+  ],
+  "non_inference_rules": [
+    "Public access is not automatically permission to fish.",
+    "A bridge, beach, inlet, or shoreline is not fishable merely because it is near water.",
+    "Access does not imply species presence, abundance, catch probability, or seasonal suitability.",
+    "A species-region association does not become a site-specific species record.",
+    "Missing access or ecological evidence remains unknown, never false or zero."
+  ]
+}
