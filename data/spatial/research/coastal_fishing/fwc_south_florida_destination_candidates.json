@@ -140,8 +140,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/white_street/index.html",
       "source_location_reference": "Atlantic Blvd. and White St., Key West",
       "fwc_listing_type": "fishing pier",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "2010-10 reported on the individual FWC detail page"
     },
     {
       "id": "fwc-monroe-shark-key-bridge",
@@ -152,8 +152,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/shark_key/index.html",
       "source_location_reference": "Overseas Hwy., MM 11.5",
       "fwc_listing_type": "fishing bridge",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "2010-10 reported on the individual FWC detail page"
     },
     {
       "id": "fwc-monroe-park-channel-bridge",
@@ -164,9 +164,9 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/park_channel/index.html",
       "source_location_reference": "US-1, MM 18.5 in index; MM 18 in individual detail page",
       "fwc_listing_type": "fishing bridge",
-      "survey_date": "2010-10",
       "current_access_status": "requires_current_verification",
-      "source_discrepancy": "FWC index and individual detail page differ on mile-marker reference; preserve both until resolved."
+      "source_discrepancy": "FWC index and individual detail page differ on mile-marker reference; preserve both until resolved.",
+      "survey_date_status": "2010-10 reported on the individual FWC detail page"
     },
     {
       "id": "fwc-monroe-bow-channel-bridge",
@@ -177,8 +177,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/bow_channel/index.html",
       "source_location_reference": "US-1, MM 20",
       "fwc_listing_type": "fishing bridge",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "2010-10 reported on the individual FWC detail page"
     },
     {
       "id": "fwc-monroe-kemp-channel-pier",
@@ -189,8 +189,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/kemp_channel_east/index.html",
       "source_location_reference": "US-1, MM 23.5",
       "fwc_listing_type": "fishing pier",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "2010-10 reported on the individual FWC detail page"
     },
     {
       "id": "fwc-monroe-niles-channel-west",
@@ -201,8 +201,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/niles_channel_west/index.html",
       "source_location_reference": "US-1, MM 25",
       "fwc_listing_type": "fishing pier",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "2010-10 reported on the individual FWC detail page"
     },
     {
       "id": "fwc-monroe-niles-channel-east",
@@ -213,8 +213,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/niles_channel_east/index.html",
       "source_location_reference": "US-1, MM 25",
       "fwc_listing_type": "fishing pier",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "individual detail page identified; survey date not yet extracted"
     },
     {
       "id": "fwc-monroe-pine-channel-west",
@@ -225,8 +225,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/pine_channel_west/index.html",
       "source_location_reference": "US-1, MM 29",
       "fwc_listing_type": "fishing pier",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "individual detail page identified; survey date not yet extracted"
     },
     {
       "id": "fwc-monroe-pine-channel-east",
@@ -237,8 +237,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/pine_channel_east/index.html",
       "source_location_reference": "US-1, MM 29",
       "fwc_listing_type": "fishing pier",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "individual detail page identified; survey date not yet extracted"
     },
     {
       "id": "fwc-monroe-spanish-harbor-pier",
@@ -249,9 +249,9 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/spanish_harbor/index.html",
       "source_location_reference": "US-1, MM 33.5 in index; MM 34 in individual detail page",
       "fwc_listing_type": "fishing pier",
-      "survey_date": "2010-10",
       "current_access_status": "requires_current_verification",
-      "source_discrepancy": "FWC index and individual detail page differ on mile-marker reference; preserve both until resolved."
+      "source_discrepancy": "FWC index and individual detail page differ on mile-marker reference; preserve both until resolved.",
+      "survey_date_status": "2010-10 reported on the individual FWC detail page"
     },
     {
       "id": "fwc-monroe-ohio-bahia-honda-bridge",
@@ -262,8 +262,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/ohio_channel/index.html",
       "source_location_reference": "US-1, MM 38.5",
       "fwc_listing_type": "fishing bridge",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "individual detail page identified; survey date not yet extracted"
     },
     {
       "id": "fwc-monroe-missouri-ohio-bridge",
@@ -274,8 +274,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/missouri_channel/index.html",
       "source_location_reference": "US-1, MM 39",
       "fwc_listing_type": "fishing bridge",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "individual detail page identified; survey date not yet extracted"
     },
     {
       "id": "fwc-monroe-little-duck-missouri-bridge",
@@ -286,8 +286,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/Little_Duck_Missouri_Channel/index.html",
       "source_location_reference": "US-1, MM 39.5",
       "fwc_listing_type": "fishing bridge",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "individual detail page identified; survey date not yet extracted"
     },
     {
       "id": "fwc-monroe-old-seven-mile-bridge-west",
@@ -298,8 +298,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/Seven_Mile_Bridge_West/index.html",
       "source_location_reference": "US-1, MM 40",
       "fwc_listing_type": "fishing pier/bridge entry",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "individual detail page identified; survey date not yet extracted"
     },
     {
       "id": "fwc-monroe-sombrero-beach",
@@ -310,8 +310,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/sombrero_beach/index.html",
       "source_location_reference": "End of Sombrero Beach Rd., Marathon",
       "fwc_listing_type": "fishing pier/shore destination entry",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "individual detail page identified; survey date not yet extracted"
     },
     {
       "id": "fwc-monroe-toms-harbor-channel-bridge",
@@ -322,8 +322,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/toms_harbor_channel/index.html",
       "source_location_reference": "US-1, MM 61",
       "fwc_listing_type": "fishing bridge",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "individual detail page identified; survey date not yet extracted"
     },
     {
       "id": "fwc-monroe-toms-harbor-cut-bridge",
@@ -334,8 +334,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/toms_harbor_cut/index.html",
       "source_location_reference": "US-1, MM 61.5",
       "fwc_listing_type": "fishing bridge",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "individual detail page identified; survey date not yet extracted"
     },
     {
       "id": "fwc-monroe-long-key-viaduct",
@@ -346,9 +346,9 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/long_key_viaduct/index.html",
       "source_location_reference": "US-1, MM 63.25-MM 65.25 in index; MM 63-MM 65.5 in individual detail page",
       "fwc_listing_type": "fishing bridge",
-      "survey_date": "2010-10",
       "current_access_status": "requires_current_verification",
-      "source_discrepancy": "FWC index and individual detail page differ on mile-marker range; preserve both until resolved."
+      "source_discrepancy": "FWC index and individual detail page differ on mile-marker range; preserve both until resolved.",
+      "survey_date_status": "2010-10 reported on the individual FWC detail page"
     },
     {
       "id": "fwc-monroe-channel-five-west",
@@ -359,8 +359,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/channel_five_west/index.html",
       "source_location_reference": "US-1, MM 71",
       "fwc_listing_type": "fishing pier",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "2010-10 reported on the individual FWC detail page"
     },
     {
       "id": "fwc-monroe-channel-two-bridge",
@@ -371,8 +371,8 @@
       "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/channel_two/index.html",
       "source_location_reference": "US-1, MM 73",
       "fwc_listing_type": "fishing bridge",
-      "survey_date": "2010-10",
-      "current_access_status": "requires_current_verification"
+      "current_access_status": "requires_current_verification",
+      "survey_date_status": "2010-10 reported on the individual FWC detail page"
     }
   ],
   "regional_species_context": [
