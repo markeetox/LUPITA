@@ -235,3 +235,14 @@ The Bonefish research-only shadow observations are implemented and verified in t
 ## Permit seasonal habitat-network research (2026-12-07)
 
 The active Permit research track now includes a research-only FWC Unified Reef Map v2.2 Level 1 inventory over the published USGS Florida Reef Tract lidar coverage envelope, plus a read-only USGS lidar metadata/archive-header audit. The existing manual Biscayne GIS audit workflow runs both and uploads their artifacts. These outputs define habitat sampling context only: they do not identify Permit aggregation sites or establish reef-to-flat movement. See [Permit network geometry source audit](docs/PERMIT_NETWORK_GEOMETRY_SOURCE_AUDIT_2026-12-07.md). No production model inputs or predictions are changed.
+
+
+## 2026-12-08 | Production refresh blocker: required MUR SST ERDDAP access denied
+
+The published `data/latest.json` snapshot generated at 2026-12-08 16:34:13 UTC reports `pipeline_health.status=failed` and `prediction_refreshed=false`. The required `jplMURSST41` SST grid request returned HTTP 403 from both configured ERDDAP hosts (`coastwatch.pfeg.noaa.gov` and `upwell.pfeg.noaa.gov`); the response explicitly says the runner IP is on the ERDDAP request blacklist. The existing host failover was exercised, so this is not simply a missing mirror configuration. The pipeline correctly preserved the last published predictions and published diagnostics rather than replacing them with a failed refresh.
+
+The current workflow requests a broad North America grid (15–60°N, 138–50°W) hourly, with 5-cell stride. NOAA's response mentions frequent, identical, concurrent, or invalid requests as possible blacklist causes, but the precise trigger is not established. Do not claim the request cadence is definitively the cause.
+
+Next operational gate: run the existing manual-only `Diagnose SST ERDDAP access` workflow (`.github/workflows/diagnose-sst.yml`) to compare metadata, a small South Florida request, and the exact production-size request against both hosts. Then either request NOAA removal of the GitHub runner IP from the blacklist (the ERDDAP response lists `erd.data@noaa.gov`) or evaluate a scientifically equivalent alternative SST source through a separate research/validation step. Do not substitute Copernicus bottom-temperature data for MUR surface SST, alter source endpoints, change request bounds/cadence, or weaken the required-SST health gate without explicit approval and evidence. The current published predictions are last-known-good, not a fresh successful prediction cycle.
+
+Repository architecture check: GitHub currently lists exactly two branches, `main` and `data`. Keep `main` authoritative for code/config/tests and `data` as generated JSON/API publication only.
