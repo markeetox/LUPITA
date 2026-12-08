@@ -806,3 +806,11 @@ FWC v2.2 candidate geometries are included when valid or when a temporary repair
 A regression test covers an invalid historical polygon that, after diagnostic repair, intersects both a valid FWC feature and an invalid FWC feature repaired in a separate diagnostic copy, plus a source-map footprint. Python CI run #735 (run ID 48122882236) passed **426 tests, 0 failures**. The full GIS audit #185 (run ID 48122882376) is pending; no full-source numerical findings are claimed until its artifact is inspected.
 
 This output is lineage and comparison diagnostics only. It does not alter source geometries, class labels, production habitat, Permit network evidence, species profiles, scoring, predictions, or data exports.
+
+
+## Completed research milestone — 2026-12-08
+
+- [x] Add and verify per-feature lineage diagnostics for all invalid historical USGS habitat polygons against FWC v2.2 classes and source-map footprints (GIS audit #185, artifact 16197772040).
+- [x] Confirm all 22 temporary historical geometry repairs are valid/non-empty and area-preserving to floating-point precision.
+- [x] Distinguish valid FWC overlap from overlap contributed by FWC candidates that require diagnostic repair; retain explicit non-additivity and lineage caveats.
+- [ ] Keep repaired geometries diagnostic-only. Do not promote them to production habitat or use them as Permit occupancy/aggregation evidence without independent source validation.
