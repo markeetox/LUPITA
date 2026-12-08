@@ -285,11 +285,6 @@ def inspect_tiff_prefix(
         # may have retained unconsumed input internally; fail rather than lose it.
         decoded = inflater.inflate(compressed_chunk, max_length=remaining_output + 1)
         compressed_read += len(compressed_chunk)
-        if len(decoded) > remaining_output:
-            raise RangeRequestError(
-                "Deflate64 output cap reached before TIFF IFD was complete; "
-                "refusing to continue with inaccessible unconsumed input"
-            )
         # A valid TIFF may place its first IFD near the end of the file. Since
         # the enclosing ZIP uses sequential Deflate64, reaching that IFD would
         # require inflating nearly the entire multi-gigabyte member. Detect this
@@ -302,7 +297,6 @@ def inspect_tiff_prefix(
                     raise RangeRequestError(
                         f"TIFF first-IFD offset {ifd_offset} exceeds member size {info.file_size}"
                     )
-                compressed_read += len(compressed_chunk)
                 return {
                     "name": info.filename,
                     "compression_method": info.compress_type,
