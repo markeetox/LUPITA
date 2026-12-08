@@ -222,6 +222,169 @@ def _seagrass_source_lineage_diagnostics(
     }
 
 
+
+def _historical_invalid_lineage_diagnostics(
+    historical: gpd.GeoDataFrame,
+    fwc_candidates: gpd.GeoDataFrame,
+    source_footprints: gpd.GeoDataFrame | None = None,
+    historical_class_field: str = "ClassLv2",
+    fwc_class_field: str = "FIRST_ClassLv2",
+) -> dict:
+    """Trace each repaired invalid historical record against FWC v2.2 classes.
+
+    The historical geometry is repaired only in a temporary diagnostic copy.
+    FWC candidates are retained if valid or successfully repaired. FWC overlaps
+    are dissolved within each original class before area is measured.
+    """
+    invalid = historical.loc[~historical.geometry.is_valid]
+    fwc_geometries = []
+    fwc_classes = []
+    fwc_is_repaired = []
+    for _, row in fwc_candidates.iterrows():
+        geometry = row.geometry
+        repaired_flag = not bool(shapely.is_valid(geometry))
+        if repaired_flag:
+            geometry = shapely.make_valid(geometry)
+        if not shapely.is_valid(geometry) or shapely.is_empty(geometry):
+            continue
+        if geometry.geom_type not in ("Polygon", "MultiPolygon", "GeometryCollection"):
+            continue
+        fwc_geometries.append(geometry)
+        fwc_classes.append(
+            str(row[fwc_class_field]) if pd.notna(row[fwc_class_field]) else "<null>"
+        )
+        fwc_is_repaired.append(repaired_flag)
+
+    tree = STRtree(np.asarray(fwc_geometries, dtype=object)) if fwc_geometries else None
+    footprint_rows = []
+    if source_footprints is not None:
+        if source_footprints.crs is None:
+            raise ValueError("Source-footprint input must declare a CRS.")
+        footprints = source_footprints.to_crs(historical.crs)
+        for _, row in footprints.iterrows():
+            footprint_rows.append({
+                "objectid": int(row["OBJECTID"]) if "OBJECTID" in row and pd.notna(row["OBJECTID"]) else None,
+                "source": str(row["Source"]) if "Source" in row and pd.notna(row["Source"]) else "<null>",
+                "geometry": row.geometry,
+                "valid": bool(shapely.is_valid(row.geometry)),
+            })
+
+    records = []
+    for row_index, row in invalid.iterrows():
+        original = row.geometry
+        repaired = shapely.make_valid(original)
+        repaired_valid = bool(shapely.is_valid(repaired))
+        repaired_empty = bool(shapely.is_empty(repaired))
+        class_overlaps = []
+        intersecting_fwc_feature_count = 0
+        if tree is not None and repaired_valid and not repaired_empty:
+            positions = [int(value) for value in tree.query(repaired, predicate="intersects")]
+            intersecting_fwc_feature_count = len(positions)
+            by_class = collections.defaultdict(lambda: {"valid": [], "repaired": [], "feature_count": 0})
+            for position in positions:
+                bucket = "repaired" if fwc_is_repaired[position] else "valid"
+                by_class[fwc_classes[position]][bucket].append(fwc_geometries[position])
+                by_class[fwc_classes[position]]["feature_count"] += 1
+            for fwc_class, groups in sorted(by_class.items()):
+                valid_union = (
+                    shapely.union_all(np.asarray(groups["valid"], dtype=object))
+                    if groups["valid"] else shapely.GeometryCollection()
+                )
+                repaired_union = (
+                    shapely.union_all(np.asarray(groups["repaired"], dtype=object))
+                    if groups["repaired"] else shapely.GeometryCollection()
+                )
+                combined_union = shapely.union_all(np.asarray(
+                    groups["valid"] + groups["repaired"], dtype=object
+                ))
+                valid_overlap = float(shapely.area(shapely.intersection(repaired, valid_union)))
+                repaired_overlap = float(shapely.area(shapely.intersection(repaired, repaired_union)))
+                combined_overlap = float(shapely.area(shapely.intersection(repaired, combined_union)))
+                if combined_overlap > 0:
+                    class_overlaps.append({
+                        "fwc_v22_class": fwc_class,
+                        "intersecting_feature_count": int(groups["feature_count"]),
+                        "valid_fwc_unique_overlap_km2": valid_overlap / 1_000_000,
+                        "repaired_invalid_fwc_unique_overlap_km2": repaired_overlap / 1_000_000,
+                        "combined_fwc_unique_overlap_km2": combined_overlap / 1_000_000,
+                    })
+        all_fwc_union = (
+            shapely.union_all(np.asarray(fwc_geometries, dtype=object)[
+                tree.query(repaired, predicate="intersects")
+            ]) if tree is not None and repaired_valid and not repaired_empty
+            and len(tree.query(repaired, predicate="intersects"))
+            else shapely.GeometryCollection()
+        )
+        all_fwc_overlap = float(shapely.area(shapely.intersection(repaired, all_fwc_union)))
+        footprint_overlaps = []
+        for footprint in footprint_rows:
+            if not footprint["valid"] or not repaired_valid or repaired_empty:
+                overlap_area = 0.0
+            else:
+                overlap_area = float(shapely.area(shapely.intersection(repaired, footprint["geometry"])))
+            if overlap_area > 0:
+                footprint_overlaps.append({
+                    "source_footprint_objectid": footprint["objectid"],
+                    "footprint_source": footprint["source"],
+                    "overlap_km2": overlap_area / 1_000_000,
+                    "overlap_pct_of_repaired_historical_feature": (
+                        100.0 * overlap_area / float(shapely.area(repaired))
+                        if float(shapely.area(repaired)) else None
+                    ),
+                })
+        original_area = float(shapely.area(original))
+        repaired_area = float(shapely.area(repaired))
+        records.append({
+            "source_row_index": int(row_index),
+            "block": str(row["block"]) if "block" in row else None,
+            "historical_class": str(row[historical_class_field]),
+            "original_validity_reason": str(shapely.is_valid_reason(original)),
+            "original_geometry_type": original.geom_type,
+            "repaired_geometry_type": repaired.geom_type,
+            "repaired_valid": repaired_valid,
+            "repaired_empty": repaired_empty,
+            "original_area_km2": original_area / 1_000_000,
+            "repaired_area_km2": repaired_area / 1_000_000,
+            "area_delta_km2": (repaired_area - original_area) / 1_000_000,
+            "intersecting_fwc_feature_count": intersecting_fwc_feature_count,
+            "fwc_unique_overlap_all_classes_km2": all_fwc_overlap / 1_000_000,
+            "fwc_class_overlaps": class_overlaps,
+            "source_footprint_overlaps": footprint_overlaps,
+            "interpretation_note": (
+                "Per-class overlap is dissolved within each FWC class but may overlap "
+                "between different FWC classes. Source footprints describe map lineage, "
+                "not habitat occupancy or current condition."
+            ),
+        })
+
+    by_class = collections.defaultdict(lambda: {"count": 0, "original_area_km2": 0.0,
+                                                  "repaired_area_km2": 0.0,
+                                                  "fwc_unique_overlap_km2_sum_per_feature": 0.0})
+    for record in records:
+        item = by_class[record["historical_class"]]
+        item["count"] += 1
+        item["original_area_km2"] += record["original_area_km2"]
+        item["repaired_area_km2"] += record["repaired_area_km2"]
+        item["fwc_unique_overlap_km2_sum_per_feature"] += record["fwc_unique_overlap_all_classes_km2"]
+    return {
+        "status": "complete",
+        "purpose": "research-only lineage and overlay diagnostic for invalid historical USGS records",
+        "historical_invalid_record_count": len(records),
+        "records_by_historical_class": [
+            {"historical_class": label, **values}
+            for label, values in sorted(by_class.items())
+        ],
+        "invalid_historical_records": records,
+        "accounting_limits": [
+            "Only invalid historical records are included; the valid-only baseline is unchanged.",
+            "Each historical repair is an independent diagnostic. Summing per-feature overlaps may double-count spatial overlap between historical class records.",
+            "FWC overlap is dissolved within each original FWC class; different FWC classes may overlap and their areas are not additive.",
+            "FWC invalid candidates are included only after successful temporary make_valid repair; source geometries remain unchanged.",
+            "Source-footprint overlap is map-lineage context, not proof of current habitat condition or fish use.",
+        ],
+    }
+
+
 def compare_layers(
     historical: gpd.GeoDataFrame,
     fwc: gpd.GeoDataFrame,
@@ -435,6 +598,14 @@ def compare_layers(
         },
     }
 
+    historical_invalid_lineage = _historical_invalid_lineage_diagnostics(
+        historical,
+        fwc_candidates,
+        source_footprints=source_footprints,
+        historical_class_field=historical_class_field,
+        fwc_class_field=fwc_class_field,
+    )
+
     source_lineage_diagnostics = _seagrass_source_lineage_diagnostics(
         historical,
         fwc_candidates,
@@ -586,6 +757,7 @@ def compare_layers(
         "class_crosswalk": crosswalk,
         "geometry_repair_sensitivity": repair_sensitivity,
         "seagrass_source_lineage": source_lineage_diagnostics,
+        "historical_invalid_lineage": historical_invalid_lineage,
         "unique_area_accounting": unique_area_accounting,
         "interpretation_limits": [
             "Historical records are multipart class-dissolved aggregates, not independent patches.",
