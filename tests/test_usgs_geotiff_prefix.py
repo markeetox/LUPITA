@@ -1,6 +1,7 @@
 import io
 import random
 import struct
+import zipfile
 import zlib
 import pytest
 
@@ -107,3 +108,29 @@ def test_ifd_parser_rejects_unbounded_offset():
     prefix = b"II" + struct.pack("<HI", 42, inspector.MAX_DECOMPRESSED_PREFIX_BYTES + 1)
     with pytest.raises(inspector.RangeRequestError, match="outside bounded prefix"):
         inspector._ifd_required_bytes(prefix)
+
+
+
+def test_reports_valid_ifd_beyond_prefix_as_header_only_not_corrupt():
+    # The IFD is near the end of this small synthetic member, like a TIFF
+    # written with its directory after image data. Do not inflate to reach it.
+    ifd_offset = 1500
+    payload = b"II" + struct.pack("<HI", 42, ifd_offset) + bytes(2000 - 8)
+    archive_bytes = make_deflate64_zip({
+        sorted(inspector.TIFF_MEMBERS)[0]: payload,
+        sorted(inspector.TIFF_MEMBERS)[1]: payload,
+    })
+    archive = zipfile.ZipFile(io.BytesIO(archive_bytes))
+    info = archive.getinfo(sorted(inspector.TIFF_MEMBERS)[0])
+    remote = FakeRemote(archive_bytes)
+
+    result = inspector.inspect_tiff_prefix(
+        remote, info, max_prefix_bytes=1024
+    )
+
+    assert result["inspection_status"] == "header_only_ifd_beyond_prefix"
+    assert result["tiff_header"]["format"] == "classic TIFF"
+    assert result["tiff_header"]["first_ifd_offset"] == ifd_offset
+    assert result["tiff_header"]["first_ifd_accessible_within_prefix_limit"] is False
+    assert result["full_member_decompressed"] is False
+    assert result["whole_member_crc_verified"] is False

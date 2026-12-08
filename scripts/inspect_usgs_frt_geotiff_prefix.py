@@ -290,6 +290,45 @@ def inspect_tiff_prefix(
                 "Deflate64 output cap reached before TIFF IFD was complete; "
                 "refusing to continue with inaccessible unconsumed input"
             )
+        # A valid TIFF may place its first IFD near the end of the file. Since
+        # the enclosing ZIP uses sequential Deflate64, reaching that IFD would
+        # require inflating nearly the entire multi-gigabyte member. Detect this
+        # from the header immediately and report a bounded header-only result.
+        if len(decoded) >= 8:
+            layout = _tiff_layout(decoded)
+            if layout is not None and layout[1] > max_prefix_bytes:
+                byte_order, ifd_offset, count_width, _entry_width, _inline_width = layout
+                if ifd_offset >= info.file_size:
+                    raise RangeRequestError(
+                        f"TIFF first-IFD offset {ifd_offset} exceeds member size {info.file_size}"
+                    )
+                compressed_read += len(compressed_chunk)
+                return {
+                    "name": info.filename,
+                    "compression_method": info.compress_type,
+                    "archive_member_compressed_size_bytes": info.compress_size,
+                    "archive_member_uncompressed_size_bytes": info.file_size,
+                    "compressed_bytes_read": compressed_read,
+                    "decompressed_prefix_bytes": len(decoded),
+                    "full_member_decompressed": False,
+                    "whole_member_crc_verified": False,
+                    "deflate_stream_complete": bool(inflater.eof),
+                    "inspection_status": "header_only_ifd_beyond_prefix",
+                    "tiff_header": {
+                        "byte_order": byte_order,
+                        "format": "BigTIFF" if count_width == 8 else "classic TIFF",
+                        "first_ifd_offset": ifd_offset,
+                        "first_ifd_offset_fraction_of_member": round(
+                            ifd_offset / info.file_size, 8
+                        ),
+                        "first_ifd_accessible_within_prefix_limit": False,
+                    },
+                }
+        if len(decoded) > remaining_output:
+            raise RangeRequestError(
+                "Deflate64 output cap reached before TIFF IFD was complete; "
+                "refusing to continue with inaccessible unconsumed input"
+            )
         prefix.extend(decoded)
         required_bytes = _ifd_required_bytes(bytes(prefix))
         if inflater.eof and (required_bytes is None or len(prefix) < required_bytes):
@@ -342,7 +381,17 @@ def inspect_archive(
                 inspected.append(
                     inspect_tiff_prefix(remote, by_name[name])
                 )
-        result.update({"status": "complete", "rasters": inspected})
+        result.update({
+            "status": (
+                "header_only"
+                if any(
+                    item.get("inspection_status") == "header_only_ifd_beyond_prefix"
+                    for item in inspected
+                )
+                else "complete"
+            ),
+            "rasters": inspected,
+        })
     except Exception as exc:
         result["error"] = f"{type(exc).__name__}: {exc}"
         result["rasters"] = inspected
@@ -368,7 +417,7 @@ def main() -> int:
             "status", "range_requests", "range_bytes_downloaded", "error",
         )
     }, indent=2))
-    return 0 if result["status"] == "complete" else 1
+    return 0 if result["status"] in {"complete", "header_only"} else 1
 
 
 if __name__ == "__main__":
