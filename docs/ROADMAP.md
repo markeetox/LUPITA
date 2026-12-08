@@ -775,3 +775,14 @@ Caught and fixed a Pandas index-alignment issue in the first local unique-area c
 Corrected local result against the inspected source artifact: historical unique area 377.410355 km²; FWC unique area within the block-bbox union 2,658.825290 km²; global unique overlap 290.130364 km². The pairwise sum is 290.130374 km², only ~9.9 m² higher. Thus global pairwise overlap is effectively unique for this input set. The broad FWC envelope is not an exact lidar footprint. Latest corrected GIS audit is queued for workflow-level verification.
 
 Corrected index-preserving implementation passed Python CI #48101861783: 424 tests, 0 failures. Full corrected GIS audit #48101861767 is queued behind an older GIS audit.
+
+
+## 2026-12-08 | USGS/FWC map-version comparison: workflow verification complete
+
+The corrected index-preserving unique-area implementation is now verified by successful [GIS audit #48101861767](https://github.com/markeetox/LUPITA/actions/runs/48101861767), run #179, on commit `955b521ac505cd364aff07c4ac3a9a57897b6d82`. Artifact **16187249701** was downloaded and its comparison JSON inspected.
+
+Verified results: historical dissolved unique area **377.410355 km²**; FWC v2.2 dissolved unique area within the union of five USGS block bounding boxes **2,658.825290 km²**; global dissolved common overlap **290.130364 km²**; pairwise intersection sum **290.130374 km²** (approximately 9.9 m² difference); **14,585** positive-area pairs. The FWC denominator is a broad bounding-box envelope, not the exact lidar footprint.
+
+Historical Seagrass Continuous remains **98.101728 km²**, with **13.396638 km² (13.6559%)** overlapping valid FWC v2.2 geometry. This is a map-version/source-coverage discrepancy to investigate, not ecological change. Next research task: trace the source-map footprints, contributing source identifiers, acquisition dates and class lineage behind the Seagrass Continuous difference. Preserve original labels and source provenance; do not normalize unsupported classes or infer fish use.
+
+The geometry-repair sensitivity output remains separate from the valid-only unique-area baseline. No production habitat layer, Permit network, species profile, score, probability, ranking, or prediction input was changed.
