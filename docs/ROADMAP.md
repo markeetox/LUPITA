@@ -753,3 +753,9 @@ Regression coverage includes a self-intersecting bow-tie polygon. Python CI #480
 **Implementation committed; validation pending.** Comparison now emits dissolved global unique areas for valid historical USGS geometry and FWC v2.2 geometry within the union of the five USGS block bounding boxes, plus their single dissolved common overlap. It also emits unique per-class areas and dissolved class-pair intersections. Class-level outputs may overlap across classes and are explicitly non-additive. Invalid geometries remain excluded; repair sensitivity is a separate diagnostic.
 
 A regression test checks overlapping polygons and distinguishes unique overlap from the larger pairwise sum. Python CI #48098593055 and GIS audit #48098592742 are pending. Next: validate CI, inspect the actual GIS artifact, compare unique overlap with the 290.130374 km² pairwise baseline, then move to source-definition-backed class crosswalk and the Seagrass Continuous lineage discrepancy.
+
+## 2026-12-08 | FWC class crosswalk source review
+
+Completed a source-definition review using FWC's 2016 Mapping Guide, URM v2.0 User Guide, and URM v2.2 metadata. Documented four supported label variants for dredged/excavated, continuous seagrass, discontinuous seagrass, and scattered coral/rock in unconsolidated sediment. Other non-identical classes remain un-crosswalked pending direct definition support. Preserve the distinction between USGS `Unclassified` (outside source-map coverage in this lineage) and `Not Classified` (unclassified habitat). FWC warns that cross-time map comparisons may be affected by mapping/collection/processing differences and that URM is not survey data.
+
+The crosswalk is documentation-only; no source class values are normalized or overwritten. See the comparison report for definitions and official source links.
