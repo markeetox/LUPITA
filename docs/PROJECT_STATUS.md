@@ -1379,3 +1379,14 @@ GIS audit #169 passed on commit `408832dc86cd642c35a4fb74bc9184f6617a79b6`; arti
 The data dictionary attributes class definitions to FWC-FWRI Unified Florida Reef Tract Map v2.0, Class Level 2. The XML records source `UR_HabMap_2011_GM_Export` plus a footprint-derived USGS `Unclassified` layer, clipped to the 2016/2019 lidar intersection. `Unclassified` means area outside the v2.0 map; keep it distinct from `Not Classified`. This is historical derived analysis context, not a current independent habitat survey. No comparison overlay against FWC v2.2 has yet been run.
 
 Artifact run: https://github.com/markeetox/LUPITA/actions/runs/48058110885. Candidate persistence was skipped; no new candidate data committed. No production behavior changed.
+
+
+## 2026-12-08 | Historical USGS v2.0-lineage vs FWC v2.2 comparison baseline
+
+Added research-only comparison code in `scripts/compare_usgs_fwc_habitat_versions.py` and regression tests in `tests/test_usgs_fwc_habitat_comparison.py`; GIS audit workflow now runs the comparison and uploads its JSON. Python test stage passed in GIS audit #171 after adding GeoPandas to the workflow dependencies. Full run [#48090330689](https://github.com/markeetox/LUPITA/actions/runs/48090330689) was still running at this documentation update.
+
+Independent reproduction from the inspected #169 artifact confirms 73 historical records (51 valid, 22 invalid), 37,673 FWC v2.2 features (96 invalid overall), and 27,512 FWC features intersecting the union of the five USGS block extents (89 invalid; 27,423 valid candidates). The valid-geometry baseline produced 14,585 positive-area feature-pair intersections, totaling 290.1304 km² as a **pairwise sum**, not dissolved unique coverage. The prior preliminary count of 19,706 pairs was not reproduced and is superseded.
+
+The largest class discrepancy is historical Seagrass Continuous: 98.1017 km² valid historical area versus 13.3966 km² pairwise intersection with valid FWC v2.2 features. This is a map-version/coverage discrepancy to investigate, not proof of ecological change. Historical Unclassified remains distinct from Not Classified and is not absence. All original labels are retained; no automatic class normalization or geometry repair was applied. Geometry-repair sensitivity and dissolved unique-area accounting remain separate gates.
+
+Report: `docs/USGS_FWC_HABITAT_VERSION_COMPARISON_2026-12-08.md`. No production inputs, scoring, species profiles, NOAA settings, predictions, or data exports changed.
