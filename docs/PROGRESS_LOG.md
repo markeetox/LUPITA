@@ -1769,3 +1769,15 @@ This output is lineage and comparison diagnostics only. It does not alter source
 - Do not alter endpoints, request bounds/cadence, or required-SST health behavior without approval. Copernicus bottom temperature is not a direct substitute for MUR surface SST.
 - Confirmed repository branches are exactly `main` and `data`; `main` remains code/config and `data` generated publication.
 - No production code/config/model behavior changed in this diagnostic review.
+
+
+## 2026-12-08 | Unified coastal fishing access research foundation
+
+- Established the product architecture: one canonical species catalog across all supported environments; access sites, habitat contexts, species evidence, environmental observations and restrictions remain distinct linked entities.
+- Added `data/spatial/coastal-fishing-access-sources.json` with official source candidates, known limitations, extraction status and non-inference rules.
+- Added `docs/coastal-fishing-access-research-plan-2026-12.md` with South Florida scope, integration behavior, source review and acceptance gates.
+- Identified official FWC Fishing Pier Finder coverage: publicly accessible fishing piers, jetties, fishing-specific bridges and fishing fingers. Underlying ArcGIS service/schema extraction remains pending.
+- Identified Florida DEP Coastal Access Guide for public coastal access and amenities. Explicitly not fishing-permission evidence.
+- Identified FWC Where to Saltwater Fish and regional Boating and Angling Guides as named-destination/species/seasonal discovery sources, not site-specific catch observations.
+- Next: inspect official map item/service metadata; extract Miami-Dade, Broward, Palm Beach and Monroe candidate records; crosswalk existing bridge geometry; verify fishing permission with each managing authority.
+- Research-only. No site coordinates, fish-presence claims, species profile changes, production scores, model weights, API output, predictions or `data` branch exports were created or changed.
