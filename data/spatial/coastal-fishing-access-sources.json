@@ -145,20 +145,43 @@
       "source_spatial_reference": "WKID 102967 (latest WKID 6439)",
       "output_spatial_reference": "EPSG:4326",
       "coverage": "Statewide Florida; South Florida extraction uses a bounded pilot envelope spanning Miami-Dade, Broward, Palm Beach and Monroe counties",
-      "geometry_status": "service_and_layer_verified; extraction_workflow_implemented; first_artifact_pending",
+      "geometry_status": "service_and_layer_verified; extraction_completed; 24_reference_points_reviewed_2026-12-08",
       "access_evidence_status": "not_fishing_access_evidence",
       "limitations": [
         "The layer identifies coastal inlet management locations and status, not surveyed navigation boundaries.",
         "Managed-inlet and management-plan fields describe DEP management context only.",
         "The layer does not establish public access, permission to fish, safe access, hours, or facilities.",
         "The layer contains no fish observations, species associations, catch rates, or fishing predictions.",
-        "Point proximity must not be used to infer species presence, habitat suitability, inlet connectivity, or fishing access."
+        "Point proximity must not be used to infer species presence, habitat suitability, inlet connectivity, or fishing access.",
+        "The South Florida envelope extraction returned 24 points across Collier, Lee, Dade, Palm Beach, Broward and Martin; it returned no Monroe County feature. The county list in the report is descriptive metadata, not a query filter."
       ],
-      "next_action": "Run the manual Coastal inlet source audit workflow, inspect the GeoJSON and metadata artifact, then cross-check each inlet against authoritative fishing-access and local-rule sources.",
+      "next_action": "Use the reviewed artifact as inlet-management context only; do not infer fishing access or fish presence. Continue with FWC Pier Finder service discovery and the separate DEP Coastal Access Guide raw-layer investigation.",
       "references": [
         "https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/COASTAL_ENV_PERM/MapServer/7",
         "https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/COASTAL_ENV_PERM/MapServer/layers"
-      ]
+      ],
+      "last_audit": {
+        "workflow_run_id": 48162602147,
+        "artifact_id": 16220305187,
+        "artifact_name": "coastal-inlet-research",
+        "audited_utc": "2026-12-08T21:13:07Z",
+        "feature_count": 24,
+        "page_count": 1,
+        "county_counts": {
+          "Collier": 8,
+          "Lee": 5,
+          "Dade": 4,
+          "Palm Beach": 4,
+          "Broward": 2,
+          "Martin": 1
+        },
+        "managed_inlet_counts": {
+          "Yes": 18,
+          "No": 6
+        },
+        "geometry_validation": "all features passed Point geometry, source OBJECTID and WGS84 coordinate checks",
+        "production_input": false
+      }
     },
     {
       "id": "fwc-florida-keys-fishing-piers-and-sport-fish",
