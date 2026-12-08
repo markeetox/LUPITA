@@ -1299,3 +1299,24 @@ Added scripts/audit_usgs_frt_lidar_metadata.py to fetch the USGS release metadat
 Both audits were added to the existing manual Biscayne Bay GIS geometry audit workflow, with outputs included in its review artifact. No new workflow or branch was created. The live FWC feature extraction and USGS archive-header inspection have not yet been executed; run the existing workflow manually and inspect the resulting artifact before admitting any polygons or depth values. No aggregation coordinates, network edges, production inputs, species profiles, scores, weights, or predictions changed.
 
 **CI verification:** Python tests workflow #693 ([run 47866395666](https://github.com/markeetox/LUPITA/actions/runs/47866395666)) passed: **400 tests**, 115 warnings; JavaScript syntax checks, species profile audit, and artifact upload also passed. An earlier #692 run found a metadata-parser regex that over-captured the horizontal datum label; tightened the parser to capture the datum token only, then #693 passed. Live FWC extraction and USGS archive-header inspection still require running the existing manual GIS workflow.
+
+
+## 2026-12-08 | Single-main branch consolidation
+
+Completed a repository-wide branch audit and consolidation. At audit time the repository had 28 refs: `main`, the generated-data export branch `data`, and 26 historical development branches. Every file path present in each historical branch tree was also present in the current `main` tree. Key habitat, layer-quality, species-validator, spatial-context, temperature-research, and Biscayne GIS modules were spot-checked; the current `main` versions contain the maintained implementations. No open pull requests remained.
+
+Created merge commit `e4e4270d6862438d40c57f0df00e44296c977d27` with the existing `main` tree unchanged and all 25 unique historical development-branch tips recorded as additional parents. This preserves the historical commit graph without replacing current files with older snapshots. The guarded one-time cleanup workflow [#47999926906](https://github.com/markeetox/LUPITA/actions/runs/47999926906) verified that every old branch tip was reachable from `main`, found no open PRs or protected refs, and deleted all 26 obsolete development branch refs. Final branch inventory: `main` and `data` only. The temporary cleanup workflow was removed after success in commit `fd6209bdb22d726b67bb71b6f67ea8facda48b0d`.
+
+Operating rule: all future code, research, tests, workflows, and documentation changes go directly to `main`. `data` remains only the generated publication/export target used by the existing pipeline and map client. Do not create feature, fix, or research branches.
+
+Python CI after the ZIP-reader diagnostic change: [#47999624146](https://github.com/markeetox/LUPITA/actions/runs/47999624146) passed 404 tests; [#47999628462](https://github.com/markeetox/LUPITA/actions/runs/47999628462) passed **405 tests**, 115 warnings. JavaScript syntax validation, species profile audit, and artifact upload also succeeded.
+
+No production scoring, weights, gates, thresholds, species profiles, prediction behavior, or source endpoints were changed by this consolidation.
+
+## 2026-12-08 | USGS ZIP inventory findings and diagnostic follow-up
+
+The GIS audit [#47997995739](https://github.com/markeetox/LUPITA/actions/runs/47997995739) completed successfully and uploaded review artifact [16141030236](https://github.com/markeetox/LUPITA/actions/runs/47997995739/artifacts/16141030236). The bounded ZIP inventory completed for `HabitatClips.zip`: 43 members were listed using 4,677 transferred bytes across three HTTP range requests. No member contents were downloaded or extracted.
+
+The larger `2016_2019_LidarFiles.zip` and `2016_2019_ProcessedTINs.zip` inventories failed with `BadZipFile: File is not a zip file`. The first failure occurred before any range bytes were counted; the second occurred after 22 bytes. These are not successful inventories and do not establish that the archives are invalid. The likely issue is that Python's `zipfile` end-of-central-directory probe can swallow an underlying range I/O error and report a misleading BadZipFile exception.
+
+Added transport-error wrapping in `scripts/inventory_usgs_frt_zip_members.py` (commit `0442d45c40a82a15455b4b149cb5939927b4f617`) and a regression test ensuring the underlying range I/O failure is preserved (commit `15396ca03f9da867cc5c6144d9e1295fd6ce923c`). The Python suite passed 405 tests. The subsequent GIS audit runs are checking the improved diagnostic; inspect their ZIP inventory output before deciding whether to change the range reader or use a different central-directory parser. No raster tiles or depth values are admitted yet.
