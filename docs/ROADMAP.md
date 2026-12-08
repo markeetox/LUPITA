@@ -767,3 +767,9 @@ GIS audit #48096391177 completed successfully. All 111 invalid candidates (22 hi
 Next: validate the latest explicit attribution fields, then inspect the current GIS artifact with dissolved unique-area outputs. Do not use repaired pairwise totals as unique habitat area or production evidence.
 
 Latest Python CI #48100236714 passed 424 tests, 0 failures. The current full GIS artifact run #48100236776 remains queued; actual unique-area source-layer values are still pending.
+
+## 2026-12-08 | Unique-area index-alignment correction
+
+Caught and fixed a Pandas index-alignment issue in the first local unique-area calculation. The initial 150.88 km² common overlap was invalid and is superseded. The clipped FWC GeoSeries now preserves original candidate indexes; a regression test uses non-contiguous indexes [7, 19].
+
+Corrected local result against the inspected source artifact: historical unique area 377.410355 km²; FWC unique area within the block-bbox union 2,658.825290 km²; global unique overlap 290.130364 km². The pairwise sum is 290.130374 km², only ~9.9 m² higher. Thus global pairwise overlap is effectively unique for this input set. The broad FWC envelope is not an exact lidar footprint. Latest corrected GIS audit is queued for workflow-level verification.
