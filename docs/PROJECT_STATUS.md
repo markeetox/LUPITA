@@ -1514,3 +1514,16 @@ The same successful artifact confirms the bounded TIFF header inspector still ca
 GIS audit #186 ([run 48136478740](https://github.com/markeetox/LUPITA/actions/runs/48136478740)) failed on a transient HTTP Range timeout during the TIFF header inspection, after the preceding comparison had completed. Artifact finalization also received repeated HTML/non-JSON responses. Run #187 successfully repeated the workflow and uploaded the artifact. This is an external transport/finalization failure, not a failed habitat comparison.
 
 No production habitat, Permit network, species profile, scoring, prediction, ranking, NOAA acquisition behavior, or source geometry changed.
+
+## 2026-12-08: FWC v2.2 provider-label attribution review
+
+Reviewed the FWC v2.2 Layer 7 schema and dataset metadata against the exact FIRST_Source labels appearing in GIS audit #187. Layer 7 confirms that its fields include FIRST_Source and FIRST_ClassLv2, and that features were aggregated/dissolved by Source, PercentBioCover, ClassLv3 and ClassLv4. These are integrated, edited source-labelled features, not necessarily untouched original provider polygons. FWC also warns that URM is not a survey dataset and that cross-period comparisons can be affected by mapping conventions, collection and processing differences.
+
+Attribution status:
+- SE Florida NSU, v2015 has a strong title/year correspondence to the Southeast Florida Benthic Habitat Update 2015 metadata. That composite includes prior mapping, 2013 imagery, 2008 lidar and 2009 NOAA bathymetry; the title year is not a single imagery date.
+- Biscayne East NPS is related geographically to two separate NPS source records in the metadata: East Biscayne 2008 and Biscayne National Park 2005–2013. The exact feature-label alias is not defined.
+- Biscayne East NSU is related to the listed North Miami-Dade NSU 2009 and Biscayne Bay 2005–2008 records, but the exact alias is not defined.
+- Unified Patch Reef Map v1.3 is not automatically equated with the separate metadata title Unified Florida Patch Reef Map_V14 2016 or the overall URM v1.3 release.
+- Keys NOAA is retained separately from the footprint label Florida Keys NOAA; source correspondence is supported, but no alias normalization is applied.
+
+The detailed evidence/limits table and official URLs are in docs/USGS_FWC_HABITAT_VERSION_COMPARISON_2026-12-08.md. Next gate: obtain an authoritative source-label crosswalk or source geodatabase/project metadata before assigning exact aliases to unresolved provider labels. No production or source data changed.
