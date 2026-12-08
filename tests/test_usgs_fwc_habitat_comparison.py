@@ -105,6 +105,7 @@ def test_unique_area_accounting_dissolves_duplicate_and_overlapping_features():
         geometry=[first, second],
         crs=crs,
     )
+    fwc.index = [7, 19]  # Non-contiguous source IDs must not misalign clipped geometries.
 
     result = compare_layers(historical, fwc)
     unique = result["unique_area_accounting"]
