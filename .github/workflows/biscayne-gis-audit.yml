@@ -8,7 +8,9 @@ on:
     paths:
       - ".github/workflows/biscayne-gis-audit.yml"
       - "scripts/inventory_usgs_frt_zip_members.py"
+      - "scripts/extract_usgs_frt_tin_sidecars.py"
       - "tests/test_usgs_zip_inventory.py"
+      - "tests/test_usgs_tin_sidecars.py"
 
 permissions:
   contents: write
@@ -35,7 +37,7 @@ jobs:
       - name: Install research geometry dependencies
         run: python -m pip install shapely pyproj
       - name: Run extraction and candidate-builder tests
-        run: python -m pytest -q tests/test_biscayne_gis_extraction.py tests/test_biscayne_subregion_candidates.py tests/test_usgs_zip_inventory.py
+        run: python -m pytest -q tests/test_biscayne_gis_extraction.py tests/test_biscayne_subregion_candidates.py tests/test_usgs_zip_inventory.py tests/test_usgs_tin_sidecars.py
       - name: Extract FWC source and benthic geometries
         run: python scripts/extract_biscayne_bay_gis.py --output-dir artifacts/biscayne-gis
       - name: Audit South Florida FWC habitat sources (research only)
@@ -50,6 +52,9 @@ jobs:
       - name: Inventory USGS ZIP central directories using bounded HTTP ranges
         continue-on-error: true
         run: python scripts/inventory_usgs_frt_zip_members.py --output-dir artifacts/usgs-frt-zip-inventory --max-total-mb-per-archive 128
+      - name: Extract only USGS processed-TIN metadata and projection sidecars
+        continue-on-error: true
+        run: python scripts/extract_usgs_frt_tin_sidecars.py --output-dir artifacts/usgs-frt-tin-metadata --max-total-mb 2
       - name: Rebase generated outputs onto latest research branch
         if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
         env:
@@ -99,6 +104,7 @@ jobs:
             artifacts/permit-fwc-reef-habitat/
             artifacts/usgs-frt-lidar-metadata/
             artifacts/usgs-frt-zip-inventory/
+            artifacts/usgs-frt-tin-metadata/
             data/spatial/biscayne-subregion-habitat-audit.json
             data/spatial/biscayne-tidal-flat-patches.geojson
           if-no-files-found: warn
