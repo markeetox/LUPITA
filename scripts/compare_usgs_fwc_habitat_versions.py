@@ -136,6 +136,100 @@ def compare_layers(
         )
     ]
 
+    # Bounded sensitivity only: repair the small, explicitly inventoried invalid
+    # set, preserve each repair outcome, and compare against the same valid layer.
+    max_invalid_per_source = 256
+    if historical_invalid["count"] > max_invalid_per_source or fwc_invalid_candidates["count"] > max_invalid_per_source:
+        raise ValueError("Invalid-geometry count exceeds the bounded repair-sensitivity cap.")
+
+    def repair_invalid(frame: gpd.GeoDataFrame, class_field: str, source_name: str):
+        repaired_rows = []
+        repaired_geometries = []
+        failed = []
+        for row_index, row in frame.iterrows():
+            geometry = row.geometry
+            if geometry.is_valid:
+                repaired_geometries.append(geometry)
+                continue
+            repaired = shapely.make_valid(geometry)
+            is_valid = bool(shapely.is_valid(repaired))
+            is_empty = bool(shapely.is_empty(repaired))
+            record = {
+                "source": source_name,
+                "source_row_index": int(row_index),
+                "class": str(row[class_field]),
+                "original_validity_reason": str(shapely.is_valid_reason(geometry)),
+                "original_geometry_type": geometry.geom_type,
+                "repaired_geometry_type": repaired.geom_type,
+                "repaired_valid": is_valid,
+                "repaired_empty": is_empty,
+                "original_area_km2": float(shapely.area(geometry)) / 1_000_000,
+                "repaired_area_km2": float(shapely.area(repaired)) / 1_000_000,
+                "area_delta_km2": float(shapely.area(repaired) - shapely.area(geometry)) / 1_000_000,
+                "area_delta_pct_of_original": (
+                    100.0 * float(shapely.area(repaired) - shapely.area(geometry)) / float(shapely.area(geometry))
+                    if float(shapely.area(geometry)) != 0 else None
+                ),
+            }
+            repaired_rows.append(record)
+            if is_valid and not is_empty and repaired.geom_type in ("Polygon", "MultiPolygon", "GeometryCollection"):
+                repaired_geometries.append(repaired)
+            else:
+                failed.append(record)
+        return repaired_geometries, repaired_rows, failed
+
+    hist_repaired_geometries, hist_repair_rows, hist_repair_failed = repair_invalid(
+        historical, historical_class_field, "historical_usgs"
+    )
+    fwc_repaired_geometries, fwc_repair_rows, fwc_repair_failed = repair_invalid(
+        fwc_candidates, fwc_class_field, "fwc_v22"
+    )
+
+    # Build one combined repaired set per side; valid geometries are retained
+    # unchanged, while invalid geometries are replaced only in this diagnostic.
+    hist_sensitivity_geometries = hist_repaired_geometries
+    fwc_sensitivity_geometries = fwc_repaired_geometries
+    sensitivity_pair_count = 0
+    sensitivity_positive_pairs = 0
+    sensitivity_pairwise_area = 0.0
+    if hist_sensitivity_geometries and fwc_sensitivity_geometries:
+        sensitivity_tree = STRtree(np.asarray(fwc_sensitivity_geometries, dtype=object))
+        for hist_geometry in hist_sensitivity_geometries:
+            matches = sensitivity_tree.query(hist_geometry, predicate="intersects")
+            if len(matches):
+                left = np.asarray([hist_geometry] * len(matches), dtype=object)
+                right = np.asarray([fwc_sensitivity_geometries[int(index)] for index in matches], dtype=object)
+                areas = shapely.area(shapely.intersection(left, right))
+                sensitivity_pair_count += len(matches)
+                sensitivity_positive_pairs += int(np.count_nonzero(areas > 0))
+                sensitivity_pairwise_area += float(np.sum(areas))
+
+    repair_sensitivity = {
+        "status": "complete_with_failures" if hist_repair_failed or fwc_repair_failed else "complete",
+        "method": "shapely.make_valid; diagnostic copy only; source geometries unchanged",
+        "max_invalid_features_per_source": max_invalid_per_source,
+        "historical_invalid_repair_count": len(hist_repair_rows),
+        "fwc_invalid_candidate_repair_count": len(fwc_repair_rows),
+        "historical_repair_failures": hist_repair_failed,
+        "fwc_repair_failures": fwc_repair_failed,
+        "historical_repairs": hist_repair_rows,
+        "fwc_repairs": fwc_repair_rows,
+        "repaired_overlay": {
+            "historical_features_including_successful_repairs": len(hist_sensitivity_geometries),
+            "fwc_candidates_including_successful_repairs": len(fwc_sensitivity_geometries),
+            "intersection_pairs": int(sensitivity_pair_count),
+            "positive_area_intersection_pairs": int(sensitivity_positive_pairs),
+            "pairwise_intersection_area_km2": sensitivity_pairwise_area / 1_000_000,
+            "delta_from_unrepaired_valid_baseline_km2": (
+                sensitivity_pairwise_area / 1_000_000 - sum(pair_areas) / 1_000_000
+            ),
+            "area_accounting_note": (
+                "Sensitivity overlay is a pairwise sum, not dissolved unique coverage. "
+                "It is not a corrected truth layer and is never written to production."
+            ),
+        },
+    }
+
     return {
         "status": "complete",
         "purpose": "research-only spatial comparison; no production use",
@@ -164,6 +258,7 @@ def compare_layers(
         ),
         "class_summary": class_rows,
         "class_crosswalk": crosswalk,
+        "geometry_repair_sensitivity": repair_sensitivity,
         "interpretation_limits": [
             "Historical records are multipart class-dissolved aggregates, not independent patches.",
             "FWC mapped classes are not evidence of fish occupancy, aggregation, or movement.",
