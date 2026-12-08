@@ -668,3 +668,18 @@ Next acceptance sequence:
 5. Obtain independent Permit study/receiver evidence before adding aggregation sites or network transitions. Proximity is not movement evidence.
 
 No production scoring, weights, gates, predictions, or source endpoints changed in this milestone.
+
+
+## USGS FRT archive follow-up (2026-12-08)
+
+The bounded central-directory inventory now succeeds for the 5.29 GB ProcessedTIN archive: 67 members across five block folders. It also confirms 43 HabitatClips members. The 3.45 GB LidarFiles archive remains unresolved because the final 22-byte HTTP range request timed out; this is a transport issue, not evidence of corruption. See [USGS ZIP inventory follow-up](USGS_FRT_ZIP_INVENTORY_FOLLOWUP_2026-12-08.md).
+
+**Current next steps:**
+1. Verify Python CI #700 and GIS audit #148.
+2. Inspect the ten bounded ProcessedTIN sidecars (`metadata.xml` and `prj.adf`) for block provenance, coordinate reference information, acquisition lineage, and any useful TIN metadata. Preserve exact source text.
+3. If sidecars identify useful block extents or metadata, compare those with FWC source footprints and reef habitat polygons. Do not infer coverage from filenames alone.
+4. Resolve LidarFiles archive listing with a bounded retry/backoff or alternate central-directory access only if needed; do not download the 3.45 GB archive wholesale.
+5. Actual elevation/TIN data inspection remains a separate gate. Verify coordinate reference, vertical datum, spatial coverage, data structure, nodata/void representation, acquisition epoch, and uncertainty before extracting any elevation values.
+6. Keep historical measurements and spatial coverage limits explicit. No Permit aggregation nodes or network edges without independent study/receiver evidence.
+
+No production scoring, weights, gates, thresholds, prediction behavior, or NOAA acquisition settings change during this research.
