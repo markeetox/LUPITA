@@ -1658,3 +1658,5 @@ GIS audit #48096391177 / artifact 16184583910 completed successfully. Valid-only
 Individual area deltas were negligible floating-point differences (historical net +1.3977e-12 km²; FWC net -1.1317e-11 km²). Repaired-inclusive overlay: 35,033 positive-area pairs, 940.117157 km² pairwise area, +649.986783 km² versus valid-only baseline. This is caused by including formerly excluded invalid features, not area growth from repair. Pairwise sums can double-count and are not unique habitat area. See report.
 
 Unique-area calculation has passed an earlier 424-test run; latest attribution refinement and full current GIS audit remain pending.
+
+Latest Python CI #48100236714 passed: 424 tests, 0 failures, 115 warnings. This includes the explicit geometry-repair attribution note and unique-area overlap regression. GIS audit #48100236776 remains queued behind the older full GIS audit.
