@@ -182,3 +182,21 @@ The geometry-repair experiment was run in **Biscayne Bay GIS audit #48096391177*
 The FWC invalid candidates were concentrated in Unconsolidated Sediment (35), Seagrass (Continuous) (27), and Seagrass (Discontinuous) (17). The 22 historical invalid records spanned 12 original classes. These distributions should be retained when interpreting class-specific comparisons.
 
 The latest code now labels this explicitly as a delta from the valid-only baseline and includes per-source area-change summaries. Python CI for the unique-area implementation passed 424 tests; the newest attribution-summary test run and the full latest GIS artifact run are still pending.
+
+## 2026-12-08 unique-area validation and index-alignment correction
+
+A local validation against the inspected GIS #48096391177 source artifact exposed an index-alignment defect in the first unique-area implementation: the clipped GeoSeries was assigned a default RangeIndex to a GeoDataFrame retaining the original, non-contiguous FWC feature indexes. Pandas aligned by index labels, misassigning/dropping clipped geometries. The preliminary 150.88 km² overlap from that first local calculation was invalid and is superseded.
+
+Corrected the GeoSeries construction to preserve `fwc_valid.index` explicitly and added a regression test with non-contiguous FWC indexes `[7, 19]`. The corrected local calculation against the same source artifact now reports:
+
+- Valid historical dissolved unique area: **377.410355 km²**.
+- Valid FWC dissolved unique area clipped to the union of the five USGS block bounding boxes: **2,658.825290 km²**.
+- Global dissolved common overlap: **290.130364 km²**.
+- Existing valid-only pairwise intersection sum: **290.130374 km²**.
+- Difference between pairwise sum and dissolved common overlap: **0.000009897 km²** (about 9.9 m², 0.0000034% of the pairwise sum).
+
+The corrected result shows that the baseline pairwise sum is effectively the same as global unique overlap for these inputs; there is no material double-counting at the global comparison scale. The FWC area denominator is clipped to the broad block-bounding-box union, not an exact lidar footprint, so it should not be treated as a comparable habitat-area denominator. The global common overlap is the appropriate non-double-counted comparison metric.
+
+Per-class dissolved intersections reproduce the prior class-level baseline to rounding precision. Seagrass Continuous remains the major discrepancy: 13.396638 km² of its 98.101728 km² historical unique area overlaps the valid FWC union (13.6559%). The full 16×20 dissolved class-pair table is retained in the JSON output by the workflow.
+
+The fixed code and non-contiguous-index regression are committed on `main`. The full GIS artifact run for the corrected implementation is queued; these are local calculations against the previously inspected artifact and will be checked against the workflow-produced JSON before being treated as final.
