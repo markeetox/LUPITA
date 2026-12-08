@@ -1794,3 +1794,17 @@ This output is lineage and comparison diagnostics only. It does not alter source
 - Updated `data/spatial/coastal-fishing-access-sources.json` with the verified FDEP endpoint and current extraction status.
 - Extraction is not yet executed. No inlet record counts or downloaded features are claimed pending the manual workflow artifact.
 - No production species profiles, scoring, prediction behavior, API, NOAA settings or `data` branch publication changed.
+
+
+## 2026-12-08 | Florida Keys fishing structures and canonical species crosswalk expanded
+
+Expanded the South Florida coastal research inventory after reviewing FWC's Florida Keys Boating and Angling Guide:
+- Candidate inventory now contains 36 named destinations: 16 FWC regional-guide candidates across Miami-Dade, Broward and Palm Beach, plus 20 named Monroe County fishing pier/bridge entries from the Florida Keys guide.
+- The 20 Keys records preserve the FWC structure names and published US-1 mile-marker/location references, plus individual FWC detail-page URLs. No coordinates have been fabricated.
+- Ten individual pages have directly verified October 2010 survey dates. The remaining ten have survey-date extraction pending. All 20 require current access/condition verification because FWC warns the detail data may have changed since survey.
+- Three source-index vs individual-page mile-marker discrepancies are retained verbatim for Park Channel, Spanish Harbor and Long Key Viaduct; none were silently reconciled.
+- Added Florida Keys regional species-habitat descriptions from FWC, including Snook near tidal passes/mangrove fringe, Tarpon near bridges/pilings and flats, Permit in channels/flats and Florida Pompano along sandy beaches.
+- Crosswalked 33 regional guidance occurrences to 18 existing canonical species profile files by exact filename. Four labels remain unlinked because no exact profile mapping is present: Black drum, Catfish, Goliath Grouper and generic Snappers. No new species profile was invented.
+- The species descriptions remain regional biological context and are not attached to individual piers or fishing structures.
+- Updated regression tests to verify candidate counts, survey-date provenance, source discrepancy preservation and canonical species-file links.
+- No production species profile content, prediction/scoring behavior, API output, NOAA configuration or `data` branch exports changed.
