@@ -861,3 +861,25 @@ This output is lineage and comparison diagnostics only. It does not alter source
 5. Preserve the two-branch architecture: `main` for code/runtime/config/tests; `data` for generated exports only.
 
 No endpoint, request cadence/bounds, health gate, model scoring, or prediction behavior is changed by this research gate.
+
+
+## Coastal fishing access and unified species coverage | 2026-12-08
+
+**Architecture decision:** LUPITA is one connected species and fishing-intelligence system across shore, inshore, reef and offshore environments. Do not create a separate shore-only species catalog. Access locations are distinct spatial records linked to the same canonical species system and environmental/habitat evidence. Access filters affect reachable opportunities, not which species exist in the catalog.
+
+**Research foundation added on `main`:**
+- `data/spatial/coastal-fishing-access-sources.json`
+- `docs/coastal-fishing-access-research-plan-2026-12.md`
+
+**Official source inventory:** FWC Fishing Pier Finder (public piers, jetties, fishing-specific bridges and fishing fingers); Florida DEP Coastal Access Guide (public coastal access and amenities, not fishing permission); FWC Where to Saltwater Fish (regional named destinations/species/seasonal guidance); FWC Boating and Angling Guides (regional maps, piers, ramps and regulations).
+
+**Next gates:**
+1. Inspect the FWC Pier Finder ArcGIS item and identify the authoritative operational layer/service URLs, schema, IDs and update metadata.
+2. Identify the DEP Coastal Access Guide's authoritative access layer and metadata.
+3. Extract South Florida candidate records for Miami-Dade, Broward, Palm Beach and Monroe, preserving original IDs and attributes.
+4. Crosswalk bridge candidates against existing NOAA ENC and county bridge/causeway geometry to avoid duplicates; geometry alone does not establish fishing permission.
+5. Independently verify fishing permission, managing authority, hours, fees, parking, swimming restrictions and closures.
+6. Add species-site links only from site-specific evidence or validated model coverage. Regional fishing advice remains regional guidance.
+7. Add extraction, schema, geometry and provenance tests after source schemas are confirmed.
+
+No production scores, species profiles, prediction behavior, NOAA configuration, API contract, map behavior or `data` branch exports change until source extraction, permission review and promotion criteria are approved.
