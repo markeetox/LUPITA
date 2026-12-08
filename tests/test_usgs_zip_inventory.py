@@ -105,3 +105,21 @@ def test_range_reader_rejects_oversized_single_range(monkeypatch):
 
     with pytest.raises(inventory.RangeRequestError, match="oversized"):
         remote.read(65 * 1024 * 1024)
+
+def test_inventory_preserves_http_range_io_error_instead_of_masking_as_bad_zip(monkeypatch):
+    payload = make_zip_bytes()
+
+    def urlopen(request, timeout=0):
+        if request.get_method() == "HEAD":
+            return FakeResponse(
+                status=200,
+                headers={"Content-Length": str(len(payload)), "Accept-Ranges": "bytes"},
+            )
+        raise OSError("upstream closed the range connection")
+
+    monkeypatch.setattr(inventory.urllib.request, "urlopen", urlopen)
+    result = inventory.inventory_archive("test", "https://example.test/archive.zip", 1024 * 1024)
+
+    assert result["status"] == "failed"
+    assert "RangeRequestError" in result["error"]
+    assert "upstream closed the range connection" in result["error"]
