@@ -66,7 +66,7 @@ jobs:
       - name: Extract and inspect bounded USGS HabitatClips archive (research only)
         run: python scripts/extract_usgs_frt_habitat_clips.py --output-dir artifacts/usgs-frt-habitat-clips --max-total-mb 32
       - name: Compare historical USGS v2.0 lineage with FWC v2.2 (research only)
-        run: python scripts/compare_usgs_fwc_habitat_versions.py --habitat-clips-dir artifacts/usgs-frt-habitat-clips --fwc-v22 artifacts/permit-fwc-reef-habitat/unified_level_1.geojson --output-dir artifacts/usgs-frt-habitat-comparison
+        run: python scripts/compare_usgs_fwc_habitat_versions.py --habitat-clips-dir artifacts/usgs-frt-habitat-clips --fwc-v22 artifacts/permit-fwc-reef-habitat/unified_level_1.geojson --source-footprints artifacts/permit-fwc-reef-habitat/source_map_footprints.geojson --output-dir artifacts/usgs-frt-habitat-comparison
       - name: Inspect bounded Deflate64 GeoTIFF headers and first IFDs
         run: python scripts/inspect_usgs_frt_geotiff_prefix.py --output-dir artifacts/usgs-frt-tiff-header --max-total-mb 4
       - name: Rebase generated outputs onto latest research branch
