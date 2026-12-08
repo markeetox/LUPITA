@@ -162,3 +162,23 @@ Sources:
 - FWC-FWRI, *Unified Reef Map v2.2* metadata (released January 2025): https://www.arcgis.com/sharing/rest/content/items/6f4c1a90afc84222945874345fb092a2/info/metadata/metadata.xml?format=default&output=html
 
 This crosswalk is research documentation only. It does not alter source attributes, overlay geometry, production habitat layers, Permit evidence, or model behavior.
+
+## 2026-12-08 actual geometry-repair sensitivity results
+
+Inspected GIS audit #163? No: the geometry-repair experiment was run in **Biscayne Bay GIS audit #48096391177**, artifact **16184583910** (commit `4d878508f6634c561672ecbaf70efd0961693048`). The audit completed successfully and the comparison output reported:
+
+- Baseline valid-only overlay: 14,585 positive-area pairs; 290.130374 km² summed pairwise area.
+- Invalid features repaired in diagnostic copies: 22 historical USGS and 89 FWC v2.2 candidates.
+- All 111 repaired geometries became valid and non-empty; zero repair failures.
+- All 22 historical inputs were MultiPolygons and remained MultiPolygons.
+- All 89 FWC inputs were Polygons and remained Polygons.
+- Every invalid source geometry was categorized as a ring self-intersection.
+- Historical per-feature area deltas were at floating-point scale: net +1.3977 × 10⁻¹² km²; maximum absolute feature delta 8.9407 × 10⁻¹³ km².
+- FWC per-feature area deltas were also at floating-point scale: net −1.1317 × 10⁻¹¹ km²; maximum absolute feature delta 9.4771 × 10⁻¹² km².
+- Overlay after including all successfully repaired features: 35,033 positive-area pairs; 940.117157 km² summed pairwise area, +649.986783 km² relative to the valid-only baseline.
+
+**Interpretation correction:** the +649.986783 km² difference is not area created by `make_valid`. Individual feature areas were effectively preserved. The larger pairwise total results from admitting previously excluded invalid features into the overlay. Because this is a pairwise sum, it can double-count overlaps and is not a unique habitat area estimate. It does show that excluding the invalid features materially changes the pairwise overlay result. The source geometries remain unchanged, and this sensitivity output is not a corrected truth layer.
+
+The FWC invalid candidates were concentrated in Unconsolidated Sediment (35), Seagrass (Continuous) (27), and Seagrass (Discontinuous) (17). The 22 historical invalid records spanned 12 original classes. These distributions should be retained when interpreting class-specific comparisons.
+
+The latest code now labels this explicitly as a delta from the valid-only baseline and includes per-source area-change summaries. Python CI for the unique-area implementation passed 424 tests; the newest attribution-summary test run and the full latest GIS artifact run are still pending.
