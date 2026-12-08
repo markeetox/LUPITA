@@ -1757,3 +1757,15 @@ This output is lineage and comparison diagnostics only. It does not alter source
 - Layer 3 overlaps the unified Level 1 map and remains a separate component diagnostic; do not add its counts/area to Layer 7 totals or interpret it as Permit occupancy evidence.
 - Python CI #740: 427 passed, 0 failed, 115 warnings.
 - No production habitat, Permit network, profiles, scoring, predictions, rankings, or NOAA acquisition settings changed.
+
+
+## 2026-12-08 | Production SST refresh blocked by NOAA ERDDAP IP blacklist
+
+- Inspected published `data/latest.json`, generated 2026-12-08 16:34:13 UTC: pipeline health `failed`, `prediction_refreshed=false`.
+- Required MUR SST dataset `jplMURSST41` returned HTTP 403 from both configured CoastWatch and Upwell ERDDAP hosts; response explicitly reports the runner IP is on the ERDDAP request blacklist.
+- Existing mirror failover is already configured and was attempted. The pipeline preserved last-known-good prediction outputs and published failure diagnostics.
+- The hourly request covers 15–60°N and 138–50°W at stride 5. NOAA's blacklist notice lists frequent/identical/concurrent/invalid requests as possible triggers, but the exact trigger is unknown.
+- Next: manually run the existing `Diagnose SST ERDDAP access` workflow to compare metadata, small South Florida, and production-size requests against both hosts; then seek NOAA unblocking or validate an equivalent SST source separately.
+- Do not alter endpoints, request bounds/cadence, or required-SST health behavior without approval. Copernicus bottom temperature is not a direct substitute for MUR surface SST.
+- Confirmed repository branches are exactly `main` and `data`; `main` remains code/config and `data` generated publication.
+- No production code/config/model behavior changed in this diagnostic review.
