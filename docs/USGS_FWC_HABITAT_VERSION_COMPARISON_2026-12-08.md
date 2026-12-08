@@ -447,6 +447,6 @@ Implementation:
 - Added bnp_detailed_reef_level_1 to scripts/audit_fwc_permit_reef_habitat.py, requesting Source and FIRST_ClassLv0–FIRST_ClassLv4 from Layer 3.
 - Added regression assertions to tests/test_fwc_permit_reef_habitat.py.
 - Added the script/test to the existing GIS audit workflow's trigger paths and test command.
-- GIS audit #188 (run ID 48145656954) is running; no Layer 3 source counts or feature-level comparisons are claimed until its artifact is downloaded and inspected.
+- Python CI #740 (run ID 48145607925) passed **427 tests, 0 failures, 115 warnings**. GIS audit #188 (run ID 48145656954) is running; no Layer 3 source counts or feature-level comparisons are claimed until its artifact is downloaded and inspected.
 
 No production habitat, Permit network, species profile, score, prediction, source geometry, or NOAA acquisition setting was changed.
