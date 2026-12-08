@@ -1524,3 +1524,13 @@ Added a read-only USGS FRT lidar metadata/archive-header audit. It fetches the o
 Both scripts were added to the existing manual Biscayne Bay GIS geometry audit workflow and its artifact upload. The live FWC extraction and archive-header audit are pending manual workflow execution; no feature geometry or raster values have yet been admitted. No Permit aggregation nodes/edges or production model changes.
 
 **CI follow-up:** Initial lidar metadata parser run #692 failed one test because the horizontal-datum regex captured the following label as part of the datum. Tightened both datum patterns to capture the actual token. Corrected Python CI #693 passed: **400 passed, 115 warnings**, with JavaScript syntax checks, species profile audit, and artifact upload successful. https://github.com/markeetox/LUPITA/actions/runs/47866395666
+## 2026-12-08 | Added bounded USGS ZIP central-directory inventory
+
+Created `scripts/inventory_usgs_frt_zip_members.py` and added it to the existing manual `Biscayne Bay GIS geometry audit` workflow. It inventories the HabitatClips, LidarFiles, and ProcessedTINs ZIP central directories through explicit HTTP Range requests. It validates HEAD/Accept-Ranges, requires HTTP 206 and an exact Content-Range for every read, and reports filenames, sizes, compression, CRC32, and local-header offsets. It downloads no member payloads and extracts nothing.
+
+Default guardrails: 64 MiB maximum per range and 128 MiB cumulative transfer per archive. Archive-specific failures are captured in the JSON report; they do not fail the broader GIS audit. The workflow timeout is now 35 minutes and the ZIP inventory folder is included in the existing review artifact.
+
+Commits: script `86bdfd52a9693c6c1e6b8bc2cfec73bccf9a861f`; workflow `0d0b3862fe347f228fccd3aa34ebbc38c00de93d`.
+
+The workflow has not yet been dispatched, so no ZIP member list or raster tile has been verified. Next: run the existing manual GIS audit, inspect the central-directory inventory, select candidate tile members by geographic coverage, then inspect raster metadata before any depth extraction. No production model or prediction behavior changed.
+
