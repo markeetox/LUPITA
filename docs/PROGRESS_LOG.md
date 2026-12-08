@@ -1534,3 +1534,22 @@ Commits: script `86bdfd52a9693c6c1e6b8bc2cfec73bccf9a861f`; focused tests `c5a55
 
 Added four focused tests covering central-directory-only reads, exact Content-Range validation, and both transfer limits. The workflow has not yet been dispatched, so those tests have not yet run in Actions and no ZIP member list or raster tile has been verified. Next: run the existing manual GIS audit, inspect the central-directory inventory, select candidate tile members by geographic coverage, then inspect raster metadata before any depth extraction. No production model or prediction behavior changed.
 
+
+
+## 2026-12-08 | Consolidated all development work onto main
+
+- Audited all 26 non-main/non-data branch refs. Every file path in every historical branch tree was present in the current `main` tree; key code/research modules were checked against the current maintained versions. No open PRs remained.
+- Created `e4e4270d6862438d40c57f0df00e44296c977d27`, a tree-preserving multi-parent merge commit. It retains the existing main tree and records all 25 unique historical branch tips as parents, so old commit history remains reachable without rolling back newer files.
+- Guarded cleanup workflow [#47999926906](https://github.com/markeetox/LUPITA/actions/runs/47999926906) verified ancestry, no open PRs, and no protected refs, then deleted the 26 obsolete development refs. Repository now has exactly two branches: `main` and `data`.
+- Removed the temporary cleanup workflow after success in commit `fd6209bdb22d726b67bb71b6f67ea8facda48b0d`.
+- From now on, all development and research work goes directly to `main`. `data` remains only as the pipeline's generated publication/export target. No new development branches.
+- Python CI #47999624146 passed 404 tests; #47999628462 passed **405 tests**, 115 warnings, including the new ZIP range transport-error regression test.
+
+### USGS ZIP inventory result
+
+- GIS audit #47997995739 completed successfully; artifact #16141030236 reviewed.
+- `HabitatClips.zip`: central directory read successfully; 43 members; 4,677 bytes transferred in three range requests.
+- `2016_2019_LidarFiles.zip`: inventory failed with BadZipFile before any range bytes were counted.
+- `2016_2019_ProcessedTINs.zip`: inventory failed with BadZipFile after 22 bytes were counted.
+- No member payloads downloaded or extracted. Neither large archive has a verified member list or raster header.
+- Added explicit HTTP range I/O error wrapping and a regression test (commits `0442d45c40a82a15455b4b149cb5939927b4f617` and `15396ca03f9da867cc5c6144d9e1295fd6ce923c`). Re-run GIS inventory output is pending; do not claim the large archive inventory is fixed until the new error/result is inspected.
