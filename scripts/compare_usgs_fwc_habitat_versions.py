@@ -268,7 +268,9 @@ def compare_layers(
         block_extent_union,
     )
     fwc_clipped_frame = fwc_valid.copy()
-    fwc_clipped_frame.geometry = gpd.GeoSeries(fwc_clipped_geometries, crs=target_crs)
+    fwc_clipped_frame.geometry = gpd.GeoSeries(
+        fwc_clipped_geometries, index=fwc_valid.index, crs=target_crs
+    )
     fwc_clipped_frame = fwc_clipped_frame.loc[
         (~fwc_clipped_frame.geometry.is_empty)
         & (fwc_clipped_frame.geometry.area > 0)
