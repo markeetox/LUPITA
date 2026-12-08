@@ -114,3 +114,13 @@ A separate unique-area calculation must dissolve/union FWC geometry by original 
 5. Investigate the Seagrass Continuous discrepancy against source footprints, class lineage, and the FWC v2.0-to-v2.2 classification changes.
 
 All work remains on main. No production prediction, species profile, NOAA acquisition setting, score, weight, gate, threshold, or data export was changed.
+
+## 2026-12-08 geometry-repair sensitivity implementation
+
+Added a bounded diagnostic to `scripts/compare_usgs_fwc_habitat_versions.py`. It applies Shapely `make_valid` only to an in-memory diagnostic copy of invalid historical and FWC candidate geometries. For each repaired feature it records the original validity reason, original/repaired geometry types, repaired validity/emptiness, original and repaired area, absolute area delta, and percentage delta when the original area is nonzero.
+
+The diagnostic cap is 256 invalid features per source. It then recomputes the pairwise overlay using valid original geometries plus successful repairs, and reports pair count, positive-area pair count, pairwise area, and delta from the unrepaired valid-only baseline. Failed or unsupported repairs are reported rather than silently dropped. This remains a pairwise sensitivity calculation, not dissolved unique coverage or a corrected habitat layer.
+
+Regression coverage includes a bow-tie polygon whose repair changes its area and creates a positive-area overlay, while the unrepaired baseline remains unchanged. Python CI on commit `5fbfd31d2d01454185553df652f1d8e5e1c997df` passed 423 tests, 0 failures, 115 warnings. The full GIS audit for the new diagnostic remains queued behind an earlier GIS audit; no full-artifact sensitivity results are claimed yet.
+
+No source files, production geometries, model parameters, predictions, or data exports were changed.
