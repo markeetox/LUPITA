@@ -698,3 +698,10 @@ No production scoring, weights, gates, thresholds, prediction behavior, or NOAA 
 
 
 **Latest verified gate (GIS audit #157):** all six Deflate64 lidar sidecars extracted and CRC-verified with only 13,855 transferred bytes. Metadata indicates 1 m cells, NAD83(2011)/UTM 17N, single-band 32-bit float TIFFs, and shared coverage extent. The 2016 XML's unknown vertical datum conflicts with the dataset-level USGS processing record and remains unresolved; 2019 XML specifies NAVD88. Do not use the raster in model inputs yet. No TIFF/overview payload was downloaded. The next gate is to find a safe bounded way to inspect the actual TIFF header or a separately hosted authoritative equivalent without downloading/decompressing gigabytes. See the detailed USGS archive report.
+
+
+## 2026-12-08 | USGS GeoTIFF inspection checkpoint
+
+GIS audit #163 passed and verified the bounded TIFF header-inspection step. Both source files are little-endian BigTIFF, but their first IFDs sit at approximately 99% of the uncompressed member and are inaccessible within the 4 MiB prefix limit. This is header-only evidence, not raster/IFD validation. The run also verified the five ProcessedTIN metadata/projection sidecars; projection is NAD83(2011) / UTM Zone 17N, with March 2021 CreateTin lineage. Vertical reference and usable elevation content remain unverified for the TIN structures; the 2016 TIFF vertical-CRS conflict remains unresolved.
+
+Next: inspect the small HabitatClips archive and evaluate whether ProcessedTIN structure metadata can be validated without bulk extraction. Do not expand TIFF decompression toward multi-gigabyte IFD offsets. No production inputs or model behavior changed.
