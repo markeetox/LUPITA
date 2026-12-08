@@ -747,3 +747,9 @@ The Seagrass Continuous discrepancy remains: 98.101728 km² valid historical are
 **Implemented; Python CI passed; full GIS artifact run pending.** The research comparison now runs bounded Shapely `make_valid` diagnostics on invalid historical and FWC candidate geometries, preserving original data and reporting per-feature area/type/validity deltas. Hard cap: 256 invalid features per source. A diagnostic pairwise overlay measures sensitivity relative to the unrepaired valid-only baseline. It is not dissolved unique coverage and does not replace source geometries.
 
 Regression coverage includes a self-intersecting bow-tie polygon. Python CI #48096558113 passed 423 tests, 0 failures. GIS audit #48096431215 remains queued behind the prior GIS audit. Next: inspect the full GIS artifact and report how much repair changes the pairwise results; then separately implement dissolved unique-area accounting.
+
+## 2026-12-08 | Dissolved unique-area accounting
+
+**Implementation committed; validation pending.** Comparison now emits dissolved global unique areas for valid historical USGS geometry and FWC v2.2 geometry within the union of the five USGS block bounding boxes, plus their single dissolved common overlap. It also emits unique per-class areas and dissolved class-pair intersections. Class-level outputs may overlap across classes and are explicitly non-additive. Invalid geometries remain excluded; repair sensitivity is a separate diagnostic.
+
+A regression test checks overlapping polygons and distinguishes unique overlap from the larger pairwise sum. Python CI #48098593055 and GIS audit #48098592742 are pending. Next: validate CI, inspect the actual GIS artifact, compare unique overlap with the 290.130374 km² pairwise baseline, then move to source-definition-backed class crosswalk and the Seagrass Continuous lineage discrepancy.
