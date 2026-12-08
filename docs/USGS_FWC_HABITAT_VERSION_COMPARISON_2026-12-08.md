@@ -450,3 +450,12 @@ Implementation:
 - Python CI #740 (run ID 48145607925) passed **427 tests, 0 failures, 115 warnings**. GIS audit #188 (run ID 48145656954) is running; no Layer 3 source counts or feature-level comparisons are claimed until its artifact is downloaded and inspected.
 
 No production habitat, Permit network, species profile, score, prediction, source geometry, or NOAA acquisition setting was changed.
+
+
+### 2026-12-08 GIS audit #188: BNP component source values verified
+
+GIS audit #188 completed successfully (run ID 48145656954; artifact ID 16210361913; code head 203adaea59dba836521a357b759cad111304fb5b). The research inventory returned 8,506 Layer 3 BNP Detailed Reef Map Level 1 polygons across nine pages: 8,504 Polygon and 2 MultiPolygon features. All returned polygon rings were closed and coordinates passed EPSG:4326 bounds checks. Every feature's raw `Source` value is exactly `Biscayne_NPS` (8,506/8,506). The unified class counts include 5,429 Individual or Aggregated Patch Reef, 973 Seagrass (Discontinuous), 897 Unconsolidated Sediment, 507 Pavement, 308 Seagrass (Continuous), 133 Aggregate Reef, 102 Scattered Coral/Rock in Unconsolidated Sediment, 71 Reef Rubble, 50 Pavement with Sand Channels, 30 Spur and Groove, and 6 Artificial.
+
+This is useful source-component evidence, but it does not establish an exact alias between Layer 3's `Biscayne_NPS` and Layer 7's `Biscayne East NPS`: the strings differ, and Layer 3 is a separate detailed component view with overlap/integration edits. Preserve both verbatim; classify the relationship as related by documented BNP source lineage, exact attribute alias unresolved. Do not add Layer 3 counts or areas to Layer 7 totals. Layer 3 is habitat mapping, not Permit occupancy or aggregation evidence.
+
+Python CI #740 passed 427 tests, 0 failures, 115 warnings. GIS audit #188 succeeded. No production habitat, Permit network, species profile, score, prediction, ranking, or NOAA acquisition setting changed.
