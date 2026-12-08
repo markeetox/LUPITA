@@ -1435,3 +1435,18 @@ This difference is an inclusion effect from previously excluded invalid features
 Latest attribution-summary refinement is committed; Python CI #48100236714 and GIS audit #48100236776 are pending. Unique-area accounting implementation has a passing 424-test run (#48098593055), but actual source-layer unique-area figures are not yet available.
 
 Latest Python CI #48100236714 passed **424 tests, 0 failures, 115 warnings** on commit `926d99c517033663710e46c2eb5e0b4d99e68730`, including the new repair-attribution summary test. Latest GIS audit #48100236776 is queued behind an earlier audit and will validate the current unique-area and repair-attribution output.
+
+## 2026-12-08 | Unique-area index-alignment correction and local validation
+
+A local validation exposed an index-alignment bug in the first unique-area implementation: assigning clipped geometries with a default GeoSeries index to the original non-contiguous FWC feature index caused Pandas to align by labels. The preliminary 150.88 km² overlap was invalid and is superseded. Fixed by constructing the clipped GeoSeries with `index=fwc_valid.index`; added a regression test using FWC indexes [7, 19].
+
+Corrected local calculation against GIS artifact #48096391177 inputs:
+- Historical valid dissolved unique area: 377.410355 km².
+- FWC valid dissolved unique area within the union of USGS block bounding boxes: 2,658.825290 km².
+- Global dissolved common overlap: 290.130364 km².
+- Existing pairwise sum: 290.130374 km².
+- Difference: 0.000009897 km² (about 9.9 m²; 0.0000034%).
+
+Therefore the pairwise sum is effectively the same as global unique overlap for this source comparison; no material global double-counting is present. The FWC area denominator uses a broad bounding-box envelope, not an exact lidar footprint. The global common overlap is the appropriate unique comparison metric. Seagrass Continuous remains 13.396638 km² overlap from 98.101728 km² historical area (13.6559%).
+
+The corrected code and regression test are committed. Latest GIS audit for the fixed implementation is queued; local calculations will be checked against its workflow artifact before final sign-off.
