@@ -1535,3 +1535,10 @@ Extended the existing FWC research inventory with MapServer Layer 3, the BNP Det
 Layer 3 overlaps the unified Level 1 layer and is a separate component view; its counts/areas must never be added to Level 7 totals. This extraction is intended to inspect exact component Source values and investigate unresolved Biscayne source-label attribution, not to assign aliases by assumption.
 
 Code commit: ae03938641b368986c95f3c5dd90a312cf00792b. Regression test commit: db42f811be9045db094aa18decd0dc21a9850b05. GIS workflow wiring commit: 203adaea59dba836521a357b759cad111304fb5b. Python CI #740 (run ID 48145607925) passed **427 tests, 0 failures, 115 warnings**. GIS audit #188 (run ID 48145656954) is running; source counts and extraction success remain pending artifact verification. No production data or model behavior changed.
+
+
+## 2026-12-08: GIS audit #188 verified BNP component source values
+
+GIS audit #188 (run ID 48145656954; artifact ID 16210361913) succeeded on code head 203adaea59dba836521a357b759cad111304fb5b. FWC Layer 3 returned 8,506 BNP detailed habitat polygons across nine pages; all passed ring-closure and EPSG:4326 coordinate checks, and all 8,506 preserve raw `Source=Biscayne_NPS`. Class counts are retained in the comparison report.
+
+The raw Layer 3 value `Biscayne_NPS` is not an exact string match for Layer 7 `Biscayne East NPS`; documented BNP component lineage makes the relationship relevant, but an exact alias is still unproven. Keep both labels verbatim and Layer 3 separate from Layer 7 totals because it is an overlapping detailed component layer. It is not Permit occupancy/aggregation evidence. Python CI #740 passed 427 tests, 0 failures, 115 warnings. No production or model behavior changed.
