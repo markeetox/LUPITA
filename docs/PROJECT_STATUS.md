@@ -4,7 +4,7 @@ Added `scripts/inventory_usgs_frt_zip_members.py` and extended the existing manu
 
 Safety limits: maximum 64 MiB per individual range and 128 MiB cumulative transfer per archive by default. Per-archive failures are recorded and do not block the GIS candidate audit. The artifact now includes `artifacts/usgs-frt-zip-inventory/zip-member-inventory.json` and a readable text inventory. The existing workflow timeout was increased from 25 to 35 minutes to allow the bounded directory requests.
 
-Commits: inventory script `86bdfd52a9693c6c1e6b8bc2cfec73bccf9a861f`; workflow integration `0d0b3862fe347f228fccd3aa34ebbc38c00de93d`.
+Commits: inventory script `86bdfd52a9693c6c1e6b8bc2cfec73bccf9a861f`; focused tests `c5a55504d85210713d4a3a07387af0d1005e821a`; workflow integration `0d0b3862fe347f228fccd3aa34ebbc38c00de93d`; workflow test wiring `0292c5da94f08daf0c70188efad194a55cac1e43`.
 
 **Verification pending:** the updated workflow has not yet been dispatched. Once run, inspect the three inventories, identify candidate lidar/TIN tile members, and only then fetch small header/metadata ranges or selected tiles. No raster values, Permit habitat-use claims, aggregation nodes, network edges, production inputs, scores, weights, profiles, or predictions have been changed.
 
@@ -555,7 +555,7 @@ The USF Sam dataset metadata was inspected more deeply. Temperature is measured 
 
 Added manual-only research workflow `.github/workflows/ioos-usf-sam-profile-inventory.yml` and script `scripts/download_ioos_glider_profile_inventory.py`. It discovers the dataset variables from live ERDDAP metadata, downloads the raw observation CSV including all available temperature/pressure/depth/location QARTOD fields, and produces a JSON summary with row counts, distinct profile IDs, WMO IDs, missingness, and QC flag counts. Artifact: `ioos-usf-sam-profile-inventory`.
 
-The workflow has not yet been dispatched. Actual rows and QC counts are not yet retrieved. No ETOPO join, Copernicus pairing, or production behavior change.
+Four focused tests were added for member listing without payload reads, strict Content-Range validation, cumulative-budget enforcement, and single-range limits. The workflow has not yet been dispatched, so those tests have not yet run in Actions. Actual rows and QC counts are not yet retrieved. No ETOPO join, Copernicus pairing, or production behavior change.
 
 
 
