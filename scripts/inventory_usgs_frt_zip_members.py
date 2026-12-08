@@ -103,16 +103,24 @@ class HttpRangeFile(io.RawIOBase):
                 "User-Agent": "LUPITA-research-archive-inventory/1.0",
             },
         )
-        with urllib.request.urlopen(request, timeout=self.timeout) as response:
-            if response.status != 206:
-                raise RangeRequestError(f"range GET returned HTTP {response.status}, expected 206")
-            content_range = response.headers.get("Content-Range", "")
-            expected = f"bytes {start}-{end}/{self.length}"
-            if content_range != expected:
-                raise RangeRequestError(
-                    f"unexpected Content-Range {content_range!r}; expected {expected!r}"
-                )
-            payload = response.read(size + 1)
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                if response.status != 206:
+                    raise RangeRequestError(f"range GET returned HTTP {response.status}, expected 206")
+                content_range = response.headers.get("Content-Range", "")
+                expected = f"bytes {start}-{end}/{self.length}"
+                if content_range != expected:
+                    raise RangeRequestError(
+                        f"unexpected Content-Range {content_range!r}; expected {expected!r}"
+                    )
+                payload = response.read(size + 1)
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            # zipfile's end-of-central-directory probe can swallow OSError and
+            # misreport a failed HTTP range as "File is not a zip file".
+            # Re-raise as RuntimeError so the actual transport failure survives.
+            raise RangeRequestError(
+                f"range request bytes {start}-{end} failed: {type(exc).__name__}: {exc}"
+            ) from exc
         if len(payload) != size:
             raise RangeRequestError(f"short range response: expected {size}, received {len(payload)}")
         self.position += size
