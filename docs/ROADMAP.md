@@ -883,3 +883,25 @@ No endpoint, request cadence/bounds, health gate, model scoring, or prediction b
 7. Add extraction, schema, geometry and provenance tests after source schemas are confirmed.
 
 No production scores, species profiles, prediction behavior, NOAA configuration, API contract, map behavior or `data` branch exports change until source extraction, permission review and promotion criteria are approved.
+
+
+## Coastal access implementation | 2026-12-08
+
+**Unified species decision:** all existing species remain in the same canonical catalog across beach/surf, shoreline, inlet/pass, bridge/pier, flats, bays, reefs and offshore environments. Regional species guidance is not converted into individual site claims. Access filters affect reachable opportunities, not species identity or catalog membership.
+
+**Implemented on `main`:**
+- `data/spatial/research/coastal_fishing/fwc_south_florida_destination_candidates.json`: 16 FWC named South Florida destinations (4 Miami-Dade, 2 Broward, 10 Palm Beach), with no invented geometry or permission status. Regional species, seasonal and habitat context is retained separately for Miami-Dade/Broward and Palm Beach.
+- `scripts/audit_dep_coastal_inlets.py`: research-only extractor for official FDEP Coastal Inlet Management layer 7. Preserves source IDs/attributes, captures service metadata, queries a South Florida WGS84 envelope, validates point geometry and refuses partial pagination.
+- `.github/workflows/coastal-inlet-audit.yml`: focused tests on relevant main pushes; manual dispatch performs extraction and uploads a research artifact.
+- `tests/test_dep_coastal_inlets.py`: extraction input and evidence-scope tests.
+- `data/spatial/coastal-fishing-access-sources.json`: now registers the verified DEP inlet endpoint.
+
+**Next gates:**
+1. Confirm the push-triggered focused test workflow passes.
+2. Manually dispatch Coastal inlet source audit; inspect source metadata, GeoJSON records, county counts, coordinate validation and any source errors.
+3. Resolve FWC Pier Finder's underlying feature-service endpoint/schema and extract its fishing-specific structures.
+4. Identify the raw DEP Coastal Access Guide beach-access layer, then verify individual fishing permission independently.
+5. Crosswalk extracted inlet, pier/bridge and beach candidates against existing NOAA/county spatial geometry to avoid duplicate physical features.
+6. Add individual species-site links only with site-specific observations/research or validated spatial model coverage; keep FWC regional guidance explicitly regional.
+
+The DEP inlet extraction is not yet executed and has no claimed feature count. The source layer is management context only, not proof of access, permission, fish presence, navigational boundary or catch likelihood. No production scores, profiles, prediction behavior, API/map output, NOAA config or `data` exports change at this stage.
