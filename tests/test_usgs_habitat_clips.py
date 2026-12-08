@@ -53,8 +53,8 @@ def test_dbf_header_extracts_fields_and_record_count():
 
 
 def test_dbf_header_rejects_missing_terminator():
-    payload = bytearray(65)
-    struct.pack_into("<HH", payload, 8, 65, 0)
+    payload = bytearray(64)
+    struct.pack_into("<HH", payload, 8, 64, 0)
     payload[64] = 0
     with pytest.raises(ValueError, match="terminator"):
         inspect_dbf_header(bytes(payload))
