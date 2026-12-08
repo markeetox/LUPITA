@@ -408,3 +408,31 @@ The successful artifact also confirms the bounded USGS TIFF header inspector com
 GIS audit #186 (run ID **48136478740**) completed with failure because a bounded HTTP Range request for the USGS lidar ZIP timed out while the TIFF header inspector was seeking the end-of-member central-directory metadata. The earlier FWC inventory, USGS archive inventory, sidecar extraction, HabitatClips extraction and v2.0/v2.2 comparison steps had all completed successfully. Artifact upload then transferred the data but failed during GitHub artifact finalization after repeated HTML/non-JSON responses. GIS audit #187 reran the workflow and completed successfully, including artifact upload. Treat #186 as a transient transport/finalization failure, not a geometry comparison or test failure.
 
 No source geometry, habitat classification, production data, Permit network, species profile, score, probability, ranking, prediction, or NOAA acquisition setting changed.
+
+### 2026-12-08 FWC v2.2 provider-label attribution review
+
+A further review of the official FWC v2.2 metadata and Layer 7 REST schema clarifies how to interpret the new source/class groups:
+
+- Layer 7 exposes FIRST_Source, FIRST_ClassLv2, and related unified-class fields. Its metadata says features were dissolved/aggregated by Source, PercentBioCover, ClassLv3, and ClassLv4. The source/class groups are therefore source-labelled, integrated map features, not untouched original provider polygons.
+- FWC explicitly states that overlapping or neighboring source maps are edited for consistency and class-crosswalked. The v2.2 metadata warns that cross-period comparisons may be inaccurate because mapping conventions, data collection and processing differ, and that the URM is not a survey dataset.
+- The source metadata provides useful parent-source descriptions, but it does not establish an exact one-to-one alias for every FIRST_Source string in the comparison artifact. We retain exact source labels and classify attribution conservatively.
+
+| FWC v2.2 FIRST_Source value | Related source metadata reviewed | What is supported | Attribution limit |
+|---|---|---|---|
+| SE Florida NSU, v2015 | Southeast Florida Benthic Habitat Update 2015 | Strong title/year correspondence. Composite of recent SE Florida maps and prior work; 1:1,000 mapping scale, 0.1 ha MMU; Photo Science imagery from 2013-03-08, 2008 Broward lidar and 2009 NOAA bathymetry. | The composite includes earlier mapping and later nearshore updates; its title year is not a single acquisition date. |
+| Biscayne East NPS | Benthic Habitat East Biscayne National Park Florida 2008 (NPS/Avineon); Biscayne National Park 2005–2013 (NPS) | FWC metadata lists both East Biscayne 2008 and a separate Biscayne National Park 2005–2013 source. The latter includes patch-reef extraction/merging and geometry/class edits at overlaps with North Miami-Dade and NOAA maps. | The metadata does not explicitly map the exact Biscayne East NPS attribute string to one of these citations. Do not collapse the two source records. |
+| Biscayne East NSU | Benthic Habitats North Miami-Dade Florida 2009 (NSU); Benthic Habitats Biscayne Bay 2005–2008 (FWC/NPS) | Both are relevant Biscayne-area source records in the v2.2 lineage metadata. The North Miami-Dade record cites visual interpretation of LADS bathymetry and aerial photography. | No exact one-to-one alias from Biscayne East NSU to either citation is stated in the metadata. Preserve as unresolved source-label attribution. |
+| Unified Patch Reef Map v1.3 | Unified Florida Patch Reef Map_V14 2016; URM v1.3 process history | FWC describes a 2016 Unified Patch Reef Map assembled from NOAA, NSU, NPS and earlier FWC patch-reef sources, with 14,196 patch reefs, 150 m² MMU and 1:3,000 digitizing scale. | Do not equate the artifact's exact v1.3 source string with the separate V14 2016 title or the overall URM v1.3 release without a direct crosswalk. |
+| Keys NOAA | Benthic Habitats of Florida Keys Derived From IKONOS satellite imagery (NOAA/NOS/NCCOS) | Strong provider/product correspondence with the NOAA Florida Keys benthic mapping record already reviewed. | The feature attribute Keys NOAA and footprint attribute Florida Keys NOAA remain distinct strings; spatial association is not an alias rule. |
+
+The metadata also records the 2016 Unified Patch Reef Map as an integration of patch reefs extracted from several NOAA, NSU, NPS and prior FWC maps, followed by edits using newer, higher-resolution imagery. The 2015 SE Florida composite describes nearshore habitat exposure as variable with sediment shifts, beach nourishment and major storms. These are important reasons not to interpret an overlay mismatch as ecological change without source-specific temporal and method controls.
+
+**Next source-lineage gate:** obtain an authoritative crosswalk (or source geodatabase/project metadata) that explicitly maps the exact FIRST_Source strings to their component source records. Until then, keep the source labels verbatim and treat the table above as exact, related, or unresolved attribution as stated. Do not infer that a source-footprint intersection proves which provider polygon supplied a particular edited feature.
+
+References:
+- FWC URM v2.2 metadata: https://archive.myfwc.com/archive/Research/GIS/metadataunifiedfloridacoralreefmap_v22.pdf
+- FWC Layer 7, Unified Reef Map Level 1: https://gis.myfwc.com/hosting/rest/services/Projects_FWC/UnifiedReefMapProject_v2_2/MapServer/7
+- FWC Source Map Footprints layer: https://gis.myfwc.com/hosting/rest/services/Projects_FWC/UnifiedReefMapProject_v2_2/MapServer/0
+- FWC Mapping Guide: https://archive.myfwc.com/Archive/Research/GIS/unifiedreefmap-mappingguide.pdf
+
+This is documentation-only. No source labels, geometry, production habitat, Permit network, species profile, scoring, prediction, or NOAA acquisition settings were changed.
