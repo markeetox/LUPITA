@@ -765,3 +765,5 @@ The crosswalk is documentation-only; no source class values are normalized or ov
 GIS audit #48096391177 completed successfully. All 111 invalid candidates (22 historical, 89 FWC) were successfully made valid; no failures. Every invalidity reason was a ring self-intersection. Individual geometry areas were preserved to floating-point precision. Yet including the formerly excluded features changed the pairwise overlay from 14,585 pairs / 290.130374 km² to 35,033 pairs / 940.117157 km². The +649.986783 km² difference is an inclusion effect, not area created by repair, and the pairwise sum is not unique coverage.
 
 Next: validate the latest explicit attribution fields, then inspect the current GIS artifact with dissolved unique-area outputs. Do not use repaired pairwise totals as unique habitat area or production evidence.
+
+Latest Python CI #48100236714 passed 424 tests, 0 failures. The current full GIS artifact run #48100236776 remains queued; actual unique-area source-layer values are still pending.
