@@ -1660,3 +1660,11 @@ Individual area deltas were negligible floating-point differences (historical ne
 Unique-area calculation has passed an earlier 424-test run; latest attribution refinement and full current GIS audit remain pending.
 
 Latest Python CI #48100236714 passed: 424 tests, 0 failures, 115 warnings. This includes the explicit geometry-repair attribution note and unique-area overlap regression. GIS audit #48100236776 remains queued behind the older full GIS audit.
+
+## 2026-12-08 | Unique-area index-alignment correction
+
+Local validation found that the first clipped-geometry assignment aligned a default GeoSeries index to non-contiguous source indexes, misassigning/dropping FWC geometries. The preliminary 150.88 km² overlap is invalid and superseded. Fixed by preserving `fwc_valid.index` and added a regression with FWC indexes [7, 19].
+
+Corrected local calculation on GIS #48096391177 inputs: historical unique area 377.410355 km²; FWC unique area within block-bbox union 2,658.825290 km²; global unique overlap 290.130364 km² vs pairwise sum 290.130374 km². Difference is only 0.000009897 km² (~9.9 m²; 0.0000034%). Pairwise result is effectively unique at global scale. FWC denominator is the broad block-bbox envelope, not exact lidar footprint. Seagrass Continuous remains 13.396638 km² / 98.101728 km² (13.6559%).
+
+Corrected implementation and non-contiguous-index test committed; latest full GIS artifact run is queued for independent verification.
