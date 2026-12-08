@@ -1423,3 +1423,13 @@ Reviewed official FWC sources: the 2016 Mapping Guide, the URM v2.0 User Guide, 
 Documented four conservative label variants with definition support: Dredged Excavated ↔ Dredged/Excavated; Seagrass Continuous ↔ Seagrass (Continuous); Seagrass Discontinuous ↔ Seagrass (Discontinuous); and Scattered Coral or Rock in Unconsolidated Sediment ↔ Scattered Coral/Rock in Unconsolidated Sediment. Other non-identical classes remain unmapped absent a direct definition match. `Unclassified` and `Not Classified` remain distinct and are not habitat types or absence evidence. See `docs/USGS_FWC_HABITAT_VERSION_COMPARISON_2026-12-08.md` for the decision table and source links.
 
 Research documentation only; no source labels, geometry, production data, or model behavior changed.
+
+## 2026-12-08 | Actual geometry-repair sensitivity results
+
+Inspected GIS audit #48096391177, artifact 16184583910. The baseline valid-only overlay was 14,585 positive-area pairs and 290.130374 km² pairwise area. Shapely `make_valid` succeeded for all 22 invalid historical records and 89 invalid FWC candidates; all 111 outputs were valid and non-empty, with zero failures. All original invalidity reasons were ring self-intersections. Historical geometries remained MultiPolygons; FWC geometries remained Polygons.
+
+Individual geometry area changes were effectively floating-point noise: historical net +1.3977e-12 km² (maximum absolute per-feature delta 8.9407e-13 km²); FWC net -1.1317e-11 km² (maximum absolute per-feature delta 9.4771e-12 km²). Including repaired formerly-invalid features increased the pairwise overlay to 35,033 positive-area pairs and 940.117157 km², a +649.986783 km² difference from the valid-only baseline.
+
+This difference is an inclusion effect from previously excluded invalid features, not area created by repair. Pairwise areas may double-count overlaps and are not unique coverage. FWC invalid candidates are concentrated in Unconsolidated Sediment (35), Seagrass (Continuous) (27), and Seagrass (Discontinuous) (17). See the comparison report for full details.
+
+Latest attribution-summary refinement is committed; Python CI #48100236714 and GIS audit #48100236776 are pending. Unique-area accounting implementation has a passing 424-test run (#48098593055), but actual source-layer unique-area figures are not yet available.
