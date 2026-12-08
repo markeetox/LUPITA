@@ -830,3 +830,13 @@ This output is lineage and comparison diagnostics only. It does not alter source
 - [x] Confirm GIS audit #187 succeeds after #186's transient Range-request timeout and artifact-finalization failure.
 - [ ] Do not treat summed per-record source/class overlaps as global habitat area or current ecological condition.
 - [ ] Keep USGS 2016/2019 lidar raster extraction blocked until TIFF IFD/tags, tile offsets, CRS, vertical datum, nodata, acquisition epoch, tile bounds and uncertainty can be independently inspected. Current bounded header probe cannot reach the IFD within its 4 MiB cap; no raster samples were read.
+
+## FWC v2.2 source-label attribution gate | 2026-12-08
+
+**Completed:** reviewed the official Layer 7 schema and v2.2 metadata against the source labels in GIS audit #187. Confirmed the layer's source/class fields and dissolve fields; documented strong, related-but-not-exact, and unresolved source-label correspondences in the comparison report.
+
+**Next:**
+1. Obtain an authoritative crosswalk or original source geodatabase/project metadata mapping exact FIRST_Source strings to component source records.
+2. Resolve Biscayne East NPS, Biscayne East NSU, and Unified Patch Reef Map v1.3 only where direct evidence supports the mapping.
+3. Preserve original labels and distinguish source-footprint overlap from actual feature lineage; do not infer per-feature provider provenance from footprint intersection.
+4. Keep all attribution research-only. Do not change habitat geometries, Permit network evidence, production inputs, scoring, predictions, or NOAA settings.
