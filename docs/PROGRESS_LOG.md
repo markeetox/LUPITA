@@ -1668,3 +1668,5 @@ Local validation found that the first clipped-geometry assignment aligned a defa
 Corrected local calculation on GIS #48096391177 inputs: historical unique area 377.410355 km²; FWC unique area within block-bbox union 2,658.825290 km²; global unique overlap 290.130364 km² vs pairwise sum 290.130374 km². Difference is only 0.000009897 km² (~9.9 m²; 0.0000034%). Pairwise result is effectively unique at global scale. FWC denominator is the broad block-bbox envelope, not exact lidar footprint. Seagrass Continuous remains 13.396638 km² / 98.101728 km² (13.6559%).
 
 Corrected implementation and non-contiguous-index test committed; latest full GIS artifact run is queued for independent verification.
+
+Python CI #48101861783 passed 424 tests, 0 failures, 115 warnings on the corrected index-preserving unique-area calculation.
