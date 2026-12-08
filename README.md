@@ -292,3 +292,6 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 - The South Florida candidate inventory remains 36 named destinations, with 20 Monroe records now carrying source map locator points.
 - Canonical species crosswalk remains 33 regional guidance occurrences linked to 18 existing profile files; four generic/unmatched names remain unlinked.
 - No source map locator was promoted to production geometry; no production model, species profile content, API output, predictions, NOAA configuration or `data` exports changed.
+
+
+Coastal access validation: the focused coastal source audit tests and full Python CI passed on 2026-12-08 (full CI run [#745](https://github.com/markeetox/LUPITA/actions/runs/48161922966)). The manual FDEP inlet extraction remains pending; no DEP inlet feature count or downloaded geometry is claimed yet.
