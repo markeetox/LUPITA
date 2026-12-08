@@ -99,6 +99,9 @@ def test_range_reader_rejects_oversized_single_range(monkeypatch):
         "https://example.test/archive.zip",
         inventory.RequestBudget(max_total_bytes=128 * 1024 * 1024),
     )
+    # Simulate a large archive so read() does not clamp the requested range
+    # to the small fixture ZIP's remaining length.
+    remote.length = 100 * 1024 * 1024
 
     with pytest.raises(inventory.RangeRequestError, match="oversized"):
         remote.read(65 * 1024 * 1024)
