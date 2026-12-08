@@ -1335,3 +1335,6 @@ The inventory downloaded no member payloads and extracted nothing. Full findings
 Added a research-only, range-backed sidecar extractor restricted to the five `metadata.xml` and five `prj.adf` files in the ProcessedTIN archive. It refuses files over 64 KiB and caps total range transfer at 2 MiB. Tests and workflow wiring are committed; Python CI #700 and GIS audit #148 were pending at the time of this update. No TIN elevation payloads, raster values, or depth surfaces have been admitted.
 
 No production scoring, model parameters, predictions, NOAA endpoints, or acquisition settings changed.
+
+
+**Verification update:** Python CI [#48000975479](https://github.com/markeetox/LUPITA/actions/runs/48000975479) completed successfully: **408 tests passed**, 115 warnings. JavaScript syntax validation, 130-species profile audit, and artifact upload also passed. The profile audit reported 130 structurally valid profiles, zero model compatibility issues, and 130 profiles still needing research/model rebuilding. GIS audit #148 remains queued behind the preceding GIS audit run; the live sidecar extraction is not yet verified.
