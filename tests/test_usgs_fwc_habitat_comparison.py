@@ -120,3 +120,63 @@ def test_unique_area_accounting_dissolves_duplicate_and_overlapping_features():
     assert unique["fwc_union_valid"] is True
     assert len(unique["historical_unique_area_by_class"]) == 1
     assert len(unique["fwc_unique_area_by_class"]) == 1
+
+
+
+def test_seagrass_source_lineage_attributes_invalid_feature_and_source_footprint():
+    crs = "EPSG:6346"
+    historical_geom = box(500000, 2800000, 500200, 2800200)
+    invalid_bowtie = Polygon([
+        (500050, 2800050), (500150, 2800150),
+        (500050, 2800150), (500150, 2800050),
+        (500050, 2800050),
+    ])
+    valid_piece = box(500000, 2800000, 500050, 2800050)
+    historical = gpd.GeoDataFrame(
+        {"ClassLv2": ["Seagrass Continuous"], "block": ["Block03"]},
+        geometry=[historical_geom],
+        crs=crs,
+    )
+    fwc = gpd.GeoDataFrame(
+        {
+            "OBJECTID": [101, 102],
+            "FIRST_Source": ["Keys NOAA", "Keys NOAA"],
+            "FIRST_ClassLv0": ["Seagrass", "Seagrass"],
+            "FIRST_ClassLv1": ["Seagrass (Continuous)", "Seagrass (Continuous)"],
+            "FIRST_ClassLv2": ["Seagrass (Continuous)", "Seagrass (Continuous)"],
+            "FIRST_ClassLv3": ["Seagrass (Continuous)", "Seagrass (Continuous)"],
+            "FIRST_ClassLv4": ["Sand, Seagrass (Continuous)", "Sand, Seagrass (Continuous)"],
+        },
+        geometry=[valid_piece, invalid_bowtie],
+        crs=crs,
+    )
+    footprints = gpd.GeoDataFrame(
+        {
+            "OBJECTID": [7],
+            "Source": ["Florida Keys NOAA"],
+            "Date_Range": ["2006 - 2011"],
+            "MinMapUnit": ["1 acre MMU"],
+            "Legend": ["Florida Keys NOAA (1 acre MMU)"],
+        },
+        geometry=[historical_geom],
+        crs=crs,
+    )
+
+    result = compare_layers(historical, fwc, source_footprints=footprints)
+    lineage = result["seagrass_source_lineage"]
+
+    assert lineage["status"] == "complete"
+    assert lineage["historical_class"] == "Seagrass Continuous"
+    assert lineage["fwc_invalid_candidate_count"] == 1
+    assert len(lineage["source_rows"]) == 1
+    source = lineage["source_rows"][0]
+    assert source["fwc_source"] == "Keys NOAA"
+    assert source["invalid_candidate_feature_count"] == 1
+    assert source["invalid_features"][0]["OBJECTID"] == 102
+    assert source["invalid_features"][0]["FIRST_ClassLv4"] == "Sand, Seagrass (Continuous)"
+    assert source["invalid_features"][0]["repaired_valid"] is True
+    assert source["repaired_invalid_unique_overlap_km2"] > 0
+    assert source["combined_unique_overlap_after_diagnostic_repair_km2"] >= source["valid_unique_overlap_km2"]
+    assert lineage["source_footprints"][0]["footprint_source"] == "Florida Keys NOAA"
+    assert lineage["source_footprints"][0]["date_range"] == "2006 - 2011"
+    assert lineage["source_footprints"][0]["overlap_pct_of_historical_class"] == 100.0
