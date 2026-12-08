@@ -86,3 +86,34 @@ def test_repair_sensitivity_reports_area_delta_without_changing_baseline():
     assert sensitivity["historical_repairs"][0]["area_delta_km2"] > 0
     assert sensitivity["repaired_overlay"]["positive_area_intersection_pairs"] == 1
     assert sensitivity["repaired_overlay"]["pairwise_intersection_area_km2"] > 0
+
+
+
+def test_unique_area_accounting_dissolves_duplicate_and_overlapping_features():
+    crs = "EPSG:6346"
+    first = box(500000, 2800000, 500100, 2800100)
+    second = box(500050, 2800000, 500150, 2800100)
+    historical = gpd.GeoDataFrame(
+        {"ClassLv2": ["Pavement", "Pavement"], "block": ["Block01", "Block01"]},
+        geometry=[first, second],
+        crs=crs,
+    )
+    fwc = gpd.GeoDataFrame(
+        {"FIRST_ClassLv2": ["Pavement", "Pavement"], "OBJECTID": [11, 12]},
+        geometry=[first, second],
+        crs=crs,
+    )
+
+    result = compare_layers(historical, fwc)
+    unique = result["unique_area_accounting"]
+
+    # Each input pair is 10,000 m²; the two source polygons overlap by 5,000 m².
+    # The dissolved union is therefore 15,000 m², not 20,000 m².
+    assert unique["historical_valid_unique_union_area_km2"] == 0.015
+    assert unique["fwc_valid_unique_union_area_within_block_extent_union_km2"] == 0.015
+    assert unique["unique_common_overlap_area_km2"] == 0.015
+    assert result["pairwise_intersection_area_km2"] > unique["unique_common_overlap_area_km2"]
+    assert unique["historical_union_valid"] is True
+    assert unique["fwc_union_valid"] is True
+    assert len(unique["historical_unique_area_by_class"]) == 1
+    assert len(unique["fwc_unique_area_by_class"]) == 1
