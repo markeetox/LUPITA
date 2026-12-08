@@ -1638,3 +1638,9 @@ The Seagrass Continuous discrepancy remains: 98.101728 km² valid historical are
 Implemented bounded research-only geometry repair sensitivity in `scripts/compare_usgs_fwc_habitat_versions.py`. Uses Shapely `make_valid` on copies only; preserves original validity reason/type and reports repaired type, validity, emptiness, area change and percent change. Caps invalid features at 256 per source. Recomputes pairwise overlay with successful repairs and reports pair/area deltas against the valid-only baseline. This is not a unique-area result and repaired geometry is not persisted.
 
 Added a bow-tie regression test verifying repair area change and sensitivity overlay while preserving the original baseline. Added GeoPandas to research dependencies and added dependency-file path trigger to Python CI. Python CI #48096558113 passed: 423 passed, 0 failed, 115 warnings. Full GIS audit #48096431215 is queued behind an earlier audit; no full-artifact sensitivity figures claimed yet.
+
+## 2026-12-08 | Dissolved unique-area accounting implementation
+
+Implemented a separate unique-area diagnostic: dissolve valid historical and FWC geometries by original class; calculate global source unions and one global dissolved common-overlap area; emit per-class unique coverage and dissolved class-pair intersections with non-additivity warnings. FWC valid candidates are clipped to the union of the five USGS block bounding boxes before dissolution. This broad envelope is not an exact lidar footprint polygon.
+
+Invalid geometries remain excluded from this unique-area calculation; repair sensitivity stays separate. Added overlapping-polygon regression coverage: 2 × 10,000 m² polygons overlapping by 5,000 m² must dissolve to 15,000 m², while pairwise overlay remains larger. Python CI #48098593055 and GIS audit #48098592742 are pending. No actual GIS source measurements yet.
