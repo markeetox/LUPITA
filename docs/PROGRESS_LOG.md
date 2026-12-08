@@ -1728,3 +1728,13 @@ This output is lineage and comparison diagnostics only. It does not alter source
 - Verified bounded TIFF inspection completed but still reports `header_only_ifd_beyond_prefix` for both BigTIFF files; first IFDs are beyond the 4 MiB decompression prefix. No TIFF tags, raster samples, full stream, or whole-member CRC were read.
 - GIS audit #186 failed on a transient HTTP Range timeout during TIFF inspection and subsequent artifact-finalization HTML/non-JSON responses; #187 reran successfully. No geometry-comparison failure.
 - No source geometry, production habitat, Permit network, species profile, scoring, prediction, or NOAA acquisition settings changed.
+
+## 2026-12-08 | FWC provider source-label attribution review
+
+- Reviewed official FWC URM v2.2 Layer 7 schema and dataset metadata against exact source labels from GIS audit #187.
+- Confirmed Layer 7 carries FIRST_Source and FIRST_ClassLv2; features are dissolved/aggregated by Source, PercentBioCover, ClassLv3 and ClassLv4. These are integrated source-labelled features, not guaranteed untouched source-provider polygons.
+- SE Florida NSU, v2015 has a strong metadata title/year correspondence to the Southeast Florida Benthic Habitat Update 2015 composite (2013 imagery, 2008 lidar, 2009 NOAA bathymetry, plus prior mapping).
+- Biscayne East NPS and Biscayne East NSU remain unresolved exact aliases: FWC lists multiple related Biscayne/NPS/NSU source records but does not explicitly map these attribute strings one-to-one.
+- Unified Patch Reef Map v1.3 is not equated with Unified Florida Patch Reef Map_V14 2016 or the overall URM v1.3 release without a direct crosswalk.
+- Keys NOAA and Florida Keys NOAA remain verbatim distinct labels.
+- Next: seek an authoritative crosswalk or original source geodatabase/project metadata for the unresolved exact labels. No source or production data/model behavior changed.
