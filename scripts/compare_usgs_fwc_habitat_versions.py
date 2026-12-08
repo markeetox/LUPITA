@@ -43,7 +43,6 @@ def _seagrass_source_lineage_diagnostics(
     source_footprints: gpd.GeoDataFrame | None = None,
     historical_class_field: str = "ClassLv2",
     fwc_class_field: str = "FIRST_ClassLv2",
-    source_footprints: gpd.GeoDataFrame | None = None,
 ) -> dict:
     """Trace the historical continuous-seagrass class to FWC source lineage.
 
@@ -228,6 +227,7 @@ def compare_layers(
     fwc: gpd.GeoDataFrame,
     historical_class_field: str = "ClassLv2",
     fwc_class_field: str = "FIRST_ClassLv2",
+    source_footprints: gpd.GeoDataFrame | None = None,
 ) -> dict:
     if historical.crs is None or fwc.crs is None:
         raise ValueError("Both input layers must declare a CRS.")
