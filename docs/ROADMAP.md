@@ -1,6 +1,6 @@
 # LUPITA engineering roadmap
 
-**Last updated:** 2026-12-07 | **Code:** `main` | **Generated-data export:** `data` only
+**Last updated:** 2026-12-08 | **Code:** `main` | **Generated-data export:** `data` only
 
 This is the handoff record for future sessions. Read it with [Project Status](PROJECT_STATUS.md) and [Progress Log](PROGRESS_LOG.md). Do not restart completed work or repeat expensive research workflows without a specific reason.
 
@@ -639,3 +639,19 @@ Next acceptance sequence:
 5. No Permit network edges until movement evidence supports them; proximity alone is not a confirmed transition.
 
 **Tooling CI:** Python CI #693 passed with 400 tests, 115 warnings. The first metadata-parser test exposed and corrected a datum-token regex issue. Live extraction is still pending: manually run the existing GIS audit workflow and inspect its review artifact before using any FWC polygon or lidar data.
+
+
+## Permit habitat geometry and lidar archive follow-up (2026-12-08)
+
+**Completed:** manual GIS audit run [47946717081](https://github.com/markeetox/LUPITA/actions/runs/47946717081) succeeded and uploaded artifact [16117126408](https://github.com/markeetox/LUPITA/actions/runs/47946717081/artifacts/16117126408). FWC URM v2.2 returned 37,673 Level 1 polygons (38 pages), 16 reef zones, and 10 source-map footprints within the USGS lidar release envelope. Polygon rings and EPSG:4326 coordinate bounds passed. The overlapping reef-detail view duplicates the Level 1 feature count and is non-additive. The workflow persisted 219 FWC tidal-flat source polygons and the Biscayne habitat audit to `main` in commit `014bdd7cf854c30bada3c5bace05e2738b627698`.
+
+**USGS source status:** metadata and HTTP headers verified. Historical survey windows are 2016/2017 and 2018/2019; 939.4 km2 reported coverage; 1 m binning; horizontal source NAD83 / UTM Zone 17N transformed to NAD83 NSRS2011; vertical NAVD88/GEOID12B. Range requests are supported. Lidar ZIP is 3.45 GB, processed TIN ZIP 5.29 GB, habitat clips ZIP 22.8 MB. No archive member listing or raster metadata inspection has yet occurred; no depth values are eligible for use.
+
+**Next acceptance sequence:**
+1. Build a read-only ZIP member inventory using bounded HTTP range requests. Inspect the 22.8 MB HabitatClips archive first; list members of the two multi-GB archives without downloading them wholesale.
+2. Identify relevant tiles by filename and geographic coverage, then inspect actual raster headers/metadata for CRS, vertical datum, pixel size, nodata, acquisition epoch, tile bounds, and vertical uncertainty.
+3. Compare verified raster tile footprints with the FWC source footprints and Level 1 polygons. Preserve source provider and class lineage; do not double-count overlapping detail views.
+4. Build only a research habitat sampling frame from validated polygons/rasters. Do not convert reef habitat into Permit occupancy, aggregation nodes, or movement edges.
+5. Obtain independent Permit study/receiver evidence before adding aggregation sites or network transitions. Proximity is not movement evidence.
+
+No production scoring, weights, gates, predictions, or source endpoints changed in this milestone.
