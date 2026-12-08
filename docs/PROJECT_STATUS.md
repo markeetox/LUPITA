@@ -1350,3 +1350,14 @@ A second sidecar-only diagnostic has been added for the LidarFiles archive: `scr
 
 
 **USGS lidar sidecars verified (GIS audit #157):** all six Deflate64 sidecars extracted and CRC-verified; 13,855 bytes transferred in 21 range requests. World files and TIFF XML describe 1 m grids in NAD83(2011)/UTM 17N over the shared FRT extent, with 32-bit float single-band rasters. The 2019 XML identifies NAVD88 (VCS 5703); the 2016 XML says vertical datum unknown, conflicting with the dataset-level USGS process record that says both epochs retained NAVD88/GEOID12B. This remains unresolved. No TIFF/overview payload downloaded and no elevation model input admitted. Details and exact limits are in the USGS archive follow-up. GIS audit #157 candidate build/validation passed; because it was push-triggered, rebase/persist steps were skipped and no new candidate commit was made by that run.
+
+
+## 2026-12-08 | GIS audit #163: GeoTIFF header-only inspection verified
+
+GIS audit [#163](https://github.com/markeetox/LUPITA/actions/runs/48055365157) passed on `main` commit `6570a1862bf61a4b5d5d00ddaa2dc25e5295c0b8`. The actual bounded GeoTIFF header-inspection step ran and its artifact [16164034872](https://github.com/markeetox/LUPITA/actions/runs/48055365157/artifacts/16164034872) was inspected. All job steps passed; the push-triggered candidate persistence step was skipped, so no new candidate outputs were committed by this run.
+
+The inspector read 38,332 bytes over 9 HTTP range requests. Both TIFFs identify as little-endian BigTIFF. Their first IFD offsets are 99.042636% (2016) and 99.026872% (2019) into their respective uncompressed members, beyond the bounded 4 MiB prefix. Status is correctly `header_only_ifd_beyond_prefix`. No raster samples, full TIFF/overview payload, complete Deflate64 stream, or whole-member CRC were read/verified. Therefore the IFD tags and actual raster values remain unverified.
+
+The same artifact confirms all five ProcessedTIN metadata/projection sidecars extracted and CRC-verified; their projection sidecars specify NAD83(2011) / UTM Zone 17N, and metadata records ArcGIS CreateTin lineage in March 2021. This is not validation of the large TIN elevation structures or their vertical reference/accuracy. Preserve the previously documented 2016 vertical-CRS discrepancy; 2019 sidecar metadata explicitly reports NAVD88 (VCS WKID 5703).
+
+Next: assess the smaller HabitatClips archive and whether ProcessedTIN structures offer a bounded, documented way to validate elevation metadata. Do not expand TIFF decompression to chase IFDs near the end of multi-gigabyte streams. No production model, scoring, NOAA source, prediction, or export changed.
