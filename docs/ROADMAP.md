@@ -759,3 +759,9 @@ A regression test checks overlapping polygons and distinguishes unique overlap f
 Completed a source-definition review using FWC's 2016 Mapping Guide, URM v2.0 User Guide, and URM v2.2 metadata. Documented four supported label variants for dredged/excavated, continuous seagrass, discontinuous seagrass, and scattered coral/rock in unconsolidated sediment. Other non-identical classes remain un-crosswalked pending direct definition support. Preserve the distinction between USGS `Unclassified` (outside source-map coverage in this lineage) and `Not Classified` (unclassified habitat). FWC warns that cross-time map comparisons may be affected by mapping/collection/processing differences and that URM is not survey data.
 
 The crosswalk is documentation-only; no source class values are normalized or overwritten. See the comparison report for definitions and official source links.
+
+## 2026-12-08 | Geometry-repair sensitivity findings
+
+GIS audit #48096391177 completed successfully. All 111 invalid candidates (22 historical, 89 FWC) were successfully made valid; no failures. Every invalidity reason was a ring self-intersection. Individual geometry areas were preserved to floating-point precision. Yet including the formerly excluded features changed the pairwise overlay from 14,585 pairs / 290.130374 km² to 35,033 pairs / 940.117157 km². The +649.986783 km² difference is an inclusion effect, not area created by repair, and the pairwise sum is not unique coverage.
+
+Next: validate the latest explicit attribution fields, then inspect the current GIS artifact with dissolved unique-area outputs. Do not use repaired pairwise totals as unique habitat area or production evidence.
