@@ -70,7 +70,7 @@
         "Site-specific municipal, county, state-park, swimming-zone, wildlife, and time restrictions must be checked independently.",
         "Raw feature-service endpoint and update cadence remain to be verified."
       ],
-      "next_action": "Identify the official map's underlying access layer and cross-check candidate sites against local rules and managing-agency pages.",
+      "next_action": "The FWC regional guide provides named fishing destinations; continue identifying the DEP guide's raw beach-access service separately and do not treat inlet-management points as beach access.",
       "references": [
         "https://floridadep.gov/rcp/coastal-access-guide/content/florida-coastal-access-guide",
         "https://floridadep.gov/comm/comm/content/florida-beach-access"
@@ -89,14 +89,14 @@
         "regional discovery leads"
       ],
       "coverage": "Statewide Florida with regional examples",
-      "geometry_status": "named_locations_require_independent_geocoding_and_validation",
+      "geometry_status": "16 South Florida named destination candidates persisted without coordinates; site verification pending",
       "access_evidence_status": "fishing_destination_guidance_not_a_complete_access_or_permission_register",
       "limitations": [
         "FWC states its list is not exhaustive.",
         "Species and seasonal statements are regional guidance, not site-specific catch records or probabilities.",
         "Do not assign precise coordinates from names alone."
       ],
-      "next_action": "Extract South Florida named destinations and cross-reference each with official access and managing-agency sources.",
+      "next_action": "Verify each named destination's geometry, managing authority, current fishing permission, and access details; preserve FWC species and habitat guidance at regional scope until site-specific evidence exists.",
       "references": [
         "https://myfwc.com/fishing/saltwater/outreach/wheretofish/"
       ]
@@ -124,6 +124,40 @@
       "next_action": "Review Biscayne Bay, Florida Keys, Lake Worth Lagoon and Treasure Coast guides for candidate site and species references.",
       "references": [
         "https://myfwc.com/research/gis/boating-guides/"
+      ]
+    },
+    {
+      "id": "fdep-coastal-inlet-management",
+      "publisher": "Florida Department of Environmental Protection",
+      "title": "Coastal Inlet Management",
+      "source_url": "https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/COASTAL_ENV_PERM/MapServer/7",
+      "service_url": "https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/COASTAL_ENV_PERM/MapServer",
+      "layer_id": 7,
+      "service_item_id": "0fe5371c83184a3a84918f6d0dcb42f9",
+      "source_type": "official_coastal_inlet_management_reference_points",
+      "intended_use": [
+        "named coastal inlet reference points",
+        "county context",
+        "managed inlet status",
+        "inlet management plan status and approval date"
+      ],
+      "geometry_type": "Point",
+      "source_spatial_reference": "WKID 102967 (latest WKID 6439)",
+      "output_spatial_reference": "EPSG:4326",
+      "coverage": "Statewide Florida; South Florida extraction uses a bounded pilot envelope spanning Miami-Dade, Broward, Palm Beach and Monroe counties",
+      "geometry_status": "service_and_layer_verified; extraction_workflow_implemented; first_artifact_pending",
+      "access_evidence_status": "not_fishing_access_evidence",
+      "limitations": [
+        "The layer identifies coastal inlet management locations and status, not surveyed navigation boundaries.",
+        "Managed-inlet and management-plan fields describe DEP management context only.",
+        "The layer does not establish public access, permission to fish, safe access, hours, or facilities.",
+        "The layer contains no fish observations, species associations, catch rates, or fishing predictions.",
+        "Point proximity must not be used to infer species presence, habitat suitability, inlet connectivity, or fishing access."
+      ],
+      "next_action": "Run the manual Coastal inlet source audit workflow, inspect the GeoJSON and metadata artifact, then cross-check each inlet against authoritative fishing-access and local-rule sources.",
+      "references": [
+        "https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/COASTAL_ENV_PERM/MapServer/7",
+        "https://ca.dep.state.fl.us/arcgis/rest/services/OpenData/COASTAL_ENV_PERM/MapServer/layers"
       ]
     }
   ],
