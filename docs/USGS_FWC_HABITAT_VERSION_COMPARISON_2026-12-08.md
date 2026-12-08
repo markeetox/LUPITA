@@ -1,0 +1,115 @@
+# USGS HabitatClips v2.0 lineage vs FWC URM v2.2 comparison
+
+**Date:** 2026-12-08  
+**Repository:** markeetox/LUPITA  
+**Source artifact:** GIS audit #169, artifact 16167455643  
+**Comparison code:** scripts/compare_usgs_fwc_habitat_versions.py  
+**Workflow:** GIS audit #171, run 48090330689 (full rerun pending at time of this report)
+
+## Purpose and scope
+
+This is a research-only spatial comparison between the historical USGS HabitatClips layer, derived from FWC Unified Reef Map v2.0 Class Level 2, and FWC Unified Reef Map v2.2 Level 1. The comparison preserves the five USGS block identifiers, original class labels, and source-version distinction.
+
+The USGS input consists of five block shapefiles in NAD83(2011) / UTM Zone 17N (EPSG:6346). The FWC v2.2 GeoJSON is serialized in geographic coordinates and is reprojected to the USGS analysis CRS before spatial operations.
+
+No geometry repair, snapping, buffering, class normalization, production data writes, or model changes are performed. Invalid geometries are counted and excluded from the baseline overlay.
+
+## Input and geometry validation
+
+| Measure | Result |
+|---|---:|
+| Historical USGS class-dissolved records | 73 |
+| Valid historical records | 51 |
+| Invalid historical records | 22 |
+| FWC v2.2 Level 1 features | 37,673 |
+| Invalid FWC features overall | 96 |
+| FWC features intersecting the union of the five USGS block bounding boxes | 27,512 |
+| Invalid FWC features inside that comparison footprint | 89 |
+| Valid FWC comparison candidates | 27,423 |
+
+All 22 invalid historical records and all 89 invalid FWC candidates are reported as ring self-intersections. Historical invalid records are distributed across 12 original classes. FWC invalid candidates are concentrated in Unconsolidated Sediment (35), Seagrass (Continuous) (27), Seagrass (Discontinuous) (17), with the remainder across other mapped classes.
+
+The five block bounding boxes are used as a broad candidate filter, not as habitat boundaries. The exact historical geometries define the overlay.
+
+## Valid-geometry baseline
+
+The reproducible local calculation against the inspected #169 artifact returned:
+
+- 14,585 candidate geometry-intersection pairs.
+- 14,585 positive-area intersection pairs.
+- 290.1304 km² summed pairwise intersection area.
+
+**Area accounting warning:** this is the sum of intersections for individual historical-feature/FWC-feature pairs. It is not dissolved unique coverage and can double-count where FWC features overlap. It must not be presented as a unique habitat area total. The script records this limitation in its JSON output.
+
+### Historical class area and pairwise intersection
+
+Areas below are square kilometres. The intersection column is pairwise overlay area across all intersecting FWC classes, not a dissolved unique coverage measure.
+
+| Historical ClassLv2 | Valid historical area | Pairwise intersection area |
+|---|---:|---:|
+| Aggregate Reef | 23.0000 | 22.8679 |
+| Colonized Pavement | 14.8275 | 14.8275 |
+| Dredged Excavated | 0.7766 | 0.7766 |
+| Individual or Aggregated Patch Reef | 21.6648 | 21.6647 |
+| Not Classified | 1.3137 | 0.8656 |
+| Pavement | 50.8094 | 50.8094 |
+| Pavement with Sand Channels | 5.2390 | 5.2390 |
+| Pavement with Seagrass | 4.0034 | 4.0034 |
+| Reef Rubble | 3.5194 | 3.5194 |
+| Reef Rubble with Seagrass | 0.3783 | 0.3783 |
+| Scattered Coral or Rock in Unconsolidated Sediment | 3.8607 | 3.8607 |
+| Seagrass Continuous | 98.1017 | 13.3966 |
+| Seagrass Discontinuous | 116.1134 | 115.9551 |
+| Spur and Groove | 7.8915 | 7.8915 |
+| Unclassified | 0.8779 | 0.0000 |
+| Unconsolidated Sediment | 25.0330 | 24.0745 |
+
+The most important discrepancy is **Seagrass Continuous**: the valid historical geometry covers about 98.10 km², while pairwise intersections with valid FWC v2.2 features classified as intersecting it total about 13.40 km². This is a strong map-version/coverage discrepancy worth investigating, but it does not by itself establish whether habitat changed, was reclassified, was omitted, or was affected by source-map methodology.
+
+Unclassified has no positive-area overlap with FWC v2.2 classes in this baseline. This is consistent with its USGS lineage as a footprint-derived category for areas outside the v2.0 source map. It must not be interpreted as habitat absence. Keep it separate from Not Classified.
+
+## Class-label handling
+
+Original labels are retained verbatim. The comparison does not automatically normalize punctuation or infer semantic equivalence. Examples requiring an explicit, documented crosswalk include:
+
+- USGS Seagrass Continuous vs FWC Seagrass (Continuous).
+- USGS Seagrass Discontinuous vs FWC Seagrass (Discontinuous).
+- USGS Dredged Excavated vs FWC Dredged/Excavated.
+- USGS Scattered Coral or Rock in Unconsolidated Sediment vs FWC Scattered Coral/Rock in Unconsolidated Sediment.
+
+The JSON output preserves the full observed class-pair matrix and flags exact label matches only. Exact text equality is not treated as a semantic validation.
+
+## Geometry repair and unique-area gates
+
+No geometry repair was applied in the baseline. Do not repair invalid geometries silently or mix repaired and unrepaired areas.
+
+The FWC invalid candidates are ring self-intersections, and their classes are not evenly distributed. A repair-sensitivity follow-up must be isolated and report, per feature and class:
+
+1. Original validity reason and original geometry area.
+2. Repaired geometry type and validity.
+3. Absolute and percentage area change.
+4. Whether the repair produces multipart or geometry-collection output.
+5. Pairwise overlay differences before and after repair.
+
+The repair experiment should be bounded and diagnostic-only. If a feature is computationally pathological, record it as unresolved rather than expanding processing budgets without limit.
+
+A separate unique-area calculation must dissolve/union FWC geometry by original source and class, with overlap accounting and topology validation. Do not infer unique coverage from the current pairwise sum.
+
+## Interpretation boundaries
+
+- Historical USGS records are class-dissolved multipart aggregates, not 73 independent patches.
+- FWC v2.2 mapped habitat is not evidence of fish occupancy, Permit aggregation, or fish movement.
+- The historical and v2.2 maps are different source versions and products; differences are not automatically ecological change.
+- No Permit aggregation nodes, habitat-network edges, suitability scores, probabilities, rankings, or production inputs are created.
+- The separate unresolved 2016 lidar vertical-CRS discrepancy is not addressed by this habitat overlay.
+- The first conversational preliminary count of 19,706 positive-area pairs was not reproduced by the artifact-based calculation. The corrected baseline is 14,585.
+
+## Next steps
+
+1. Complete GIS audit #171 and inspect its comparison JSON artifact to confirm the independently reproduced baseline.
+2. Add a bounded geometry-repair sensitivity diagnostic, with original and repaired area deltas preserved separately.
+3. Compute dissolved unique-area coverage by class and source, not only pairwise intersections.
+4. Build a documented class crosswalk only after reviewing the exact source definitions/dictionary for each differing label.
+5. Investigate the Seagrass Continuous discrepancy against source footprints, class lineage, and the FWC v2.0-to-v2.2 classification changes.
+
+All work remains on main. No production prediction, species profile, NOAA acquisition setting, score, weight, gate, threshold, or data export was changed.
