@@ -124,3 +124,13 @@ The diagnostic cap is 256 invalid features per source. It then recomputes the pa
 Regression coverage includes a bow-tie polygon whose repair changes its area and creates a positive-area overlay, while the unrepaired baseline remains unchanged. Python CI on commit `5fbfd31d2d01454185553df652f1d8e5e1c997df` passed 423 tests, 0 failures, 115 warnings. The full GIS audit for the new diagnostic remains queued behind an earlier GIS audit; no full-artifact sensitivity results are claimed yet.
 
 No source files, production geometries, model parameters, predictions, or data exports were changed.
+
+## 2026-12-08 dissolved unique-area accounting implementation
+
+Added a separate `unique_area_accounting` section to the comparison output. Valid historical geometries are dissolved by original USGS class and then globally unioned. Valid FWC candidates are clipped to the union of the five USGS block bounding boxes, dissolved by original FWC class, and globally unioned. The report separately calculates global historical unique area, FWC unique area within that broad comparison envelope, and their single dissolved common-overlap area.
+
+Per-class outputs report unique area within each class and overlap with the opposite source's global union. A class-pair table reports intersections between dissolved class geometries. These class-specific and class-pair rows are explicitly non-additive across classes where different classes overlap; only the global dissolved common-overlap value is the non-double-counted overlap measure.
+
+Invalid source geometries remain excluded. Geometry repair sensitivity remains separate. FWC clipping uses the union of USGS block bounding boxes, which is a broad envelope rather than an exact lidar footprint polygon. The new regression test uses overlapping polygons to verify that two 10,000 m² features with 5,000 m² overlap dissolve to 15,000 m², and that the pairwise sum is larger than the global unique overlap.
+
+Implementation is committed on `main`; Python CI and the full GIS artifact run for this latest version are pending. No numerical results from the real source layers are claimed yet.
