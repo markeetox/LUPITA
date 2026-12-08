@@ -2,6 +2,13 @@ name: Biscayne Bay GIS geometry audit
 
 on:
   workflow_dispatch: {}
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/biscayne-gis-audit.yml"
+      - "scripts/inventory_usgs_frt_zip_members.py"
+      - "tests/test_usgs_zip_inventory.py"
 
 permissions:
   contents: write
