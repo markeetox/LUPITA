@@ -1570,3 +1570,17 @@ Official source discovery:
 - FWC Boating and Angling Guides: regional maps, fishing piers, ramps and regulations, including Biscayne Bay, Florida Keys, Lake Worth Lagoon and Treasure Coast.
 
 Next: inspect the FWC Pier Finder and DEP map service metadata; extract South Florida records with original source IDs; crosswalk bridges against existing NOAA geometry; verify fishing permission independently; then build a candidate inventory. No coordinates or fish-presence claims have been invented. No species profiles, scoring, predictions, production API, map behavior, NOAA configuration or `data` branch exports were changed.
+
+
+## 2026-12-08 | Coastal destination candidates and DEP inlet extraction implemented
+
+Added a research-only candidate inventory and a reproducible source-extraction path:
+- `data/spatial/research/coastal_fishing/fwc_south_florida_destination_candidates.json` contains 16 named destinations from FWC's South Florida regional fishing guidance: four Miami-Dade, two Broward and ten Palm Beach entries. Names are retained as source labels; coordinates and site-specific fishing permissions are not inferred.
+- FWC's Miami-Dade/Broward and Palm Beach habitat, species and seasonal guidance is stored at regional scope, not attached to individual destination records. Offshore and inshore/coastal species guidance remains distinct as FWC presents it.
+- `scripts/audit_dep_coastal_inlets.py` queries FDEP's official Coastal Inlet Management MapServer layer 7, retains original OBJECTIDs and attributes, requests EPSG:4326 output, checks point geometry and coordinates, and writes a source metadata report plus GeoJSON.
+- `.github/workflows/coastal-inlet-audit.yml` runs focused tests on relevant pushes to `main`; manual dispatch performs the network extraction and uploads a 14-day research artifact.
+- `tests/test_dep_coastal_inlets.py` covers source-field expectations, invalid geometry/coordinates, source ID preservation, and regional-vs-site evidence scope.
+
+The FDEP service and layer schema were inspected. Its points describe inlet-management context, not public access, fishing permission, navigational boundaries, species presence or fishing predictions. The manual extraction workflow has not yet been run; feature counts and actual extracted geometries remain pending artifact review.
+
+No production species profiles, model weights, scores, predictions, API outputs, map behavior, NOAA configuration or `data` branch exports changed.
