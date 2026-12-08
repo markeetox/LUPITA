@@ -843,9 +843,8 @@ This output is lineage and comparison diagnostics only. It does not alter source
 
 ## BNP source-component attribution | 2026-12-08
 
-**Implemented; artifact verification pending.** Added FWC MapServer Layer 3 (BNP Detailed Reef Map Level 1) to the existing research-only FWC inventory, preserving its Source field and unified class fields. The service metadata describes its PhotoScience 2009 inshore and Avineon 2008/offshore refined 2011 components. Layer 3 overlaps Layer 7 and must remain a separate diagnostic view.
+**Completed and artifact-verified.** GIS audit #188 returned 8,506 Layer 3 BNP detailed habitat polygons; all 8,506 have raw `Source=Biscayne_NPS`, with geometry checks passing. This is related to the Layer 7 `Biscayne East NPS` source group by BNP component lineage, but it is not an exact attribute alias and must not be normalized without a direct crosswalk. Layer 3 is overlapping and remains separate from Layer 7 totals.
 
-1. Inspect GIS audit #188 artifact for Layer 3 extraction status, feature count, and exact Source value counts.
-2. Compare Layer 3 Source values to Layer 7 FIRST_Source values without assuming aliases.
-3. If an exact source label appears in both layers, compare class-specific spatial overlap and geometry lineage; preserve original values and note integration edits.
-4. Keep the layer out of production and do not infer Permit occupancy, aggregation, or movement from mapped habitat.
+1. Preserve both source labels verbatim and keep exact alias unresolved.
+2. Keep Layer 3 research-only; do not infer Permit occupancy, aggregation, or movement from mapped habitat.
+3. Return focus to validating the complete LUPITA data pipeline and the two-branch architecture: `main` for code/runtime, `data` for generated exports.
