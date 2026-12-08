@@ -152,3 +152,16 @@ Use explicit states such as `verified`, `supported`, `provisional`, `unknown`, `
 - This document: research plan, product integration decision, source inventory and next gates.
 
 All files are on `main`. No `data` branch export is appropriate until the access dataset has passed validation and an approved app/API contract exists.
+
+
+## Implementation update | 2026-12-08
+
+The first candidate and extraction implementation is now on `main`:
+
+- `data/spatial/research/coastal_fishing/fwc_south_florida_destination_candidates.json` contains 16 named destinations from FWC regional guidance: four in Miami-Dade, two in Broward and ten in Palm Beach. The records intentionally have no coordinates or fishing-permission claims.
+- The same file retains FWC species/season/habitat guidance separately for the Miami-Dade/Broward and Palm Beach regions. This is regional context only; no species is asserted at any individual destination.
+- `scripts/audit_dep_coastal_inlets.py` extracts FDEP Coastal Inlet Management layer 7 using a bounded South Florida query, source metadata capture, original OBJECTID preservation, EPSG:4326 geometry validation and paginated retrieval.
+- `.github/workflows/coastal-inlet-audit.yml` runs tests on relevant main pushes and provides manual extraction with an uploaded artifact.
+- `tests/test_dep_coastal_inlets.py` verifies schema assumptions, geometry/coordinate validation and the distinction between regional species guidance and site-specific evidence.
+
+The FDEP endpoint and layer fields have been inspected. The extraction workflow has not yet been dispatched; the first source artifact and actual record counts remain pending. The FWC Pier Finder operational service and DEP beach-access raw layer are still unresolved. No production data or prediction behavior has changed.
