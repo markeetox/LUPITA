@@ -49,6 +49,18 @@ SOURCES = {
         "purpose": "Regional geomorphic zones such as back reef, reef crest, fore reef, and bank/shelf.",
         "overlap_note": "Zone polygons are a separate regional classification and overlap habitat polygons.",
     },
+    "bnp_detailed_reef_level_1": {
+        "url": f"{BASE}/3",
+        "geometry": "polygon",
+        "out_fields": "OBJECTID,Source,FIRST_ClassLv0,FIRST_ClassLv1,FIRST_ClassLv2,FIRST_ClassLv3,FIRST_ClassLv4",
+        "source_field": "Source",
+        "class_fields": [
+            "FIRST_ClassLv0", "FIRST_ClassLv1", "FIRST_ClassLv2",
+            "FIRST_ClassLv3", "FIRST_ClassLv4",
+        ],
+        "purpose": "Biscayne National Park detailed reef-habitat source layer; preserves its component Source attribute for source-label attribution research.",
+        "overlap_note": "Separate detailed BNP component layer. Its inshore PhotoScience and offshore Avineon/NPS components overlap the unified Level 1 map; do not add its counts or area to Level 1 totals. Layer polygons are simplified with a 10 m tolerance.",
+    },
     "unified_level_1": {
         "url": f"{BASE}/7",
         "geometry": "polygon",
