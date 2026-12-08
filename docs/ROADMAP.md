@@ -741,3 +741,9 @@ The workflow independently reproduced 14,585 positive-area feature-pair intersec
 Important precision correction: Unclassified did have 35 extremely small positive-area sliver intersections totaling approximately 3.62e-6 km², not literal zero. This is negligible at the report scale and does not change the interpretation that it is a footprint-derived outside-source category, not biological absence. It remains distinct from Not Classified.
 
 The Seagrass Continuous discrepancy remains: 98.101728 km² valid historical area vs 13.396638 km² pairwise intersection area (13.66% of historical area). This is a mapping/version discrepancy requiring investigation, not proof of ecological change. No production model or data was changed. Next gates remain bounded geometry-repair sensitivity, dissolved unique-area accounting, and source-definition review.
+
+## 2026-12-08 | Geometry repair sensitivity
+
+**Implemented; Python CI passed; full GIS artifact run pending.** The research comparison now runs bounded Shapely `make_valid` diagnostics on invalid historical and FWC candidate geometries, preserving original data and reporting per-feature area/type/validity deltas. Hard cap: 256 invalid features per source. A diagnostic pairwise overlay measures sensitivity relative to the unrepaired valid-only baseline. It is not dissolved unique coverage and does not replace source geometries.
+
+Regression coverage includes a self-intersecting bow-tie polygon. Python CI #48096558113 passed 423 tests, 0 failures. GIS audit #48096431215 remains queued behind the prior GIS audit. Next: inspect the full GIS artifact and report how much repair changes the pairwise results; then separately implement dissolved unique-area accounting.
