@@ -84,6 +84,8 @@ def test_repair_sensitivity_reports_area_delta_without_changing_baseline():
     assert sensitivity["historical_invalid_repair_count"] == 1
     assert sensitivity["historical_repairs"][0]["repaired_valid"] is True
     assert sensitivity["historical_repairs"][0]["area_delta_km2"] > 0
+    assert sensitivity["historical_area_change_summary"]["max_absolute_feature_area_delta_km2"] > 0
+    assert "previously excluded invalid features" in sensitivity["repaired_overlay"]["area_accounting_note"]
     assert sensitivity["repaired_overlay"]["positive_area_intersection_pairs"] == 1
     assert sensitivity["repaired_overlay"]["pairwise_intersection_area_km2"] > 0
 
