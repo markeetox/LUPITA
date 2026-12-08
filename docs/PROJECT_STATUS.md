@@ -1409,3 +1409,9 @@ Added a research-only Shapely `make_valid` sensitivity pass to `scripts/compare_
 Added a regression test with a self-intersecting bow-tie polygon demonstrating that repair can change area and create a positive-area intersection while the original valid-only baseline remains unchanged. Added GeoPandas to `requirements-research.txt` and made changes to that dependency file trigger Python CI. Python CI [#48096558113](https://github.com/markeetox/LUPITA/actions/runs/48096558113) passed 423 tests, 0 failures, 115 warnings. GIS audit run #48096431215, which contains the updated diagnostic and test, remains queued behind an earlier GIS audit; full source-artifact sensitivity results are not yet available.
 
 No production geometry, scoring, species profile, NOAA setting, prediction, or data export changed.
+
+## 2026-12-08 | Dissolved unique-area accounting implemented
+
+Added a separate unique-area calculation to `scripts/compare_usgs_fwc_habitat_versions.py`. It dissolves valid historical USGS and FWC v2.2 geometries by their original class, calculates global source unions, and reports one global dissolved common-overlap area. FWC candidates are clipped to the union of the five USGS block bounding boxes before the FWC union is measured. Per-class and class-pair results are also emitted, with explicit warnings that class-level results can overlap across classes and must not be summed as global unique totals.
+
+Invalid source geometries remain excluded; geometry repair sensitivity is reported separately. Added an overlap regression test confirming dissolved unique area is smaller than pairwise intersection sum when input polygons overlap. Latest implementation commits: `8ef52c88bb4ddba0600c9523555b7558a8c12564` (calculation) and `35fe4357c3f6fdd8354ae739e9e4e22f8a2ffffb` (test). Python CI #48098593055 and GIS audit #48098592742 are pending. No real-source unique-area figures are claimed until the GIS artifact is inspected.
