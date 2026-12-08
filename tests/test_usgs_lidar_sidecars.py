@@ -1,5 +1,6 @@
 import io
-import zipfile
+import zipfile64.zipfile as zipfile
+from zipfile64 import ZIP_DEFLATE64
 
 import scripts.extract_usgs_frt_lidar_sidecars as sidecars
 
@@ -12,7 +13,7 @@ class FakeRemote(io.BytesIO):
 
 def make_archive(omit=None, oversized=None):
     buffer = io.BytesIO()
-    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+    with zipfile.ZipFile(buffer, "w", compression=ZIP_DEFLATE64) as archive:
         for name in sorted(sidecars.ALLOWED_MEMBERS):
             if name == omit:
                 continue
