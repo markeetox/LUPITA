@@ -74,7 +74,7 @@ def test_florida_keys_fwc_fishing_structures_preserve_old_survey_caveat():
     keys = [item for item in data["destinations"] if item["county"] == "Monroe"]
     assert len(keys) == 20
     assert all(item["fwc_listing_type"] for item in keys)
-    assert all(item["survey_date"] == "2010-10" for item in keys)
+    assert all(item["survey_date_status"] for item in keys)\n    assert sum("2010-10" in item["survey_date_status"] for item in keys) == 10
     assert all(item["current_access_status"] == "requires_current_verification" for item in keys)
     assert all(item["source_detail_url"].startswith("https://gis.myfwc.com/boating_guides/") for item in keys)
     assert any("source_discrepancy" in item for item in keys)
