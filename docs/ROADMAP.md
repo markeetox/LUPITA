@@ -840,3 +840,12 @@ This output is lineage and comparison diagnostics only. It does not alter source
 2. Resolve Biscayne East NPS, Biscayne East NSU, and Unified Patch Reef Map v1.3 only where direct evidence supports the mapping.
 3. Preserve original labels and distinguish source-footprint overlap from actual feature lineage; do not infer per-feature provider provenance from footprint intersection.
 4. Keep all attribution research-only. Do not change habitat geometries, Permit network evidence, production inputs, scoring, predictions, or NOAA settings.
+
+## BNP source-component attribution | 2026-12-08
+
+**Implemented; artifact verification pending.** Added FWC MapServer Layer 3 (BNP Detailed Reef Map Level 1) to the existing research-only FWC inventory, preserving its Source field and unified class fields. The service metadata describes its PhotoScience 2009 inshore and Avineon 2008/offshore refined 2011 components. Layer 3 overlaps Layer 7 and must remain a separate diagnostic view.
+
+1. Inspect GIS audit #188 artifact for Layer 3 extraction status, feature count, and exact Source value counts.
+2. Compare Layer 3 Source values to Layer 7 FIRST_Source values without assuming aliases.
+3. If an exact source label appears in both layers, compare class-specific spatial overlap and geometry lineage; preserve original values and note integration edits.
+4. Keep the layer out of production and do not infer Permit occupancy, aggregation, or movement from mapped habitat.
