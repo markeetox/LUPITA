@@ -692,3 +692,6 @@ No production scoring, weights, gates, thresholds, prediction behavior, or NOAA 
 
 
 **Next bounded metadata inspection:** a second extractor now targets only the six small LidarFiles GeoTIFF sidecars (two world files, two auxiliary XML files, two metadata XML files), with a strict 1 MiB total transfer budget. The processed-TIN extractor remains limited to ten small per-block metadata/projection files. Both are wired into the GIS audit; Python CI #702 and GIS audit #149 are pending. Inspect actual sidecar contents before deciding whether to handle any TIN/elevation payloads.
+
+
+**Workflow integrity correction (2026-12-08):** GIS audit #149 showed an overall success while both new sidecar extraction steps failed because direct script imports could not resolve the `scripts` package. Those steps had `continue-on-error`, masking the failure. Fixed both imports and made ZIP inventory + sidecar extraction blocking. Corrective GIS audit [#152](https://github.com/markeetox/LUPITA/actions/runs/48003436517) is pending. Do not proceed to raster-header inspection or interpret TIN/lidar metadata until its artifact contains verified sidecar outputs.
