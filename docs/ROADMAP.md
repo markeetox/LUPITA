@@ -683,3 +683,6 @@ The bounded central-directory inventory now succeeds for the 5.29 GB ProcessedTI
 6. Keep historical measurements and spatial coverage limits explicit. No Permit aggregation nodes or network edges without independent study/receiver evidence.
 
 No production scoring, weights, gates, thresholds, prediction behavior, or NOAA acquisition settings change during this research.
+
+
+**Verification:** Python CI [#48000975479](https://github.com/markeetox/LUPITA/actions/runs/48000975479) passed **408 tests**, 115 warnings. The species audit found 130 structurally valid profiles, zero model compatibility issues, and 130 still needing research/model rebuilding. Await GIS audit #148 artifact before accepting any extracted sidecar metadata.
