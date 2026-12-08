@@ -1,0 +1,154 @@
+# Coastal fishing access and all-environment species integration
+
+**Date:** 2026-12-08  
+**Status:** Research foundation started; source extraction and site validation pending  
+**Branch:** `main`  
+**Scope:** South Florida pilot, designed for statewide and wider geographic expansion
+
+## Product decision
+
+LUPITA will be one connected fishing-intelligence system covering all supported species and environments. Shore fishing is not a separate species catalog, a separate map, or a separate prediction product.
+
+The existing canonical species profiles remain the source of species identity and biological evidence. Access locations are another spatial context layer. Species, habitat, environmental observations, access points, restrictions, and predictions must be queryable together.
+
+The key distinction is between two independent evidence questions:
+
+1. **Ecological evidence:** where a species may occur under documented habitat and environmental conditions.
+2. **Access evidence:** where an angler can legally and practically reach the water and fish.
+
+The map and user experience connect these layers. The data model keeps their evidence separate so a public beach-access point cannot accidentally become a claim that fishing is permitted there, or that a particular fish is present.
+
+## User-facing behavior target
+
+A user should be able to select any supported species and see relevant opportunities across the whole supported region, including:
+
+- beaches and surf zones;
+- public shoreline access;
+- fishing piers and fishing-specific bridges;
+- jetties, inlets and passes;
+- flats, bays, channels and mangrove shorelines;
+- patch reefs, reef tracts and nearshore habitat;
+- offshore and deeper-water areas.
+
+Where the user selects an access mode such as shore, pier, bridge, kayak or boat, LUPITA filters or ranks the same underlying species opportunities by access feasibility. It must not silently remove species from the canonical catalog just because a given access type is unsuitable.
+
+The system should eventually explain:
+- why the species/location pairing is relevant;
+- which evidence is biological, environmental, observational or access-related;
+- whether the location is verified as fishable;
+- current temperature, wind, waves, tides and currents where supported;
+- seasonal or tidal patterns only where sourced;
+- parking, fees, hours, restrictions and closures;
+- uncertainty and missing data.
+
+## Official source inventory
+
+### 1. FWC Florida Fishing Pier Finder
+
+Official FWC documentation says the finder includes publicly accessible fishing piers, jetties, fishing-specific bridges and fishing fingers. Its filters include county, feature name, city, feature type and whether the pier owner provides a fishing license.
+
+- Landing page: https://myfwc.com/research/gis/fisheries/
+- Interactive map: https://myfwc.maps.arcgis.com/apps/webappviewer/index.html?id=bd38784e43d74550b682e448ef1f7a71
+- FWC launch announcement: https://myfwc.com/news/all-news/pier-finder-521/
+
+**Current finding:** the authoritative map is identified. Its underlying ArcGIS feature service, layer schema, raw record export and update cadence still need inspection. Do not scrape names or invent coordinates from screenshots.
+
+### 2. Florida DEP Coastal Access Guide
+
+DEP's Florida Coastal Management Program maps public coastal access points and describes facilities such as parking, accessibility, shelters, picnic areas, boardwalks, boat ramps and fees.
+
+- Guide: https://floridadep.gov/rcp/coastal-access-guide/content/florida-coastal-access-guide
+- Access map: https://ca.dep.state.fl.us/
+- Florida Beach Access: https://floridadep.gov/comm/comm/content/florida-beach-access
+
+**Critical limitation:** this is public coastal access evidence, not proof that fishing is allowed at a particular beach or access point. Each candidate must be cross-checked with the managing authority, local ordinances, park rules, guarded swimming areas and current closures.
+
+### 3. FWC Where to Saltwater Fish
+
+- https://myfwc.com/fishing/saltwater/outreach/wheretofish/
+
+This provides named regional fishing destinations, commonly caught species and seasonal context. FWC explicitly notes that its list is not exhaustive and that fish behavior varies with weather, temperature, tide, moon phase, salinity and time of year.
+
+Use it as a discovery and regional-guidance source, not as a site-specific catch database or numerical prediction source.
+
+### 4. FWC Boating and Angling Guides
+
+- https://myfwc.com/research/gis/boating-guides/
+
+Regional guides include detailed maps, fishing piers, boat ramps and local fishing regulations. The South Florida review queue should begin with Biscayne Bay, Florida Keys, Lake Worth Lagoon and Treasure Coast. Guide-specific publication dates and limitations must be retained.
+
+## Initial South Florida extraction order
+
+1. **Miami-Dade:** FWC fishing structures; DEP beach-access records; named destinations from FWC guidance; county and state-park access/rules.
+2. **Broward:** same source classes, with explicit review of municipal beach rules and inlet/jetty management.
+3. **Palm Beach:** same source classes, including county and municipal pier/shoreline rules.
+4. **Florida Keys / Monroe:** FWC structures and regional guide locations; state-park, county, sanctuary and federal-area restrictions.
+
+This is a source-review order, not a claim that these areas have equal coverage or that every candidate site is open to fishing.
+
+## Proposed data relationships
+
+Keep these as distinct entities linked by stable IDs:
+
+- **Species:** canonical record in `data/species/`.
+- **Access site:** a verified or candidate physical place where people may reach the water.
+- **Habitat context:** mapped bay, flat, channel, reef, inlet, surf or other ecological feature.
+- **Species evidence:** a sourced association, observation, survey result or validated model output linking a species to a defined spatial and temporal support.
+- **Environmental observation:** a measurement with its own coordinates, depth, time, coverage and quality.
+- **Restriction/closure:** a legal or operational constraint with authority, geography, effective period and source.
+
+A site may be associated with many species, and a species may be associated with many sites and environments. Do not maintain separate shore-only species lists.
+
+## Minimum access-site record before promotion
+
+Every promoted site needs:
+- stable ID and canonical name;
+- type (beach/surf, shoreline, pier, bridge, jetty, inlet/pass access);
+- source geometry and original source ID;
+- geometry validation status and CRS;
+- managing authority;
+- public-access status;
+- fishing-permission status, with source and check date;
+- operating hours, fees, parking and accessibility where published;
+- closures, swimming-zone restrictions and safety notes;
+- source URLs, source version/date and last verification time.
+
+Use explicit states such as `verified`, `supported`, `provisional`, `unknown`, `restricted` and `closed`. Unknown permission must never be displayed as permission.
+
+## Species integration rules
+
+- All current and future species profiles remain eligible for the unified system.
+- Do not hard-code a location's species list from broad regional fishing advice.
+- A species can appear at an access site when supported by site-specific records, appropriate spatial habitat context, or a validated model result whose geographic/environmental support covers that location.
+- Regional FWC species guidance may be displayed as regional context, clearly labelled as such.
+- A model result must remain distinct from a confirmed observation or catch report.
+- Access filters should change the set of reachable opportunities, not the species catalog itself.
+
+## Safety and evidence gates
+
+- Public beach access does not imply fishing permission.
+- A bridge is not a fishing bridge unless an authoritative source says fishing is allowed there.
+- A mapped inlet or jetty does not imply safe access, parking or legal fishing.
+- Fishing permission, park hours, swimming restrictions, seasonal closures and protected-area rules require separate source checks.
+- Habitat polygons are not fish observations.
+- Nearby species reports are not proof of current occupancy.
+- No coordinates, fish-presence records, species-site links, probabilities, rankings or scores may be invented.
+- Missing evidence remains unknown.
+- No production scoring, species profile, pipeline, API or map behavior changes in this initial research milestone.
+
+## Immediate next engineering steps
+
+1. Inspect the FWC Pier Finder ArcGIS item metadata and discover the exact operational layer/service URLs and fields.
+2. Inspect the DEP Coastal Access Guide map's authoritative data endpoint and update metadata.
+3. Extract only South Florida records using source-native filters and retain original IDs/attributes.
+4. Crosswalk candidate records against existing NOAA bridge/causeway geometry and named-water features to avoid duplicate structures.
+5. Build a candidate inventory with separate access and permission statuses; do not promote any record until the permission source is reviewed.
+6. Add source-specific extraction tests and geometry QA after the real schemas are known.
+7. Add site-specific species evidence only when a source supports the actual place, species, date/season and method.
+
+## Files created in this milestone
+
+- `data/spatial/coastal-fishing-access-sources.json`: source registry and non-inference contract.
+- This document: research plan, product integration decision, source inventory and next gates.
+
+All files are on `main`. No `data` branch export is appropriate until the access dataset has passed validation and an approved app/API contract exists.
