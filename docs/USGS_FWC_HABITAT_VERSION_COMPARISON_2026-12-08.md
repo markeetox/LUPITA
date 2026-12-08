@@ -436,3 +436,17 @@ References:
 - FWC Mapping Guide: https://archive.myfwc.com/Archive/Research/GIS/unifiedreefmap-mappingguide.pdf
 
 This is documentation-only. No source labels, geometry, production habitat, Permit network, species profile, scoring, prediction, or NOAA acquisition settings were changed.
+
+### 2026-12-08 BNP detailed source-layer inventory added
+
+The existing research-only FWC inventory now also requests MapServer Layer 3, the Biscayne National Park Detailed Reef Map Level 1 component layer. It preserves the layer's original Source attribute and unified class hierarchy alongside the existing Layer 7 inventory. The Layer 3 service description states that the map combines a 2009 PhotoScience inshore map clipped to the Biscayne National Park boundary with an offshore Avineon map produced in 2008 and refined by the South Florida/Caribbean Network in 2011. It records two accuracy evaluations for the clipped inshore portion, says the offshore portion was clipped but otherwise unmodified, and notes 10 m Douglas-Peucker simplification. The layer is dissolved by Source, PercentBioCover, ClassLv3 and ClassLv4.
+
+This is a separate, overlapping source component and must not be added to Layer 7 feature counts or area. Its purpose is to inspect actual component Source values and help test whether exact source-label aliases can be established for the Biscayne East NPS group. The existence of this layer does not itself prove that the Layer 7 string Biscayne East NPS maps one-to-one to a particular source citation.
+
+Implementation:
+- Added bnp_detailed_reef_level_1 to scripts/audit_fwc_permit_reef_habitat.py, requesting Source and FIRST_ClassLv0–FIRST_ClassLv4 from Layer 3.
+- Added regression assertions to tests/test_fwc_permit_reef_habitat.py.
+- Added the script/test to the existing GIS audit workflow's trigger paths and test command.
+- GIS audit #188 (run ID 48145656954) is running; no Layer 3 source counts or feature-level comparisons are claimed until its artifact is downloaded and inspected.
+
+No production habitat, Permit network, species profile, score, prediction, source geometry, or NOAA acquisition setting was changed.
