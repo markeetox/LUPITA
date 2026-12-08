@@ -255,3 +255,14 @@ LUPITA is designed as one connected species system across beach/surf, shoreline,
 Research-only source inventory and acceptance rules: [Coastal fishing access research plan](docs/coastal-fishing-access-research-plan-2026-12.md) and `data/spatial/coastal-fishing-access-sources.json`. Official discovery sources include the [FWC Fishing Pier Finder](https://myfwc.com/research/gis/fisheries/), [Florida DEP Coastal Access Guide](https://floridadep.gov/rcp/coastal-access-guide/content/florida-coastal-access-guide), [FWC Where to Saltwater Fish](https://myfwc.com/fishing/saltwater/outreach/wheretofish/), and [FWC Boating and Angling Guides](https://myfwc.com/research/gis/boating-guides/).
 
 Public beach access is not automatically permission to fish. Access, legal permission, ecological habitat, species observations and model predictions remain distinct evidence types. The initial milestone does not alter production scoring, species profiles, predictions, APIs, map behavior or generated exports.
+
+
+### Coastal fishing access implementation update | 2026-12-08
+
+The first South Florida candidate inventory and DEP inlet extraction path are now implemented on `main`:
+- `data/spatial/research/coastal_fishing/fwc_south_florida_destination_candidates.json` records 16 named FWC Miami-Dade, Broward and Palm Beach fishing destinations without invented coordinates or site-level species claims. FWC's Miami-Dade/Broward and Palm Beach species/season/habitat guidance is retained at regional scope.
+- `scripts/audit_dep_coastal_inlets.py` extracts the official FDEP Coastal Inlet Management point layer, preserving source IDs/attributes and validating WGS84 point geometry.
+- `.github/workflows/coastal-inlet-audit.yml` runs focused tests on relevant pushes to `main`; manual dispatch performs the source extraction and uploads a research artifact. The extraction has not yet been run, so no inlet feature count or downloaded geometry is claimed.
+- `tests/test_dep_coastal_inlets.py` tests geometry validation and the no-inference rules for candidate destinations.
+
+The FWC destination list is regional guidance, not site-specific catch evidence. The DEP inlet-management points are not fishing access or fish-presence evidence. Production species profiles, scoring, prediction behavior, API output and `data` exports remain unchanged.
