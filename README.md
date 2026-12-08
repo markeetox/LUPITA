@@ -246,3 +246,12 @@ The current workflow requests a broad North America grid (15–60°N, 138–50°
 Next operational gate: run the existing manual-only `Diagnose SST ERDDAP access` workflow (`.github/workflows/diagnose-sst.yml`) to compare metadata, a small South Florida request, and the exact production-size request against both hosts. Then either request NOAA removal of the GitHub runner IP from the blacklist (the ERDDAP response lists `erd.data@noaa.gov`) or evaluate a scientifically equivalent alternative SST source through a separate research/validation step. Do not substitute Copernicus bottom-temperature data for MUR surface SST, alter source endpoints, change request bounds/cadence, or weaken the required-SST health gate without explicit approval and evidence. The current published predictions are last-known-good, not a fresh successful prediction cycle.
 
 Repository architecture check: GitHub currently lists exactly two branches, `main` and `data`. Keep `main` authoritative for code/config/tests and `data` as generated JSON/API publication only.
+
+
+## Unified coastal fishing access and all-environment species coverage
+
+LUPITA is designed as one connected species system across beach/surf, shoreline, piers, fishing bridges, jetties, inlets, flats, bays, reefs and offshore environments. Coastal access is represented as a linked spatial evidence layer, not a separate shore-only species catalog. The same canonical species profiles remain available across the whole map; access filters affect which opportunities are reachable, not which species exist.
+
+Research-only source inventory and acceptance rules: [Coastal fishing access research plan](docs/coastal-fishing-access-research-plan-2026-12.md) and `data/spatial/coastal-fishing-access-sources.json`. Official discovery sources include the [FWC Fishing Pier Finder](https://myfwc.com/research/gis/fisheries/), [Florida DEP Coastal Access Guide](https://floridadep.gov/rcp/coastal-access-guide/content/florida-coastal-access-guide), [FWC Where to Saltwater Fish](https://myfwc.com/fishing/saltwater/outreach/wheretofish/), and [FWC Boating and Angling Guides](https://myfwc.com/research/gis/boating-guides/).
+
+Public beach access is not automatically permission to fish. Access, legal permission, ecological habitat, species observations and model predictions remain distinct evidence types. The initial milestone does not alter production scoring, species profiles, predictions, APIs, map behavior or generated exports.
