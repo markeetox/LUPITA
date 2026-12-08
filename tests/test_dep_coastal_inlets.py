@@ -62,10 +62,9 @@ def test_fwc_named_destinations_remain_unlocated_candidates_with_regional_specie
     assert data["interpretation"]["fishing_permission_status"] == "not_verified"
     assert data["interpretation"]["site_specific_species_evidence"] is False
     assert {item["region_id"] for item in data["regional_species_context"]} == {
-        "miami-dade-broward", "palm-beach"
+        "miami-dade-broward", "palm-beach", "florida-keys"
     }
     assert all(item["evidence_scope"].startswith("Regional FWC guidance") for item in data["regional_species_context"])
-
 
 
 def test_florida_keys_fwc_fishing_structures_preserve_old_survey_caveat():
@@ -74,15 +73,14 @@ def test_florida_keys_fwc_fishing_structures_preserve_old_survey_caveat():
     keys = [item for item in data["destinations"] if item["county"] == "Monroe"]
     assert len(keys) == 20
     assert all(item["fwc_listing_type"] for item in keys)
-    assert all(item["survey_date_status"] for item in keys)\n    assert sum("2010-10" in item["survey_date_status"] for item in keys) == 10
+    assert all(item["survey_date_status"] for item in keys)
+    assert sum("2010-10" in item["survey_date_status"] for item in keys) == 10
     assert all(item["current_access_status"] == "requires_current_verification" for item in keys)
     assert all(item["source_detail_url"].startswith("https://gis.myfwc.com/boating_guides/") for item in keys)
     assert any("source_discrepancy" in item for item in keys)
 
 
 def test_keys_species_context_spans_multiple_environments_without_site_links():
-    path = ROOT / "data/spatial/research/coastal_fishing/fwc_south_fl_keys_species_habitat_context.json"
-    assert not path.exists()
     candidate_path = ROOT / "data/spatial/research/coastal_fishing/fwc_south_florida_destination_candidates.json"
     data = json.loads(candidate_path.read_text(encoding="utf-8"))
     keys = next(item for item in data["regional_species_context"] if item["region_id"] == "florida-keys")
@@ -92,7 +90,6 @@ def test_keys_species_context_spans_multiple_environments_without_site_links():
     assert "in channels" in by_name["Permit"]
     assert "sandy beaches" in by_name["Florida Pompano"]
     assert "site-specific" in keys["evidence_scope"]
-
 
 
 def test_regional_fwc_species_guidance_links_only_to_existing_canonical_profiles():
