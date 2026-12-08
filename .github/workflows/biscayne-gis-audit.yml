@@ -10,9 +10,11 @@ on:
       - "scripts/inventory_usgs_frt_zip_members.py"
       - "scripts/extract_usgs_frt_tin_sidecars.py"
       - "scripts/extract_usgs_frt_lidar_sidecars.py"
+      - "scripts/inspect_usgs_frt_geotiff_prefix.py"
       - "tests/test_usgs_zip_inventory.py"
       - "tests/test_usgs_tin_sidecars.py"
       - "tests/test_usgs_lidar_sidecars.py"
+      - "tests/test_usgs_geotiff_prefix.py"
       - "requirements.txt"
 
 permissions:
@@ -58,7 +60,7 @@ jobs:
         run: python scripts/extract_usgs_frt_tin_sidecars.py --output-dir artifacts/usgs-frt-tin-metadata --max-total-mb 2
       - name: Extract only USGS lidar GeoTIFF metadata and world-file sidecars
         run: python scripts/extract_usgs_frt_lidar_sidecars.py --output-dir artifacts/usgs-frt-lidar-sidecars --max-total-mb 1
-      - name: Rebase generated outputs onto latest research branch
+      - name: Inspect only bounded Deflate64 GeoTIFF headers and first IFDs\n        run: python scripts/inspect_usgs_frt_geotiff_prefix.py --output-dir artifacts/usgs-frt-tiff-header --max-total-mb 4\n      - name: Rebase generated outputs onto latest research branch
         if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
         env:
           TARGET_BRANCH: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
@@ -108,7 +110,7 @@ jobs:
             artifacts/usgs-frt-lidar-metadata/
             artifacts/usgs-frt-zip-inventory/
             artifacts/usgs-frt-tin-metadata/
-            artifacts/usgs-frt-lidar-sidecars/
+            artifacts/usgs-frt-lidar-sidecars/\n            artifacts/usgs-frt-tiff-header/
             data/spatial/biscayne-subregion-habitat-audit.json
             data/spatial/biscayne-tidal-flat-patches.geojson
           if-no-files-found: warn
