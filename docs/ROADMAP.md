@@ -821,3 +821,12 @@ This output is lineage and comparison diagnostics only. It does not alter source
 - [x] Review source-footprint intersections and source metadata for the 22 invalid historical USGS habitat records.
 - [x] Document non-exclusive source-footprint coverage, Date_Range/MMU caveats, provider-specific imagery and field methods, and FWC URM integration/edit history.
 - [ ] Preserve source/class-level overlap as research diagnostics only; do not interpret source footprints as exact per-feature provenance, current habitat, or Permit use.
+
+
+## GIS lineage verification update — 2026-12-08
+
+- [x] Verify per-historical-record FWC v2.2 overlap grouped by exact provider source and class (GIS audit #187, artifact 16206148006).
+- [x] Retain separate valid-FWC and repaired-invalid-FWC overlap attribution and explicit non-additivity caveats.
+- [x] Confirm GIS audit #187 succeeds after #186's transient Range-request timeout and artifact-finalization failure.
+- [ ] Do not treat summed per-record source/class overlaps as global habitat area or current ecological condition.
+- [ ] Keep USGS 2016/2019 lidar raster extraction blocked until TIFF IFD/tags, tile offsets, CRS, vertical datum, nodata, acquisition epoch, tile bounds and uncertainty can be independently inspected. Current bounded header probe cannot reach the IFD within its 4 MiB cap; no raster samples were read.
