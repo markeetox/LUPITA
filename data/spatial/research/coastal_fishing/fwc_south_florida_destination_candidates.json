@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "catalog_id": "fwc-south-florida-named-fishing-destination-candidates",
+  "status": "research_candidates",
+  "source": {
+    "publisher": "Florida Fish and Wildlife Conservation Commission",
+    "title": "Where to Saltwater Fish",
+    "url": "https://myfwc.com/fishing/saltwater/outreach/wheretofish/",
+    "accessed_utc": "2026-12-08T21:03:32Z",
+    "source_scope": "FWC regional fishing destination guidance; the page says its list is not exhaustive."
+  },
+  "interpretation": {
+    "record_type": "named_destination_candidate",
+    "geometry": null,
+    "coordinates_status": "not_added",
+    "fishing_permission_status": "not_verified",
+    "site_specific_species_evidence": false,
+    "promotion_status": "research_only",
+    "note": "Names are preserved as FWC regional fishing destinations. No coordinates, access permissions, site-specific species links, catch probabilities, or precise location types are inferred."
+  },
+  "destinations": [
+    {
+      "id": "fwc-miami-bill-baggs-cape-florida",
+      "name": "Bill Baggs Cape Florida State Park",
+      "county": "Miami-Dade",
+      "region_id": "miami-dade-broward",
+      "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-miami-homestead-bayfront",
+      "name": "Homestead Bayfront Park",
+      "county": "Miami-Dade",
+      "region_id": "miami-dade-broward",
+      "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-miami-oleta-river",
+      "name": "Oleta River State Park",
+      "county": "Miami-Dade",
+      "region_id": "miami-dade-broward",
+      "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-miami-pacific-reef-channel",
+      "name": "Pacific Reef Channel",
+      "county": "Miami-Dade",
+      "region_id": "miami-dade-broward",
+      "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-broward-deerfield-pier",
+      "name": "Deerfield Pier",
+      "county": "Broward",
+      "region_id": "miami-dade-broward",
+      "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-broward-hillsboro-inlet-park",
+      "name": "Hillsboro Inlet Park",
+      "county": "Broward",
+      "region_id": "miami-dade-broward",
+      "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-palm-beach-bingham-island",
+      "name": "Bingham Island",
+      "county": "Palm Beach",
+      "region_id": "palm-beach",
+      "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-palm-beach-boynton-canal",
+      "name": "Boynton Canal",
+      "county": "Palm Beach",
+      "region_id": "palm-beach",
+      "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-palm-beach-boynton-inlet-pier",
+      "name": "Boynton Inlet Pier",
+      "county": "Palm Beach",
+      "region_id": "palm-beach",
+      "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-palm-beach-bryant-park",
+      "name": "Bryant Park",
+      "county": "Palm Beach",
+      "region_id": "palm-beach",
+      "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-palm-beach-juno-beach-pier",
+      "name": "Juno Beach Pier",
+      "county": "Palm Beach",
+      "region_id": "palm-beach",
+      "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-palm-beach-jupiter-inlet",
+      "name": "Jupiter Inlet",
+      "county": "Palm Beach",
+      "region_id": "palm-beach",
+      "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-palm-beach-peanut-island-park",
+      "name": "Peanut Island Park",
+      "county": "Palm Beach",
+      "region_id": "palm-beach",
+      "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-palm-beach-phil-foster-park",
+      "name": "Phil Foster Park",
+      "county": "Palm Beach",
+      "region_id": "palm-beach",
+      "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-palm-beach-palm-beach-jetty",
+      "name": "Palm Beach Jetty",
+      "county": "Palm Beach",
+      "region_id": "palm-beach",
+      "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-palm-beach-lockhard-pier",
+      "name": "William O. Lockhard Municipal Pier",
+      "county": "Palm Beach",
+      "region_id": "palm-beach",
+      "source_label": "Popular Fishing Locations"
+    }
+  ],
+  "regional_species_context": [
+    {
+      "region_id": "miami-dade-broward",
+      "counties": [
+        "Miami-Dade",
+        "Broward"
+      ],
+      "habitat_context_from_source": [
+        "coral reef",
+        "hardbottom",
+        "seagrasses",
+        "mangroves"
+      ],
+      "inshore_coastal_species": [
+        {
+          "species_name": "Bonefish",
+          "seasonal_guidance": "Early summer"
+        },
+        {
+          "species_name": "Catfish",
+          "seasonal_guidance": "Year-round"
+        },
+        {
+          "species_name": "Mangrove snapper",
+          "seasonal_guidance": "Year-round"
+        },
+        {
+          "species_name": "Red drum",
+          "seasonal_guidance": "Summer-fall"
+        },
+        {
+          "species_name": "Sheepshead",
+          "seasonal_guidance": "Year-round"
+        },
+        {
+          "species_name": "Snook",
+          "seasonal_guidance": "Mid to late summer"
+        }
+      ],
+      "offshore_species_guidance": [
+        {
+          "species_name": "Dolphinfish",
+          "seasonal_guidance": "Early summer"
+        },
+        {
+          "species_name": "King mackerel",
+          "seasonal_guidance": "Winter-summer"
+        },
+        {
+          "species_name": "Permit",
+          "seasonal_guidance": "Spring-fall"
+        },
+        {
+          "species_name": "Sailfish",
+          "seasonal_guidance": "Late summer-fall"
+        },
+        {
+          "species_name": "Snappers",
+          "seasonal_guidance": "Late winter-fall"
+        }
+      ],
+      "evidence_scope": "Regional FWC guidance only; not linked to individual destinations."
+    },
+    {
+      "region_id": "palm-beach",
+      "counties": [
+        "Palm Beach"
+      ],
+      "habitat_context_from_source": [
+        "seagrasses",
+        "mudflats",
+        "oyster bars",
+        "mangroves",
+        "coral reefs",
+        "hardbottom"
+      ],
+      "inshore_coastal_species": [
+        {
+          "species_name": "Black drum",
+          "seasonal_guidance": "Winter-early spring"
+        },
+        {
+          "species_name": "Catfish",
+          "seasonal_guidance": "Year-round"
+        },
+        {
+          "species_name": "Crevalle jack",
+          "seasonal_guidance": "Spring-summer"
+        },
+        {
+          "species_name": "Mangrove snapper",
+          "seasonal_guidance": "Year-round"
+        },
+        {
+          "species_name": "Sheepshead",
+          "seasonal_guidance": "Year-round"
+        },
+        {
+          "species_name": "Snook",
+          "seasonal_guidance": "Spring-mid summer"
+        },
+        {
+          "species_name": "Tarpon",
+          "seasonal_guidance": "Spring-summer"
+        }
+      ],
+      "offshore_species_guidance": [
+        {
+          "species_name": "Bonefish",
+          "seasonal_guidance": "Spring-mid summer"
+        },
+        {
+          "species_name": "Dolphinfish",
+          "seasonal_guidance": "Early summer"
+        },
+        {
+          "species_name": "Kingfish",
+          "seasonal_guidance": "Fall-spring"
+        },
+        {
+          "species_name": "Permit",
+          "seasonal_guidance": "Spring-fall"
+        },
+        {
+          "species_name": "Sailfish",
+          "seasonal_guidance": "Late summer-fall"
+        }
+      ],
+      "evidence_scope": "Regional FWC guidance only; not linked to individual destinations."
+    }
+  ],
+  "guardrails": [
+    "Do not convert regional species guidance into a species-at-site claim.",
+    "Do not assign coordinates from names alone.",
+    "Do not infer a fishing permission status from inclusion in a regional guide.",
+    "Seasonal labels are retained as written by FWC; they are not model thresholds or predictions.",
+    "Keep inshore/coastal and offshore guidance distinct as FWC presents it."
+  ]
+}
