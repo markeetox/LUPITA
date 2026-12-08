@@ -14,7 +14,7 @@ This is the handoff record for future sessions. Read it with [Project Status](PR
 
 ## Next research gate: USGS ZIP member inventory
 
-**Implemented, awaiting execution:** the existing manual `Biscayne Bay GIS geometry audit` now runs `scripts/inventory_usgs_frt_zip_members.py` against the 22.8 MB HabitatClips archive and the two multi-GB lidar/TIN archives. It reads ZIP central directories only via bounded HTTP Range requests (64 MiB per request; 128 MiB cumulative per archive by default), records member metadata, and never downloads or extracts member contents. Per-archive failures are diagnostic and non-blocking.
+**Implemented with four focused tests, awaiting CI execution:** the existing manual `Biscayne Bay GIS geometry audit` now runs `scripts/inventory_usgs_frt_zip_members.py` against the 22.8 MB HabitatClips archive and the two multi-GB lidar/TIN archives. It reads ZIP central directories only via bounded HTTP Range requests (64 MiB per request; 128 MiB cumulative per archive by default), records member metadata, and never downloads or extracts member contents. Per-archive failures are diagnostic and non-blocking.
 
 1. Dispatch the existing Biscayne Bay GIS audit workflow and inspect `artifacts/usgs-frt-zip-inventory/zip-member-inventory.json`.
 2. Identify likely South Florida/Biscayne/Keys tile members from filenames and directory metadata; do not assume filenames alone establish coverage.
@@ -23,7 +23,7 @@ This is the handoff record for future sessions. Read it with [Project Status](PR
 5. Build a research-only sampling frame only after spatial metadata is validated. Do not create Permit occupancy/aggregation nodes or movement edges without independent receiver/study evidence.
 6. Keep all outputs out of production scoring and prediction inputs until reviewed and approved.
 
-Commits: inventory script `86bdfd52a9693c6c1e6b8bc2cfec73bccf9a861f`; workflow integration `0d0b3862fe347f228fccd3aa34ebbc38c00de93d`.
+Commits: inventory script `86bdfd52a9693c6c1e6b8bc2cfec73bccf9a861f`; focused tests `c5a55504d85210713d4a3a07387af0d1005e821a`; workflow integration `0d0b3862fe347f228fccd3aa34ebbc38c00de93d`; workflow test wiring `0292c5da94f08daf0c70188efad194a55cac1e43`.
 
 ## Active milestone: front-end results and explainability
 
