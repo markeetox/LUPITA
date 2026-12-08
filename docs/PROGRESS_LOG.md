@@ -1738,3 +1738,12 @@ This output is lineage and comparison diagnostics only. It does not alter source
 - Unified Patch Reef Map v1.3 is not equated with Unified Florida Patch Reef Map_V14 2016 or the overall URM v1.3 release without a direct crosswalk.
 - Keys NOAA and Florida Keys NOAA remain verbatim distinct labels.
 - Next: seek an authoritative crosswalk or original source geodatabase/project metadata for the unresolved exact labels. No source or production data/model behavior changed.
+
+## 2026-12-08 | Add BNP detailed source component to FWC inventory
+
+- Added FWC MapServer Layer 3 (BNP Detailed Reef Map Level 1) to the existing research-only FWC inventory.
+- Retain its Source field and unified class hierarchy; source service metadata describes a 2009 PhotoScience inshore map merged with 2008 Avineon offshore mapping refined in 2011, 10 m geometry simplification, and dissolve by Source/PercentBioCover/ClassLv3/ClassLv4.
+- Explicitly treat Layer 3 as an overlapping component view; do not add its counts or area to unified Level 1 totals.
+- Added regression coverage and wired the test/script into the existing GIS workflow.
+- Python CI #740 and GIS audit #188 are running. Do not claim source counts or alias resolution until the artifact is inspected.
+- No production habitat, Permit network, scoring, predictions, or NOAA settings changed.
