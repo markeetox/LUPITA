@@ -1577,3 +1577,6 @@ Python CI #700 and GIS audit #148 were still pending at this log update. Do not 
 
 
 Added `scripts/extract_usgs_frt_lidar_sidecars.py` and `tests/test_usgs_lidar_sidecars.py`. It is restricted to six exact LidarFiles sidecars (two .tfw, two .aux.xml, two .tif.xml), 64 KiB per member, and 1 MiB total. The workflow now includes this extractor after the bounded ZIP inventory. Python CI #702 is running and GIS audit #149 is queued; do not treat live extraction as complete until the run artifact is inspected.
+
+
+**Correction / follow-up:** GIS audit #149 [reported success](https://github.com/markeetox/LUPITA/actions/runs/48001834068), but its logs show both sidecar extractor commands failed with `ModuleNotFoundError: No module named 'scripts'`. The steps were configured with `continue-on-error: true`, so the overall green result was misleading; the uploaded artifact has no TIN/lidar sidecar output. Fixed direct-execution imports in `658d376` and `14e2bd8`; made ZIP inventory and both sidecar extraction steps blocking in `7044b02`. Corrective GIS audit [#152](https://github.com/markeetox/LUPITA/actions/runs/48003436517) is pending. No sidecar metadata has yet been accepted or elevation/TIN payload downloaded.
