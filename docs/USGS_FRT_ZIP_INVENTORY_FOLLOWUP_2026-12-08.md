@@ -1,0 +1,59 @@
+# USGS Florida Reef Tract ZIP Inventory Follow-up
+
+**Date:** 2026-12-08  
+**Repository:** `markeetox/LUPITA`  
+**GIS audit:** [Run #47999624399](https://github.com/markeetox/LUPITA/actions/runs/47999624399)  
+**Artifact:** `biscayne-bay-gis-review`, ID `16140709043`
+
+## Verified inventory results
+
+The workflow completed successfully. Its ZIP inventory used read-only HTTP Range requests to inspect central directories. The configured limits were 64 MiB per request and 128 MiB cumulative transfer per archive. No large archive member payload was downloaded or extracted during this inventory.
+
+| Archive | Size | Result | Members | Range transfer |
+|---|---:|---|---:|---:|
+| `HabitatClips.zip` | 22,778,994 bytes | Complete | 43 | 4,677 bytes / 3 requests |
+| `2016_2019_LidarFiles.zip` | 3,454,578,636 bytes | Failed at final range | Unknown | 0 bytes / 0 completed requests |
+| `2016_2019_ProcessedTINs.zip` | 5,294,985,171 bytes | Complete | 67 | 7,876 bytes / 4 requests |
+
+### LidarFiles failure diagnosis
+
+The improved error reporting exposed the actual failure:
+
+`RangeRequestError: range request bytes 3454578614-3454578635 failed: TimeoutError: The read operation timed out`
+
+The request is for the final 22 bytes of the 3.45 GB archive, where the ZIP end-of-central-directory record is expected. This is an upstream range-request timeout. It is not evidence that the archive is corrupt. The archive's member list remains unknown.
+
+### ProcessedTIN contents discovered
+
+The 67-member central directory describes five block folders:
+
+- `Block01_ProcessedTIN`
+- `Block02_ProcessedTIN`
+- `Block03_ProcessedTIN`
+- `Block04_ProcessedTIN`
+- `Block05_ProcessedTIN`
+
+Each block includes small `metadata.xml` and `prj.adf` sidecars, plus large TIN structures such as `tedg.adf`, `tnod.adf`, `tnxy.adf`, and `tnz.adf`. The inventory reports large `tnz.adf` members ranging from roughly 135 MB to 236 MB uncompressed. Their contents have not been downloaded or interpreted.
+
+The central directory confirms that the ProcessedTIN archive is readable through bounded ranges. It does not establish raster pixel size, raster nodata, vertical uncertainty, or that TIN elevations can be used as a current-condition depth surface.
+
+## Next diagnostic: sidecar-only extraction
+
+Added `scripts/extract_usgs_frt_tin_sidecars.py` to read only the five `metadata.xml` and five `prj.adf` sidecars through the existing range reader. The script is restricted to those ten exact paths, refuses sidecars larger than 64 KiB, and caps cumulative transfer at 2 MiB. It does not read the large TIN/elevation members.
+
+Added focused tests in `tests/test_usgs_tin_sidecars.py` and wired the diagnostic into the existing GIS audit workflow. Commits:
+
+- Script: `1b9fc9cebf9a41fd7ef385cc943046667a1055c5`
+- Tests: `46c4a2851e37ccd9e1904c856253352e05ddbc78`
+- Workflow: `18e92d57972c600556775e0adaf8cbc57566f24c`
+
+At report time, Python CI #700 was still running and GIS audit #148 was queued behind the preceding GIS audit run. Treat sidecar extraction as pending until those checks and the resulting artifact are inspected.
+
+## Research boundaries
+
+- No full archive downloads or large TIN/elevation member extraction.
+- No depth values, bathymetric surfaces, or tile footprints admitted to LUPITA.
+- No Permit aggregation nodes, network edges, occupancy claims, scores, probabilities, rankings, or production inputs.
+- FWC mapped habitat remains habitat context, not proof of Permit use.
+- Historical USGS measurements remain historical and spatially partial.
+- Production prediction behavior, scoring, thresholds, NOAA endpoints, and acquisition settings remain unchanged.
