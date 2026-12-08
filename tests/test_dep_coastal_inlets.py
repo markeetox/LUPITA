@@ -73,8 +73,14 @@ def test_florida_keys_fwc_fishing_structures_preserve_old_survey_caveat():
     keys = [item for item in data["destinations"] if item["county"] == "Monroe"]
     assert len(keys) == 20
     assert all(item["fwc_listing_type"] for item in keys)
-    assert all(item["survey_date_status"] for item in keys)
-    assert sum("2010-10" in item["survey_date_status"] for item in keys) == 10
+    assert all(item["survey_date_status"] == "verified_on_individual_FWC_detail_page" for item in keys)
+    assert sum(item["survey_date"] == "2010-10" for item in keys) == 18
+    assert sum(item["survey_date"] == "2011-04" for item in keys) == 2
+    assert all(item["source_map_reference_point"]["geometry_status"] == "source_map_locator_only" for item in keys)
+    assert all(item["source_map_reference_point"]["type"] == "Point" for item in keys)
+    assert all(-180 <= item["source_map_reference_point"]["coordinates"][0] <= 180 for item in keys)
+    assert all(-90 <= item["source_map_reference_point"]["coordinates"][1] <= 90 for item in keys)
+    assert all("not a surveyed structure footprint" in item["source_map_reference_point"]["limitation"] for item in keys)
     assert all(item["current_access_status"] == "requires_current_verification" for item in keys)
     assert all(item["source_detail_url"].startswith("https://gis.myfwc.com/boating_guides/") for item in keys)
     assert any("source_discrepancy" in item for item in keys)
