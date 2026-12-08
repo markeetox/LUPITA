@@ -1571,3 +1571,6 @@ Python CI #700 and GIS audit #148 were still pending at this log update. Do not 
 
 
 **Verification update:** Python CI [#48000975479](https://github.com/markeetox/LUPITA/actions/runs/48000975479) passed **408 tests**, 115 warnings. JavaScript syntax check passed. Species audit inspected 130 profiles: 130 structurally valid, zero model compatibility issues, and 130 still needing research/model rebuilding. The sidecar extraction's live execution remains pending GIS audit #148.
+
+
+**Superseding inventory result:** GIS audit [#47999628547](https://github.com/markeetox/LUPITA/actions/runs/47999628547), artifact [16141034105](https://github.com/markeetox/LUPITA/actions/runs/47999628547/artifacts/16141034105), confirms all three USGS ZIP inventories complete: HabitatClips 43 members / 4,677 bytes / 3 ranges; LidarFiles 60 / 5,390 bytes / 3 ranges; ProcessedTIN 67 / 7,876 bytes / 4 ranges. The earlier LidarFiles timeout was transient. LidarFiles includes 2016 and 2019 GeoTIFF members (2,871,219,393 and 2,824,722,299 uncompressed bytes) and small sidecars. Central-directory inspection downloaded no member contents. Sidecar extraction run #48001011482 remains in progress.
