@@ -82,8 +82,18 @@ def test_layer_inventory_keeps_overlapping_reef_detail_separate():
     assert set(SOURCES) == {
         "source_map_footprints",
         "reef_zones",
+        "bnp_detailed_reef_level_1",
         "unified_level_1",
         "reef_habitat_detail",
     }
     assert "do not add" in SOURCES["reef_habitat_detail"]["overlap_note"]
     assert "FIRST_ClassLv4" in SOURCES["unified_level_1"]["out_fields"]
+
+
+def test_bnp_detailed_layer_preserves_source_and_class_fields():
+    source = SOURCES["bnp_detailed_reef_level_1"]
+    assert source["url"] == f"{audit.BASE}/3" if False else source["url"].endswith("/MapServer/3")
+    assert source["source_field"] == "Source"
+    assert "FIRST_ClassLv2" in source["out_fields"]
+    assert "PhotoScience" in source["overlap_note"]
+    assert "Avineon" in source["overlap_note"]
