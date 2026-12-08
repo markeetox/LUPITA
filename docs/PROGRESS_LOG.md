@@ -1585,3 +1585,12 @@ Added `scripts/extract_usgs_frt_lidar_sidecars.py` and `tests/test_usgs_lidar_si
 **2026-12-08 GIS audit #157:** bounded Deflate64 extraction succeeded for all six LidarFiles sidecars, with CRC32 verified (13,855 bytes / 21 range requests). Metadata reports 1 m grids, NAD83(2011)/UTM 17N, 32-bit float single-band TIFFs, and common coverage extent. 2019 file metadata identifies NAVD88 (VCS 5703); 2016 XML identifies vertical datum unknown, conflicting with the USGS dataset-level process record that says both epochs retained NAVD88/GEOID12B. This discrepancy is explicitly unresolved. No TIFF/overview payload was downloaded or used. Candidate build and validation passed, but push-triggered run skipped manual-dispatch/PR-only persistence. See the detailed USGS archive report.
 
 **Workflow queue note:** runs #154–#156 were cancelled while pending as newer pushes replaced the single pending run in the shared concurrency group. They were not extraction failures. Retain serialization to prevent duplicate large audits and batch related commits.
+
+
+## 2026-12-08 | GIS audit #163 reviewed
+
+The bounded GeoTIFF header inspector is now wired into and verified by the existing GIS audit workflow. Run [#163](https://github.com/markeetox/LUPITA/actions/runs/48055365157) passed, including extraction/candidate tests, FWC geometry audits, ZIP inventory, TIN/lidar sidecars, the actual GeoTIFF header inspection, candidate validation, and artifact upload. The push-triggered candidate persistence step was skipped; no new candidate-data commit resulted.
+
+Artifact [16164034872](https://github.com/markeetox/LUPITA/actions/runs/48055365157/artifacts/16164034872) confirms both TIFFs are little-endian BigTIFF, but their first IFDs lie at about 99% of the uncompressed members and outside the bounded 4 MiB prefix. Inspection is header-only; no IFD tags or raster samples were read, and no full stream/CRC was verified. All five ProcessedTIN metadata/projection sidecars were extracted and CRC-verified; their projection sidecars specify NAD83(2011) / UTM Zone 17N, with March 2021 CreateTin lineage. This does not validate the large TIN elevation data or its vertical reference/accuracy.
+
+Next: investigate HabitatClips and a bounded, documented route to inspect ProcessedTIN structure metadata. Do not decompress multi-gigabyte TIFFs to reach end-positioned IFDs. Keep historical elevation research-only and out of production model inputs. No production scoring, source, prediction, or export changes.
