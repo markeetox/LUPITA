@@ -1370,3 +1370,12 @@ Official USGS catalog metadata identifies HabitatClips as the original FWC Unifi
 The five ProcessedTIN metadata sidecars show Delaunay CreateTin lineage from `Diff_m Mass_Points` inputs (March 2021). Given the release's 2016–2019 elevation-change purpose, these TINs are likely difference surfaces, not absolute depth. Do not use their Z values as bathymetry unless data structure/field semantics independently establish otherwise.
 
 Added a bounded 43-member HabitatClips extractor and tests. Python CI #718 ([run 48058110837](https://github.com/markeetox/LUPITA/actions/runs/48058110837)) passed: 420 tests, 0 failures, 115 warnings. GIS audit #169 ([run 48058110885](https://github.com/markeetox/LUPITA/actions/runs/48058110885)) is still running; inspect its artifact before accepting extracted geometry details. No production/model/scoring/source/prediction/export changes.
+
+
+## 2026-12-08 | HabitatClips artifact inspected (GIS audit #169)
+
+GIS audit #169 passed on commit `408832dc86cd642c35a4fb74bc9184f6617a79b6`; artifact `16167455643` was inspected. All 43 HabitatClips allowlisted members were extracted with ZIP CRC verification (42,928,572 uncompressed bytes). Five polygon shapefiles use NAD83(2011) / UTM zone 17N. Their DBFs contain 73 class records total, but these are class-dissolved multipart aggregates, not individual habitat patches: 31,871 geometry parts and 2,663,207 vertices. Metadata records Merge/Clip/Dissolve by `ClassLv2` and clipping to five analysis blocks.
+
+The data dictionary attributes class definitions to FWC-FWRI Unified Florida Reef Tract Map v2.0, Class Level 2. The XML records source `UR_HabMap_2011_GM_Export` plus a footprint-derived USGS `Unclassified` layer, clipped to the 2016/2019 lidar intersection. `Unclassified` means area outside the v2.0 map; keep it distinct from `Not Classified`. This is historical derived analysis context, not a current independent habitat survey. No comparison overlay against FWC v2.2 has yet been run.
+
+Artifact run: https://github.com/markeetox/LUPITA/actions/runs/48058110885. Candidate persistence was skipped; no new candidate data committed. No production behavior changed.
