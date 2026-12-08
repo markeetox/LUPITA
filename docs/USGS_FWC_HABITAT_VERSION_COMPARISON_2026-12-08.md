@@ -376,3 +376,35 @@ References reviewed:
 - Hawk Channel FWC metadata: https://archive.myfwc.com/Archive/Research/GIS/metadata-hawkchannel-fwc.pdf
 
 No source geometry, habitat classification, production data, Permit network, species profile, score, probability, ranking, prediction or NOAA acquisition setting was changed.
+
+
+### GIS audit #187 — source/class lineage output verified
+
+The updated diagnostic was verified from successful GIS audit #187 (run ID **48136512120**, code commit `3fcf89f2408a2e2f71af9217f6270f8dec6f0e97`, artifact **16206148006**). The artifact contains all 22 `historical_invalid_lineage` records and the new `fwc_source_class_overlaps` grouping. The source and class names are preserved verbatim from the FWC v2.2 attributes.
+
+Across the 22 independently repaired historical records, source-footprint intersections remain non-exclusive: Florida Keys NOAA 21 records; Biscayne Bay NPS 8; Biscayne/Miami-Dade NSU 5; Marquesas FWC 5; Broward-Miami NSU 3; Hawk Channel FWC 1. These counts match the prior source-footprint review.
+
+The largest source/class overlap sums across the individual historical records are shown below. **These are per-record dissolved overlaps summed across records, not global unique coverage.** Historical records can overlap one another, and source/class geometries can overlap, so these rows must not be added together or interpreted as independent habitat area.
+
+| FWC v2.2 source | FWC v2.2 class | Historical records intersected | Summed overlap (km²) |
+|---|---|---:|---:|
+| Keys NOAA | Unconsolidated Sediment | 20 | 155.969924 |
+| Keys NOAA | Seagrass (Continuous) | 18 | 145.524600 |
+| Keys NOAA | Seagrass (Discontinuous) | 18 | 70.237146 |
+| Biscayne East NPS | Seagrass (Continuous) | 7 | 46.044126 |
+| SE Florida NSU, v2015 | Unconsolidated Sediment | 5 | 32.977351 |
+| Keys NOAA | Pavement | 17 | 18.867147 |
+| Biscayne East NSU | Unconsolidated Sediment | 5 | 13.878521 |
+| Biscayne East NSU | Seagrass (Discontinuous) | 4 | 13.454826 |
+| Biscayne East NPS | Unconsolidated Sediment | 7 | 10.566922 |
+| Biscayne East NPS | Seagrass (Discontinuous) | 7 | 10.548557 |
+
+The repaired-invalid FWC contribution is particularly notable in the Keys NOAA continuous-seagrass row (116.322638 km² of the per-record sum) and Biscayne East NPS continuous-seagrass row (44.848912 km²). This does not mean those are newly discovered or newly restored habitats; it means the diagnostic overlay can include candidate polygons that the valid-only baseline had excluded due to self-intersection invalidity. The source geometries remain unchanged.
+
+The successful artifact also confirms the bounded USGS TIFF header inspector completed, but its result remains `header_only_ifd_beyond_prefix` for both the 2016 and 2019 BigTIFF members. Their first IFD offsets are about 99% through each uncompressed member, beyond the 4 MiB decompression prefix. No TIFF tags, tile/strip offsets, raster samples, full-member CRC, or complete Deflate64 streams were inspected. This is **not** a successful raster metadata extraction and does not clear the vertical-reference discrepancy already documented.
+
+### Workflow failure classification
+
+GIS audit #186 (run ID **48136478740**) completed with failure because a bounded HTTP Range request for the USGS lidar ZIP timed out while the TIFF header inspector was seeking the end-of-member central-directory metadata. The earlier FWC inventory, USGS archive inventory, sidecar extraction, HabitatClips extraction and v2.0/v2.2 comparison steps had all completed successfully. Artifact upload then transferred the data but failed during GitHub artifact finalization after repeated HTML/non-JSON responses. GIS audit #187 reran the workflow and completed successfully, including artifact upload. Treat #186 as a transient transport/finalization failure, not a geometry comparison or test failure.
+
+No source geometry, habitat classification, production data, Permit network, species profile, score, probability, ranking, prediction, or NOAA acquisition setting changed.
