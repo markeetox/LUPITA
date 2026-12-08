@@ -1690,3 +1690,14 @@ The earlier valid-only overlap of **13.396618 km² (13.6559%)** was incomplete f
 The 13.6559% figure remains the valid-only baseline statistic, not a measure of total mapped overlap after repair sensitivity. The source footprint is 2006–2011 lineage, not a new 2025 survey. Preserve Keys NOAA and Florida Keys NOAA as separate original labels; their spatial correspondence is documented, not normalized.
 
 Added a repeatable seagrass_source_lineage JSON section and passed source-footprint input through the existing GIS workflow. Added regression coverage. Python CI #733 passed **425 tests, 0 failures, 115 warnings**. Full GIS audit #48112068145 (run #183) completed successfully and its artifact verified the new source-lineage JSON. The diagnostic reports 2,578 continuous-seagrass candidates (2,551 valid, 27 invalid); 635 `Keys NOAA` candidates (629 valid, 6 invalid); 14 valid intersecting features (13.396618148 km²); and invalid OBJECTID 27246 (84.705094341 km² after diagnostic repair). Combined unique overlap is 98.101712489 km² (99.9999845% of the historical class), while the Florida Keys NOAA source footprint covers 100% of the historical geometry. All GIS workflow steps passed. No production data or model behavior changed.
+
+
+## 2026-12-08 historical invalid-record lineage diagnostic
+
+Added `historical_invalid_lineage` to the research-only USGS HabitatClips v2.0 vs FWC URM v2.2 comparison output. For each of the 22 invalid historical USGS records, the diagnostic applies `shapely.make_valid` to a temporary copy and records its source row index, USGS block, original class, validity reason, original/repaired geometry types, validity, area delta, FWC feature-intersection count, dissolved overlap by original FWC v2.2 class, and any intersecting FWC source-map footprints.
+
+FWC v2.2 candidate geometries are included when valid or when a temporary repair succeeds. Within each FWC class, overlaps are dissolved before measuring area; valid FWC overlap and repaired-invalid FWC overlap are reported separately. Different FWC classes may overlap, so their areas are not additive. Each historical record is also an independent diagnostic; per-record overlap totals must not be summed as global unique coverage where historical records overlap.
+
+A regression test covers an invalid historical polygon that, after diagnostic repair, intersects both a valid FWC feature and an invalid FWC feature repaired in a separate diagnostic copy, plus a source-map footprint. Python CI run #735 (run ID 48122882236) passed **426 tests, 0 failures**. The full GIS audit #185 (run ID 48122882376) is pending; no full-source numerical findings are claimed until its artifact is inspected.
+
+This output is lineage and comparison diagnostics only. It does not alter source geometries, class labels, production habitat, Permit network evidence, species profiles, scoring, predictions, or data exports.
