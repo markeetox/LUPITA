@@ -1,3 +1,11 @@
+
+
+## Permit reef-habitat geometry and lidar research (2026-12-08)
+
+The existing manual GIS audit has now extracted and validated the FWC Unified Reef Map v2.2 over the published USGS Florida Reef Tract lidar envelope: 37,673 Level 1 habitat polygons, 16 reef-zone polygons, and 10 contributing source-map footprints. The overlapping reef-detail view is not an additional independent set. The workflow also persisted 219 source-preserving tidal-flat polygons for Biscayne research. These are mapped habitat features, not Permit occupancy, aggregation sites, or confirmed movement links. See [Project Status](docs/PROJECT_STATUS.md) and [Progress Log](docs/PROGRESS_LOG.md).
+
+The USGS lidar metadata and archive headers are verified, but archive members and raster headers are not yet inspected. The source is historical (2016/2017 and 2018/2019), partial coverage (939.4 km2), and 1 m binned. Do not use its depth values until tile CRS, vertical datum, nodata, acquisition epoch, bounds, and uncertainty are verified. The next research step is bounded ZIP member inventory, not downloading multi-gigabyte archives wholesale.
+
 # LUPITA | Fishing intelligence and habitat mapping
 
 LUPITA combines live marine conditions, per-species habitat models, spatial context, and a map-facing prediction API. Predictions are evidence-weighted estimates, not guarantees of fish presence or catch probability.
