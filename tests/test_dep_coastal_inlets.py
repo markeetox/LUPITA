@@ -92,3 +92,23 @@ def test_keys_species_context_spans_multiple_environments_without_site_links():
     assert "in channels" in by_name["Permit"]
     assert "sandy beaches" in by_name["Florida Pompano"]
     assert "site-specific" in keys["evidence_scope"]
+
+
+
+def test_regional_fwc_species_guidance_links_only_to_existing_canonical_profiles():
+    path = ROOT / "data/spatial/research/coastal_fishing/fwc_south_florida_destination_candidates.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    species_root = ROOT / "data/species"
+    linked = 0
+    for region in data["regional_species_context"]:
+        for group in ("inshore_coastal_species", "offshore_species_guidance", "species_habitat_guidance"):
+            for item in region.get(group, []):
+                profile_id = item.get("species_profile_id")
+                if profile_id:
+                    assert (species_root / f"{profile_id}.json").is_file()
+                    assert item["profile_link_status"] == "exact_filename_match_pending_profile_content_review"
+                    linked += 1
+                else:
+                    assert item["profile_link_status"] == "no_exact_species_profile_mapping"
+    assert linked == data["species_integration"]["exact_filename_match_count"]
+    assert {"Catfish", "Goliath Grouper", "Snappers"} <= set(data["species_integration"]["unlinked_names"])
