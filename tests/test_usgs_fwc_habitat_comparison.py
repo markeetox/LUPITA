@@ -217,6 +217,9 @@ def test_invalid_historical_lineage_reports_fwc_classes_and_source_footprints():
         {
             "OBJECTID": [8],
             "Source": ["Florida Keys NOAA"],
+            "Date_Range": ["2006 - 2011"],
+            "MinMapUnit": ["1 acre MMU"],
+            "Legend": ["Florida Keys NOAA (1 acre MMU)"],
         },
         geometry=[box(499900, 2799900, 500300, 2800300)],
         crs=crs,
@@ -235,5 +238,14 @@ def test_invalid_historical_lineage_reports_fwc_classes_and_source_footprints():
     assert overlaps["Pavement"]["valid_fwc_unique_overlap_km2"] > 0
     assert overlaps["Seagrass (Continuous)"]["repaired_invalid_fwc_unique_overlap_km2"] > 0
     assert record["fwc_unique_overlap_all_classes_km2"] > 0
-    assert record["source_footprint_overlaps"][0]["footprint_source"] == "Florida Keys NOAA"
+    footprint = record["source_footprint_overlaps"][0]
+    assert footprint["footprint_source"] == "Florida Keys NOAA"
+    assert footprint["source_date_range"] == "2006 - 2011"
+    assert footprint["minimum_mapping_unit"] == "1 acre MMU"
+    source_class = {
+        (item["fwc_v22_source"], item["fwc_v22_class"]): item
+        for item in record["fwc_source_class_overlaps"]
+    }
+    assert source_class[("Keys NOAA", "Pavement")]["valid_fwc_unique_overlap_km2"] > 0
+    assert source_class[("Keys NOAA", "Seagrass (Continuous)")]["repaired_invalid_fwc_unique_overlap_km2"] > 0
     assert lineage["records_by_historical_class"][0]["count"] == 1
