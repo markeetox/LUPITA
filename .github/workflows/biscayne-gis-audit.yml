@@ -52,13 +52,10 @@ jobs:
         continue-on-error: true
         run: python scripts/audit_usgs_frt_lidar_metadata.py --output-dir artifacts/usgs-frt-lidar-metadata
       - name: Inventory USGS ZIP central directories using bounded HTTP ranges
-        continue-on-error: true
         run: python scripts/inventory_usgs_frt_zip_members.py --output-dir artifacts/usgs-frt-zip-inventory --max-total-mb-per-archive 128
       - name: Extract only USGS processed-TIN metadata and projection sidecars
-        continue-on-error: true
         run: python scripts/extract_usgs_frt_tin_sidecars.py --output-dir artifacts/usgs-frt-tin-metadata --max-total-mb 2
       - name: Extract only USGS lidar GeoTIFF metadata and world-file sidecars
-        continue-on-error: true
         run: python scripts/extract_usgs_frt_lidar_sidecars.py --output-dir artifacts/usgs-frt-lidar-sidecars --max-total-mb 1
       - name: Rebase generated outputs onto latest research branch
         if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
