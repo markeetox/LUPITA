@@ -28,7 +28,7 @@ jobs:
       - name: Install research geometry dependencies
         run: python -m pip install shapely pyproj
       - name: Run extraction and candidate-builder tests
-        run: python -m pytest -q tests/test_biscayne_gis_extraction.py tests/test_biscayne_subregion_candidates.py
+        run: python -m pytest -q tests/test_biscayne_gis_extraction.py tests/test_biscayne_subregion_candidates.py tests/test_usgs_zip_inventory.py
       - name: Extract FWC source and benthic geometries
         run: python scripts/extract_biscayne_bay_gis.py --output-dir artifacts/biscayne-gis
       - name: Audit South Florida FWC habitat sources (research only)
