@@ -202,3 +202,12 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 - The manual FDEP Coastal Inlet Management extraction has not yet been dispatched. No extracted DEP GeoJSON or inlet feature count is claimed.
 - Current research inventory: 36 South Florida named destination candidates; 20 Monroe fishing structures have FWC Map It locator points, not surveyed footprints; 18 existing canonical species profiles are cross-linked by exact filename across 33 regional guidance occurrences.
 - No production model, scores, predictions, species profile content, API/map behavior, NOAA configuration or `data` branch exports changed.
+
+
+## FDEP inlet extraction review | 2026-12-08
+
+- Manual workflow [run #13](https://github.com/markeetox/LUPITA/actions/runs/48162602147) passed; artifact `coastal-inlet-research` (ID `16220305187`) contains 24 DEP inlet-management reference points.
+- All 24 records passed Point geometry, source OBJECTID and WGS84 coordinate checks. County distribution is Collier 8, Lee 5, Dade 4, Palm Beach 4, Broward 2 and Martin 1; 18 are marked managed and 6 unmanaged.
+- The query is a geographic envelope, not a county filter. No Monroe record was returned. DEP's `Dade` source label corresponds to Miami-Dade. Four Dade records: Bakers Haulover Inlet, Government Cut, Norris Cut and Bear Cut; Broward records: Hillsboro Inlet and Port Everglades Entrance.
+- DEP points are management references only, not fishing-access, permission, safety, navigation-boundary, fish-presence or connectivity evidence. They remain outside production.
+- Next: identify the FWC Pier Finder operational service/layers and extract South Florida fishing structures; independently locate the DEP Coastal Access Guide raw layer.
