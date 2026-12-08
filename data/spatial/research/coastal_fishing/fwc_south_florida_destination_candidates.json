@@ -16,7 +16,7 @@
     "fishing_permission_status": "not_verified",
     "site_specific_species_evidence": false,
     "promotion_status": "research_only",
-    "note": "Names are preserved as FWC regional fishing destinations. No coordinates, access permissions, site-specific species links, catch probabilities, or precise location types are inferred."
+    "note": "FWC named destinations in Miami-Dade, Broward and Palm Beach are regional-guide candidates; Monroe County adds 20 explicitly named fishing-pier/bridge entries from the Florida Keys guide. All remain research candidates until current site conditions and access rules are independently verified."
   },
   "destinations": [
     {
@@ -130,6 +130,249 @@
       "county": "Palm Beach",
       "region_id": "palm-beach",
       "source_label": "Popular Fishing Locations"
+    },
+    {
+      "id": "fwc-monroe-white-street-pier",
+      "name": "White Street Fishing Pier",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/white_street/index.html",
+      "source_location_reference": "Atlantic Blvd. and White St., Key West",
+      "fwc_listing_type": "fishing pier",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-shark-key-bridge",
+      "name": "Shark Key Fishing Bridge",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/shark_key/index.html",
+      "source_location_reference": "Overseas Hwy., MM 11.5",
+      "fwc_listing_type": "fishing bridge",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-park-channel-bridge",
+      "name": "Park Channel Fishing Bridge",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/park_channel/index.html",
+      "source_location_reference": "US-1, MM 18.5 in index; MM 18 in individual detail page",
+      "fwc_listing_type": "fishing bridge",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification",
+      "source_discrepancy": "FWC index and individual detail page differ on mile-marker reference; preserve both until resolved."
+    },
+    {
+      "id": "fwc-monroe-bow-channel-bridge",
+      "name": "Bow Channel Fishing Bridge",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/bow_channel/index.html",
+      "source_location_reference": "US-1, MM 20",
+      "fwc_listing_type": "fishing bridge",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-kemp-channel-pier",
+      "name": "Kemp Channel Fishing Pier",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/kemp_channel_east/index.html",
+      "source_location_reference": "US-1, MM 23.5",
+      "fwc_listing_type": "fishing pier",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-niles-channel-west",
+      "name": "Niles Channel Fishing Pier - West",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/niles_channel_west/index.html",
+      "source_location_reference": "US-1, MM 25",
+      "fwc_listing_type": "fishing pier",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-niles-channel-east",
+      "name": "Niles Channel Fishing Pier - East",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/niles_channel_east/index.html",
+      "source_location_reference": "US-1, MM 25",
+      "fwc_listing_type": "fishing pier",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-pine-channel-west",
+      "name": "Pine Channel Fishing Pier - West",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/pine_channel_west/index.html",
+      "source_location_reference": "US-1, MM 29",
+      "fwc_listing_type": "fishing pier",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-pine-channel-east",
+      "name": "Pine Channel Fishing Pier - East",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/pine_channel_east/index.html",
+      "source_location_reference": "US-1, MM 29",
+      "fwc_listing_type": "fishing pier",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-spanish-harbor-pier",
+      "name": "Spanish Harbor Channel Fishing Pier",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/spanish_harbor/index.html",
+      "source_location_reference": "US-1, MM 33.5 in index; MM 34 in individual detail page",
+      "fwc_listing_type": "fishing pier",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification",
+      "source_discrepancy": "FWC index and individual detail page differ on mile-marker reference; preserve both until resolved."
+    },
+    {
+      "id": "fwc-monroe-ohio-bahia-honda-bridge",
+      "name": "Ohio-Bahia Honda Channel Fishing Bridge",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/ohio_channel/index.html",
+      "source_location_reference": "US-1, MM 38.5",
+      "fwc_listing_type": "fishing bridge",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-missouri-ohio-bridge",
+      "name": "Missouri-Ohio Channel Fishing Bridge",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/missouri_channel/index.html",
+      "source_location_reference": "US-1, MM 39",
+      "fwc_listing_type": "fishing bridge",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-little-duck-missouri-bridge",
+      "name": "Little Duck-Missouri Channel Fishing Bridge",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/Little_Duck_Missouri_Channel/index.html",
+      "source_location_reference": "US-1, MM 39.5",
+      "fwc_listing_type": "fishing bridge",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-old-seven-mile-bridge-west",
+      "name": "Old Seven Mile Bridge - West",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/Seven_Mile_Bridge_West/index.html",
+      "source_location_reference": "US-1, MM 40",
+      "fwc_listing_type": "fishing pier/bridge entry",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-sombrero-beach",
+      "name": "Sombrero Beach",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/sombrero_beach/index.html",
+      "source_location_reference": "End of Sombrero Beach Rd., Marathon",
+      "fwc_listing_type": "fishing pier/shore destination entry",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-toms-harbor-channel-bridge",
+      "name": "Toms Harbor Channel Fishing Bridge",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/toms_harbor_channel/index.html",
+      "source_location_reference": "US-1, MM 61",
+      "fwc_listing_type": "fishing bridge",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-toms-harbor-cut-bridge",
+      "name": "Toms Harbor Cut Fishing Bridge",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/toms_harbor_cut/index.html",
+      "source_location_reference": "US-1, MM 61.5",
+      "fwc_listing_type": "fishing bridge",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-long-key-viaduct",
+      "name": "Long Key Viaduct Fishing Bridge",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/long_key_viaduct/index.html",
+      "source_location_reference": "US-1, MM 63.25-MM 65.25 in index; MM 63-MM 65.5 in individual detail page",
+      "fwc_listing_type": "fishing bridge",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification",
+      "source_discrepancy": "FWC index and individual detail page differ on mile-marker range; preserve both until resolved."
+    },
+    {
+      "id": "fwc-monroe-channel-five-west",
+      "name": "Channel Five - West",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/channel_five_west/index.html",
+      "source_location_reference": "US-1, MM 71",
+      "fwc_listing_type": "fishing pier",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
+    },
+    {
+      "id": "fwc-monroe-channel-two-bridge",
+      "name": "Channel Two Fishing Bridge",
+      "county": "Monroe",
+      "region_id": "florida-keys",
+      "source_label": "FWC Florida Keys fishing piers guide",
+      "source_detail_url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/channel_two/index.html",
+      "source_location_reference": "US-1, MM 73",
+      "fwc_listing_type": "fishing bridge",
+      "survey_date": "2010-10",
+      "current_access_status": "requires_current_verification"
     }
   ],
   "regional_species_context": [
@@ -261,6 +504,90 @@
         }
       ],
       "evidence_scope": "Regional FWC guidance only; not linked to individual destinations."
+    },
+    {
+      "region_id": "florida-keys",
+      "counties": [
+        "Monroe"
+      ],
+      "habitat_context_from_source": [
+        "canals",
+        "tidal creeks",
+        "tidal passes",
+        "mangrove fringe",
+        "grass flats",
+        "sand flats",
+        "channels",
+        "sandy beaches",
+        "oyster bars",
+        "bridges and pilings",
+        "harbors",
+        "coral reefs",
+        "hardbottom"
+      ],
+      "species_habitat_guidance": [
+        {
+          "species_name": "Snook",
+          "source_description": "Canals, tidal creeks, and other deep warm waters in cool months; near tidal passes and mangrove fringe at high tide."
+        },
+        {
+          "species_name": "Tarpon",
+          "source_description": "Found mostly inshore near bridges, pilings, rock walls, harbors, around structures, and on flats."
+        },
+        {
+          "species_name": "Permit",
+          "source_description": "Offshore on wrecks and debris, inshore on grass flats, sand flats, and in channels; most abundant in south Florida."
+        },
+        {
+          "species_name": "Florida Pompano",
+          "source_description": "Inshore and nearshore waters, especially along sandy beaches, oyster bars, and grass beds."
+        },
+        {
+          "species_name": "Spanish Mackerel",
+          "source_description": "Inshore, nearshore, and offshore over grass beds and reefs."
+        },
+        {
+          "species_name": "Bonefish",
+          "source_description": "Primarily inshore; found in shallow water over grass flats and sometimes white sand."
+        },
+        {
+          "species_name": "King Mackerel",
+          "source_description": "Nearshore and offshore; occasionally taken from piers running into deep water."
+        },
+        {
+          "species_name": "Red Drum",
+          "source_description": "Inshore near grass beds, oyster bars, and dock pilings; deeper channels during the warmest and coolest months."
+        },
+        {
+          "species_name": "Goliath Grouper",
+          "source_description": "Nearshore around docks and deep holes on ledges; young often occur in estuaries, especially around oyster bars."
+        },
+        {
+          "species_name": "Gag Grouper",
+          "source_description": "Adults offshore over rocks and reefs; juveniles occur in seagrass beds inshore."
+        },
+        {
+          "species_name": "Black Grouper",
+          "source_description": "Adults associated with offshore rocky bottoms, reefs, and drop-off walls; young may occur inshore in shallow water."
+        },
+        {
+          "species_name": "Mangrove Snapper",
+          "source_description": "Juveniles in tidal creeks, mangroves, and grass beds; adults generally nearshore or offshore on coral or rocky reefs."
+        },
+        {
+          "species_name": "Mutton Snapper",
+          "source_description": "Inshore associated with grass beds, mangroves, and canals; larger adults found on offshore reefs."
+        },
+        {
+          "species_name": "Lane Snapper",
+          "source_description": "Juveniles inshore over grass beds or shallow reefs; adults offshore."
+        },
+        {
+          "species_name": "Yellowtail Snapper",
+          "source_description": "Juveniles inshore over grass beds and back reefs; adults nearshore or offshore over sandy areas near reefs."
+        }
+      ],
+      "evidence_scope": "FWC Florida Keys regional habitat descriptions only. These descriptions demonstrate that some species use multiple environments; they are not site-specific catch records, occupancy observations, seasonal windows, or prediction thresholds."
     }
   ],
   "guardrails": [
@@ -268,6 +595,32 @@
     "Do not assign coordinates from names alone.",
     "Do not infer a fishing permission status from inclusion in a regional guide.",
     "Seasonal labels are retained as written by FWC; they are not model thresholds or predictions.",
-    "Keep inshore/coastal and offshore guidance distinct as FWC presents it."
+    "Keep inshore/coastal and offshore guidance distinct as FWC presents it.",
+    "The Florida Keys FWC pier/bridge directory states individual structure information reflects its survey date and may have changed; current access, conditions, hours, fees and permissions must be rechecked.",
+    "Preserve discrepancies between the FWC index mile-marker references and individual structure pages; do not silently choose one.",
+    "FWC Florida Keys species habitat descriptions are regional biological context and must not be assigned to each listed pier or bridge."
+  ],
+  "sources": [
+    {
+      "publisher": "Florida Fish and Wildlife Conservation Commission",
+      "title": "Where to Saltwater Fish",
+      "url": "https://myfwc.com/fishing/saltwater/outreach/wheretofish/",
+      "accessed_utc": "2026-12-08T21:03:32Z",
+      "source_scope": "FWC regional fishing destination guidance; the page says its list is not exhaustive."
+    },
+    {
+      "publisher": "Florida Fish and Wildlife Conservation Commission, Fish and Wildlife Research Institute",
+      "title": "Boating and Angling Guide to the Florida Keys - Fishing Piers",
+      "url": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers.html",
+      "accessed_utc": "2026-12-08T21:03:32Z",
+      "source_scope": "FWC guide list of 20 fishing pier/bridge entries for the Upper, Middle and Lower Florida Keys. Individual pages provide structure and facility information and warn that records reflect the survey date."
+    },
+    {
+      "publisher": "Florida Fish and Wildlife Conservation Commission, Fish and Wildlife Research Institute",
+      "title": "Boating and Angling Guide to the Florida Keys - Popular Sport Fish",
+      "url": "https://gis.myfwc.com/boating_guides/florida_keys/pages/sport_fish.html",
+      "accessed_utc": "2026-12-08T21:03:32Z",
+      "source_scope": "Regional habitat and environment descriptions for selected Florida Keys sport fish; not site-specific observations."
+    }
   ]
 }
