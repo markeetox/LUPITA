@@ -705,3 +705,12 @@ No production scoring, weights, gates, thresholds, prediction behavior, or NOAA 
 GIS audit #163 passed and verified the bounded TIFF header-inspection step. Both source files are little-endian BigTIFF, but their first IFDs sit at approximately 99% of the uncompressed member and are inaccessible within the 4 MiB prefix limit. This is header-only evidence, not raster/IFD validation. The run also verified the five ProcessedTIN metadata/projection sidecars; projection is NAD83(2011) / UTM Zone 17N, with March 2021 CreateTin lineage. Vertical reference and usable elevation content remain unverified for the TIN structures; the 2016 TIFF vertical-CRS conflict remains unresolved.
 
 Next: inspect the small HabitatClips archive and evaluate whether ProcessedTIN structure metadata can be validated without bulk extraction. Do not expand TIFF decompression toward multi-gigabyte IFD offsets. No production inputs or model behavior changed.
+
+
+## Next research gate: USGS HabitatClips archive
+
+**Implemented; full GIS audit #169 running.** The existing GIS audit now extracts a fixed allowlist of 43 HabitatClips members under a 32 MiB compressed-range budget, 20 MiB per-member limit and 64 MiB aggregate uncompressed limit. It verifies ZIP CRCs and reports each of five block shapefile headers/extents, DBF schema and projection WKT, while retaining the USGS metadata and habitat-type dictionary. Python CI #718 passed (420 tests, 0 failures, 115 warnings). Do not treat contents as verified until the run artifact is inspected.
+
+Important lineage: official USGS metadata says the HabitatClips map is FWC Unified Reef Map v2.0 clipped to the 2016/2019 DEM intersection footprint, with added unclassified polygons where the DEM extends beyond the map. This is historical analysis context, not a current habitat survey. The ProcessedTIN sidecars reference `Diff_m Mass_Points`; assume no absolute-depth use until TIN semantics are verified.
+
+After artifact inspection, compare the historical v2.0 clip with the separately inventoried FWC v2.2 map while preserving source version, block, class, and unclassified/unknown distinctions. Keep all outputs research-only.
