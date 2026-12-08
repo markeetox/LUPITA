@@ -136,3 +136,16 @@ The workflow's extraction, geometry audits, candidate validation and artifact up
 ### Next gate
 
 Do not increase the TIFF prefix/decompression budget to chase the IFD: its location is about 99% through each multi-gigabyte uncompressed member, so reaching it would require effectively processing the full stream. Next, assess whether the smaller HabitatClips data or the ProcessedTIN structures provide a separately inspectable, documented route to authoritative depth/elevation metadata. Before any elevation values are used, establish horizontal and vertical reference, source epoch, spatial extent, nodata, resolution/point spacing, and uncertainty from the actual data structures or authoritative metadata. Keep all results research-only.
+
+
+## HabitatClips source lineage and TIN interpretation (2026-12-08)
+
+The official USGS catalog metadata describes the HabitatClips product as a derivative of the original Unified Florida Reef Tract Map v2.0. The source map was clipped to the intersection footprint of the 2016 and 2019 DEMs using the edited lidar-footprint intersection shapefile. The workflow also added unclassified polygons where the DEM analysis footprint extended beyond the original reef-map coverage. Source: [USGS catalog metadata](https://cmgds.marine.usgs.gov/catalog/spcmsc/Seafloor_Elevation_Change_Analysis_from_2016_to_2019_along_the_Florida_Reef_Tract_USA.html).
+
+Consequently, HabitatClips should be treated as a historical analysis mask/habitat-context layer with explicit lineage to FWC Unified Reef Map v2.0, not as a new independent habitat survey or a current habitat map. Its five block shapefiles must retain their original attributes, CRS and provenance; unclassified polygons represent map/DEM coverage mismatch, not a biological habitat class.
+
+The five ProcessedTIN metadata files report ArcGIS Delaunay CreateTin lineage from inputs named `Block##_Extension Diff_m Mass_Points`, created in March 2021. In the context of this release's 2016–2019 seafloor elevation-change analysis, this strongly indicates that these TINs represent elevation-difference values rather than absolute seafloor depth. Until the TIN data structures and associated field semantics are verified, **do not treat their Z values as bathymetric depth**. They may be relevant to historical elevation-change research only. No TIN elevation structures have been extracted or interpreted.
+
+Implementation: added `scripts/extract_usgs_frt_habitat_clips.py`, a fixed 43-member allowlist extractor using bounded HTTP Range requests, 32 MiB compressed-transfer cap, 20 MiB per-member cap and 64 MiB total uncompressed cap. It verifies ZIP CRCs and reports shapefile headers, extents, DBF field schemas, projection WKT and metadata. No other USGS archive is accessed by this extractor. Focused tests are in `tests/test_usgs_habitat_clips.py`.
+
+Python CI #718 ([run 48058110837](https://github.com/markeetox/LUPITA/actions/runs/48058110837)) passed: 420 tests, 0 failures, 115 warnings. GIS audit #169 ([run 48058110885](https://github.com/markeetox/LUPITA/actions/runs/48058110885)) is running the integrated extraction; inspect its final artifact before treating HabitatClips contents as verified. No production model, scoring, source endpoint, prediction or export changed.
