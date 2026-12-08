@@ -200,3 +200,29 @@ The corrected result shows that the baseline pairwise sum is effectively the sam
 Per-class dissolved intersections reproduce the prior class-level baseline to rounding precision. Seagrass Continuous remains the major discrepancy: 13.396638 km² of its 98.101728 km² historical unique area overlaps the valid FWC union (13.6559%). The full 16×20 dissolved class-pair table is retained in the JSON output by the workflow.
 
 The fixed code and non-contiguous-index regression are committed on `main`. The full GIS artifact run for the corrected implementation is queued; these are local calculations against the previously inspected artifact and will be checked against the workflow-produced JSON before being treated as final.
+
+
+## 2026-12-08 corrected full-workflow verification: GIS audit #179
+
+The corrected implementation was verified by the completed [Biscayne Bay GIS geometry audit #48101861767](https://github.com/markeetox/LUPITA/actions/runs/48101861767), run number 179, on commit `955b521ac505cd364aff07c4ac3a9a57897b6d82`. The workflow completed successfully. Its review artifact is [biscayne-bay-gis-review, artifact 16187249701](https://github.com/markeetox/LUPITA/actions/runs/48101861767/artifacts/16187249701); the downloaded ZIP was inspected directly, including `artifacts/usgs-frt-habitat-comparison/habitat-v20-v22-comparison.json`.
+
+The workflow-produced JSON confirms the corrected index-preserving calculation:
+
+| Measure | Workflow-verified result |
+|---|---:|
+| Historical USGS dissolved unique area (valid geometries) | 377.410355 km² |
+| FWC v2.2 dissolved unique area inside union of five USGS block bounding boxes | 2,658.825290 km² |
+| Global dissolved common overlap (unique, non-double-counted) | 290.130364 km² |
+| Valid-only pairwise intersection sum | 290.130374 km² |
+| Difference between pairwise sum and global unique overlap | 0.000009897 km², approximately 9.9 m² |
+| Positive-area feature-pair intersections | 14,585 |
+
+The pairwise sum is effectively equal to the dissolved global overlap for this input set. The corrected workflow artifact therefore confirms the local calculation and resolves the earlier Pandas index-alignment defect. The FWC unique-area denominator remains a broad block-bounding-box envelope, not an exact lidar-footprint polygon; do not present it as a directly comparable mapped-habitat denominator.
+
+The principal class-level discrepancy is unchanged: historical **Seagrass Continuous** has 98.101728 km² of valid dissolved unique area, of which 13.396638 km² overlaps the valid FWC v2.2 union (13.6559%). This remains a map-version/source-coverage discrepancy, not evidence of ecological change. The workflow retains the full dissolved class-pair matrix in the JSON artifact.
+
+The same artifact independently confirms the repair-sensitivity diagnostic: 22 historical and 89 FWC candidate invalid geometries were repaired successfully in diagnostic copies, with zero failures and only floating-point-scale per-feature area changes. Repaired-inclusive pairwise totals are a separate sensitivity result and must not be substituted for the valid-only unique-area baseline.
+
+**Interpretation boundaries remain unchanged:** invalid source geometries are excluded from the unique-area baseline; class-specific and class-pair areas are not additive across classes; source class labels remain preserved; no fish occupancy, Permit aggregation, movement, suitability, score, probability, ranking, or production input is inferred or created. No production data, species profile, NOAA acquisition setting, prediction, score, weight, gate, or threshold was changed.
+
+The earlier local-only and queued-verification statements in this report are superseded by this completed workflow verification. Python CI #48101861783 had already passed 424 tests, 0 failures, 115 warnings.
