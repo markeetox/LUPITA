@@ -290,3 +290,38 @@ FWC v2.2 candidate geometries are included when valid or when a temporary repair
 A regression test covers an invalid historical polygon that, after diagnostic repair, intersects both a valid FWC feature and an invalid FWC feature repaired in a separate diagnostic copy, plus a source-map footprint. Python CI run #735 (run ID 48122882236) passed **426 tests, 0 failures**. The full GIS audit #185 (run ID 48122882376) is pending; no full-source numerical findings are claimed until its artifact is inspected.
 
 This output is lineage and comparison diagnostics only. It does not alter source geometries, class labels, production habitat, Permit network evidence, species profiles, scoring, predictions, or data exports.
+
+
+### Full-source results: invalid historical records (GIS audit #185)
+
+The completed full GIS audit is run **#185** ([run 48122882376](https://github.com/markeetox/LUPITA/actions/runs/48122882376)), head commit `141772f7a594b2f7962d6e3e24f407e2f3baf79d`, artifact **16197772040**. All workflow steps completed successfully, including extraction, comparison, candidate validation, and artifact upload. The artifact's `historical_invalid_lineage` output was downloaded and inspected directly.
+
+All **22/22** invalid historical USGS records were repaired successfully in temporary diagnostic copies. Every original validity reason was Ring Self-intersection; every repaired geometry remained a valid, non-empty MultiPolygon. Maximum absolute area change was **8.94 × 10⁻¹³ km²**; the signed sum of changes across the 22 records was approximately **1.40 × 10⁻¹² km²**. These are floating-point-scale changes, not meaningful area expansion or contraction from repair.
+
+Every repaired historical record intersects at least one FWC v2.2 candidate. Under the conservative class-label crosswalk already documented above, every record has near-complete same-class FWC overlap (approximately 100% at the displayed precision). The result is consistent with the historical geometries being spatially represented in the newer FWC map; it does not establish that either map is an accurate statement of current ecological condition.
+
+| Historical USGS class | Invalid records | Historical area represented (km²) |
+|---|---:|---:|
+| Aggregate Reef | 1 | 3.676023 |
+| Individual or Aggregated Patch Reef | 1 | 2.472100 |
+| Pavement | 1 | 19.080717 |
+| Pavement with Sand Channels | 2 | 4.831287 |
+| Pavement with Seagrass | 1 | 0.951332 |
+| Reef Rubble | 1 | 4.242225 |
+| Ridge | 1 | 2.516562 |
+| Scattered Coral or Rock in Unconsolidated Sediment | 2 | 2.061164 |
+| Seagrass Continuous | 4 | 203.971237 |
+| Seagrass Discontinuous | 3 | 96.581897 |
+| Spur and Groove | 1 | 9.444001 |
+| Unconsolidated Sediment | 4 | 213.756145 |
+| **Total** | **22** | **362.804?** |
+
+The per-class area column is the sum of the 22 repaired historical feature areas grouped by source class; it is not a dissolved, globally unique area and may double-count overlap between historical records. The diagnostic also shows substantial overlap contributions from FWC features that were themselves invalid and only included after temporary repair. Summed per historical record within matching classes, these repaired-FWC contributions are approximately **161.839 km²** for Seagrass (Continuous), **77.064 km²** for Unconsolidated Sediment, and **5.397 km²** for Seagrass (Discontinuous), with smaller contributions in scattered coral/rock, pavement with seagrass, and pavement. These per-record sums are not global unique coverage and must not be added across historical records.
+
+This is an important qualification to the earlier valid-only comparison: excluding invalid FWC candidates can understate mapped overlap for some historical polygons. It is especially consequential for continuous seagrass and unconsolidated sediment in this audit. The already-documented Seagrass Continuous source-lineage investigation remains valid and is one example of this effect. The result does **not** authorize treating repaired geometries as authoritative habitat boundaries or silently including them in production data.
+
+Source-footprint intersections are retained per record as lineage context. Footprints can overlap one another, and their intersection percentages are not additive. The source footprint records describe mapping lineage and coverage, not fish occupancy, habitat use, or current conditions.
+
+**Verification:** Python CI run #735 (run ID 48122882236) passed **426 tests, 0 failures**. Full GIS audit #185 completed successfully; the artifact output reports 22 invalid historical records and all 22 repaired diagnostic copies valid/non-empty. This supersedes the earlier pending-verification note above.
+
+No source geometries, FWC class labels, production habitat layers, Permit network evidence, species profiles, scoring, predictions, or NOAA acquisition settings were changed.
