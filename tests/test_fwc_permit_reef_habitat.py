@@ -92,7 +92,7 @@ def test_layer_inventory_keeps_overlapping_reef_detail_separate():
 
 def test_bnp_detailed_layer_preserves_source_and_class_fields():
     source = SOURCES["bnp_detailed_reef_level_1"]
-    assert source["url"] == f"{audit.BASE}/3" if False else source["url"].endswith("/MapServer/3")
+    assert source["url"].endswith("/MapServer/3")
     assert source["source_field"] == "Source"
     assert "FIRST_ClassLv2" in source["out_fields"]
     assert "PhotoScience" in source["overlap_note"]
