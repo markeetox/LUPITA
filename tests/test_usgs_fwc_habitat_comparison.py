@@ -180,3 +180,60 @@ def test_seagrass_source_lineage_attributes_invalid_feature_and_source_footprint
     assert lineage["source_footprints"][0]["footprint_source"] == "Florida Keys NOAA"
     assert lineage["source_footprints"][0]["date_range"] == "2006 - 2011"
     assert lineage["source_footprints"][0]["overlap_pct_of_historical_class"] == 100.0
+
+
+def test_invalid_historical_lineage_reports_fwc_classes_and_source_footprints():
+    crs = "EPSG:6346"
+    invalid_historical = Polygon([
+        (500020, 2800020), (500180, 2800180),
+        (500020, 2800180), (500180, 2800020),
+        (500020, 2800020),
+    ])
+    historical = gpd.GeoDataFrame(
+        {
+            "ClassLv2": ["Pavement with Sand Channels"],
+            "block": ["Block03"],
+        },
+        geometry=[invalid_historical],
+        crs=crs,
+    )
+    fwc = gpd.GeoDataFrame(
+        {
+            "OBJECTID": [31, 32],
+            "FIRST_Source": ["Keys NOAA", "Keys NOAA"],
+            "FIRST_ClassLv2": ["Pavement", "Seagrass (Continuous)"],
+        },
+        geometry=[
+            box(500000, 2800000, 500200, 2800200),
+            Polygon([
+                (500050, 2800050), (500150, 2800150),
+                (500050, 2800150), (500150, 2800050),
+                (500050, 2800050),
+            ]),
+        ],
+        crs=crs,
+    )
+    footprints = gpd.GeoDataFrame(
+        {
+            "OBJECTID": [8],
+            "Source": ["Florida Keys NOAA"],
+        },
+        geometry=[box(499900, 2799900, 500300, 2800300)],
+        crs=crs,
+    )
+
+    result = compare_layers(historical, fwc, source_footprints=footprints)
+    lineage = result["historical_invalid_lineage"]
+
+    assert lineage["status"] == "complete"
+    assert lineage["historical_invalid_record_count"] == 1
+    record = lineage["invalid_historical_records"][0]
+    assert record["historical_class"] == "Pavement with Sand Channels"
+    assert record["repaired_valid"] is True
+    assert record["intersecting_fwc_feature_count"] == 2
+    overlaps = {item["fwc_v22_class"]: item for item in record["fwc_class_overlaps"]}
+    assert overlaps["Pavement"]["valid_fwc_unique_overlap_km2"] > 0
+    assert overlaps["Seagrass (Continuous)"]["repaired_invalid_fwc_unique_overlap_km2"] > 0
+    assert record["fwc_unique_overlap_all_classes_km2"] > 0
+    assert record["source_footprint_overlaps"][0]["footprint_source"] == "Florida Keys NOAA"
+    assert lineage["records_by_historical_class"][0]["count"] == 1
