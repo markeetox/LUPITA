@@ -63,6 +63,7 @@ jobs:
         run: python scripts/extract_usgs_frt_lidar_sidecars.py --output-dir artifacts/usgs-frt-lidar-sidecars --max-total-mb 1
       - name: Extract and inspect bounded USGS HabitatClips archive (research only)
         run: python scripts/extract_usgs_frt_habitat_clips.py --output-dir artifacts/usgs-frt-habitat-clips --max-total-mb 32
+      - name: Inspect bounded Deflate64 GeoTIFF headers and first IFDs
         run: python scripts/inspect_usgs_frt_geotiff_prefix.py --output-dir artifacts/usgs-frt-tiff-header --max-total-mb 4
       - name: Rebase generated outputs onto latest research branch
         if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
