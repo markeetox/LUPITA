@@ -37,7 +37,8 @@ The reproducible local calculation against the inspected #169 artifact returned:
 
 - 14,585 candidate geometry-intersection pairs.
 - 14,585 positive-area intersection pairs.
-- 290.1304 km² summed pairwise intersection area.
+- 290.130374 km² summed pairwise intersection area.
+- The comparison JSON independently reproduces the preliminary artifact-based baseline.
 
 **Area accounting warning:** this is the sum of intersections for individual historical-feature/FWC-feature pairs. It is not dissolved unique coverage and can double-count where FWC features overlap. It must not be presented as a unique habitat area total. The script records this limitation in its JSON output.
 
@@ -66,7 +67,7 @@ Areas below are square kilometres. The intersection column is pairwise overlay a
 
 The most important discrepancy is **Seagrass Continuous**: the valid historical geometry covers about 98.10 km², while pairwise intersections with valid FWC v2.2 features classified as intersecting it total about 13.40 km². This is a strong map-version/coverage discrepancy worth investigating, but it does not by itself establish whether habitat changed, was reclassified, was omitted, or was affected by source-map methodology.
 
-Unclassified has no positive-area overlap with FWC v2.2 classes in this baseline. This is consistent with its USGS lineage as a footprint-derived category for areas outside the v2.0 source map. It must not be interpreted as habitat absence. Keep it separate from Not Classified.
+Unclassified has only 3.62 × 10⁻⁶ km² summed pairwise intersection (35 tiny sliver pairs), effectively negligible at this reporting scale. This is consistent with its USGS lineage as a footprint-derived category for areas outside the v2.0 source map. It must not be interpreted as habitat absence. Keep it separate from Not Classified.
 
 ## Class-label handling
 
@@ -106,7 +107,7 @@ A separate unique-area calculation must dissolve/union FWC geometry by original 
 
 ## Next steps
 
-1. Complete GIS audit #171 and inspect its comparison JSON artifact to confirm the independently reproduced baseline.
+1. GIS audit #171 completed successfully and its comparison artifact was inspected. The output confirms the 14,585-pair baseline and 290.130374 km² pairwise sum.
 2. Add a bounded geometry-repair sensitivity diagnostic, with original and repaired area deltas preserved separately.
 3. Compute dissolved unique-area coverage by class and source, not only pairwise intersections.
 4. Build a documented class crosswalk only after reviewing the exact source definitions/dictionary for each differing label.
