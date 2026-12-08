@@ -1401,3 +1401,11 @@ The workflow independently reproduced 14,585 positive-area feature-pair intersec
 Important precision correction: Unclassified did have 35 extremely small positive-area sliver intersections totaling approximately 3.62e-6 km², not literal zero. This is negligible at the report scale and does not change the interpretation that it is a footprint-derived outside-source category, not biological absence. It remains distinct from Not Classified.
 
 The Seagrass Continuous discrepancy remains: 98.101728 km² valid historical area vs 13.396638 km² pairwise intersection area (13.66% of historical area). This is a mapping/version discrepancy requiring investigation, not proof of ecological change. No production model or data was changed. Next gates remain bounded geometry-repair sensitivity, dissolved unique-area accounting, and source-definition review.
+
+## 2026-12-08 | Bounded geometry-repair sensitivity implemented
+
+Added a research-only Shapely `make_valid` sensitivity pass to `scripts/compare_usgs_fwc_habitat_versions.py`. Original geometries remain untouched. Per-invalid-feature output records validity reason, original/repaired types, validity, emptiness, area delta, and percentage delta where defined. A hard cap of 256 invalid features per source prevents unbounded repair work. A second pairwise overlay uses successful diagnostic repairs and reports its delta against the valid-only baseline; it is explicitly not unique dissolved coverage or a replacement source layer.
+
+Added a regression test with a self-intersecting bow-tie polygon demonstrating that repair can change area and create a positive-area intersection while the original valid-only baseline remains unchanged. Added GeoPandas to `requirements-research.txt` and made changes to that dependency file trigger Python CI. Python CI [#48096558113](https://github.com/markeetox/LUPITA/actions/runs/48096558113) passed 423 tests, 0 failures, 115 warnings. GIS audit run #48096431215, which contains the updated diagnostic and test, remains queued behind an earlier GIS audit; full source-artifact sensitivity results are not yet available.
+
+No production geometry, scoring, species profile, NOAA setting, prediction, or data export changed.
