@@ -1701,3 +1701,12 @@ FWC v2.2 candidate geometries are included when valid or when a temporary repair
 A regression test covers an invalid historical polygon that, after diagnostic repair, intersects both a valid FWC feature and an invalid FWC feature repaired in a separate diagnostic copy, plus a source-map footprint. Python CI run #735 (run ID 48122882236) passed **426 tests, 0 failures**. The full GIS audit #185 (run ID 48122882376) is pending; no full-source numerical findings are claimed until its artifact is inspected.
 
 This output is lineage and comparison diagnostics only. It does not alter source geometries, class labels, production habitat, Permit network evidence, species profiles, scoring, predictions, or data exports.
+
+
+## 2026-12-08 | Verify invalid historical geometry lineage (GIS audit #185)
+
+- Full GIS audit #185 completed successfully; inspected artifact 16197772040 and confirmed 22/22 invalid historical USGS records repaired to valid, non-empty diagnostic MultiPolygons.
+- All 22 original invalidity reasons were Ring Self-intersection. Maximum absolute area change after repair was 8.94e-13 km²; repair itself did not materially change polygon area.
+- Every repaired historical record intersects FWC v2.2 candidates and has near-complete same-class overlap at displayed precision.
+- Repaired-invalid FWC candidates materially affect some historical overlays, especially Seagrass (Continuous), Unconsolidated Sediment, and Seagrass (Discontinuous). Per-record overlap sums are not global unique coverage and must not be added across records.
+- Python CI #735: 426 passed, 0 failed. No production/source geometry/model/prediction changes.
