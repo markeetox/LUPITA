@@ -1594,3 +1594,12 @@ The bounded GeoTIFF header inspector is now wired into and verified by the exist
 Artifact [16164034872](https://github.com/markeetox/LUPITA/actions/runs/48055365157/artifacts/16164034872) confirms both TIFFs are little-endian BigTIFF, but their first IFDs lie at about 99% of the uncompressed members and outside the bounded 4 MiB prefix. Inspection is header-only; no IFD tags or raster samples were read, and no full stream/CRC was verified. All five ProcessedTIN metadata/projection sidecars were extracted and CRC-verified; their projection sidecars specify NAD83(2011) / UTM Zone 17N, with March 2021 CreateTin lineage. This does not validate the large TIN elevation data or its vertical reference/accuracy.
 
 Next: investigate HabitatClips and a bounded, documented route to inspect ProcessedTIN structure metadata. Do not decompress multi-gigabyte TIFFs to reach end-positioned IFDs. Keep historical elevation research-only and out of production model inputs. No production scoring, source, prediction, or export changes.
+
+
+## 2026-12-08 | HabitatClips extraction added; source lineage clarified
+
+Added `scripts/extract_usgs_frt_habitat_clips.py` with an exact 43-member allowlist, bounded HTTP Range transfer, per-member and total decompressed-size limits, ZIP CRC verification, shapefile header/extent inspection, DBF schema inspection, and retained source metadata. Added focused tests and wired extraction into the existing GIS audit workflow. Python CI #718 passed: 420 tests, 0 failures, 115 warnings. GIS audit #169 is running; artifact inspection remains pending.
+
+Official USGS metadata says HabitatClips is the FWC Unified Reef Map v2.0 clipped to the 2016/2019 DEM intersection footprint, with extra unclassified polygons for DEM coverage outside the map. Treat it as a historical analysis mask, not a current independent habitat map. ProcessedTIN lineage references `Diff_m Mass_Points`; treat it as likely elevation-change TIN, not absolute bathymetry, pending data-structure validation.
+
+Next: inspect #169 artifact for block shapefile extents, attribute schemas, and metadata; then compare its historical v2.0 coverage with the FWC v2.2 habitat inventory without conflating classes or treating unclassified coverage as absence. No production inputs or model behavior changed.
