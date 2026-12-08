@@ -2,15 +2,18 @@
 """Extract only small georeferencing/metadata sidecars from the USGS lidar ZIP.
 
 The multi-gigabyte GeoTIFF and overview members are never read or extracted.
+The source archive uses ZIP compression method 9 (Deflate64), which the
+standard-library zipfile module does not support. zipfile64 provides the
+compatible ZipFile API while preserving the bounded HTTP-range reader.
 """
 from __future__ import annotations
 
 import argparse
 import json
-import re
-import zipfile
 from pathlib import Path
 from typing import Any
+
+import zipfile64.zipfile as zipfile
 
 if __package__:
     from scripts.inventory_usgs_frt_zip_members import (
@@ -79,6 +82,7 @@ def extract_sidecars(
                     "crc32": f"{info.CRC:08x}",
                     "content": payload.decode("utf-8", errors="replace"),
                     "crc_verified_by_zipfile": True,
+                    "compression_method": info.compress_type,
                 })
         result.update({"status": "complete", "sidecars": extracted})
     except (OSError, RuntimeError, ValueError, zipfile.BadZipFile) as exc:
@@ -98,7 +102,7 @@ def main() -> int:
     output = Path(args.output_dir)
     output.mkdir(parents=True, exist_ok=True)
     (output / "lidar-sidecar-metadata.json").write_text(
-        json.dumps(result, indent=2) + "\n", encoding="utf-8"
+        json.dumps(result, indent=2) + "\\n", encoding="utf-8"
     )
     for item in result.get("sidecars", []):
         (output / item["name"].replace("/", "__")).write_text(
