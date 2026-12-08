@@ -730,3 +730,14 @@ After artifact inspection, compare the historical v2.0 clip with the separately 
 Largest discrepancy: historical Seagrass Continuous area 98.1017 km² vs 13.3966 km² pairwise intersection with valid v2.2 features. Treat this as a map-version/coverage question, not ecological change. Preserve Unclassified separately from Not Classified. No geometry repair or class normalization was applied.
 
 Next gates: inspect #171 artifact; add bounded geometry-repair sensitivity with area deltas; compute dissolved unique coverage by class/source; then review class definitions and investigate the seagrass discrepancy. All work remains research-only, with no production scoring or Permit fish-use/network claims.
+
+
+## 2026-12-08 | GIS audit #171 completed
+
+GIS audit [#171](https://github.com/markeetox/LUPITA/actions/runs/48090330689) completed successfully on commit `d2c0c0abbecf0d29e144217b1cabf0607d6fc1b3`. All workflow steps passed, including the research-only USGS v2.0-lineage vs FWC v2.2 comparison, GeoTIFF bounded header inspection, candidate validation, and artifact upload. Artifact `16182790224` was downloaded and the comparison JSON inspected.
+
+The workflow independently reproduced 14,585 positive-area feature-pair intersections and 290.130374 km² summed pairwise intersection area (not dissolved unique coverage). It confirmed 73 historical USGS class-dissolved records (51 valid, 22 invalid), 37,673 FWC v2.2 features (96 invalid overall), 27,512 FWC features in the union of five USGS block extents (89 invalid, 27,423 valid candidates). CRS transform to EPSG:6346 was applied. All invalid geometries were excluded without repair.
+
+Important precision correction: Unclassified did have 35 extremely small positive-area sliver intersections totaling approximately 3.62e-6 km², not literal zero. This is negligible at the report scale and does not change the interpretation that it is a footprint-derived outside-source category, not biological absence. It remains distinct from Not Classified.
+
+The Seagrass Continuous discrepancy remains: 98.101728 km² valid historical area vs 13.396638 km² pairwise intersection area (13.66% of historical area). This is a mapping/version discrepancy requiring investigation, not proof of ecological change. No production model or data was changed. Next gates remain bounded geometry-repair sensitivity, dissolved unique-area accounting, and source-definition review.
