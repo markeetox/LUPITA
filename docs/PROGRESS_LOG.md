@@ -1747,3 +1747,13 @@ This output is lineage and comparison diagnostics only. It does not alter source
 - Added regression coverage and wired the test/script into the existing GIS workflow.
 - Python CI #740 (run ID 48145607925): **427 passed, 0 failed, 115 warnings**. GIS audit #188 (run ID 48145656954) is running. Do not claim source counts or alias resolution until the artifact is inspected.
 - No production habitat, Permit network, scoring, predictions, or NOAA settings changed.
+
+
+## 2026-12-08 | GIS audit #188 verified BNP component source values
+
+- GIS audit #188 succeeded (run ID 48145656954; artifact ID 16210361913; head 203adaea59dba836521a357b759cad111304fb5b).
+- Layer 3 BNP Detailed Reef Map Level 1 returned 8,506 features across nine pages; 8,504 Polygon and 2 MultiPolygon; all passed geometry/ring/coordinate checks.
+- All 8,506 features preserve raw Source=`Biscayne_NPS`; Layer 7 label `Biscayne East NPS` remains a related but non-identical label, not an established exact alias.
+- Layer 3 overlaps the unified Level 1 map and remains a separate component diagnostic; do not add its counts/area to Layer 7 totals or interpret it as Permit occupancy evidence.
+- Python CI #740: 427 passed, 0 failed, 115 warnings.
+- No production habitat, Permit network, profiles, scoring, predictions, rankings, or NOAA acquisition settings changed.
