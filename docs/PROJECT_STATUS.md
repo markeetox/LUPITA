@@ -1450,3 +1450,5 @@ Corrected local calculation against GIS artifact #48096391177 inputs:
 Therefore the pairwise sum is effectively the same as global unique overlap for this source comparison; no material global double-counting is present. The FWC area denominator uses a broad bounding-box envelope, not an exact lidar footprint. The global common overlap is the appropriate unique comparison metric. Seagrass Continuous remains 13.396638 km² overlap from 98.101728 km² historical area (13.6559%).
 
 The corrected code and regression test are committed. Latest GIS audit for the fixed implementation is queued; local calculations will be checked against its workflow artifact before final sign-off.
+
+Python CI #48101861783 passed **424 tests, 0 failures, 115 warnings** on the corrected non-contiguous-index implementation.
