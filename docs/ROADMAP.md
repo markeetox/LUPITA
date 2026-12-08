@@ -814,3 +814,10 @@ This output is lineage and comparison diagnostics only. It does not alter source
 - [x] Confirm all 22 temporary historical geometry repairs are valid/non-empty and area-preserving to floating-point precision.
 - [x] Distinguish valid FWC overlap from overlap contributed by FWC candidates that require diagnostic repair; retain explicit non-additivity and lineage caveats.
 - [ ] Keep repaired geometries diagnostic-only. Do not promote them to production habitat or use them as Permit occupancy/aggregation evidence without independent source validation.
+
+
+## Completed research milestone — 2026-12-08
+
+- [x] Review source-footprint intersections and source metadata for the 22 invalid historical USGS habitat records.
+- [x] Document non-exclusive source-footprint coverage, Date_Range/MMU caveats, provider-specific imagery and field methods, and FWC URM integration/edit history.
+- [ ] Preserve source/class-level overlap as research diagnostics only; do not interpret source footprints as exact per-feature provenance, current habitat, or Permit use.
