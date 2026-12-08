@@ -211,3 +211,9 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 - The query is a geographic envelope, not a county filter. No Monroe record was returned. DEP's `Dade` source label corresponds to Miami-Dade. Four Dade records: Bakers Haulover Inlet, Government Cut, Norris Cut and Bear Cut; Broward records: Hillsboro Inlet and Port Everglades Entrance.
 - DEP points are management references only, not fishing-access, permission, safety, navigation-boundary, fish-presence or connectivity evidence. They remain outside production.
 - Next: identify the FWC Pier Finder operational service/layers and extract South Florida fishing structures; independently locate the DEP Coastal Access Guide raw layer.
+
+
+## 2026-12-08 | Full CI revalidated after coastal candidate test correction
+
+The earlier Python CI run [#746](https://github.com/markeetox/LUPITA/actions/runs/48161597355) failed during test collection because of a malformed newline in a newly edited test. The follow-up correction was validated by Python CI [#747](https://github.com/markeetox/LUPITA/actions/runs/48161757169) and [#748](https://github.com/markeetox/LUPITA/actions/runs/48161922966). Latest full CI #748 passed: **442 tests passed, 0 failed, 115 warnings**; JavaScript syntax checks, species profile audit and artifact upload also completed. The #746 failure is superseded; current test file on `main` is syntactically valid.
+
