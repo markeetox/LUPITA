@@ -1610,3 +1610,14 @@ Next: inspect #169 artifact for block shapefile extents, attribute schemas, and 
 GIS audit #169 completed successfully. Artifact `16167455643` confirms all 43 allowlisted HabitatClips members extracted and CRC-verified. Five polygon shapefiles are NAD83(2011) / UTM zone 17N. Their DBFs contain 73 class-dissolved multipart features, not 73 habitat patches; the files contain 31,871 geometry parts and 2,663,207 vertices. Processing metadata documents merge, clip and dissolve by `ClassLv2` into five analysis blocks.
 
 Source lineage is FWC-FWRI Unified Florida Reef Tract Map v2.0 Class Level 2 plus a USGS footprint-derived `Unclassified` category, clipped to the 2016/2019 lidar footprint intersection. `Unclassified` means outside v2.0 map coverage and is distinct from `Not Classified`. This historical derivative is not a current habitat survey or fish-use evidence. No v2.2 overlay has yet been performed. Candidate persistence was skipped; no data outputs committed. Production behavior unchanged.
+
+
+## 2026-12-08 | USGS HabitatClips v2.0 lineage vs FWC v2.2 baseline
+
+Added `scripts/compare_usgs_fwc_habitat_versions.py`, focused tests, and GIS workflow integration. The first GIS audit attempt failed at test collection because GeoPandas was not installed; the workflow dependency step was corrected. The test stage then passed in GIS audit #171; the full workflow [#48090330689](https://github.com/markeetox/LUPITA/actions/runs/48090330689) was still running when this entry was written.
+
+Independent artifact-based reproduction: 73 historical records (51 valid / 22 invalid); FWC v2.2 has 37,673 features (96 invalid overall); 27,512 FWC features intersect the union of five USGS block extents (89 invalid / 27,423 valid). Valid geometries yielded 14,585 positive-area feature-pair intersections and 290.1304 km² summed pairwise intersection area. This is not dissolved unique coverage. Corrects the earlier preliminary 19,706-pair figure, which was not reproduced.
+
+Seagrass Continuous is the largest mismatch: 98.1017 km² valid historical area vs 13.3966 km² pairwise intersection. Unclassified has no positive-area overlap with v2.2 classes and must remain distinct from Not Classified; neither label is biological absence. No invalid geometry was repaired and no classes were normalized. The report records class areas, label differences, limits, and follow-up gates at `docs/USGS_FWC_HABITAT_VERSION_COMPARISON_2026-12-08.md`.
+
+Next: inspect the full #171 comparison artifact; then implement bounded repair-sensitivity and dissolved unique-area accounting as separate diagnostics. No production model, scores, thresholds, NOAA settings, predictions, or exports changed.
