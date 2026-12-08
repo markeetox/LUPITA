@@ -287,7 +287,7 @@ Added `historical_invalid_lineage` to the research-only USGS HabitatClips v2.0 v
 
 FWC v2.2 candidate geometries are included when valid or when a temporary repair succeeds. Within each FWC class, overlaps are dissolved before measuring area; valid FWC overlap and repaired-invalid FWC overlap are reported separately. Different FWC classes may overlap, so their areas are not additive. Each historical record is also an independent diagnostic; per-record overlap totals must not be summed as global unique coverage where historical records overlap.
 
-A regression test covers an invalid historical polygon that, after diagnostic repair, intersects both a valid FWC feature and an invalid FWC feature repaired in a separate diagnostic copy, plus a source-map footprint. Python CI run #735 (run ID 48122882236) passed **426 tests, 0 failures**. The full GIS audit #185 (run ID 48122882376) is pending; no full-source numerical findings are claimed until its artifact is inspected.
+A regression test covers an invalid historical polygon that, after diagnostic repair, intersects both a valid FWC feature and an invalid FWC feature repaired in a separate diagnostic copy, plus a source-map footprint. Python CI run #735 (run ID 48122882236) passed **426 tests, 0 failures**. Full GIS audit #185 has since completed successfully; its artifact was inspected and the full-source findings are documented below.
 
 This output is lineage and comparison diagnostics only. It does not alter source geometries, class labels, production habitat, Permit network evidence, species profiles, scoring, predictions, or data exports.
 
