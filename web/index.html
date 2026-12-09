@@ -855,7 +855,7 @@ function depAccessHTML(p) {
     ["Lifeguard field", p.LIFEGUARD, "shield"], ["Restroom field", p.RESTROOM, "info"],
     ["Boardwalk / trail", p.BOARDWALK_TRAIL, "info"], ["Source notes", p.NOTES, "info"]
   ];
-  const url = /^https?:\\/\\//i.test(p.WEB_URL || "") ? `<a href="${esc(p.WEB_URL)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Managing authority / site link</a>` : "";
+  const url = /^https?:\/\//i.test(p.WEB_URL || "") ? `<a href="${esc(p.WEB_URL)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Managing authority / site link</a>` : "";
   return `
     <div class="hero compact" style="--c:#38bdf8"><div><h2>${esc(p.ACCESS_NAME || "DEP coastal access reference")}</h2><small>Florida DEP · Public coastal access</small></div></div>
     <div class="banner" style="border-color:#38bdf8;color:#7dd3fc">Public coastal access reference only. This does not establish permission to fish here, a specific casting position, or fish presence.</div>
