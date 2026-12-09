@@ -172,3 +172,11 @@ Focused tests passed in workflow run [#5](https://github.com/markeetox/LUPITA/ac
 ### Validation update
 
 The full Python test workflow [#797](https://github.com/markeetox/LUPITA/actions/runs/48395307370) completed successfully: **525 passed, 0 failures, 115 warnings**. The focused Yellowtail audit workflow [#5](https://github.com/markeetox/LUPITA/actions/runs/48395307525) also passed. Both were push-triggered validation runs; the NOAA download step was skipped by design. The live data audit still requires manual dispatch.
+
+### 2026-12-09 live-run failure and adapter correction
+
+Manual acquisition attempt [#48397428622](https://github.com/markeetox/LUPITA/actions/runs/48397428622) successfully downloaded the NOAA 2014 SEFCRI CSV and species dictionary; the six focused tests passed. The audit then stopped at dictionary parsing because the downloaded dictionary header was not recognized by the adapter. No artifact was produced and no observations were ingested. NOAA's InPort metadata confirms the expected dictionary fields are `SPECIES_NR`, `Species_Code`, `Scientific_name`, and `Common_name` ([metadata](https://www.fisheries.noaa.gov/inport/item/37078/full-list)); the downloaded file's actual header/delimiter still needs direct inspection, so the mismatch is not yet attributed to a particular delimiter or file-content issue.
+
+The adapter was hardened to detect common CSV delimiters and to include actual headers in schema errors. The workflow now uploads source files and a download manifest even when parsing fails, so the next run will preserve diagnostic evidence rather than discard it. A seventh focused test was added. Push validation [#48398613657](https://github.com/markeetox/LUPITA/actions/runs/48398613657) passed **7/7 focused tests**; as a push event, it skipped live acquisition. Full Python CI [#48398539998](https://github.com/markeetox/LUPITA/actions/runs/48398539998) was still running at the time of this update.
+
+Next: confirm full CI, then manually rerun the workflow. If dictionary parsing fails again, the diagnostic artifact should now contain the exact downloaded file and header preview. No data has been interpreted or exported, and no model or production behavior changed.
