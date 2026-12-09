@@ -254,3 +254,12 @@ The current `pipeline/sites.py` source now applies both latitude and longitude p
 This is an initial evidence comparison, not a complete systematic review. Search coverage is bounded; absence of a source in this report does not establish that no source exists. Agency species pages are used for regional natural-history context, while primary telemetry and fisheries-independent studies carry more weight for the specific measured claims. Catch reports, guide knowledge, fishery-independent survey catches, telemetry detections, abundance estimates and physiological tolerance experiments are different evidence types and must not be pooled as though they measured the same outcome.
 
 No profile or production behavior was changed.
+
+
+## Data-access follow-up | 2026-12-09
+
+The initial comparison has been followed by a metadata/source-access review in [South Florida Species Data-Access Audit](SOUTH_FLORIDA_SPECIES_DATA_ACCESS_AUDIT_2026-12-09.md). This identified a public NOAA NCEI 2014 SEFCRI analysis-ready CSV with sample coordinates, depth, habitat, visibility, species, length, count, and associated code dictionaries. NOAA parent metadata states analysis-ready RVC files average replicate observations at SSU and add zeros, but the actual file's row-level encoding still must be verified. The 2014 archive is one year only, not the complete 2012–2016 SEFCRI series.
+
+The Snook/Tarpon 2025 Everglades telemetry paper also identifies an EDI data package (92 tagged fish: 69 Snook, 23 Tarpon; 326 seasonal movements). Its DOI is verified, but package metadata, entities, spatial precision, and row-level files remain uninspected. SEDAR 64-DW-03 methods distinguish attempted-but-unknown values from fields not taken; these states must not be collapsed into zero or absence.
+
+**Next:** implement a research-only NOAA 2014 archive validator and inspect the raw CSV/code dictionaries; separately inspect the EDI telemetry package metadata. No raw observations have been ingested and no species profiles or model behavior changed.
