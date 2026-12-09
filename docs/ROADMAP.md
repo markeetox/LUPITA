@@ -964,3 +964,17 @@ The official FWC app item is known, but its raw ArcGIS item data could not be in
 The manual Coastal access source audit workflow now runs this audit and uploads its JSON report alongside the DEP research artifacts. The script records source-unavailable/partial outcomes explicitly and never treats them as an empty dataset. It does not download feature records, infer coordinates or change production behavior.
 
 **Next gate:** manually dispatch the workflow on `main`, inspect the FWC service audit artifact, and then decide which verified layer(s) warrant South Florida extraction.
+
+
+## 2026-12-09 | FWC source resolved; bounded extraction next
+
+The manual audit [#48319311904](https://github.com/markeetox/LUPITA/actions/runs/48319311904) resolved the FWC app to one operational point FeatureServer layer:
+
+- App item: `bd38784e43d74550b682e448ef1f7a71`
+- Web map: `8460570c0aa04dfb85e31499e2fd0626`
+- Layer: `Fishing_Piers_Jetties_and_Bridges_Public/FeatureServer/0`
+- Service item: `6158f62bd4fc411f82e5d9dc58ad9238`
+
+The layer contains source coordinates and useful access/structure context fields. A bounded extractor now discovers the source's County values and queries only the South Florida target counties. The manual workflow runs its tests and extraction, uploading a research-only GeoJSON and summary.
+
+**Next gate:** manually dispatch the workflow; inspect actual county and structure-type counts, point geometry and source IDs; then crosswalk against DEP access points and the existing FWC destination candidates. Do not promote the points to production or infer current permission or fish presence.
