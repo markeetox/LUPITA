@@ -327,7 +327,7 @@
         <label class="toggle"><input type="checkbox" id="fwcStructuresToggle" checked><i class="sw amber"></i><span>FWC fishing structures</span></label>
         <label class="toggle"><input type="checkbox" id="depAccessToggle"><i class="sw blue"></i><span>DEP public coastal access</span></label>
         <label class="toggle"><input type="checkbox" id="fishEvidenceToggle"><i class="sw purple"></i><span>FWC fish survey records</span></label>
-        <div class="access-note">Research layers only. Public access is not fishing permission. FWC survey points are positive-catch records, not beach-access or recreational catch reports.</div>
+        <div class="access-note">Research layers only. Public access is not fishing permission. FWC survey points are positive-catch records, not beach-access or recreational catch reports. Select fish to filter survey points.</div>
         <div class="nola-mode-container">
           <button id="nolaModeBtn" type="button" class="nola-btn" aria-pressed="false">Nola Mode</button>
           <div class="nola-warning" id="nolaWarning" role="alert">only use this button if you are Nola</div>
@@ -1453,7 +1453,7 @@ document.getElementById("depAccessToggle").addEventListener("change", e => {
   store.set("fhm.depAccess", e.target.checked ? "on" : "off");
   if (map.getLayer("dep-access")) map.setLayoutProperty("dep-access", "visibility", e.target.checked ? "visible" : "none");
 });
-document.getElementById("fishEvidenceToggle").checked = store.get("fhm.fishEvidence") === "on";
+document.getElementById("fishEvidenceToggle").checked = store.get("fhm.fishEvidence") !== "off";
 document.getElementById("fishEvidenceToggle").addEventListener("change", e => {
   store.set("fhm.fishEvidence", e.target.checked ? "on" : "off");
   ["fwc-fish-evidence-points", "fwc-fish-evidence-clusters", "fwc-fish-evidence-cluster-count"].forEach(id => {
