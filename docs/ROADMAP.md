@@ -978,3 +978,12 @@ The manual audit [#48319311904](https://github.com/markeetox/LUPITA/actions/runs
 The layer contains source coordinates and useful access/structure context fields. A bounded extractor now discovers the source's County values and queries only the South Florida target counties. The manual workflow runs its tests and extraction, uploading a research-only GeoJSON and summary.
 
 **Next gate:** manually dispatch the workflow; inspect actual county and structure-type counts, point geometry and source IDs; then crosswalk against DEP access points and the existing FWC destination candidates. Do not promote the points to production or infer current permission or fish presence.
+
+
+## 2026-12-09 | FWC extraction result and geometry validation gate
+
+The first bounded FWC South Florida extraction completed in [workflow #48322885849](https://github.com/markeetox/LUPITA/actions/runs/48322885849) and returned 133 records: Broward 19, Collier 6, Lee 23, Martin 12, Miami-Dade 10, Monroe 21, Palm Beach 28 (one source county value is capitalized `Palm beach`) and St. Lucie 14. Structure types: 106 fishing piers, 16 fishing bridges, 10 fishing jetties and 1 fishing fingers record. All 133 source FIDs and names are populated and FIDs are unique.
+
+**Important validation finding:** the first artifact preserved ArcGIS point geometry objects (`x`/`y`) instead of valid GeoJSON Point geometry. The extractor has been corrected to convert to `[longitude, latitude]`, validate WGS84 bounds, and fail closed for invalid geometry or duplicate/missing source IDs. Focused tests cover valid conversion and invalid coordinates.
+
+**Next gate:** run the corrected manual workflow, then verify all 133 geometries, source-ID uniqueness, county/type counts, duplicate locations, coordinate consistency against `LonDD`/`LatDD`, and overlap with DEP beach access and existing FWC destination candidates. Keep the data research-only. Source status, hours, condition, amenities, fees, access and fishing permission require current authority verification. No fish presence, species association or catch probability is inferred.
