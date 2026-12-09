@@ -1,6 +1,6 @@
 """Research-only South Florida extraction from the official FWC Fishing Pier Finder."""
 from __future__ import annotations
-import argparse, json, re, sys, time
+import argparse, json, math, re, sys, time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,6 +20,19 @@ def select_south_florida_counties(values: list[str]) -> list[str]:
 def build_county_where(counties: list[str]) -> str:
     if not counties: raise ValueError("No South Florida county values found; refusing unbounded extraction")
     return "County IN (" + ", ".join("'" + v.replace("'", "''") + "'" for v in counties) + ")"
+
+def to_geojson_geometry(geometry: dict[str, Any] | None) -> dict[str, Any]:
+    """Convert an ArcGIS point geometry to a valid GeoJSON Point."""
+    if not isinstance(geometry, dict):
+        raise ValueError("Missing ArcGIS point geometry")
+    x, y = geometry.get("x"), geometry.get("y")
+    if (not isinstance(x, (int, float)) or isinstance(x, bool)
+            or not isinstance(y, (int, float)) or isinstance(y, bool)
+            or not math.isfinite(x) or not math.isfinite(y)
+            or not -180 <= x <= 180 or not -90 <= y <= 90):
+        raise ValueError(f"Invalid WGS84 point coordinates: {geometry!r}")
+    return {"type": "Point", "coordinates": [x, y]}
+
 
 def get_json(session: requests.Session, url: str, params: dict[str, Any]) -> dict:
     error = None
@@ -57,6 +70,15 @@ def extract(session: requests.Session):
         # Continue after a full page even if the service omits exceededTransferLimit.
         # A final empty page is safer than silently truncating at an exact page boundary.
         offset += len(batch)
+    object_id_field = meta.get("objectIdField", "FID")
+    source_ids = [f.get("attributes", {}).get(object_id_field) for f in features]
+    if any(value is None for value in source_ids) or len(set(source_ids)) != len(source_ids):
+        raise ValueError("FWC extraction contains missing or duplicate source object IDs")
+    geojson_features = []
+    for feature in features:
+        attrs = feature.get("attributes", {})
+        geojson_features.append({"type": "Feature", "id": attrs.get(object_id_field),
+            "geometry": to_geojson_geometry(feature.get("geometry")), "properties": attrs})
     county_counts=Counter(str(f.get("attributes",{}).get("County") or "Unknown") for f in features)
     type_counts=Counter(str(f.get("attributes",{}).get("Pier_Jetty") or "Unknown") for f in features)
     report={
@@ -68,19 +90,19 @@ def extract(session: requests.Session):
       "source_extent":meta.get("extent"),"county_values_discovered":values,
       "south_florida_counties_selected":counties,"county_where_clause":where,
       "feature_count":len(features),"county_counts":dict(sorted(county_counts.items())),
+      "source_object_ids_unique":True,"geojson_geometry_validation":"all features converted to valid WGS84 GeoJSON Point coordinates",
       "structure_type_counts":dict(sorted(type_counts.items())),
       "feature_records_downloaded":True,"production_input":False,
       "interpretation_limits":[
         "Research-only copy of public FWC layer records; not a production access inventory.",
-        "County selection uses exact source county values matching the South Florida target set.",
+        "County selection normalizes case and punctuation against the South Florida target set; original source county values are preserved.",
         "Point coordinates are source feature locations, not surveyed structure footprints or exact casting positions.",
         "Hours, condition, fees, accessibility and feature verification may be stale; verify with managing entity.",
         "Listed structures do not establish current public access, fishing permission, species presence, abundance or catch probability.",
         "Blank or unknown attributes remain unknown, not No.",
         "No species profiles, model scores, predictions, NOAA settings or data-branch exports are changed."]}
     geo={"type":"FeatureCollection","name":"fwc_pier_finder_south_florida_research","source":report,
-      "features":[{"type":"Feature","id":f.get("attributes",{}).get(meta.get("objectIdField","FID")),
-      "geometry":f.get("geometry"),"properties":f.get("attributes",{})} for f in features]}
+      "features":geojson_features}
     return report,geo
 
 def main():
