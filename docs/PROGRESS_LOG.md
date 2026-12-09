@@ -1,3 +1,11 @@
+## 2026-12-09 | Miami-Dade ParkFinder WKID validation correction
+
+Manual run [#48366684578](https://github.com/markeetox/LUPITA/actions/runs/48366684578) passed the focused tests and reached source metadata, but failed before feature extraction: the service reported current ArcGIS `latestWkid=2236`, while the audit accepted only legacy WKID 102658. Corrected the audit to accept the documented equivalent pair (102658/2236), query native geometry using 2236, retain the full source spatial-reference metadata, and fail closed on other WKIDs. Added three tests covering the alias pair, current-only WKID, and rejection of an unrelated WKID. Commits: audit `b43e1cea508f06ac64bdf44f275fd8bfb75e06ec`; tests `18bb8ce210129eb1343bda9bb06d70c8a5cf5ec3`. No records or artifact were produced by run #48366684578. Live extraction remains pending; no production or `data` export changes.
+
+See [source discovery report](SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md).
+
+---
+
 ## 2026-12-09 | Miami-Dade ParkFinder audit implementation
 
 Added a research-only bounded source audit for the official Miami-Dade ParkFinder Parks layer. It queries `FISHING='Yes'` twice: native ArcGIS JSON at WKID 102658 to preserve source attributes and geometry, and GeoJSON transformed by the service to EPSG:4326. The audit requires unique and identical OBJECTID sets, validates both geometry representations, preserves metadata and writes SHA-256 hashes. Partial pagination fails closed.
