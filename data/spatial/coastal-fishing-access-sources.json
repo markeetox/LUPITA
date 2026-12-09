@@ -527,8 +527,8 @@
         "FISHING=Yes is not a substitute for current park rules, operating conditions or fishing-zone restrictions.",
         "Query/feature extraction and source licensing/redistribution terms must be confirmed before adapter implementation."
       ],
-      "next_action": "After push CI passes, manually run the Coastal access source audit to retrieve the unfiltered total count and complete FISHING value distribution. Interpret zero Yes values only after checking raw values, nulls/blanks and the coded domain; then decide whether to retain as zero-yield or adapt the source.",
-      "source_notes": "Official ArcGIS REST layer metadata confirms a point Feature Layer, maxRecordCount 1,000, JSON/GeoJSON/PBF query formats, pagination support, and a FISHING Yes/No field. The schema includes park identity, address, city, managing agency, LAT/LON and amenity attributes. Miami-Dade's GIS data service states most publicly available production data can be downloaded free from its Open Data Hub and that maintenance is performed by the responsible department. Feature count and query result count have not been verified. Manual source audit #48371315428 completed successfully on 2026-12-09. The bounded native JSON and WGS84 GeoJSON queries for FISHING='Yes' both returned zero features; the empty OBJECTID sets matched and artifact metadata/hashes were recorded. This is a zero-match query result only, not proof that no parks support fishing. No unfiltered field distribution or total count was included. Keep unresolved pending a distinct/value-count diagnostic. The same run successfully extracted 133 FWC structures, 644 DEP beach-access references and 24 DEP inlet-management references; all remain research-only. Unfiltered diagnostic implementation committed 2026-12-09: obtains returnCountOnly total, pages all OBJECTID/FISHING values, verifies unique IDs and count completeness, preserves the coded-value domain, and reports raw plus normalized Yes/No/unknown/other counts. New artifact miami_dade_parkfinder_fishing_attribute_distribution.json. Push CI pending; no live unfiltered distribution has yet been retrieved.",
+      "next_action": "Push validation passed (Coastal access source audit #42; Python tests #774, 495 passed). Manually run the Coastal access source audit to retrieve the unfiltered total count and complete FISHING value distribution. Interpret zero Yes values only after checking raw values, nulls/blanks and the coded domain; then decide whether to retain as zero-yield or adapt the source.",
+      "source_notes": "Official ArcGIS REST layer metadata confirms a point Feature Layer, maxRecordCount 1,000, JSON/GeoJSON/PBF query formats, pagination support, and a FISHING Yes/No field. The schema includes park identity, address, city, managing agency, LAT/LON and amenity attributes. Miami-Dade's GIS data service states most publicly available production data can be downloaded free from its Open Data Hub and that maintenance is performed by the responsible department. Feature count and query result count have not been verified. Manual source audit #48371315428 completed successfully on 2026-12-09. The bounded native JSON and WGS84 GeoJSON queries for FISHING='Yes' both returned zero features; the empty OBJECTID sets matched and artifact metadata/hashes were recorded. This is a zero-match query result only, not proof that no parks support fishing. No unfiltered field distribution or total count was included. Keep unresolved pending a distinct/value-count diagnostic. The same run successfully extracted 133 FWC structures, 644 DEP beach-access references and 24 DEP inlet-management references; all remain research-only. Unfiltered diagnostic implementation committed 2026-12-09: obtains returnCountOnly total, pages all OBJECTID/FISHING values, verifies unique IDs and count completeness, preserves the coded-value domain, and reports raw plus normalized Yes/No/unknown/other counts. New artifact miami_dade_parkfinder_fishing_attribute_distribution.json. Push validation passed on 2026-12-09: Coastal access source audit #42 passed all focused audit tests and Python tests #774 passed 495 tests, 0 failures. The manual source query is still pending; no live unfiltered distribution has yet been retrieved.",
       "references": [
         "https://gisweb.miamidade.gov/ArcGIS/rest/services/ParkFinder/MapServer/0",
         "https://www.miamidade.gov/global/service.page?Mduid_service=ser1468850841882434",
@@ -562,10 +562,18 @@
           "46c57278e43f4cf02a1d64712ab288bb508ba373",
           "268ddf2eab480bb60f9c738e3ee911a8af1956d6"
         ],
-        "push_validation_pending": true,
+        "push_validation_pending": false,
         "live_query_pending": true,
         "production_input": false,
-        "data_branch_export": false
+        "data_branch_export": false,
+        "push_validation": {
+          "coastal_source_audit_run_id": 48374740231,
+          "coastal_source_audit_url": "https://github.com/markeetox/LUPITA/actions/runs/48374740231",
+          "focused_tests": "passed",
+          "python_tests_run_id": 48374740051,
+          "python_tests_url": "https://github.com/markeetox/LUPITA/actions/runs/48374740051",
+          "python_test_result": "495 passed, 0 failed"
+        }
       }
     },
     {
