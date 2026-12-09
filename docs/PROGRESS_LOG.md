@@ -1959,3 +1959,12 @@ Next: review the three FWC geometry-vs-coordinate-attribute discrepancies and th
 - Monroe crosswalk compares 20 FWC Map It locators with 21 Monroe FWC features; 11, 13 and 15 locators fall within 100, 250 and 500 m respectively.
 - Automated report independently preserves geometry-vs-`LonDD`/`LatDD` discrepancies for FIDs 709, 714, 715 and exact co-located coordinate pairs 85/86 and 168/169.
 - The generated artifact reproduces the previously documented screening results. No source records were merged, moved, deleted, exported to `data`, or promoted to production.
+
+
+## 2026-12-09 | FWC flagged-record attribute review
+
+- Reviewed full downloaded source attributes for FIDs 709, 714, 715, 85, 86, 168 and 169.
+- Geometry-vs-LonDD/LatDD separations: FID 709 298.4 m; FID 714 1,628.4 m; FID 715 549.0 m.
+- FIDs 714/715 have different names, addresses and water bodies but share one LonDD/LatDD pair. Preserve both coordinate representations; do not infer which is authoritative.
+- FIDs 85/86 are East/West Channel Five bridge records with identical points and near-identical attributes. FIDs 168/169 are co-located Ft. Pierce jetty records with a source managing-entity conflict (“City of Fort Pierce” vs “City of Fort Worth”).
+- These are unresolved source-quality cases, not confirmed duplicates or corrected coordinates. Direct live ArcGIS query access was unavailable during this pass. Full notes are in `docs/FWC_DEP_COASTAL_ACCESS_CROSSWALK_2026-12-09.md`.
