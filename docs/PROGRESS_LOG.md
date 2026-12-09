@@ -2180,3 +2180,17 @@ No species profiles, factor values, ranges, weights, gates, scoring, predictions
 Expanded the five-species comparison with source-level detail from SEDAR 64-DW-03 and the SEFCRI 2012–2016 reef-fish baseline. The juvenile Florida Bay/Keys survey documents 55 Yellowtail in Florida Bay fixed-station samples (1994–1997) and 142 in Florida Keys samples (1999–2003), using daytime seines and trawls across shallow nursery-relevant depths with sample-level habitat and water-quality observations. The paper cautions that counts were too low to derive relative-abundance trends. The SEFCRI assessment covered 1,360 regional sampling units and >1.2 million fish; Yellowtail occurrence/density differed substantially among southeast Florida, Florida Keys and Dry Tortugas. Its reef point-count method underrepresented newly settled/early juvenile size classes, so the reef and juvenile nursery sources must remain separate.
 
 Updated `docs/SOUTH_FLORIDA_FIVE_SPECIES_EVIDENCE_COMPARISON_2026-12-09.md`. No raw rows were ingested, and no species profiles, model settings, predictions or data-branch exports changed.
+
+
+## 2026-12-09 | South Florida species data-access audit
+
+Added `docs/SOUTH_FLORIDA_SPECIES_DATA_ACCESS_AUDIT_2026-12-09.md` and linked it from the five-species comparison. The audit verified NOAA RVC parent metadata, a public NCEI 2014 archive, the SEFCRI-specific analysis-ready CSV schema, the SEDAR 64 Yellowtail working papers, and the EDI DOI cited by the 2025 Everglades Snook/Tarpon telemetry paper.
+
+Key source-access findings:
+- NOAA InPort 8585 describes the Florida Reef Tract RVC program and states analysis-ready tables average replicates at SSU and add zero rows. This claim still requires verification against the actual CSV.
+- NOAA NCEI accession 0156445 provides a public 2014 archive. Its SEFCRI CSV is 27 MB and has sample-unit coordinates, depth, visibility, habitat/stratum, species code, length, count, and time-seen fields. It covers 2014 only; it is not the full 2012–2016 five-year series.
+- SEDAR 64-DW-03 documents juvenile Yellowtail sampling in Florida Bay/Keys and distinguishes `unknown` (attempted but not determinable) from `.` (not taken). Its low catch totals are not sufficient for relative-abundance trends.
+- SEDAR 64-DW-06 uses a two-part model separating station occurrence from positive-station counts and reports yearly sample/positive-station counts for the northern Florida Reef Tract.
+- Eggenberger et al. (2025) identifies an EDI package for the Everglades telemetry data: 92 fish (69 Snook, 23 Tarpon), with 326 seasonal movements. DOI verified; package metadata/entities and row-level records not yet inspected.
+
+No raw records were ingested and no coordinates, sites, model factors, profiles, weights, gates, scoring, predictions, APIs, production inputs, or `data` exports changed. Next: implement a bounded research-only validator for the 2014 SEFCRI CSV and inspect the EDI package metadata before any extraction.
