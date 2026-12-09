@@ -1,3 +1,11 @@
+## 2026-12-09 | South Florida five-species data-access audit
+
+Added [South Florida Species Data-Access Audit](SOUTH_FLORIDA_SPECIES_DATA_ACCESS_AUDIT_2026-12-09.md). The five-species cohort remains Bonefish, Permit, Common Snook, Atlantic Tarpon, and Yellowtail Snapper. Metadata review identified a public NOAA NCEI 2014 SEFCRI analysis-ready CSV and code dictionaries (320 SEFCRI sites within the 2014 multi-region archive), plus the NOAA RVC parent download program. NOAA metadata states analysis-ready RVC files average replicates at SSU and add zero rows, but actual CSV row semantics remain unverified. The 2014 archive is not the full 2012–2016 SEFCRI time series.
+
+The 2025 Everglades Snook/Tarpon telemetry paper identifies an EDI data package with 92 tagged fish (69 Snook, 23 Tarpon) and 326 seasonal movement records. The DOI is verified; package entities, data dictionary, coordinate precision, and row-level files are not yet inspected. SEDAR 64-DW-03 distinguishes attempted-but-unknown fields from fields not taken. These are not zeros.
+
+Next: build a research-only validator for the public 2014 SEFCRI CSV and inspect the EDI package metadata. No raw observations, coordinates, nodes, edges, species profile edits, factor changes, model/scoring/prediction/API changes, or `data` branch exports were made.
+
 ## 2026-12-09 | Full species-profile audit baseline
 
 Manual Python/species audit workflow [#48388057651](https://github.com/markeetox/LUPITA/actions/runs/48388057651) completed successfully on `main` at commit `2e7ed1cecb28c746384bb55ab591c17cda52bcf3`. The job passed JavaScript syntax validation and **509 Python tests, 0 failures, 115 warnings**. The generated `lupita-species-audit` artifact (ID `16326949329`, SHA-256 `0e31080a28f58ba0045089ee50bceede4ff4837a16801ddb4b9f25c88a15c796`) contains CSV, JSON and Markdown reports.
