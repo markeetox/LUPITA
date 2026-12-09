@@ -1,3 +1,19 @@
+## Latest checkpoint: species-profile audit baseline
+
+**Completed:** manual workflow [#48388057651](https://github.com/markeetox/LUPITA/actions/runs/48388057651) passed JavaScript syntax validation and **509 Python tests, 0 failures, 115 warnings**. Artifact `lupita-species-audit` (ID `16326949329`) inspected: 130 profiles parsed and structurally valid, 0 compatibility issues, but all 130 need biological research or model rebuilding (127 rebuild, 3 research). There are 23 temperature-only site pilots and 68 elevated active-evidence profiles. Evidence quality is low for 124 profiles, moderate for 5 and source-documented for 1. Structural validity is not scientific validity; six biological dimensions are only a review proxy.
+
+**Next research milestone: Bonefish and Permit evidence audit**
+1. Treat the generated audit as the baseline; do not modify weights, scoring gates or prediction behavior to address warnings.
+2. Review the Bonefish and Permit profiles and build a claim-level evidence inventory for temperature, depth/bathymetry, habitat/structure, seasonality, tides/currents, light/time-of-day and feeding timing where relevant.
+3. For each claim, record primary source, publication/update date, geographic scope, life stage, method, evidence type and limitations. Distinguish measured observations, experimental findings, agency guidance, synthesis and angler lore.
+4. Compare the evidence against the existing 15 Bonefish + 15 Permit South Florida site audit plan. Keep site-level habitat mapping separate from fish-use/occupancy evidence.
+5. Identify missing or conflicting evidence and create a research queue before proposing any factor/model rebuild. Do not infer presence from habitat alone or absence from missing records.
+6. After evidence review, propose narrowly scoped profile corrections and tests for approval. Keep all model behavior unchanged until that review is complete.
+
+Artifact SHA-256: `0e31080a28f58ba0045089ee50bceede4ff4837a16801ddb4b9f25c88a15c796`. No profile, scoring, prediction, production-input or `data` branch changes were made by this audit.
+
+---
+
 ## Immediate execution checkpoint: Miami-Dade ParkFinder zero-match diagnosis
 
 **The live audit ran successfully, but the fishing filter returned zero features.** Manual Coastal access source audit [#48371315428](https://github.com/markeetox/LUPITA/actions/runs/48371315428) passed all 21 substantive steps and generated artifact `coastal-access-research` (ID `16316682754`). FWC returned 133 South Florida structures; DEP returned 644 public beach-access references and 24 inlet-management references. The research-only verification matrix and bulk inventory rebuilt.
