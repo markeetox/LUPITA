@@ -85,7 +85,7 @@ Focused tests cover native geometry, source fishing attribute, WGS84 bounds and 
 
 ## Next execution sequence
 
-1. **Completed with unresolved zero-match result:** run #48371315428 queried Miami-Dade ParkFinder FISHING='Yes' successfully but returned zero features. Do not interpret this as no fishing parks. First run an unfiltered FISHING value/count diagnostic before deciding whether the field can support candidate extraction.
+1. **Diagnostic implemented; push validation pending:** the ParkFinder audit now performs an unfiltered total-count query and paginated OBJECTID/FISHING extraction, compares extracted count with the count endpoint, rejects duplicate IDs and partial pages, and reports raw plus normalized Yes/No/unknown/other counts. It also preserves the source coded-value domain. After push validation, manually rerun the audit to obtain the live distribution. The prior zero-match result remains unresolved until then.
 2. Test West Palm Beach public query access from GitHub Actions. If access is denied or terms cannot be established, retain the source as documented but do not build an adapter.
 3. Convert the official PBC and Broward fishing pages into source-preserving named-candidate lists, keeping freshwater/saltwater and shore/pier/dock/boat categories distinct. These lists are authority references, not spatial records.
 4. Search Broward municipal GIS portals and Miami-Dade municipal GIS sources for fishing-specific pier, shoreline and park layers.
@@ -127,3 +127,23 @@ Manual Coastal access source audit [#48371315428](https://github.com/markeetox/L
 The ParkFinder audit returned **zero features** for `FISHING = 'Yes'`. Native and WGS84 outputs both contain zero features and their empty OBJECTID sets match. This is a successful, complete query response, not evidence that Miami-Dade has no fishable parks. The layer schema documents FISHING as a Yes/No coded field, but the run did not retrieve an unfiltered distribution or independently establish whether any records are coded Yes. Keep this source unresolved and do not interpret zero as absence. Next diagnostic: query the complete layer with only the FISHING field (distinct values/statistics if supported), plus total feature count, before deciding whether the attribute is populated or the filter is unsuitable.
 
 FWC returned 133 South Florida fishing-structure records (106 piers, 16 bridges, 10 jetties, 1 fishing-fingers feature). DEP returned 644 public beach-access references and 24 inlet-management references. The research-only bulk inventory was rebuilt. All outputs remain research-only; no production inputs, model behavior, or `data` branch exports changed.
+
+
+## Miami-Dade ParkFinder unfiltered attribute diagnostic implementation
+
+Added a read-only diagnostic to `scripts/audit_miami_dade_parkfinder.py` and regression tests to `tests/test_miami_dade_parkfinder.py`.
+
+The diagnostic:
+- Calls the layer query endpoint with `where=1=1` and `returnCountOnly=true` to establish the total feature count.
+- Pages through every record requesting only `OBJECTID,FISHING`, with deterministic OBJECTID ordering and no geometry.
+- Rejects missing/duplicate OBJECTIDs, pagination beyond the configured page ceiling, and any mismatch between the count endpoint and extracted records.
+- Reports exact raw value counts, with null and blank kept distinct, plus normalized Yes/No/unknown/other totals.
+- Preserves the FISHING coded-value domain from layer metadata.
+- Writes a separate source-attributed diagnostic JSON artifact; the original bounded native/WGS84 `FISHING='Yes'` extraction remains unchanged.
+
+Commits:
+- Diagnostic implementation: `c5b8372fdccbba147fc692f22f0140c417a1c559`
+- Focused tests: `46c57278e43f4cf02a1d64712ab288bb508ba373`
+- Newline correction: `268ddf2eab480bb60f9c738e3ee911a8af1956d6`
+
+Push validation is running in Coastal access source audit [#42](https://github.com/markeetox/LUPITA/actions/runs/48374740231) and Python tests [#774](https://github.com/markeetox/LUPITA/actions/runs/48374740051). The actual source query is intentionally skipped on push. No live distribution has been retrieved yet, and no production or `data` branch behavior has changed.
