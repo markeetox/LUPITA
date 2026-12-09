@@ -4,7 +4,7 @@ Added a read-only ParkFinder diagnostic that obtains the unfiltered layer count,
 
 Commits: implementation `c5b8372fdccbba147fc692f22f0140c417a1c559`; tests `46c57278e43f4cf02a1d64712ab288bb508ba373`; newline correction `268ddf2eab480bb60f9c738e3ee911a8af1956d6`.
 
-Push validation is running: Coastal access source audit [#42](https://github.com/markeetox/LUPITA/actions/runs/48374740231) and Python tests [#774](https://github.com/markeetox/LUPITA/actions/runs/48374740051). The manual source query is not run on push. Next: confirm CI, then manually dispatch the Coastal access source audit and inspect the complete FISHING distribution. No production, model, source configuration or `data` branch changes.
+Push validation passed: Coastal access source audit [#42](https://github.com/markeetox/LUPITA/actions/runs/48374740231) passed all focused audit tests; Python tests [#774](https://github.com/markeetox/LUPITA/actions/runs/48374740051) passed **495 tests, 0 failures**. The manual source query is not run on push. Next: manually dispatch the Coastal access source audit and inspect the complete FISHING distribution. No production, model, source configuration or `data` branch changes.
 
 ---
 
