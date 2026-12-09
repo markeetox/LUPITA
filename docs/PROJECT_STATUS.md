@@ -1,3 +1,13 @@
+## 2026-12-09 | Miami-Dade ParkFinder unfiltered diagnostic implemented
+
+Added a read-only ParkFinder diagnostic that obtains the unfiltered layer count, pages through every `OBJECTID,FISHING` record, checks unique IDs and count completeness, and reports raw plus normalized Yes/No/unknown/other value counts. Null and blank values remain distinguishable. The source field's coded-value domain is preserved from layer metadata. The prior bounded `FISHING='Yes'` native/WGS84 extraction remains unchanged.
+
+Commits: implementation `c5b8372fdccbba147fc692f22f0140c417a1c559`; tests `46c57278e43f4cf02a1d64712ab288bb508ba373`; newline correction `268ddf2eab480bb60f9c738e3ee911a8af1956d6`.
+
+Push validation is running: Coastal access source audit [#42](https://github.com/markeetox/LUPITA/actions/runs/48374740231) and Python tests [#774](https://github.com/markeetox/LUPITA/actions/runs/48374740051). The manual source query is not run on push. Next: confirm CI, then manually dispatch the Coastal access source audit and inspect the complete FISHING distribution. No production, model, source configuration or `data` branch changes.
+
+---
+
 ## 2026-12-09 | Coastal source audit completed; ParkFinder zero-match requires diagnosis
 
 Manual Coastal access source audit [#48371315428](https://github.com/markeetox/LUPITA/actions/runs/48371315428) completed successfully. All 21 substantive steps passed. Artifact `coastal-access-research` ID `16316682754`, SHA-256 `0ea2cff6ac6ef468a44ef9f2cf2ac33b584904ce7d56f3ef594f072b93b7914c`.
