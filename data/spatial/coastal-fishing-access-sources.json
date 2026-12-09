@@ -88,7 +88,9 @@
         "scripts/audit_fwc_pier_finder.py",
         ".github/workflows/coastal-inlet-audit.yml",
         "scripts/extract_fwc_pier_finder_south_florida.py",
-        "tests/test_fwc_pier_finder_extraction.py"
+        "tests/test_fwc_pier_finder_extraction.py",
+        "scripts/crosswalk_fwc_dep_coastal_access.py",
+        "tests/test_fwc_dep_coastal_access_crosswalk.py"
       ],
       "arcgis_web_app_item_id": "bd38784e43d74550b682e448ef1f7a71",
       "last_audit": {
@@ -141,6 +143,14 @@
           "monroe_locators_with_fwc_record_within_250m": 13,
           "interpretation": "Nearest-point proximity candidates only; not proof of same-site identity, public access, fishing permission, or fish presence.",
           "report": "docs/FWC_DEP_COASTAL_ACCESS_CROSSWALK_2026-12-09.md"
+        },
+        "crosswalk_implementation": {
+          "script": "scripts/crosswalk_fwc_dep_coastal_access.py",
+          "tests": "tests/test_fwc_dep_coastal_access_crosswalk.py",
+          "workflow": ".github/workflows/coastal-inlet-audit.yml",
+          "output": "fwc-dep-coastal-access-crosswalk.json",
+          "status": "implemented_pending_push_workflow_validation",
+          "research_only": true
         }
       }
     },
