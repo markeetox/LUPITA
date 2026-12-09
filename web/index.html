@@ -85,6 +85,7 @@
   .toggle .sw { width: 22px; height: 14px; border-radius: 2px; background: rgba(239,68,68,.35); border: 2px solid #ef4444; }
   .toggle .sw.amber { background: rgba(245,158,11,.28); border-color: #f59e0b; }
   .toggle .sw.blue { background: rgba(56,189,248,.24); border-color: #38bdf8; }
+  .toggle .sw.purple { background: rgba(167,139,250,.24); border-color: #a78bfa; }
   .access-note { color: var(--muted); font-size: 13px; line-height: 1.35; margin: 2px 0 0 28px; max-width: 320px; }
   .sw.orange { background: rgba(255, 102, 0, 0.3); border-color: var(--accent); }
 
@@ -325,7 +326,8 @@
         <label class="toggle"><input type="checkbox" id="streamToggle" checked><i class="sw orange"></i><span>Show Gulf Stream edge</span></label>
         <label class="toggle"><input type="checkbox" id="fwcStructuresToggle" checked><i class="sw amber"></i><span>FWC fishing structures</span></label>
         <label class="toggle"><input type="checkbox" id="depAccessToggle"><i class="sw blue"></i><span>DEP public coastal access</span></label>
-        <div class="access-note">Research layers only. Public access is not fishing permission; neither layer represents fish sightings.</div>
+        <label class="toggle"><input type="checkbox" id="fishEvidenceToggle"><i class="sw purple"></i><span>FWC fish survey records</span></label>
+        <div class="access-note">Research layers only. Public access is not fishing permission. FWC survey points are positive-catch records, not beach-access or recreational catch reports.</div>
         <div class="nola-mode-container">
           <button id="nolaModeBtn" type="button" class="nola-btn" aria-pressed="false">Nola Mode</button>
           <div class="nola-warning" id="nolaWarning" role="alert">only use this button if you are Nola</div>
@@ -339,6 +341,7 @@
         <span id="buoyStatus" class="chip">Buoys: loading...</span>
         <span id="closuresStatus" class="chip">No-fishing areas: loading...</span>
         <span id="coastalAccessStatus" class="chip">Coastal access layers: loading...</span>
+        <span id="fishEvidenceStatus" class="chip">Fish evidence: loading...</span>
         <details id="healthDetails" class="health-details">
           <summary id="healthSummary" class="chip warn">Data health: loading...</summary>
           <div id="healthContent" class="health-content"><h3>System diagnostics</h3><p>Waiting for the latest published data report.</p></div>
@@ -395,7 +398,7 @@ const REGIONS = {
   canada: { name: "Atlantic Canada & North", bounds: [[-70.0, 42.0], [-50.0, 52.0]], filter: s => s.coords[1] >= 42.0 && s.coords[1] <= 52.0 && s.coords[0] >= -70.0 && s.coords[0] <= -50.0 },
   gulf_mex: { name: "Gulf of Mexico & Mexico", bounds: [[-98.0, 15.0], [-81.0, 30.0]], filter: s => s.coords[1] >= 15.0 && s.coords[1] <= 30.0 && s.coords[0] >= -98.0 && s.coords[0] <= -81.0 }
 };
-let FISH = null, CATALOG = null, BUOYS = null, CLOSURES = null, LATEST = null, DEP_ACCESS = null, FWC_STRUCTURES = null, SELECTED_SPECIES = [], REGION_FILTER = store.get("fhm.region") || "south_fl";
+let FISH = null, CATALOG = null, BUOYS = null, CLOSURES = null, LATEST = null, DEP_ACCESS = null, FWC_STRUCTURES = null, FWC_FISH_EVIDENCE = null, SELECTED_SPECIES = [], REGION_FILTER = store.get("fhm.region") || "south_fl";
 let NOLA_MODE = false;
 let V1_MODE = false, V1_INDEX = null, V1_LOADING = false, V1_ERROR = "", V1_LOAD_SEQUENCE = 0;
 const V1_DETAIL_CACHE = new Map();
@@ -881,6 +884,7 @@ function addAccessLayers() {
       paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 3.5, 9, 6.5, 13, 8],
         "circle-color": "#f59e0b", "circle-opacity": 0.96, "circle-stroke-color": "#fff7ed", "circle-stroke-width": 1.5 } });
   }
+  ["dep-access", "fwc-structures"].forEach(bindLayerCursor);
   renderCoastalAccessStatus();
 }
 function renderCoastalAccessStatus() {
@@ -895,6 +899,121 @@ function renderCoastalAccessStatus() {
   const fwcCount = FWC_STRUCTURES && Array.isArray(FWC_STRUCTURES.features) ? FWC_STRUCTURES.features.length : 0;
   chip.textContent = `Research access: ${fwcCount} FWC · ${depCount} DEP`;
   chip.className = "chip ok";
+}
+
+
+function normalizeEvidenceName(value) {
+  return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+function enrichFwcFishEvidence(data) {
+  const catalog = Object.entries(SPECIES);
+  const features = (data && Array.isArray(data.features) ? data.features : []).map(feature => {
+    const props = feature.properties || {};
+    const scientific = normalizeEvidenceName(props.Scientificname);
+    const common = normalizeEvidenceName(props.Commonname);
+    const match = catalog.find(([, species]) =>
+      (species.sci && normalizeEvidenceName(species.sci) === scientific) ||
+      (species.name && normalizeEvidenceName(species.name) === common)
+    );
+    const id = match ? match[0] : null;
+    const species = match ? match[1] : null;
+    return {
+      ...feature,
+      properties: {
+        ...props,
+        lupita_species_id: id,
+        lupita_species_name: species ? species.name : (props.Commonname || props.Scientificname || "Unmatched species"),
+        lupita_color: species && species.color ? species.color : "#a78bfa"
+      }
+    };
+  });
+  return { ...data, features };
+}
+function selectedFishEvidence() {
+  if (!FWC_FISH_EVIDENCE || !SELECTED_SPECIES.length) return { type: "FeatureCollection", features: [] };
+  return {
+    type: "FeatureCollection",
+    features: FWC_FISH_EVIDENCE.features.filter(feature =>
+      feature.properties && SELECTED_SPECIES.includes(feature.properties.lupita_species_id)
+    )
+  };
+}
+function fishEvidenceVisible() { return document.getElementById("fishEvidenceToggle").checked; }
+function addFwcFishEvidenceLayer() {
+  if (!FWC_FISH_EVIDENCE || map.getSource("fwc-fish-evidence")) return;
+  map.addSource("fwc-fish-evidence", {
+    type: "geojson", data: selectedFishEvidence(), cluster: true, clusterMaxZoom: 8, clusterRadius: 34
+  });
+  map.addLayer({ id: "fwc-fish-evidence-clusters", type: "circle", source: "fwc-fish-evidence",
+    filter: ["has", "point_count"],
+    layout: { visibility: fishEvidenceVisible() ? "visible" : "none" },
+    paint: { "circle-color": "#a78bfa", "circle-opacity": 0.88,
+      "circle-radius": ["step", ["get", "point_count"], 13, 20, 17, 100, 22],
+      "circle-stroke-color": "#ede9fe", "circle-stroke-width": 1.5 } });
+  map.addLayer({ id: "fwc-fish-evidence-cluster-count", type: "symbol", source: "fwc-fish-evidence",
+    filter: ["has", "point_count"],
+    layout: { visibility: fishEvidenceVisible() ? "visible" : "none",
+      "text-field": ["get", "point_count_abbreviated"], "text-size": 11, "text-font": ["Open Sans Bold"] },
+    paint: { "text-color": "#ffffff" } });
+  map.addLayer({ id: "fwc-fish-evidence-points", type: "circle", source: "fwc-fish-evidence",
+    filter: ["!", ["has", "point_count"]],
+    layout: { visibility: fishEvidenceVisible() ? "visible" : "none" },
+    paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 3, 9, 5, 13, 7],
+      "circle-color": ["get", "lupita_color"], "circle-opacity": 0.94,
+      "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.2 } });
+  ["fwc-fish-evidence-clusters", "fwc-fish-evidence-cluster-count", "fwc-fish-evidence-points"].forEach(bindLayerCursor);
+  renderFishEvidenceStatus();
+}
+function updateFwcFishEvidenceData() {
+  const source = map.getSource("fwc-fish-evidence");
+  if (source) source.setData(selectedFishEvidence());
+  renderFishEvidenceStatus();
+}
+function renderFishEvidenceStatus() {
+  const chip = document.getElementById("fishEvidenceStatus");
+  if (!chip) return;
+  if (!FWC_FISH_EVIDENCE) {
+    chip.textContent = "Fish evidence: not published";
+    chip.className = "chip warn";
+    return;
+  }
+  const matched = FWC_FISH_EVIDENCE.features.filter(feature =>
+    feature.properties && feature.properties.lupita_species_id
+  );
+  const visible = matched.filter(feature => SELECTED_SPECIES.includes(feature.properties.lupita_species_id));
+  const unmatched = FWC_FISH_EVIDENCE.features.length - matched.length;
+  chip.textContent = SELECTED_SPECIES.length
+    ? `FWC survey: ${visible.length} selected · ${unmatched} unmatched`
+    : `FWC survey: ${matched.length} species-linked · select fish`;
+  chip.className = "chip ok";
+}
+function surveyDateLabel(value) {
+  if (value === null || value === undefined || value === "") return "Not reported";
+  const numeric = Number(value);
+  if (Number.isFinite(numeric) && numeric > 100000000000) {
+    const date = new Date(numeric);
+    return Number.isNaN(date.getTime()) ? String(value) : date.toISOString().slice(0, 10);
+  }
+  return String(value);
+}
+function fishObservationHTML(p) {
+  const rows = [
+    ["Scientific name", p.Scientificname, "info"], ["FWC survey date", surveyDateLabel(p.Sampling_Date), "calendar"],
+    ["Survey reference", p.Reference, "info"], ["Gear code", p.Gear, "anchor"],
+    ["TotalNum (source value)", p.TotalNum, "info"], ["Average size (source units)", p.avg_size, "ruler"],
+    ["Minimum size (source units)", p.min_size, "ruler"], ["Maximum size (source units)", p.max_size, "ruler"]
+  ];
+  const species = SPECIES[p.lupita_species_id] || {};
+  return `
+    <div class="hero compact" style="--c:${esc(p.lupita_color || "#a78bfa")}"><div><h2>${esc(p.lupita_species_name || p.Commonname || "Fish survey record")}</h2><small>FWC/FWRI Inshore FIM survey · positive-catch record</small></div></div>
+    <div class="banner" style="border-color:#a78bfa;color:#c4b5fd">Survey observation, not a recreational catch report or current-presence guarantee. The public source is positive-catch only and does not provide a zero-catch denominator.</div>
+    <div class="sec"><h3>${icon("fish")}Observation details</h3><dl>
+      ${accessRows([["Common name", p.Commonname, "fish"], ...rows])}
+    </dl></div>
+    <div class="sec"><h3>${icon("info")}Interpretation limits</h3>
+      <p>This point is an FWC/FWRI fisheries-independent monitoring survey location. It is not a beach boundary, public fishing access point, exact casting position, or recreational catch location. Missing records cannot be treated as absence. Survey gear, date and sampling design matter.</p>
+      <a href="https://myfwc.com/research/saltwater/fim/stratified/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">FWC Fisheries-Independent Monitoring program</a>
+    </div>`;
 }
 
 function closureHTML(p) {
@@ -1084,6 +1203,7 @@ function addData() {
              "circle-color": col, "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 } });
   addBuoys();
   addAccessLayers();
+  addFwcFishEvidenceLayer();
   bindHandlers();
   if (FISH) {
     if (REGION_FILTER && REGION_FILTER !== "all" && REGIONS[REGION_FILTER]) {
@@ -1109,6 +1229,7 @@ function refreshSpots() {
     return;
   }
   const f = spotFeatures();
+  updateFwcFishEvidenceData();
   map.getSource("zones").setData(f.zones);
   map.getSource("spots").setData(f.points);
   setSelected(null);
@@ -1162,21 +1283,32 @@ function addBuoys() {
     paint: { "circle-radius": 5, "circle-color": "#0b1626", "circle-stroke-color": "#ff6600", "circle-stroke-width": 2 } });
 }
 
+const HOVER_BOUND = new Set();
+function bindLayerCursor(layer) {
+  if (HOVER_BOUND.has(layer) || !map.getLayer(layer)) return;
+  HOVER_BOUND.add(layer);
+  map.on("mouseenter", layer, () => { map.getCanvas().style.cursor = "pointer"; });
+  map.on("mouseleave", layer, () => { map.getCanvas().style.cursor = ""; });
+}
 function bindHandlers() {
   if (handlersBound) return;
   handlersBound = true;
-  const tappable = ["spots", "buoys", "zones-fill", "closures-fill", "stream-line", "fwc-structures", "dep-access"];
-  tappable.forEach(layer => {
-    map.on("mouseenter", layer, () => { map.getCanvas().style.cursor = "pointer"; });
-    map.on("mouseleave", layer, () => { map.getCanvas().style.cursor = ""; });
-  });
+  const tappable = ["spots", "buoys", "zones-fill", "closures-fill", "stream-line", "fwc-structures", "dep-access", "fwc-fish-evidence-points", "fwc-fish-evidence-clusters"];
+  tappable.forEach(bindLayerCursor);
   map.on("click", e => {
     const layers = tappable.filter(l => map.getLayer(l));
     const box = [[e.point.x - 12, e.point.y - 12], [e.point.x + 12, e.point.y + 12]];
     const hits = map.queryRenderedFeatures(box, { layers });
     if (!hits.length) { closeSheet(); return; }
     const f = hits[0];
-    if (f.layer.id === "fwc-structures") { openSheet(fwcStructureHTML(f.properties), f.geometry.coordinates); setSelected(null); }
+    if (f.layer.id === "fwc-fish-evidence-clusters") {
+      const source = map.getSource("fwc-fish-evidence");
+      source.getClusterExpansionZoom(Number(f.properties.cluster_id), (err, zoom) => {
+        if (!err && Number.isFinite(zoom)) map.easeTo({ center: f.geometry.coordinates, zoom });
+      });
+    }
+    else if (f.layer.id === "fwc-fish-evidence-points") { openSheet(fishObservationHTML(f.properties), f.geometry.coordinates); setSelected(null); }
+    else if (f.layer.id === "fwc-structures") { openSheet(fwcStructureHTML(f.properties), f.geometry.coordinates); setSelected(null); }
     else if (f.layer.id === "dep-access") { openSheet(depAccessHTML(f.properties), f.geometry.coordinates); setSelected(null); }
     else if (f.layer.id === "buoys") { openSheet(buoyHTML(BUOYS[f.properties.idx]), f.geometry.coordinates); setSelected(null); }
     else if (f.layer.id === "stream-line") { openSheet(streamHTML(f.properties), e.lngLat); setSelected(null); }
@@ -1320,6 +1452,13 @@ document.getElementById("depAccessToggle").checked = store.get("fhm.depAccess") 
 document.getElementById("depAccessToggle").addEventListener("change", e => {
   store.set("fhm.depAccess", e.target.checked ? "on" : "off");
   if (map.getLayer("dep-access")) map.setLayoutProperty("dep-access", "visibility", e.target.checked ? "visible" : "none");
+});
+document.getElementById("fishEvidenceToggle").checked = store.get("fhm.fishEvidence") === "on";
+document.getElementById("fishEvidenceToggle").addEventListener("change", e => {
+  store.set("fhm.fishEvidence", e.target.checked ? "on" : "off");
+  ["fwc-fish-evidence-points", "fwc-fish-evidence-clusters", "fwc-fish-evidence-cluster-count"].forEach(id => {
+    if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", e.target.checked ? "visible" : "none");
+  });
 });
 function renderClosuresChip() {
   const chip = document.getElementById("closuresStatus");
@@ -1591,8 +1730,16 @@ async function load() {
   catch (err) { console.warn("DEP public coastal access map layer unavailable:", err); DEP_ACCESS = null; }
   try { FWC_STRUCTURES = await getJSON("spatial/research/coastal-fishing-access/fwc_pier_finder_south_florida.geojson"); }
   catch (err) { console.warn("FWC fishing structure map layer unavailable:", err); FWC_STRUCTURES = null; }
-  if (map.getSource("spots")) addAccessLayers();
+  try {
+    const surveyData = await getJSON("spatial/research/fish-observations/fwc_fim_south_florida_positive_catches.geojson");
+    FWC_FISH_EVIDENCE = enrichFwcFishEvidence(surveyData);
+  } catch (err) { console.warn("FWC fish survey evidence layer unavailable:", err); FWC_FISH_EVIDENCE = null; }
+  if (map.getSource("spots")) {
+    addAccessLayers();
+    addFwcFishEvidenceLayer();
+  }
   renderCoastalAccessStatus();
+  renderFishEvidenceStatus();
 
   const chip = document.getElementById("buoyStatus");
   try {
