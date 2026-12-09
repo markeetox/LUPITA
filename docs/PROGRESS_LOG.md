@@ -2133,3 +2133,12 @@ Next: perform the same source-preserving extraction for Broward County Parks' of
 Transcribed Broward County Parks' official Fishing section (page marked updated August 12, 2026) into `data/spatial/research/coastal_fishing/broward_county_parks_fishing_named_candidates.json`: 28 source-specific access entries. Kept different modes and segments separate, including shorelines, piers, docks, boats, bridges, boardwalk/pier, levee, canals, lake banks and rental boats. Preserved County-described fishery context at Plantation Heritage, C.B. Smith, Tradewinds and West Lake, along with site restrictions and license/catch-and-release notes where stated.
 
 Added `tests/test_broward_county_parks_fishing_named_candidates.py` to validate count/mode totals, stable unique IDs, distinct access records, explicit restrictions, source-described species context, null geometry and production-ineligible status. The page supplies no exact access coordinates. Species context remains source narrative, not site-specific observed fish or model predictions. No production or data-branch export.
+
+
+## 2026-12-09 | Coastal access map layers and data-branch publication
+
+Added `scripts/publish_coastal_access_map_layers.py` and focused tests. It validates the audited DEP and FWC GeoJSON source collections, feature counts, unique source IDs, Point geometry, WGS84 bounds and source-coordinate consistency, then copies the full source feature collections and writes a provenance manifest with hashes and limitations.
+
+Updated `.github/workflows/coastal-inlet-audit.yml` with a dedicated manual-dispatch publish job. Only that job has `contents: write`; it copies the two access layers and manifest to the data branch under `spatial/research/coastal-fishing-access/`. Updated `web/index.html` with independent FWC fishing-structure and DEP public-access toggles, clickable detail panels, and explicit evidence caveats. FWC structures are visible by default; DEP public-access references are optional. No species observation, production input, score, prediction, or model behavior was created or changed.
+
+Next: publish the first map layers by manually dispatching the coastal access source audit; then build a separate species-evidence layer from georeferenced source-backed observations/surveys. Do not use access points or park-level fishing guidance as fish-presence markers.
