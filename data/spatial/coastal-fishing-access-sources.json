@@ -179,6 +179,30 @@
           "research_only": true,
           "push_workflow_run_id": 48331526090,
           "manual_workflow_run_id": 48331788013
+        },
+        "flagged_record_attribute_review": {
+          "fids_reviewed": [
+            709,
+            714,
+            715,
+            85,
+            86,
+            168,
+            169
+          ],
+          "geometry_vs_londd_latdd_separation_m": {
+            "709": 298.4,
+            "714": 1628.4,
+            "715": 549
+          },
+          "observations": [
+            "FIDs 714 and 715 have different names, addresses and water-body attributes but share one LonDD/LatDD coordinate pair; both GeoJSON geometries differ.",
+            "FIDs 85/86 are East/West Channel Five fishing bridge records at one point with near-identical populated attributes.",
+            "FIDs 168/169 are co-located Ft. Pierce jetty records; Managing_E differs between City of Fort Pierce and City of Fort Worth."
+          ],
+          "status": "source_quality_review_pending_live_source_or_authority_verification",
+          "interpretation": "Possible attribute/coordinate quality issues only; no coordinate corrections, record merges or deletions authorized.",
+          "report": "docs/FWC_DEP_COASTAL_ACCESS_CROSSWALK_2026-12-09.md"
         }
       }
     },
