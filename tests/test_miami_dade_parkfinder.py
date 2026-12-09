@@ -2,6 +2,7 @@ from scripts.audit_miami_dade_parkfinder import (
     _object_id,
     validate_geojson_feature,
     validate_native_feature,
+    validate_source_spatial_reference,
 )
 
 
@@ -73,3 +74,21 @@ def test_geojson_point_rejects_non_fishing_record():
         assert "FISHING=Yes" in str(exc)
     else:
         raise AssertionError("Expected non-fishing record to fail")
+
+
+
+def test_source_spatial_reference_accepts_legacy_and_current_wkid_pair():
+    assert validate_source_spatial_reference({"wkid": 102658, "latestWkid": 2236}) == 2236
+
+
+def test_source_spatial_reference_accepts_current_wkid_only():
+    assert validate_source_spatial_reference({"wkid": 2236}) == 2236
+
+
+def test_source_spatial_reference_rejects_unexpected_wkid():
+    try:
+        validate_source_spatial_reference({"wkid": 2881})
+    except RuntimeError as exc:
+        assert "Unexpected source spatial reference" in str(exc)
+    else:
+        raise AssertionError("Expected unsupported source WKID to fail")
