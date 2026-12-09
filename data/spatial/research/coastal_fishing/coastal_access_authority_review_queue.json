@@ -159,6 +159,65 @@
         "production_eligible": false
       },
       "next_action": "Obtain current 2026 City confirmation or current official pier-status page; do not infer open or closed from historical sources."
+    },
+    {
+      "review_order": 4,
+      "fwc_source": {
+        "fid": 20,
+        "name": "Annie's Dock",
+        "county": "Palm Beach",
+        "managing_entity": "Town of Palm Beach",
+        "address": "N Ocean Blvd. and E Inlet Dr."
+      },
+      "dep_nearest_reference": {
+        "objectid": 2117,
+        "name": "East Inlet Dr. Public Dock",
+        "county": "Palm Beach",
+        "distance_m": 8.57,
+        "interpretation": "proximity candidate only; not proof of same-site identity"
+      },
+      "authority": "Town of Palm Beach",
+      "authority_sources": [
+        {
+          "title": "Ordinance No. 003-2025, amending Town Code §§74-162 and 74-163",
+          "url": "https://palmbeach.novusagenda.com/agendapublic/AttachmentViewer.ashx?AttachmentID=42594&ItemID=15867",
+          "checked_date": "2026-12-09",
+          "source_type": "adopted_official_town_ordinance",
+          "adopted_date": "2025-03-04"
+        },
+        {
+          "title": "Recreation and Open Space Element, passive parks inventory",
+          "url": "https://palmbeach.novusagenda.com/agendapublic/AttachmentViewer.ashx?AttachmentID=37185&ItemID=14215#page=13",
+          "checked_date": "2026-12-09",
+          "source_type": "official_town_planning_document"
+        },
+        {
+          "title": "Town Council meeting report on Ordinance 30-2026 first reading",
+          "url": "https://citizenportal.ai/articles/12785711/florida/palm-beach-county/town-of-palm-beach/palm-beach-advances-dock-and-seawall-swimming-ban-after-4-1-vote",
+          "checked_date": "2026-12-09",
+          "source_type": "secondary_meeting_transcript_summary",
+          "published_date": "2026-12-08"
+        }
+      ],
+      "documented_fields": {
+        "fishing_permission": "Ordinance 003-2025 §74-162(b) expressly allows fishing, but not cast-netting, from the Palm Beach North End Municipal Dock also known as Annie's Dock; fishing from other Town-owned bridges/docks is prohibited.",
+        "time_restriction": "§74-162(a) prohibits fishing from Town-owned property or adjacent Lake Worth right-of-way between sunset and sunrise.",
+        "guarded_beach_buffer": "§74-162(e) prohibits fishing within 50 yards north or south of a Town public beach operated, patrolled and guarded by lifeguards.",
+        "public_place_context": "Town planning document lists Annie's Dock as a 5,406-square-foot passive park/open-space area maintained by Public Works for Town residents, employees and guests; located north of East Inlet Drive and North Ocean Boulevard.",
+        "source_hours": "FWC inventory says sunrise to sunset and Open Daily; current hours not independently verified.",
+        "recent_rulemaking": "Secondary meeting report says Ordinance 30-2026 passed first reading 4-1 on 2026-12-08 and is to be revised before second reading. Proposal concerns swimming/diving/jumping/entering water from docks and seawalls; final official text and second-reading outcome not verified. Do not infer that it prohibits fishing from the dock."
+      },
+      "verification": {
+        "fishing_at_named_dock": "supported_by_adopted_town_ordinance_003_2025_subject_to_restrictions",
+        "public_place_context": "supported_by_town_passive_park_inventory",
+        "current_visit_conditions": "requires_current_town_check",
+        "current_hours": "not_independently_verified",
+        "recent_ordinance_30_2026": "first_reading_reported_by_secondary_source_final_status_unverified",
+        "fwc_dep_same_site_identity": "proximity_and_name_candidate_only",
+        "species_presence": "not_assessed",
+        "production_eligible": false
+      },
+      "next_action": "Verify the current codified Town Code and official second-reading outcome for Ordinance 30-2026; check current site signage, access and operating conditions."
     }
   ],
   "global_interpretation": [
