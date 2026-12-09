@@ -1,3 +1,15 @@
+## 2026-12-09 | Coastal structure bulk inventory v1 validated
+
+Manual Coastal access source audit [#32](https://github.com/markeetox/LUPITA/actions/runs/48358322238) completed successfully on `main` at `2a67be3935c7986416de5b2e6984fea211ce1029`. Artifact `coastal-access-research` (ID `16311417530`, SHA-256 `0d52872a566e05bb33e0d5ea9cc2783cc8d639d430affe29fc83df652290f061`) generated the research-only bulk inventory at `2026-12-09T17:11:16.457531+00:00`.
+
+Validated 801 source records: 133 FWC fishing structures, 644 DEP public-access references, and 24 DEP inlet-management references. All 801 namespaced IDs are unique and match their source GeoJSON ID sets. Every embedded original source feature was compared with its input GeoJSON feature and matched exactly, including geometry and all source attributes. Three source hashes and FWC audit metadata are retained in the manifest. Two exact FWC coordinate co-location groups (FID 85/86 and 168/169) are flagged and remain separate.
+
+The accompanying verification matrix contains 133 structures, 36 named destination candidates and 644 DEP access references. All 801 bulk records and all 133 structures/36 named candidates remain `production_eligible:false`. Access, fishing permission, operating status and ecological evidence remain distinct. No species-site claims, scoring, predictions, production source changes or `data` branch exports were made.
+
+Validation details: [Coastal Structure Bulk Ingestion Run 2026-12-09](COASTAL_STRUCTURE_BULK_INGESTION_RUN_2026-12-09.md). The next milestone is expanding source adapters, not promoting this research inventory to production.
+
+---
+
 ## 2026-12-09 | Source-preserving coastal bulk ingestion v1 implemented
 
 Added `scripts/build_coastal_structure_bulk_inventory.py` and `tests/test_coastal_structure_bulk_inventory.py`. The builder ingests the audited FWC fishing-structure, DEP public beach-access, and DEP inlet-management GeoJSON artifacts; preserves each complete source feature and source attributes; records input SHA-256 hashes and source identity; normalizes a limited display view; and keeps the three record roles distinct. Exact same-source coordinate co-location is flagged for review without merging records. Blank source values remain intact in the raw feature and normalize to unknown in derived fields. All records remain research-only and `production_eligible:false`.
