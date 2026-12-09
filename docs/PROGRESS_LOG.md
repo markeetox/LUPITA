@@ -1998,3 +1998,13 @@ Next: review the three FWC geometry-vs-coordinate-attribute discrepancies and th
 - Naples Pier: FWC FID 348; DEP OBJECTID 579; 2.13 m. City sources include a stale 2018 fishing-closure notice, a FY2020 report documenting full reopening in August 2018 and 2021 fishing-pier rules. Current 2026 status remains unknown and requires direct confirmation.
 - Added a structured research queue and source review report. Proximity remains candidate-only, not formal same-site identity. No ecological evidence or production eligibility is inferred.
 
+
+
+## 2026-12-09 | Manual coastal verification matrix run #30 passed
+
+- Run: [48343301463](https://github.com/markeetox/LUPITA/actions/runs/48343301463), manual `workflow_dispatch` on `main`, commit `51b345d3fd6da100c211a932376276f825124e37`.
+- All 17 substantive workflow steps passed; artifact `coastal-access-research` ID `16305081169` uploaded.
+- Matrix generated: 133 FWC structure records, 36 FWC named candidates, 644 DEP public beach-access references; timestamp 2026-12-09T16:00:23.408744Z.
+- All 133 structures and all 36 named candidates remain `production_eligible=false`. Access, permission, current operations, restrictions and ecological evidence remain separate and unverified/unknown as appropriate.
+- Crosswalk proximity does not establish same-site identity. DEP access references do not establish fishing permission. No species associations, scores, predictions or production exports were created.
+- Artifact downloaded and JSON inspected. Full findings: [COASTAL_ACCESS_VERIFICATION_MATRIX_RUN_2026-12-09.md](COASTAL_ACCESS_VERIFICATION_MATRIX_RUN_2026-12-09.md).
