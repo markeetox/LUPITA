@@ -1750,3 +1750,15 @@ Reviewed public official sources for FWC FIDs 709, 714, 715, 85, 86, 168 and 169
 - City of Fort Pierce sources confirm the Jetty Park fishing jetty and state that the City leases the area under an agreement where the U.S. Army Corps of Engineers has jurisdiction. FID 169's `City of Fort Worth` manager value conflicts with City sources, but remains uncorrected. The two co-located records remain unresolved as duplicate vs alternate facility labels.
 
 No coordinates or source attributes were changed, no records were merged or deleted, and no access records were promoted. This was public-source corroboration, not a live ArcGIS re-query or FWC source-owner response. Research-only.
+
+## 2026-12-09 | Coastal access verification matrix implemented
+
+- Added scripts/build_coastal_access_verification_matrix.py and tests/test_coastal_access_verification_matrix.py.
+- The matrix builder consumes the audited FWC South Florida GeoJSON, DEP public beach-access GeoJSON, existing FWC named-destination candidate inventory and generated FWC/DEP crosswalk.
+- Output artifact: coastal-access-verification-matrix.json. It contains separate FWC fishing-structure records, FWC regional named-destination candidates and DEP public-access reference points. Source identifiers and original source geometry/coordinate representations are retained.
+- Each FWC structure has independent verification fields for site identity, managing authority, public access, fishing permission, operating status, restrictions/closures and ecological evidence. Unknown values remain unknown; every record defaults to production_eligible=false.
+- Nearest DEP points and Monroe FWC locator matches are retained only as proximity candidates. Coordinate discrepancies and co-located source records are flagged, never reconciled or deduplicated.
+- DEP access references are explicitly not treated as fishing permission. Regional FWC destination guidance is not treated as site-specific species evidence.
+- Integrated the matrix test and manual artifact generation into .github/workflows/coastal-inlet-audit.yml. Push-triggered runs test the builder; manual runs generate the matrix alongside the existing source extracts and crosswalk.
+- No production inputs, data branch exports, species profiles, model scoring, predictions, NOAA/source configuration or app/API behavior changed. Manual artifact generation and CI validation are pending the workflow run triggered by these commits.
+
