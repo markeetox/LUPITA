@@ -1638,3 +1638,14 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 - The manual FDEP Coastal Inlet Management extraction has not yet been dispatched. No extracted DEP GeoJSON or inlet feature count is claimed.
 - Current research inventory: 36 South Florida named destination candidates; 20 Monroe fishing structures have FWC Map It locator points, not surveyed footprints; 18 existing canonical species profiles are cross-linked by exact filename across 33 regional guidance occurrences.
 - No production model, scores, predictions, species profile content, API/map behavior, NOAA configuration or `data` branch exports changed.
+
+
+## 2026-12-09 | DEP public beach-access source identified and extractor implemented
+
+- Identified the official FDEP Coastal Access Guide layer: `External_Services/ORP_APP/MapServer/1`, item ID `449259d6e7f64156880397939e7552f2`.
+- Verified its Point geometry, source spatial reference WKID 102967 (latest WKID 6439), EPSG:4326 output support, pagination and schema for public access names, addresses, access status, fees, parking, ADA access, facilities, boat ramps, fishing-pier amenity and URLs.
+- Added `scripts/audit_dep_coastal_beach_access.py` and `tests/test_dep_coastal_beach_access.py`. The extractor preserves source attributes and IDs, validates point geometry and WGS84 coordinates, and emits explicit interpretation limits.
+- Extended the manual coastal audit workflow to run both DEP inlet-management and public beach-access extraction and upload one combined research artifact.
+- The beach-access extraction is pending workflow execution. No feature count, current access status or fishing permission is claimed.
+- `ACCESS_STATUS` and `FISHING_PIER` remain source attributes only. Public beach access and a listed amenity do not establish legal fishing permission or current conditions.
+- No species profiles, ecological evidence links, production geometry, scores, model behavior, API outputs, predictions, NOAA settings or `data` branch exports changed.
