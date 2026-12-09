@@ -53,7 +53,9 @@ def extract(session: requests.Session):
             "resultOffset":offset,"resultRecordCount":PAGE_SIZE,
             "orderByFields":meta.get("objectIdField","FID")})
         batch=page.get("features",[]); features.extend(batch)
-        if not batch or len(batch)<PAGE_SIZE or not page.get("exceededTransferLimit",False): break
+        if not batch or len(batch)<PAGE_SIZE: break
+        # Continue after a full page even if the service omits exceededTransferLimit.
+        # A final empty page is safer than silently truncating at an exact page boundary.
         offset += len(batch)
     county_counts=Counter(str(f.get("attributes",{}).get("County") or "Unknown") for f in features)
     type_counts=Counter(str(f.get("attributes",{}).get("Pier_Jetty") or "Unknown") for f in features)
