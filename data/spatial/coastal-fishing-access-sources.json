@@ -527,8 +527,8 @@
         "FISHING=Yes is not a substitute for current park rules, operating conditions or fishing-zone restrictions.",
         "Query/feature extraction and source licensing/redistribution terms must be confirmed before adapter implementation."
       ],
-      "next_action": "Push validation passed (Coastal access source audit #42; Python tests #774, 495 passed). Manually run the Coastal access source audit to retrieve the unfiltered total count and complete FISHING value distribution. Interpret zero Yes values only after checking raw values, nulls/blanks and the coded domain; then decide whether to retain as zero-yield or adapt the source.",
-      "source_notes": "Official ArcGIS REST layer metadata confirms a point Feature Layer, maxRecordCount 1,000, JSON/GeoJSON/PBF query formats, pagination support, and a FISHING Yes/No field. The schema includes park identity, address, city, managing agency, LAT/LON and amenity attributes. Miami-Dade's GIS data service states most publicly available production data can be downloaded free from its Open Data Hub and that maintenance is performed by the responsible department. Feature count and query result count have not been verified. Manual source audit #48371315428 completed successfully on 2026-12-09. The bounded native JSON and WGS84 GeoJSON queries for FISHING='Yes' both returned zero features; the empty OBJECTID sets matched and artifact metadata/hashes were recorded. This is a zero-match query result only, not proof that no parks support fishing. No unfiltered field distribution or total count was included. Keep unresolved pending a distinct/value-count diagnostic. The same run successfully extracted 133 FWC structures, 644 DEP beach-access references and 24 DEP inlet-management references; all remain research-only. Unfiltered diagnostic implementation committed 2026-12-09: obtains returnCountOnly total, pages all OBJECTID/FISHING values, verifies unique IDs and count completeness, preserves the coded-value domain, and reports raw plus normalized Yes/No/unknown/other counts. New artifact miami_dade_parkfinder_fishing_attribute_distribution.json. Push validation passed on 2026-12-09: Coastal access source audit #42 passed all focused audit tests and Python tests #774 passed 495 tests, 0 failures. The manual source query is still pending; no live unfiltered distribution has yet been retrieved.",
+      "next_action": "Retain as audited source research only. The 2026-12-09 unfiltered snapshot returned 762/762 FISHING=No; it yielded no fishing-positive candidate records. Do not interpret this as absence of fishable parks. No production export. Proceed to assess West Palm Beach Water Resources layer public query access and schema.",
+      "source_notes": "Official ArcGIS REST layer metadata confirms a point Feature Layer, maxRecordCount 1,000, JSON/GeoJSON/PBF query formats, pagination support, and a FISHING Yes/No field. The schema includes park identity, address, city, managing agency, LAT/LON and amenity attributes. Miami-Dade's GIS data service states most publicly available production data can be downloaded free from its Open Data Hub and that maintenance is performed by the responsible department. Feature count and query result count have not been verified. Manual source audit #48371315428 completed successfully on 2026-12-09. The bounded native JSON and WGS84 GeoJSON queries for FISHING='Yes' both returned zero features; the empty OBJECTID sets matched and artifact metadata/hashes were recorded. This is a zero-match query result only, not proof that no parks support fishing. No unfiltered field distribution or total count was included. Keep unresolved pending a distinct/value-count diagnostic. The same run successfully extracted 133 FWC structures, 644 DEP beach-access references and 24 DEP inlet-management references; all remain research-only. Unfiltered diagnostic implementation committed 2026-12-09: obtains returnCountOnly total, pages all OBJECTID/FISHING values, verifies unique IDs and count completeness, preserves the coded-value domain, and reports raw plus normalized Yes/No/unknown/other counts. New artifact miami_dade_parkfinder_fishing_attribute_distribution.json. Push validation passed on 2026-12-09: Coastal access source audit #42 passed all focused audit tests and Python tests #774 passed 495 tests, 0 failures. The manual source query is still pending; no live unfiltered distribution has yet been retrieved. Live unfiltered audit completed 2026-12-09 (workflow #48376020066; artifact 16322500554; ZIP SHA-256 fa369d0be06d98d1c859223fa55ceaf979a0971de5472590656f507109764db0): 762 total features, 762 unique OBJECTIDs, 2 pages, count endpoint matched; coded FISHING domain Yes/No; raw No=762, Yes/null/blank/other=0. This layer yields no fishing-positive candidates in this snapshot; this is not evidence that Miami-Dade has no fishable parks. Retain research-only; no production or data export.",
       "references": [
         "https://gisweb.miamidade.gov/ArcGIS/rest/services/ParkFinder/MapServer/0",
         "https://www.miamidade.gov/global/service.page?Mduid_service=ser1468850841882434",
@@ -574,6 +574,35 @@
           "python_tests_url": "https://github.com/markeetox/LUPITA/actions/runs/48374740051",
           "python_test_result": "495 passed, 0 failed"
         }
+      },
+      "live_audit_result": {
+        "date": "2026-12-09",
+        "workflow_run_id": 48376020066,
+        "workflow_url": "https://github.com/markeetox/LUPITA/actions/runs/48376020066",
+        "artifact_id": 16322500554,
+        "artifact_name": "coastal-access-research",
+        "zip_sha256": "fa369d0be06d98d1c859223fa55ceaf979a0971de5472590656f507109764db0",
+        "total_features": 762,
+        "extracted_records": 762,
+        "unique_objectids": 762,
+        "pages": 2,
+        "count_matches": true,
+        "raw_fishing_values": {
+          "No": 762
+        },
+        "normalized_fishing_values": {
+          "yes": 0,
+          "no": 762,
+          "unknown": 0,
+          "other": 0
+        },
+        "coded_domain": [
+          "Yes",
+          "No"
+        ],
+        "conclusion": "No fishing-positive candidates in this layer snapshot; not evidence of no fishable parks.",
+        "production_input": false,
+        "data_branch_export": false
       }
     },
     {
