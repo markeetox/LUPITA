@@ -149,8 +149,9 @@
           "tests": "tests/test_fwc_dep_coastal_access_crosswalk.py",
           "workflow": ".github/workflows/coastal-inlet-audit.yml",
           "output": "fwc-dep-coastal-access-crosswalk.json",
-          "status": "implemented_pending_push_workflow_validation",
-          "research_only": true
+          "status": "push_workflow_tests_passed_manual_artifact_generation_pending",
+          "research_only": true,
+          "push_workflow_run_id": 48331526090
         }
       }
     },
