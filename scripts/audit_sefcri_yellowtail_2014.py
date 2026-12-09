@@ -30,12 +30,12 @@ NCEI_ACCESSION = "0156445"
 EXPECTED_YEAR = 2014
 BOUNDS = {"west": -83.1036, "east": -79.9938, "south": 24.4318, "north": 27.1897}
 REQUIRED_COLUMNS = {
-    "PRIMARY_SAMPLE_UNIT", "Year", "Month", "DAY", "STATION_NR",
+    "PRIMARY_SAMPLE_UNIT", "YEAR", "MONTH", "DAY", "STATION_NR",
     "LAT_DEGREES", "LON_DEGREES", "DEPTH", "UNDERWATER_VISIBILITY",
     "HABITAT_CD", "SPECIES_NR", "SPECIES_CD", "LEN", "NUM", "TIME_SEEN",
     "STRAT", "REGION",
 }
-SAMPLE_KEY_COLUMNS = ("PRIMARY_SAMPLE_UNIT", "Year", "Month", "DAY", "STATION_NR", "REGION")
+SAMPLE_KEY_COLUMNS = ("PRIMARY_SAMPLE_UNIT", "YEAR", "MONTH", "DAY", "STATION_NR", "REGION")
 SAMPLE_CONTEXT_COLUMNS = (
     "LAT_DEGREES", "LON_DEGREES", "DEPTH", "UNDERWATER_VISIBILITY",
     "HABITAT_CD", "STRAT",
@@ -193,7 +193,7 @@ def audit_csv(csv_path: Path, dictionary: dict, output_dir: Path) -> dict:
                 raise ValueError(f"Inconsistent sample context for sample unit {key}")
             region_counts[row["REGION"].strip()] += 1
 
-            frozen = tuple((name, row.get(name, "")) for name in reader.fieldnames)
+            frozen = tuple(sorted(row.items()))
             if frozen in exact_rows:
                 duplicate_exact_rows += 1
             else:
