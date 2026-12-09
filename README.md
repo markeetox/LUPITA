@@ -1,3 +1,7 @@
+## Yellowtail data audit validation (2026-12-09)
+
+The new manual research workflow passed focused tests, and full Python CI passed **525 tests, 0 failures, 115 warnings**. The live NOAA source download remains pending manual dispatch. No production exports or species model changes were made. [Open the manual workflow](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml).
+
 ## NOAA Yellowtail SEFCRI raw-data audit (2026-12-09)
 
 A manual-only research workflow now validates NOAA NCEI's 2014 SEFCRI RVC CSV and extracts Yellowtail records with explicit sample statuses. It keeps positive, explicit-zero, unknown-count, and no-target-row states separate; no data-branch export is configured. Focused tests passed; live source acquisition remains pending manual dispatch after full CI. See [workflow](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml) and [data-access audit](docs/SOUTH_FLORIDA_SPECIES_DATA_ACCESS_AUDIT_2026-12-09.md).
