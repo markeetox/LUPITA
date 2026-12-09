@@ -1930,3 +1930,14 @@ The corrected geometry is structurally valid, but a coordinate audit found three
 DEP outputs also completed: 24 coastal inlet-management points and 644 public beach-access points. The DEP beach-access query is a rectangular South Florida pilot envelope, not a strict four-county filter; it includes adjacent counties. These remain reference layers, not evidence of fishing permission, fish presence, or exact casting positions. FWC records remain research-only, and no data-branch export, production scoring, prediction, species-profile or NOAA/source-configuration change was made.
 
 Next: review the three FWC geometry-vs-coordinate-attribute discrepancies and the two co-located record pairs against the source service; then crosswalk the corrected FWC points with DEP beach-access points and the existing 36 FWC destination candidates. Preserve all original source fields and provenance. Do not promote any access point to production until access and fishing permission are independently verified.
+
+
+## 2026-12-09 | FWC and DEP coastal access crosswalk completed
+
+- Reviewed corrected artifact from [workflow #48328657124](https://github.com/markeetox/LUPITA/actions/runs/48328657124), artifact ID `16295249026`: 133 FWC fishing-structure points, 644 DEP beach-access points and the existing 20 Monroe FWC Map It destination locators.
+- All 133 FWC features have valid WGS84 GeoJSON Point geometry, unique source FIDs and populated names. The source county and structure-type counts are recorded in the crosswalk report.
+- Nearest-point screening found 30 FWC records within 500 m of a DEP beach-access point, 15 within 100 m and 9 within 50 m. These are proximity candidates, not same-site determinations or permission evidence.
+- Monroe locator crosswalk: 11 of 20 candidate locators are within 100 m of an extracted Monroe FWC record; 13 are within 250 m. Several candidates are much farther from the nearest record. Both source coordinate sets are preserved.
+- Three geometry/coordinate-attribute discrepancies (FIDs 709, 714, 715) and two co-located coordinate pairs (85/86 and 168/169) remain unresolved and are not silently reconciled or deduplicated.
+- Detailed results and next gates: `docs/FWC_DEP_COASTAL_ACCESS_CROSSWALK_2026-12-09.md`.
+- No research records were exported to `data`; no production, species, scoring, prediction or NOAA/source-configuration behavior changed.
