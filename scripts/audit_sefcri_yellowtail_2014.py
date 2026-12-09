@@ -178,8 +178,9 @@ def audit_csv(csv_path: Path, dictionary: dict, output_dir: Path) -> dict:
             raise ValueError(f"Source CSV missing required columns: {sorted(missing)}")
         for row_number, row in enumerate(reader, start=2):
             all_rows += 1
-            row = {str(k).strip(): (v if v is not None else "") for k, v in row.items() if k is not None}
-            year = int(_finite_float(row["Year"], "Year", row_number))
+            # NOAA publishes uppercase YEAR/MONTH headers; normalize all source headers once.
+            row = {str(k).strip().upper(): (v if v is not None else "") for k, v in row.items() if k is not None}
+            year = int(_finite_float(row["YEAR"], "YEAR", row_number))
             if year != EXPECTED_YEAR:
                 raise ValueError(f"Unexpected year {year} at CSV row {row_number}")
             lat = _finite_float(row["LAT_DEGREES"], "LAT_DEGREES", row_number)
