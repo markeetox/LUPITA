@@ -82,6 +82,24 @@ def test_species_dictionary_resolves_yellowtail_code(tmp_path):
     assert result["species_nr"] == "123"
 
 
+
+def test_audit_accepts_noaa_uppercase_year_and_month_headers(tmp_path):
+    source = tmp_path / "noaa_uppercase.csv"
+    columns = [name.upper() for name in COLUMNS]
+    with source.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns)
+        writer.writeheader()
+        source_row = row(1, 1, 133, "OCY CHRY", 2)
+        writer.writerow({key.upper(): value for key, value in source_row.items()})
+    dictionary = {
+        "species_code": "OCY CHRY", "species_nr": "133",
+        "scientific_name": "Ocyurus chrysurus",
+        "common_name": "yellowtail snapper", "dictionary_matches": [],
+    }
+    summary = audit_csv(source, dictionary, tmp_path / "out")
+    assert summary["counts"]["source_rows"] == 1
+    assert summary["counts"]["yellowtail_positive_rows"] == 1
+
 def test_audit_separates_positive_zero_and_missing_species_rows(tmp_path):
     source = tmp_path / "source.csv"
     output = tmp_path / "out"
