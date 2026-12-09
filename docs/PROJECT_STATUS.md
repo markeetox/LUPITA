@@ -1,3 +1,20 @@
+## 2026-12-09 | South Florida coastal source discovery
+
+Created [South Florida Coastal Source Discovery](SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md) and registered four new authoritative sources in `data/spatial/coastal-fishing-access-sources.json`:
+
+- Miami-Dade ParkFinder Parks point layer: a `FISHING` Yes/No attribute, park identity/address/manager fields, source WKID 102658, and a 1,000-record service page limit. Query results, feature count, layer freshness and reuse terms remain unverified.
+- West Palm Beach Water Resources point layer: purpose explicitly covers City parks with fishing access or boat launches; categories include Fishing Site, Boat Launch and Marina. Source WKID 2881. Metadata says it is not on an update workflow; public query access remains unverified.
+- Palm Beach County Parks and Recreation Fishing page: official named lists distinguish freshwater shore/pier and saltwater shore/pier/jetty fishing, including a guarded-swimming-area restriction.
+- Broward County Parks Fishing page: official narrative guidance updated August 12, 2026, with named locations and site-specific distinctions among shore, pier, dock and boat fishing.
+
+Also recorded Broward's general QAlert County/City/State parks layer as a lower-priority context source (effective date 2021-08-03; update cycle as needed; no fishing-specific field confirmed).
+
+No new feature records were extracted or added to the 801-record inventory. No coordinates were invented, no sources were merged, and no production eligibility, scoring, prediction, API or `data` branch changes were made.
+
+Next gate: execute a bounded Miami-Dade `FISHING='Yes'` source audit, test West Palm Beach query accessibility from GitHub Actions, and structure PBC/Broward authority lists as named research candidates without geocoding them into false precision.
+
+---
+
 ## 2026-12-09 | Coastal structure bulk inventory v1 validated
 
 Manual Coastal access source audit [#32](https://github.com/markeetox/LUPITA/actions/runs/48358322238) completed successfully on `main` at `2a67be3935c7986416de5b2e6984fea211ce1029`. Artifact `coastal-access-research` (ID `16311417530`, SHA-256 `0d52872a566e05bb33e0d5ea9cc2783cc8d639d430affe29fc83df652290f061`) generated the research-only bulk inventory at `2026-12-09T17:11:16.457531+00:00`.
