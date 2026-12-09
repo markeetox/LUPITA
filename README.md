@@ -294,7 +294,7 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 - No source map locator was promoted to production geometry; no production model, species profile content, API output, predictions, NOAA configuration or `data` exports changed.
 
 
-Coastal access validation: the focused coastal source audit tests and full Python CI passed on 2026-12-08 (full CI run [#745](https://github.com/markeetox/LUPITA/actions/runs/48161922966)). The manual FDEP inlet extraction remains pending; no DEP inlet feature count or downloaded geometry is claimed yet.
+Coastal access validation: the focused coastal source audit tests and full Python CI passed on 2026-12-08 (full CI run [#745](https://github.com/markeetox/LUPITA/actions/runs/48161922966)). The manual FDEP inlet extraction completed successfully: 24 management-reference points were validated and reviewed. These points are not fishing-access or fish-presence evidence.
 
 
 ## 2026-12-08 | FDEP coastal inlet extraction reviewed
@@ -316,3 +316,8 @@ Next: inspect the FWC Florida Fishing Pier Finder's ArcGIS item and operational 
 
 The earlier Python CI run [#746](https://github.com/markeetox/LUPITA/actions/runs/48161597355) failed during test collection because of a malformed newline in a newly edited test. The follow-up correction was validated by Python CI [#747](https://github.com/markeetox/LUPITA/actions/runs/48161757169) and [#748](https://github.com/markeetox/LUPITA/actions/runs/48161922966). Latest full CI #748 passed: **442 tests passed, 0 failed, 115 warnings**; JavaScript syntax checks, species profile audit and artifact upload also completed. The #746 failure is superseded; current test file on `main` is syntactically valid.
 
+
+
+## South Florida coastal access research | 2026-12-09
+
+The DEP Coastal Inlet Management layer has been extracted and reviewed (24 source points). A separate official DEP Public Beach Access Sites layer is now identified, with an extractor and regression tests implemented; its first extraction is pending. The two layers are distinct: inlet-management points describe DEP management context, while beach-access points describe public access and amenities. Neither establishes fishing permission or fish presence. See [Coastal Fishing Access Research Plan](docs/coastal-fishing-access-research-plan-2026-12.md), [Project Status](docs/PROJECT_STATUS.md), and [Progress Log](docs/PROGRESS_LOG.md).
