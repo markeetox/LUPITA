@@ -26,7 +26,7 @@ def write_csv(path: Path, rows):
         writer.writerows(rows)
 
 
-def row(psu, station, species_nr, species_code, num, lat=-80.2, lon=26.1, length=20):
+def row(psu, station, species_nr, species_code, num, lat=26.1, lon=-80.2, length=20):
     return {
         "PRIMARY_SAMPLE_UNIT": str(psu), "Year": "2014", "Month": "6", "DAY": "12",
         "STATION_NR": str(station), "LAT_DEGREES": str(lat), "LON_DEGREES": str(lon),
@@ -122,7 +122,7 @@ def test_audit_rejects_species_code_number_disagreement(tmp_path):
 def test_audit_rejects_inconsistent_sample_context(tmp_path):
     source = tmp_path / "source.csv"
     first = row(1, 1, 123, "OCY_CHR", 1)
-    second = row(1, 1, 456, "CEN_UND", 1, lat=-80.5)
+    second = row(1, 1, 456, "CEN_UND", 1, lon=-80.5)
     write_csv(source, [first, second])
     dictionary = {
         "species_code": "OCY_CHR", "species_nr": "123",
