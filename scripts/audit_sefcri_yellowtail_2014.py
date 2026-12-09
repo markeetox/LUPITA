@@ -93,8 +93,13 @@ def load_yellowtail_codes(dictionary_path: Path) -> dict:
             dialect = csv.excel
         reader = csv.DictReader(handle, dialect=dialect)
         columns = normalized_column_map(reader.fieldnames or [])
-        needed = {"species_code", "scientific_name", "common_name", "species_nr"}
+        # NOAA's published 2018 dictionary uses SPECIES_CD, while earlier
+        # fixtures/exports may label the same key Species_Code.
+        code_column = columns.get("species_code") or columns.get("species_cd")
+        needed = {"scientific_name", "common_name", "species_nr"}
         missing = needed - set(columns)
+        if code_column is None:
+            missing.add("species_code/species_cd")
         if missing:
             raise ValueError(
                 "Species dictionary schema mismatch: "
@@ -107,7 +112,7 @@ def load_yellowtail_codes(dictionary_path: Path) -> dict:
             common = (row[columns["common_name"]] or "").strip().casefold()
             if scientific == "ocyurus chrysurus" or common == "yellowtail snapper":
                 matches.append({
-                    "species_code": (row[columns["species_code"]] or "").strip(),
+                    "species_code": (row[code_column] or "").strip(),
                     "scientific_name": (row[columns["scientific_name"]] or "").strip(),
                     "common_name": (row[columns["common_name"]] or "").strip(),
                     "species_nr": (row[columns["species_nr"]] or "").strip(),
