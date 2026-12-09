@@ -2088,3 +2088,13 @@ Added the fourth authority-reviewed candidate: Annie's Dock (FWC FID 20; nearest
 A secondary meeting transcript reports that Ordinance 30-2026 passed first reading 4-1 on 2026-12-08 and is expected to be revised before second reading. Its subject is entering the water from docks/seawalls, not fishing from the dock itself; final official text and second-reading status are unverified. This remains a follow-up item, not a concluded fishing prohibition.
 
 Updated the authority-review report, machine-readable queue and source registry. Annie's Dock remains research-only and production-ineligible; current conditions and final 2026 rulemaking need confirmation. No ecological evidence or source geometry corrections were created.
+
+## 2026-12-09 | Miami-Dade ParkFinder diagnostic completed
+
+Workflow [#48376020066](https://github.com/markeetox/LUPITA/actions/runs/48376020066) succeeded. The unfiltered layer count was 762; all 762 OBJECTIDs were unique and extracted completely across two pages, matching the count endpoint. Every source `FISHING` value was `No` (762); Yes, null, blank and other values were zero. The coded domain confirms Yes/No values.
+
+This ParkFinder layer produces no fishing-positive candidates in the audited snapshot. Do not infer that Miami-Dade has no fishable parks, and do not promote these records to production. No production or `data` branch changes.
+
+Next: verify whether the West Palm Beach Water Resources FeatureServer layer is publicly queryable and inspect its metadata/schema before considering extraction.
+
+---
