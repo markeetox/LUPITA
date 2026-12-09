@@ -3,7 +3,8 @@
 **Implemented; manual source query pending.** The new `scripts/audit_miami_dade_parkfinder.py` runs a bounded `FISHING='Yes'` query in native WKID 102658 ArcGIS JSON and service-transformed EPSG:4326 GeoJSON, preserving native source features, validating matching unique OBJECTID sets and writing SHA-256 hashes. Six focused tests are wired into the Coastal access audit workflow.
 
 1. **Completed:** push-triggered Coastal audit [#33](https://github.com/markeetox/LUPITA/actions/runs/48362417718) passed all focused steps, including the Miami-Dade audit tests.
-2. Manually dispatch Coastal access source audit on `main`.
+2. **First manual attempt failed safely:** [run #48362805608](https://github.com/markeetox/LUPITA/actions/runs/48362805608) reached ParkFinder but stopped at a field-name casing mismatch (`MUNICIPALCOUNTY` vs source `MunicipalCounty`); no records were extracted. The validator was corrected in commit `f645008670e414e43e590aca4d0469725c14b1bb`.
+3. Reconfirm push tests and rerun the manual Coastal access source audit on `main`.
 3. Inspect actual query count, IDs, county/municipal classes, geometry, metadata, hashes and source terms.
 4. Only then decide whether to build a production-independent reusable source adapter. Keep research-only.
 
