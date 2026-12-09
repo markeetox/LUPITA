@@ -1,3 +1,15 @@
+## 2026-12-09 | Coastal source audit completed; ParkFinder zero-match requires diagnosis
+
+Manual Coastal access source audit [#48371315428](https://github.com/markeetox/LUPITA/actions/runs/48371315428) completed successfully. All 21 substantive steps passed. Artifact `coastal-access-research` ID `16316682754`, SHA-256 `0ea2cff6ac6ef468a44ef9f2cf2ac33b584904ce7d56f3ef594f072b93b7914c`.
+
+FWC extraction returned 133 South Florida structures (106 piers, 16 bridges, 10 jetties, 1 fishing-fingers feature); DEP extraction returned 644 public beach-access references and 24 inlet-management references. The verification matrix and source-preserving bulk inventory rebuilt successfully.
+
+Miami-Dade ParkFinder's bounded `FISHING='Yes'` query returned zero features in both native and WGS84 representations. This is a valid zero-result query, not proof of no fishing parks. The service schema defines FISHING as a Yes/No coded field, but no unfiltered value distribution was collected. Keep the source unresolved; next inspect total feature count and distinct/value counts for FISHING before deciding whether the filter is usable.
+
+All outputs remain research-only and production-ineligible. No production, model, source configuration or `data` branch changes.
+
+---
+
 ## 2026-12-09 | Miami-Dade ParkFinder WKID validation corrected
 
 Manual source audit [#48366684578](https://github.com/markeetox/LUPITA/actions/runs/48366684578) passed the focused tests and reached live source metadata, but stopped before querying features because ArcGIS returned `latestWkid=2236` while the validator expected only 102658. The service's documented spatial-reference pair is legacy `wkid=102658` / current `latestWkid=2236`. Updated the audit to accept only that equivalent pair (or either identifier alone), use 2236 for the native query, preserve the complete source spatial-reference object, and reject unrelated WKIDs. Added three focused tests. Commits: audit `b43e1cea508f06ac64bdf44f275fd8bfb75e06ec`; tests `18bb8ce210129eb1343bda9bb06d70c8a5cf5ec3`.
