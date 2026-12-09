@@ -710,20 +710,42 @@
         "license notice"
       ],
       "coverage": "Palm Beach County Parks and Recreation managed locations listed on the official Fishing page.",
-      "geometry_status": "No coordinates or geometry supplied by the page; park names only.",
-      "access_evidence_status": "Official county page explicitly describes freshwater shore, freshwater pier, saltwater shore and saltwater pier/jetty fishing locations. Saltwater shore fishing is stated to be permitted outside designated guarded swimming areas.",
+      "geometry_status": "47 category-specific named entries persisted from the official page; no coordinates or geometry supplied.",
+      "access_evidence_status": "Official County page identifies fishing locations by freshwater/saltwater and shore/pier/jetty access mode; page-level permissions and restrictions must not be generalized beyond their stated scope or treated as exact access-point verification.",
       "limitations": [
         "Web page is a textual authority list, not a GIS dataset or complete inventory of all public, municipal or private fishing locations.",
-        "Park-level permission does not define exact shoreline segment, pier footprint or casting point.",
+        "Park-level permission does not define exact shoreline segment, pier footprint, jetty footprint or casting point.",
+        "Repeated park names are retained as separate category-specific entries; category membership is not deduplicated.",
         "Page includes freshwater and saltwater records; environment and access mode must remain separate.",
-        "Current hours, closures, fees and temporary restrictions need separate checks."
+        "Saltwater shore fishing is stated to be permitted outside designated guarded swimming areas; do not generalize this statement to other access modes or other authorities.",
+        "License notes are page-level guidance and current FWC rules/exemptions must be checked.",
+        "Current hours, closures, fees and temporary restrictions need separate checks.",
+        "No coordinates, geometry, species presence or catch evidence are supplied by this page."
       ],
-      "next_action": "Use as an authority cross-check and named-candidate source; link park names to GIS features only through reviewed candidate matching, not automatic identity.",
-      "source_notes": "Official Palm Beach County page separates freshwater shore, freshwater pier, saltwater shore and saltwater pier/jetty. It explicitly states saltwater shore fishing is permitted outside designated guarded swimming areas and lists individual parks. It is not a downloadable spatial dataset.",
+      "next_action": "Inspect individual County park pages for current access details where needed, then create the same source-preserving named-candidate list from Broward County Parks' official Fishing guidance. Do not geocode names or promote to production.",
+      "source_notes": "Official Palm Beach County page separates freshwater shore, freshwater pier, saltwater shore and saltwater pier/jetty. It explicitly states saltwater shore fishing is permitted outside designated guarded swimming areas and lists individual parks. It is not a downloadable spatial dataset. Reviewed 2026-12-09 and persisted 47 category-specific entries in data/spatial/research/coastal_fishing/pbc_parks_fishing_named_candidates.json: 15 freshwater shore, 4 freshwater pier, 19 saltwater shore, 9 saltwater pier/jetty. Repeated parks remain separate by category. Page-level saltwater guarded-swimming-area restriction, license notes, Juno Beach Park pier admission/license note, and Caloosa/Okeeheelee Urban Fishing Program context are retained. No coordinates or geometry supplied; all records research-only and production-ineligible.",
       "references": [
         "https://discover.pbc.gov/parks/Amenities/Fishing.aspx",
         "https://maps.co.palm-beach.fl.us/EGISdata_catalog/"
-      ]
+      ],
+      "named_candidate_extraction": {
+        "date": "2026-12-09",
+        "dataset": "data/spatial/research/coastal_fishing/pbc_parks_fishing_named_candidates.json",
+        "test_file": "tests/test_pbc_parks_fishing_named_candidates.py",
+        "source_url": "https://discover.pbc.gov/parks/Amenities/Fishing.aspx",
+        "category_counts": {
+          "freshwater_shore": 15,
+          "freshwater_pier": 4,
+          "saltwater_shore": 19,
+          "saltwater_pier_jetty": 9,
+          "total_category_entries": 47
+        },
+        "coordinates_created": false,
+        "geometry_created": false,
+        "production_eligible": false,
+        "production_input": false,
+        "data_branch_export": false
+      }
     },
     {
       "id": "broward-county-parks-fishing-guide",
@@ -977,6 +999,22 @@
       "production_change": false,
       "data_branch_export": false
     },
-    "next_source": "pbc-parks-fishing-authority-list"
+    "next_source": "broward-county-parks-fishing-guide",
+    "pbc_parks_named_candidate_extraction": {
+      "date": "2026-12-09",
+      "dataset": "data/spatial/research/coastal_fishing/pbc_parks_fishing_named_candidates.json",
+      "test_file": "tests/test_pbc_parks_fishing_named_candidates.py",
+      "total_category_entries": 47,
+      "counts": {
+        "freshwater_shore": 15,
+        "freshwater_pier": 4,
+        "saltwater_shore": 19,
+        "saltwater_pier_jetty": 9
+      },
+      "geometry_created": false,
+      "production_eligible": false,
+      "production_change": false,
+      "data_branch_export": false
+    }
   }
 }
