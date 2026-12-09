@@ -1188,3 +1188,8 @@ The existing 15-site set remains a shared baseline (8 inlet, 4 cut, 3 flat), not
 4. Build claim-level evidence records and compare each claim to actual available LUPITA source coverage before proposing model changes.
 
 No species profile or production model changes are approved by this research milestone. Do not change factors, ranges, weights, gates, scoring, site eligibility or predictions until evidence review and explicit approval.
+## Next source validation: NOAA 2014 Yellowtail audit
+
+The research-only downloader/validator is implemented in `scripts/audit_sefcri_yellowtail_2014.py`, with focused tests and manual workflow [South Florida Yellowtail SEFCRI data audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml). Focused tests passed in [run #48395307525](https://github.com/markeetox/LUPITA/actions/runs/48395307525); its live source step was skipped because push events run tests only. Full Python suite [#48395307370](https://github.com/markeetox/LUPITA/actions/runs/48395307370) was still in progress at the time of this entry.
+
+After full CI is green, manually dispatch the workflow and inspect the artifact. Verify actual CSV row count, code dictionary mapping, sample-unit coverage, positive/explicit-zero/unknown/no-target-row counts, and source checksum. Do not treat explicit zero as biological absence until source design/effort and zero-row generation are confirmed. No data branch export, profile edit, or model change is authorized by this research step.
