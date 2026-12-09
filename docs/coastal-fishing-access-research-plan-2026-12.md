@@ -1,7 +1,7 @@
 # Coastal fishing access and all-environment species integration
 
 **Date:** 2026-12-08  
-**Status:** Research foundation started; source extraction and site validation pending  
+**Status:** DEP inlet-management extraction reviewed; DEP public beach-access extractor implemented and awaiting workflow run; FWC Pier Finder service discovery remains open  
 **Branch:** `main`  
 **Scope:** South Florida pilot, designed for statewide and wider geographic expansion
 
@@ -217,3 +217,24 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 
 The earlier Python CI run [#746](https://github.com/markeetox/LUPITA/actions/runs/48161597355) failed during test collection because of a malformed newline in a newly edited test. The follow-up correction was validated by Python CI [#747](https://github.com/markeetox/LUPITA/actions/runs/48161757169) and [#748](https://github.com/markeetox/LUPITA/actions/runs/48161922966). Latest full CI #748 passed: **442 tests passed, 0 failed, 115 warnings**; JavaScript syntax checks, species profile audit and artifact upload also completed. The #746 failure is superseded; current test file on `main` is syntactically valid.
 
+
+
+## DEP public beach-access layer discovery | 2026-12-09
+
+Identified the official DEP Coastal Access Guide data layer:
+
+- Layer: [Public Beach Access Sites (MapServer/1)](https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/ORP_APP/MapServer/1)
+- Service item ID: `449259d6e7f64156880397939e7552f2`
+- Geometry: Point; source spatial reference WKID 102967 (latest WKID 6439); extractor requests EPSG:4326.
+- The layer supports JSON/GeoJSON queries, pagination and a 6,000-record maximum per response.
+- Its schema includes county, access/site names, address, access status, parking and fees, ADA parking/accessibility, lifeguard, restrooms, showers, boat ramp, `FISHING_PIER`, marina, notes and web URL fields.
+
+The source layer has been reviewed at its REST metadata endpoint. It is appropriate for public beach-access and amenity context, not fishing-permission decisions. In particular, `FISHING_PIER` is an amenity attribute in a beach-access record; it must not be treated as a legal determination that fishing is allowed. DEP's access points are reference points, not surveyed shorelines or exact casting positions. Source update cadence and freshness still need confirmation.
+
+Implemented:
+
+- `scripts/audit_dep_coastal_beach_access.py` for bounded South Florida envelope extraction, source metadata capture, source OBJECTID preservation, pagination, Point/WGS84 validation and explicit interpretation limits.
+- `tests/test_dep_coastal_beach_access.py` for schema, geometry, ID and non-inference safeguards.
+- Extended `.github/workflows/coastal-inlet-audit.yml` to test and extract both DEP inlet-management and beach-access layers into one research artifact. The workflow is now named **Coastal access source audit**.
+
+The extraction has not yet run. Do not claim beach-access feature counts or current access status until the workflow artifact is inspected. The FWC Pier Finder's underlying service remains unidentified; official FWC regional guide pages continue to serve as named-structure evidence where available.
