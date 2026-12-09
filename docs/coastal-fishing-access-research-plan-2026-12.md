@@ -297,3 +297,10 @@ Annie's Dock (FWC FID 20; nearest DEP OBJECTID 2117; 8.57 m) is the fourth site-
 A secondary meeting transcript reports first-reading approval of Ordinance 30-2026 on 2026-12-08, with revisions expected before second reading. The proposal concerns swimming/diving/jumping/entering water from Town docks and seawalls; final official text and second-reading outcome are unverified. Do not infer that it prohibits fishing from the dock.
 
 Full evidence and limitations are recorded in docs/COASTAL_ACCESS_AUTHORITY_REVIEW_2026-12-09.md and the authority queue JSON. Annie's Dock remains research-only; current site conditions and final rulemaking need confirmation. No species-site evidence or production eligibility is created.
+
+
+## Map implementation follow-up — 2026-12-09
+
+The map now distinguishes access evidence from ecological evidence. The FWC Pier Finder layer represents listed fishing structures; DEP represents public coastal access references only; neither is a fish observation or legal permission determination. A separate FWC/FWRI Inshore FIM SRS layer is being added for positive-catch survey records, with date, source reference, gear and source catch/size fields. Survey points remain fisheries-independent inshore sample locations, not beaches or recreational fishing spots. The public extract is positive-catch-only, so missing rows cannot represent absence.
+
+The FWC survey layer is filtered by selected canonical species and clustered at lower zooms. It will be published to the data branch only after manual extraction, validation and successful workflow publication. The next ecological source review should prioritize direct surf-zone/beach fish observations, and must retain survey effort, method, temporal support, and source geometry separately from public access records.
