@@ -1,3 +1,7 @@
+## Yellowtail NOAA audit diagnostic update (2026-12-09)
+
+The first live NOAA download succeeded but dictionary parsing failed before extraction. The adapter now detects common delimiters and the manual workflow preserves downloaded source files and a manifest on failure. Focused tests pass 7/7; full CI is being checked before another manual acquisition. No observations were ingested or model changes made. [Audit workflow](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml).
+
 ## Yellowtail data audit validation (2026-12-09)
 
 The new manual research workflow passed focused tests, and full Python CI passed **525 tests, 0 failures, 115 warnings**. The live NOAA source download remains pending manual dispatch. No production exports or species model changes were made. [Open the manual workflow](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml).
