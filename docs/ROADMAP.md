@@ -1,3 +1,16 @@
+## Active milestone: source-preserving coastal bulk ingestion v1
+
+**Implementation committed; push validation pending.** The new builder consumes the audited FWC structure, DEP public-access and DEP inlet-management GeoJSON artifacts, preserving complete source features, namespaced source IDs, input hashes and source metadata. Source roles remain distinct, co-located points are flagged without merging, and every record is explicitly production-ineligible.
+
+Acceptance sequence:
+1. Confirm push workflow [#31](https://github.com/markeetox/LUPITA/actions/runs/48357640804) completes with the new focused tests passing.
+2. Manually dispatch the Coastal access source audit on `main` to regenerate the source artifacts and bulk inventory together.
+3. Inspect the inventory artifact for source counts, unique IDs, raw attribute preservation, SHA-256 manifest entries, role separation and co-location handling.
+4. Expand with additional authoritative structure sources only after source-specific adapters, schema tests and provenance requirements are defined.
+5. Keep the output research-only; no `data` export, production access promotion, species-site links or predictions until separately reviewed and approved.
+
+Design and schema notes: [Coastal Structure Bulk Ingestion v1](COASTAL_STRUCTURE_BULK_INGESTION_2026-12-09.md).
+
 # LUPITA engineering roadmap
 
 **Last updated:** 2026-12-09 | **Code:** `main` | **Generated-data export:** `data` only
