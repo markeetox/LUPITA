@@ -814,7 +814,14 @@
       "script": "scripts/audit_miami_dade_parkfinder.py",
       "tests": "tests/test_miami_dade_parkfinder.py",
       "workflow": ".github/workflows/coastal-inlet-audit.yml",
-      "manual_source_query_pending": true
+      "manual_source_query_pending": true,
+      "push_validation": {
+        "workflow_run_id": 48362417718,
+        "run_number": 33,
+        "conclusion": "success",
+        "manual_source_query_executed": false,
+        "manual_source_query_pending": true
+      }
     }
   }
 }
