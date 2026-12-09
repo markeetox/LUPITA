@@ -999,7 +999,7 @@
       "production_change": false,
       "data_branch_export": false
     },
-    "next_source": "authoritative_broward_and_palm_beach_access_geometry_and_site_level_verification",
+    "next_source": "georeferenced_south_florida_fish_observation_and_survey_evidence_for_a_separate_species_evidence_map_layer",
     "pbc_parks_named_candidate_extraction": {
       "date": "2026-12-09",
       "dataset": "data/spatial/research/coastal_fishing/pbc_parks_fishing_named_candidates.json",
@@ -1030,6 +1030,33 @@
       "production_eligible": false,
       "production_change": false,
       "data_branch_export": false
+    },
+    "coastal_access_map_layer_integration": {
+      "date": "2026-12-09",
+      "publisher_script": "scripts/publish_coastal_access_map_layers.py",
+      "tests": "tests/test_publish_coastal_access_map_layers.py",
+      "workflow": ".github/workflows/coastal-inlet-audit.yml",
+      "map_client": "web/index.html",
+      "data_branch_output": "spatial/research/coastal-fishing-access/",
+      "outputs": [
+        "dep_public_beach_access.geojson",
+        "fwc_pier_finder_south_florida.geojson",
+        "coastal_access_map_layers.json"
+      ],
+      "source_feature_counts": {
+        "dep_public_coastal_access": 644,
+        "fwc_fishing_structures": 133
+      },
+      "preserves_original_source_features": true,
+      "validates_unique_source_ids": true,
+      "validates_wgs84_and_source_coordinate_match": true,
+      "map_layers_are_separate": true,
+      "fwc_layer_default_visible": true,
+      "dep_layer_default_visible": false,
+      "species_observations_created": false,
+      "production_eligible": false,
+      "production_prediction_changes": false,
+      "data_branch_publish_pending_manual_workflow_dispatch": true
     }
   }
 }
