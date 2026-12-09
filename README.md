@@ -1,3 +1,7 @@
+## Yellowtail adapter validation checkpoint (2026-12-09)
+
+NOAA species dictionary adapter now detects common delimiters and preserves source diagnostics on failure. Focused tests: **7 passed**. Full Python CI: **526 passed, 0 failures, 115 warnings**. Live source acquisition remains pending manual dispatch. [Run the Yellowtail audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml).
+
 ## Yellowtail NOAA audit diagnostic update (2026-12-09)
 
 The first live NOAA download succeeded but dictionary parsing failed before extraction. The adapter now detects common delimiters and the manual workflow preserves downloaded source files and a manifest on failure. Focused tests pass 7/7; full CI is being checked before another manual acquisition. No observations were ingested or model changes made. [Audit workflow](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml).
