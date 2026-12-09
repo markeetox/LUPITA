@@ -2142,3 +2142,10 @@ Added `scripts/publish_coastal_access_map_layers.py` and focused tests. It valid
 Updated `.github/workflows/coastal-inlet-audit.yml` with a dedicated manual-dispatch publish job. Only that job has `contents: write`; it copies the two access layers and manifest to the data branch under `spatial/research/coastal-fishing-access/`. Updated `web/index.html` with independent FWC fishing-structure and DEP public-access toggles, clickable detail panels, and explicit evidence caveats. FWC structures are visible by default; DEP public-access references are optional. No species observation, production input, score, prediction, or model behavior was created or changed.
 
 Next: publish the first map layers by manually dispatching the coastal access source audit; then build a separate species-evidence layer from georeferenced source-backed observations/surveys. Do not use access points or park-level fishing guidance as fish-presence markers.
+
+
+## 2026-12-09 | FWC FIM fish survey map evidence layer
+
+Added `scripts/extract_south_florida_fwc_fim_positive_catches.py` and `tests/test_south_florida_fwc_fim_positive_catches.py`. The extractor performs a bounded South Florida FWC/FWRI Inshore FIM SRS query, validates metadata, count and pagination, unique source IDs, WGS84 point coordinates and agreement with source latitude/longitude, and preserves original source attributes in GeoJSON. Summary includes species, gear, sampling-date and TotalNum diagnostics.
+
+Added manual workflow `.github/workflows/south-florida-fish-observation-map.yml` with a separate write-scoped data-branch publication job. Added a clustered FWC survey evidence layer to `web/index.html`, filtered by selected species through exact normalized canonical name matches. Unmatched species records are not displayed. This is positive-catch-only fisheries-independent inshore survey data, not beach access, recreational catch, or an absence-capable survey denominator. The live extraction and data-branch export remain pending manual dispatch. No production inputs, model behavior or predictions changed.
