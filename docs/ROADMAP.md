@@ -1,3 +1,17 @@
+## Next research gate: county and municipal coastal access sources
+
+**Source discovery documented; no new features extracted yet.** See [South Florida Coastal Source Discovery 2026-12-09](SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md). Four authoritative sources are registered in `data/spatial/coastal-fishing-access-sources.json`: Miami-Dade ParkFinder Parks, West Palm Beach Water Resources, Palm Beach County Parks Fishing, and Broward County Parks Fishing. Broward's QAlert merged parks layer is recorded as context-only.
+
+Acceptance sequence:
+1. Run a bounded Miami-Dade ParkFinder query for `FISHING='Yes'`; preserve complete source features, source IDs, metadata and original coordinate representation; validate projected and WGS84 geometry without overwriting either.
+2. Test West Palm Beach Water Resources FeatureServer query access from GitHub Actions. Metadata says the layer is not on an update workflow; proceed only if public access, source terms and stable IDs are confirmed.
+3. Structure PBC and Broward official fishing pages as named research candidates with environment (freshwater/saltwater), access mode (shore/pier/jetty/dock/boat) and source text kept distinct. Do not invent coordinates or treat a park centroid as a fishing position.
+4. Search Broward municipal GIS and Miami-Dade municipal GIS for fishing-specific pier, shoreline and park layers.
+5. Crosswalk only as candidate relationships; no automatic merging. Extend fail-closed tests so unverified access, permission, restrictions, current status and ecological evidence cannot create production opportunities.
+6. Preserve all outputs as research-only. No production source config, scoring, predictions, API changes or `data` branch exports without separate approval.
+
+---
+
 ## Completed milestone: source-preserving coastal bulk ingestion v1
 
 **Validated by manual workflow #32.** [Run #48358322238](https://github.com/markeetox/LUPITA/actions/runs/48358322238) generated and uploaded the research-only artifact. Validation confirmed 801 records (133 FWC structures, 644 DEP access references, 24 DEP inlet-management references), unique source IDs, exact preservation of every original GeoJSON feature, source hashes, role separation, and two co-location groups flagged without merging. The verification matrix contains 133 structures, 36 named candidates and 644 DEP references. All records remain production-ineligible.
