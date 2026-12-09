@@ -2126,3 +2126,10 @@ Transcribed the County's official Fishing page into `data/spatial/research/coast
 Added `tests/test_pbc_parks_fishing_named_candidates.py` to verify counts, category coverage, unique source-entry IDs, retained multi-category memberships, restriction wording, null geometry and production-ineligible status. These are named park candidates only; the page supplies no coordinates or exact casting/access positions. No production or data-branch export.
 
 Next: perform the same source-preserving extraction for Broward County Parks' official Fishing guidance.
+
+
+## 2026-12-09 | Broward County fishing access named-candidate extraction
+
+Transcribed Broward County Parks' official Fishing section (page marked updated August 12, 2026) into `data/spatial/research/coastal_fishing/broward_county_parks_fishing_named_candidates.json`: 28 source-specific access entries. Kept different modes and segments separate, including shorelines, piers, docks, boats, bridges, boardwalk/pier, levee, canals, lake banks and rental boats. Preserved County-described fishery context at Plantation Heritage, C.B. Smith, Tradewinds and West Lake, along with site restrictions and license/catch-and-release notes where stated.
+
+Added `tests/test_broward_county_parks_fishing_named_candidates.py` to validate count/mode totals, stable unique IDs, distinct access records, explicit restrictions, source-described species context, null geometry and production-ineligible status. The page supplies no exact access coordinates. Species context remains source narrative, not site-specific observed fish or model predictions. No production or data-branch export.
