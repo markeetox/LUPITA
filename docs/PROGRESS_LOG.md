@@ -1,3 +1,9 @@
+## 2026-12-09 | DEP coastal access extraction inspected
+
+Manual run [#48313031245](https://github.com/markeetox/LUPITA/actions/runs/48313031245) completed successfully and uploaded `coastal-access-research`. Artifact contents: 644 DEP Public Beach Access Sites points and 24 DEP Coastal Inlet Management points. Beach-access county counts: Broward 180, Collier 53, Lee 55, Martin 18, Miami-Dade 131, Monroe 48, Palm Beach 156, St Lucie 3. The four core counties (Miami-Dade, Broward, Palm Beach, Monroe) contain 515 points; the rectangular envelope also includes 129 neighboring-county records. `FISHING_PIER=Yes` appears on 23 records total, 20 in the four core counties; blank/unspecified values are not No, and the field is not a complete pier inventory. Access status values are 355 Full Access With Parking, 250 Full Access, 39 Limited Access. DEP inlet records: 24 points, 18 managed and 6 unmanaged. All source IDs are unique and point geometries passed validation. These are access/management reference data, not fishing permission, exact casting positions, fish observations or production model inputs. Raw artifacts were inspected but not committed or exported to `data`.
+
+---
+
 ## 2026-12-09 | DEP public beach-access extractor implemented
 
 Identified FDEP's official Coastal Access Guide feature layer at [Public Beach Access Sites, MapServer/1](https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/ORP_APP/MapServer/1), item ID `449259d6e7f64156880397939e7552f2`. Verified Point geometry, source WKID 102967/latest 6439, EPSG:4326 output, pagination, and the layer's access/amenity schema. The schema includes `ACCESS_STATUS`, address, fees, parking, ADA, lifeguard, restroom, shower, boat ramp, `FISHING_PIER`, marina, notes and URL attributes.
