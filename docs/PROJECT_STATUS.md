@@ -1687,3 +1687,12 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 - Schema includes county/name/address, source LonDD/LatDD, structure type, water body, managing entity, hours/days, condition, amenities, license provision, fees, feature verification and visit date.
 - Added `scripts/extract_fwc_pier_finder_south_florida.py` to discover exact source county values and query only the South Florida target county set. Added focused tests and wired both into the manual workflow.
 - Feature records have not yet been downloaded. Source points and operating attributes require current verification; this inventory is not species/catch evidence and is not a production input.
+
+
+## 2026-12-09 | FWC South Florida extractor prepared
+
+- FWC service discovery artifact from [#48319311904](https://github.com/markeetox/LUPITA/actions/runs/48319311904) verified one point FeatureServer layer and its schema.
+- Bounded South Florida extraction script, focused tests and manual workflow step are now on `main`.
+- Coastal audit push run [#48319680823](https://github.com/markeetox/LUPITA/actions/runs/48319680823) passed its focused tests; manual extraction steps were skipped because it was a push event.
+- Full Python CI [#754](https://github.com/markeetox/LUPITA/actions/runs/48319664634) passed 468 tests. Pagination was hardened afterward to handle exact page boundaries; the next manual run will exercise the final version.
+- No FWC feature records have yet been downloaded or committed. The next step is manual workflow dispatch and review of the resulting South Florida GeoJSON and summary.
