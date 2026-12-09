@@ -4,7 +4,7 @@
 
 ParkFinder's `FISHING='Yes'` query returned zero features in both native and WGS84 outputs. The service schema documents a Yes/No coded field, but the full value distribution was not queried. Do not interpret zero matches as absence of fishing parks.
 
-1. **Implemented and CI-validated:** read-only unfiltered count and paginated OBJECTID/FISHING diagnostic, including raw and normalized value distributions, coded domain, unique-ID checks and count completeness. Coastal audit push run #42 passed focused tests; Python CI #774 passed 495 tests. Manually dispatch the source audit to retrieve the live distribution.
+1. **Completed:** unfiltered ParkFinder diagnostic returned 762 records, all `FISHING=No`, with complete pagination and unique IDs. This layer yields no fishing-positive candidates; it does not prove no fishable parks exist. Workflow [#48376020066](https://github.com/markeetox/LUPITA/actions/runs/48376020066).
 2. If the field is populated with Yes records, inspect their names/IDs and decide whether a separate candidate extraction is warranted.
 3. If no Yes values exist, retain the source as a documented zero-yield candidate and move to the West Palm Beach public-query-access test.
 4. No production input, source configuration, scoring, prediction, API or `data` branch change.
