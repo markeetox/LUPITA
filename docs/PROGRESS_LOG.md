@@ -1901,3 +1901,12 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 - Added `tests/test_fwc_pier_finder_extraction.py` and workflow integration. The extraction itself has not yet run; no feature count or county count is claimed.
 - The source layer description and app/web-map modified timestamps indicate historical source content; current update cadence and freshness remain unverified. Verify managing entity details before relying on hours, condition, fees, accessibility or permissions.
 - No records have been committed to production inputs or `data`; no predictions, scores, species profiles or NOAA configuration changed.
+
+
+## 2026-12-09 | FWC service confirmed and extraction tests green
+
+- Reviewed artifact from manual workflow [#48319311904](https://github.com/markeetox/LUPITA/actions/runs/48319311904). It resolved one official FWC point layer, the linked web map and 47 source fields. No records were extracted in that run.
+- Added the bounded South Florida extractor and workflow integration. The push-triggered Coastal access workflow [#48319680823](https://github.com/markeetox/LUPITA/actions/runs/48319680823) passed, including the focused extraction tests; its manual extraction steps were skipped as designed.
+- Full Python CI [#754](https://github.com/markeetox/LUPITA/actions/runs/48319664634) passed: 468 tests, 0 failures.
+- Hardened pagination so a full 2,000-record page always triggers a follow-up query, even if the service omits its transfer-limit flag. This final one-line hardening commit is after CI #754 and will be exercised by the next manual workflow run.
+- Next: manually dispatch the updated workflow on `main`. It will query only discovered source County values matching the South Florida target counties and upload the GeoJSON plus summary artifact. No feature count is claimed until that run completes.
