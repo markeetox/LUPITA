@@ -279,3 +279,12 @@ Naples Pier (FWC FID 348; nearest DEP OBJECTID 579; 2.13 m) illustrates source f
 
 Full source notes and exact URLs are in docs/COASTAL_ACCESS_AUTHORITY_REVIEW_2026-12-09.md; machine-readable queue is data/spatial/research/coastal_fishing/coastal_access_authority_review_queue.json. These proximity pairs are not formal same-site determinations, and none creates species-site evidence or production eligibility.
 
+
+
+## 2026-12-09 | Verification matrix generated and validated
+
+Manual workflow [#48343301463](https://github.com/markeetox/LUPITA/actions/runs/48343301463) successfully generated `coastal-access-verification-matrix.json` in artifact `coastal-access-research` (ID `16305081169`). The matrix contains 133 FWC fishing-structure records, 36 FWC named destination candidates and 644 DEP public beach-access references. The artifact also includes 24 DEP inlet-management points and the source extracts/crosswalk.
+
+All 133 structure records remain unknown for public access, pending authority confirmation for fishing permission, unverified for current operating conditions, not reviewed for restrictions, and not assessed for species presence/catch evidence. All 36 named candidates remain unverified for access, permission and operations. All 169 records have `production_eligible=false`. Proximity links are candidate-only and do not prove same-site identity. No site-specific species associations or production predictions are made.
+
+The matrix is a successful research-only deliverable. Next work is prioritized, site-specific authority verification, with explicit separation of access, fishing permission, current operations, restrictions and ecological evidence. Do not export this matrix to production or the `data` branch without a separate review and approval.
