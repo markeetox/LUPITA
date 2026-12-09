@@ -1,3 +1,7 @@
+## 2026-12-09 | NOAA Yellowtail audit validation complete
+
+The focused audit workflow [#48395307525](https://github.com/markeetox/LUPITA/actions/runs/48395307525) passed, and full Python workflow [#48395307370](https://github.com/markeetox/LUPITA/actions/runs/48395307370) completed with **525 passed, 0 failures, 115 warnings**. Push-triggered runs validated code/tests only; live NOAA acquisition was skipped by design. The next step is manual dispatch of [South Florida Yellowtail SEFCRI data audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml) and inspection of its artifact. No NOAA data rows have yet been downloaded or interpreted.
+
 ## 2026-12-09 | NOAA Yellowtail 2014 raw-data validator implemented
 
 Added a research-only manual workflow at [South Florida Yellowtail SEFCRI data audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml), using `scripts/audit_sefcri_yellowtail_2014.py` and `tests/test_audit_sefcri_yellowtail_2014.py`. It downloads NOAA NCEI accession 0156445's 2014 SEFCRI analysis-ready CSV and species dictionary, validates source schema and sample context, and emits filtered Yellowtail rows plus per-sample statuses. Statuses keep positive records, explicit zero rows, unknown counts, and samples with no Yellowtail row separate. The latter two are not converted to absence. No `data` branch publish step exists.
