@@ -2117,3 +2117,12 @@ Next: allow push CI to validate the diagnostic, then manually run Coastal access
 Manual workflow [#48382051181](https://github.com/markeetox/LUPITA/actions/runs/48382051181) passed the focused tests, including the three WPB diagnostic tests, but the live ArcGIS endpoint returned **499: Token Required**. The request stopped before the total count or five-record sample. No source records, geometry or artifact were retrieved. Downstream extraction and artifact steps were skipped.
 
 This confirms that the layer is not publicly queryable from the GitHub Actions runner without an authorized token. It does not indicate an empty layer. Keep the source restricted and discovery-only; do not attempt to bypass authentication or build a full extractor without City authorization and reuse terms. Next: assess Palm Beach County Parks and Recreation's official Fishing page as a textual authority source. Preserve freshwater/saltwater and shore/pier/jetty categories; no geocoding or production promotion.
+
+
+## 2026-12-09 | Palm Beach County fishing named-candidate extraction
+
+Transcribed the County's official Fishing page into `data/spatial/research/coastal_fishing/pbc_parks_fishing_named_candidates.json`: 15 freshwater shore, 4 freshwater pier, 19 saltwater shore and 9 saltwater pier/jetty entries. Kept repeated park names as distinct category-specific source entries. Preserved page-level license guidance, saltwater guarded-swimming-area restriction, Juno Beach Park pier admission/license note, and Caloosa/Okeeheelee Urban Fishing Program context.
+
+Added `tests/test_pbc_parks_fishing_named_candidates.py` to verify counts, category coverage, unique source-entry IDs, retained multi-category memberships, restriction wording, null geometry and production-ineligible status. These are named park candidates only; the page supplies no coordinates or exact casting/access positions. No production or data-branch export.
+
+Next: perform the same source-preserving extraction for Broward County Parks' official Fishing guidance.
