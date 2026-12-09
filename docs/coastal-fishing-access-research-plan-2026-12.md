@@ -1,7 +1,7 @@
 # Coastal fishing access and all-environment species integration
 
-**Date:** 2026-12-08  
-**Status:** DEP inlet-management extraction reviewed; DEP public beach-access extractor implemented and awaiting workflow run; FWC Pier Finder service discovery remains open  
+**Date:** 2026-12-09  
+**Status:** FWC and DEP coastal source extracts reviewed; FWC/DEP proximity crosswalk completed; South Florida coastal access verification matrix generated and validated as research-only; prioritized authority review underway  
 **Branch:** `main`  
 **Scope:** South Florida pilot, designed for statewide and wider geographic expansion
 
