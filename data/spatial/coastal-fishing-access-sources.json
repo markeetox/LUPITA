@@ -1087,6 +1087,20 @@
       "production_eligible": false,
       "production_change": false,
       "data_branch_publish_pending_manual_dispatch": true
+    },
+    "validation": {
+      "date": "2026-12-09",
+      "python_tests_workflow_run_id": 48390815408,
+      "python_tests_run_number": 791,
+      "python_tests_conclusion": "success",
+      "python_tests_passed": 519,
+      "python_tests_warnings": 115,
+      "map_client_javascript_syntax": "success",
+      "coastal_access_audit_run_id": 48389712203,
+      "coastal_access_audit_run_number": 50,
+      "coastal_access_audit_conclusion": "success",
+      "live_access_extraction_pending_manual_dispatch": true,
+      "fwc_fish_evidence_extraction_pending_manual_dispatch": true
     }
   }
 }
