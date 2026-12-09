@@ -1005,3 +1005,8 @@ Next: review the three FWC geometry-vs-coordinate-attribute discrepancies and th
 The corrected FWC extraction has been cross-checked spatially against the DEP Public Beach Access layer and the existing Monroe FWC destination locators. See `docs/FWC_DEP_COASTAL_ACCESS_CROSSWALK_2026-12-09.md` for thresholds, example pairs, coordinate discrepancies and limitations.
 
 **Next research gate:** resolve FWC FIDs 709, 714 and 715 against the live source; investigate co-located FID pairs 85/86 and 168/169; review Monroe locator mismatches; then verify current access and fishing permission with managing authorities. Do not merge records based on proximity, infer fishing permission from DEP access points, or promote research records into production until independently verified.
+
+
+## 2026-12-09 | Reproducible FWC/DEP crosswalk added
+
+The spatial crosswalk is now reproducible through `scripts/crosswalk_fwc_dep_coastal_access.py`, its focused test module, and the manual Coastal access source audit workflow. The generated JSON report accompanies FWC and DEP source extracts. Push-triggered CI validation is pending; once green, manually dispatch the workflow to regenerate and inspect the combined crosswalk artifact. The remaining research gate is source-level review of FWC coordinate discrepancies/co-located pairs and current access/permission verification. Proximity alone must never merge or promote records.
