@@ -1,3 +1,15 @@
+## Immediate execution checkpoint: Miami-Dade ParkFinder source audit
+
+**Implemented; manual source query pending.** The new `scripts/audit_miami_dade_parkfinder.py` runs a bounded `FISHING='Yes'` query in native WKID 102658 ArcGIS JSON and service-transformed EPSG:4326 GeoJSON, preserving native source features, validating matching unique OBJECTID sets and writing SHA-256 hashes. Six focused tests are wired into the Coastal access audit workflow.
+
+1. Confirm push-triggered focused tests pass.
+2. Manually dispatch Coastal access source audit on `main`.
+3. Inspect actual query count, IDs, county/municipal classes, geometry, metadata, hashes and source terms.
+4. Only then decide whether to build a production-independent reusable source adapter. Keep research-only.
+
+Implementation: `scripts/audit_miami_dade_parkfinder.py`, `tests/test_miami_dade_parkfinder.py`.
+
+---
 ## Next research gate: county and municipal coastal access sources
 
 **Source discovery documented; no new features extracted yet.** See [South Florida Coastal Source Discovery 2026-12-09](SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md). Four authoritative sources are registered in `data/spatial/coastal-fishing-access-sources.json`: Miami-Dade ParkFinder Parks, West Palm Beach Water Resources, Palm Beach County Parks Fishing, and Broward County Parks Fishing. Broward's QAlert merged parks layer is recorded as context-only.
