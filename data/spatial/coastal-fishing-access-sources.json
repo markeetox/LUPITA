@@ -569,6 +569,19 @@
           "https://www.naplesgov.com/media/83511#page=14",
           "https://www.naplesgov.com/media/179391#page=1"
         ]
+      },
+      {
+        "fwc_fid": 20,
+        "name": "Annie's Dock",
+        "dep_objectid": 2117,
+        "distance_m": 8.57,
+        "authority": "Town of Palm Beach",
+        "status": "adopted_ordinance_supports_fishing_from_named_dock_subject_to_restrictions; current_visit_conditions_and_2026_rulemaking_require_recheck",
+        "source_urls": [
+          "https://palmbeach.novusagenda.com/agendapublic/AttachmentViewer.ashx?AttachmentID=42594&ItemID=15867",
+          "https://palmbeach.novusagenda.com/agendapublic/AttachmentViewer.ashx?AttachmentID=37185&ItemID=14215#page=13",
+          "https://citizenportal.ai/articles/12785711/florida/palm-beach-county/town-of-palm-beach/palm-beach-advances-dock-and-seawall-swimming-ban-after-4-1-vote"
+        ]
       }
     ],
     "interpretation": "Official authority information can document fishing access at a named pier but does not prove FWC/DEP same-site identity from proximity alone, nor create species-presence or catch evidence. Current status and dynamic conditions must be checked at time of use. No production eligibility is granted."
