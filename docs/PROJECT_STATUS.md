@@ -1670,3 +1670,10 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 - Extended `.github/workflows/coastal-inlet-audit.yml` so the manual Coastal access source audit runs the FWC discovery tests and uploads `fwc-pier-finder-service-audit.json` alongside the DEP research artifact.
 - Direct ArcGIS item-data inspection was unavailable from the current research interface. The automated runner audit is the next evidence-gathering step; no service URL, layer schema or feature count is claimed yet.
 - No fishing feature records or coordinates were downloaded; no production access records, species profiles, model scores, predictions, NOAA settings or `data` exports changed.
+
+
+## 2026-12-09 | FWC discovery implementation tests passed
+
+- Coastal access source audit push run [#48318543526](https://github.com/markeetox/LUPITA/actions/runs/48318543526) succeeded.
+- Focused tests: 15 DEP inlet tests, 14 DEP beach-access tests and 7 FWC Pier Finder discovery tests passed.
+- This was a push-triggered test run. Manual extraction/discovery steps were skipped as designed; the FWC service endpoint and layer schema remain pending the manual workflow artifact.
