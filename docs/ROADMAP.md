@@ -1193,3 +1193,8 @@ No species profile or production model changes are approved by this research mil
 The research-only downloader/validator is implemented in `scripts/audit_sefcri_yellowtail_2014.py`, with focused tests and manual workflow [South Florida Yellowtail SEFCRI data audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml). Focused tests passed in [run #48395307525](https://github.com/markeetox/LUPITA/actions/runs/48395307525); its live source step was skipped because push events run tests only. Full Python suite [#48395307370](https://github.com/markeetox/LUPITA/actions/runs/48395307370) was still in progress at the time of this entry.
 
 After full CI is green, manually dispatch the workflow and inspect the artifact. Verify actual CSV row count, code dictionary mapping, sample-unit coverage, positive/explicit-zero/unknown/no-target-row counts, and source checksum. Do not treat explicit zero as biological absence until source design/effort and zero-row generation are confirmed. No data branch export, profile edit, or model change is authorized by this research step.
+
+
+## Validation checkpoint: Yellowtail audit ready for manual acquisition
+
+Focused tests passed and full Python suite [#48395307370](https://github.com/markeetox/LUPITA/actions/runs/48395307370) completed with **525 passed, 0 failures, 115 warnings**. The source acquisition step is intentionally manual-only and has not run yet. Next action: manually dispatch [South Florida Yellowtail SEFCRI data audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml), inspect the uploaded artifact and validate actual zero/non-detection semantics before any spatial comparison.
