@@ -1949,4 +1949,13 @@ Next: review the three FWC geometry-vs-coordinate-attribute discrepancies and th
 - Added focused tests in `tests/test_fwc_dep_coastal_access_crosswalk.py` for coordinate validation, haversine distance, nearest DEP matching, coordinate discrepancies and Monroe locator matching.
 - Wired the test and crosswalk into `.github/workflows/coastal-inlet-audit.yml`. Manual runs now upload `fwc-dep-coastal-access-crosswalk.json` alongside the source extracts.
 - The tool preserves all source records and labels proximity results as candidates only. It does not infer fishing permission, fish presence or same-site identity.
-- Push-triggered Coastal access audit [#48331526090](https://github.com/markeetox/LUPITA/actions/runs/48331526090) passed. The new crosswalk test module passed; manual extraction steps were skipped as expected on a push event. Next, manually dispatch the coastal audit to generate and inspect the combined crosswalk artifact.
+- Push-triggered Coastal access audit [#48331526090](https://github.com/markeetox/LUPITA/actions/runs/48331526090) passed. The new crosswalk test module passed; manual extraction steps were skipped as expected on a push event. Manual Coastal access source audit [#48331788013](https://github.com/markeetox/LUPITA/actions/runs/48331788013) completed successfully and generated artifact 16300550523. The automated JSON crosswalk was inspected and reproduced the earlier counts and all unresolved coordinate/co-location findings.
+
+
+## 2026-12-09 | Automated FWC/DEP crosswalk artifact verified
+
+- Manual workflow [#48331788013](https://github.com/markeetox/LUPITA/actions/runs/48331788013) completed successfully; all 15 workflow steps passed and artifact `16300550523` was uploaded.
+- Inspected generated `fwc-dep-coastal-access-crosswalk.json`: 133 FWC points, 644 DEP points; 4/9/15/23/30/41 FWC points have nearest DEP points under 25/50/100/250/500/1,000 m respectively.
+- Monroe crosswalk compares 20 FWC Map It locators with 21 Monroe FWC features; 11, 13 and 15 locators fall within 100, 250 and 500 m respectively.
+- Automated report independently preserves geometry-vs-`LonDD`/`LatDD` discrepancies for FIDs 709, 714, 715 and exact co-located coordinate pairs 85/86 and 168/169.
+- The generated artifact reproduces the previously documented screening results. No source records were merged, moved, deleted, exported to `data`, or promoted to production.
