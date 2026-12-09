@@ -55,6 +55,25 @@ def write_dictionary(path: Path):
         })
 
 
+
+
+def test_species_dictionary_accepts_noaa_published_species_cd_header(tmp_path):
+    path = tmp_path / "noaa_species.csv"
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=["SPECIES_NR", "SPECIES_CD", "SCIENTIFIC_NAME", "COMMON_NAME"],
+        )
+        writer.writeheader()
+        writer.writerow({
+            "SPECIES_NR": "133", "SPECIES_CD": "OCY CHRY",
+            "SCIENTIFIC_NAME": "Ocyurus chrysurus",
+            "COMMON_NAME": "yellowtail snapper",
+        })
+    result = load_yellowtail_codes(path)
+    assert result["species_code"] == "OCY CHRY"
+    assert result["species_nr"] == "133"
+
 def test_species_dictionary_resolves_yellowtail_code(tmp_path):
     path = tmp_path / "species.csv"
     write_dictionary(path)
