@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-09  
 **Branch:** `main`  
-**Status:** Implementation committed; push-triggered validation passed. Manual artifact generation is the next gate.  
+**Status:** Implementation and manual artifact validation passed in workflow [#32](https://github.com/markeetox/LUPITA/actions/runs/48358322238). See [run validation report](COASTAL_STRUCTURE_BULK_INGESTION_RUN_2026-12-09.md).  
 **Classification:** Research-only. No production fishing locations are published.
 
 ## Purpose
