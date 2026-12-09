@@ -526,5 +526,51 @@
     "Access does not imply species presence, abundance, catch probability, or seasonal suitability.",
     "A species-region association does not become a site-specific species record.",
     "Missing access or ecological evidence remains unknown, never false or zero."
-  ]
+  ],
+  "site_specific_authority_reviews": {
+    "review_date": "2026-12-09",
+    "report": "docs/COASTAL_ACCESS_AUTHORITY_REVIEW_2026-12-09.md",
+    "queue": "data/spatial/research/coastal_fishing/coastal_access_authority_review_queue.json",
+    "research_only": true,
+    "records": [
+      {
+        "fwc_fid": 119,
+        "name": "Deerfield Beach International Pier",
+        "dep_objectid": 2101,
+        "distance_m": 8.32,
+        "authority": "City of Deerfield Beach",
+        "status": "current_city_fishing_facility_information_found; current visit conditions require recheck",
+        "source_urls": [
+          "https://www.deerfield-beach.com/1420/International-Fishing-Pier"
+        ]
+      },
+      {
+        "fwc_fid": 417,
+        "name": "Fisher Family Pier",
+        "dep_objectid": 1878,
+        "distance_m": 36.6,
+        "authority": "City of Pompano Beach",
+        "status": "current_city_fishing_facility_information_found; parking context dynamic",
+        "source_urls": [
+          "https://parks.pompanobeachfl.gov/fisher-family-pier/pier-information",
+          "https://parks.pompanobeachfl.gov/beach",
+          "https://dev.parks.pompanobeachfl.gov/press-release/beach-parking-lot-to-close-as-w-development-moves-forward"
+        ]
+      },
+      {
+        "fwc_fid": 348,
+        "name": "Naples Pier",
+        "dep_objectid": 579,
+        "distance_m": 2.13,
+        "authority": "City of Naples",
+        "status": "historical_official_sources_require_current_city_confirmation",
+        "source_urls": [
+          "https://www.naplesgov.com/media/107026#page=38",
+          "https://www.naplesgov.com/media/83511#page=14",
+          "https://www.naplesgov.com/media/179391#page=1"
+        ]
+      }
+    ],
+    "interpretation": "Official authority information can document fishing access at a named pier but does not prove FWC/DEP same-site identity from proximity alone, nor create species-presence or catch evidence. Current status and dynamic conditions must be checked at time of use. No production eligibility is granted."
+  }
 }
