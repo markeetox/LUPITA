@@ -66,3 +66,8 @@ Selected FWC fields are sparse: `Pier_Condi` is populated on 10/133 records, `Re
 5. Keep access evidence separate from species occurrence, habitat suitability, catch evidence and prediction logic.
 
 No species profiles, model weights, scoring gates, predictions, NOAA/source configuration, production APIs or `data` exports were changed.
+
+
+## Reproducibility
+
+Added `scripts/crosswalk_fwc_dep_coastal_access.py` with focused tests in `tests/test_fwc_dep_coastal_access_crosswalk.py`. The manual Coastal access source audit workflow now runs the crosswalk after the FWC and DEP extractions and includes `fwc-dep-coastal-access-crosswalk.json` in the combined research artifact. The script reports nearest-point distances, threshold counts, Monroe locator comparisons, geometry/attribute discrepancies and exact co-located coordinate groups. It does not merge or modify source records and is explicitly research-only.
