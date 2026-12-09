@@ -85,7 +85,7 @@ Focused tests cover native geometry, source fishing attribute, WGS84 bounds and 
 
 ## Next execution sequence
 
-1. Build a bounded Miami-Dade ParkFinder audit: query FISHING='Yes', preserve complete original features, OBJECTIDs, metadata and source geometry; request WGS84 output while retaining original spatial reference and coordinate attributes.
+1. **Completed with unresolved zero-match result:** run #48371315428 queried Miami-Dade ParkFinder FISHING='Yes' successfully but returned zero features. Do not interpret this as no fishing parks. First run an unfiltered FISHING value/count diagnostic before deciding whether the field can support candidate extraction.
 2. Test West Palm Beach public query access from GitHub Actions. If access is denied or terms cannot be established, retain the source as documented but do not build an adapter.
 3. Convert the official PBC and Broward fishing pages into source-preserving named-candidate lists, keeping freshwater/saltwater and shore/pier/dock/boat categories distinct. These lists are authority references, not spatial records.
 4. Search Broward municipal GIS portals and Miami-Dade municipal GIS sources for fishing-specific pier, shoreline and park layers.
@@ -118,3 +118,12 @@ Focused tests cover native geometry, source fishing attribute, WGS84 bounds and 
 - Manual run [#48366684578](https://github.com/markeetox/LUPITA/actions/runs/48366684578) passed all focused tests (including six ParkFinder tests) and reached live source metadata, then failed before feature extraction because the service reported `latestWkid=2236` while the script only accepted 102658. No records or artifact were produced.
 - Corrected the validator to accept the equivalent ArcGIS identifiers 102658 and 2236, use 2236 as the canonical native query WKID, and reject unrelated coordinate systems. Added three tests for the alias pair, current identifier, and unsupported identifier.
 - Code commits: `b43e1cea508f06ac64bdf44f275fd8bfb75e06ec` (audit) and `18bb8ce210129eb1343bda9bb06d70c8a5cf5ec3` (tests). A fresh manual query is still required; no source records have yet been extracted.
+
+
+## Miami-Dade ParkFinder live query result - 2026-12-09
+
+Manual Coastal access source audit [#48371315428](https://github.com/markeetox/LUPITA/actions/runs/48371315428) completed successfully. All 21 substantive audit/extraction steps passed, including the ParkFinder live query, FWC service discovery and extraction, DEP inlet/beach-access extraction, crosswalk, verification matrix and bulk inventory build. Artifact `coastal-access-research` ID `16316682754`, SHA-256 `0ea2cff6ac6ef468a44ef9f2cf2ac33b584904ce7d56f3ef594f072b93b7914c`.
+
+The ParkFinder audit returned **zero features** for `FISHING = 'Yes'`. Native and WGS84 outputs both contain zero features and their empty OBJECTID sets match. This is a successful, complete query response, not evidence that Miami-Dade has no fishable parks. The layer schema documents FISHING as a Yes/No coded field, but the run did not retrieve an unfiltered distribution or independently establish whether any records are coded Yes. Keep this source unresolved and do not interpret zero as absence. Next diagnostic: query the complete layer with only the FISHING field (distinct values/statistics if supported), plus total feature count, before deciding whether the attribute is populated or the filter is unsuitable.
+
+FWC returned 133 South Florida fishing-structure records (106 piers, 16 bridges, 10 jetties, 1 fishing-fingers feature). DEP returned 644 public beach-access references and 24 inlet-management references. The research-only bulk inventory was rebuilt. All outputs remain research-only; no production inputs, model behavior, or `data` branch exports changed.
