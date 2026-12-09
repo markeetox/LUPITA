@@ -1978,3 +1978,15 @@ Next: review the three FWC geometry-vs-coordinate-attribute discrepancies and th
 - Checked City of Fort Pierce's community snapshot, official 2025 Jetty Park release, and City Manager report. They confirm the City-associated Jetty Park fishing jetty and clarify the City lease / USACE jurisdiction relationship. FID 169's `City of Fort Worth` manager attribute conflicts with City materials but was not corrected.
 - Updated the crosswalk report, project status and source registry with provenance and limitations.
 - No source coordinates or attributes changed; no records merged/deleted; no research records promoted or exported to the `data` branch.
+
+## 2026-12-09 | Coastal access verification matrix builder added
+
+- Added a reproducible research-only matrix builder and focused tests.
+- Matrix inputs: 133-record FWC fishing-structure extraction, 644 DEP public beach-access references, 36 FWC named-destination candidates and the generated FWC/DEP proximity crosswalk.
+- Output separates fishing structures, regional named destinations and public-access references rather than merging them into one assumed site inventory.
+- FWC rows preserve source FID/GlobalID, source geometry, LonDD/LatDD attributes, source managing entity, water body, hours/days, status, feature-verification fields and comments.
+- Each FWC record starts with public access, fishing permission, current operating status and restrictions unverified. Every row is ineligible for production by default.
+- DEP nearest-point relationships and Monroe locator matches remain proximity candidates only. Coordinate discrepancy and co-location flags are carried forward without correcting or deleting source records.
+- Added tests for access/permission/ecology separation and preservation of coordinate/co-location flags. Added workflow test and manual artifact-generation steps.
+- The workflow push run and subsequent manual matrix artifact inspection are pending. No production data, species, scoring, predictions, NOAA settings or data exports changed.
+
