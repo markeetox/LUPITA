@@ -1,3 +1,12 @@
+## 2026-12-09 | Miami-Dade ParkFinder audit implementation
+
+Added a research-only bounded source audit for the official Miami-Dade ParkFinder Parks layer. It queries `FISHING='Yes'` twice: native ArcGIS JSON at WKID 102658 to preserve source attributes and geometry, and GeoJSON transformed by the service to EPSG:4326. The audit requires unique and identical OBJECTID sets, validates both geometry representations, preserves metadata and writes SHA-256 hashes. Partial pagination fails closed.
+
+Added six focused tests and wired the audit into the manual Coastal access source workflow. Source extraction is pending manual dispatch; no record count or source result is claimed. No production inputs or `data` exports changed.
+
+See [source discovery report](SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md).
+
+---
 ## 2026-12-09 | South Florida coastal source discovery
 
 Reviewed four new official county/municipal sources and one lower-priority park inventory candidate. Full findings: [SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md](SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md).
