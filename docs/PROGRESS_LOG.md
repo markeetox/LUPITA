@@ -2164,3 +2164,13 @@ Added manual workflow `.github/workflows/south-florida-fish-observation-map.yml`
 
 
 Validation follow-up: Python tests #791 passed (519 passed, 115 warnings), including the new FWC FIM extractor tests and browser JavaScript syntax check. Coastal access audit #50 passed the publisher tests. Live source acquisition and data-branch publication remain pending manual workflow dispatch.
+
+## 2026-12-09 | South Florida five-species evidence comparison
+
+Expanded the South Florida pilot comparison from Bonefish and Permit to five species: Bonefish, Permit, Common Snook, Atlantic Tarpon and Yellowtail Snapper. The three additions were selected to span estuary/river use, seasonal coastal migration and reef-associated adult habitat with shallow juvenile nursery use.
+
+Added `docs/SOUTH_FLORIDA_FIVE_SPECIES_EVIDENCE_COMPARISON_2026-12-09.md`. It synthesizes current regional telemetry, fisheries-independent survey, agency and assessment evidence; compares life stages and ecological dimensions; evaluates fit against the existing 15-site set; and records the actual current profile/scorer compatibility state.
+
+Important results: the 15-site set (8 inlets, 4 cuts, 3 flats) is a useful shared geographic comparison frame but not a universal habitat sample. Bonefish and Permit remain one-active-factor provisional SST pilots. Snook and Tarpon have additional active factors, but several are provisional/partly sourced and their structure mappings use generic site kinds rather than measured habitat. Yellowtail Snapper has an active depth gate although `depth_m` is not registered in the current named-site scorer value-function map; adult reef sites are also missing from the shared 15-site set. The Everglades Snook/Tarpon telemetry study (2016–2021; 92 fish, 69 Snook and 23 Tarpon) is a high-priority common research dataset. SEDAR 64 juvenile Yellowtail and SEFCRI reef-fish survey data are high-priority stage-specific sources.
+
+No species profiles, factor values, ranges, weights, gates, scoring, predictions, API behavior, source configuration or data-branch exports changed. The comparison is an initial bounded literature/source review, not a complete systematic review. Next: audit data-package access/metadata and survey row-level effort, detection and zero semantics before constructing claim-level evidence records.
