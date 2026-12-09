@@ -83,6 +83,9 @@
   .toggle { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; }
   .toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
   .toggle .sw { width: 22px; height: 14px; border-radius: 2px; background: rgba(239,68,68,.35); border: 2px solid #ef4444; }
+  .toggle .sw.amber { background: rgba(245,158,11,.28); border-color: #f59e0b; }
+  .toggle .sw.blue { background: rgba(56,189,248,.24); border-color: #38bdf8; }
+  .access-note { color: var(--muted); font-size: 13px; line-height: 1.35; margin: 2px 0 0 28px; max-width: 320px; }
   .sw.orange { background: rgba(255, 102, 0, 0.3); border-color: var(--accent); }
 
   /* Nola Mode UI */
@@ -320,6 +323,9 @@
       <div class="ctrl-group toggles-group">
         <label class="toggle"><input type="checkbox" id="closuresToggle" checked><i class="sw"></i><span>Show no-fishing areas</span></label>
         <label class="toggle"><input type="checkbox" id="streamToggle" checked><i class="sw orange"></i><span>Show Gulf Stream edge</span></label>
+        <label class="toggle"><input type="checkbox" id="fwcStructuresToggle" checked><i class="sw amber"></i><span>FWC fishing structures</span></label>
+        <label class="toggle"><input type="checkbox" id="depAccessToggle"><i class="sw blue"></i><span>DEP public coastal access</span></label>
+        <div class="access-note">Research layers only. Public access is not fishing permission; neither layer represents fish sightings.</div>
         <div class="nola-mode-container">
           <button id="nolaModeBtn" type="button" class="nola-btn" aria-pressed="false">Nola Mode</button>
           <div class="nola-warning" id="nolaWarning" role="alert">only use this button if you are Nola</div>
@@ -332,6 +338,7 @@
         <span id="status" class="chip">Loading...</span>
         <span id="buoyStatus" class="chip">Buoys: loading...</span>
         <span id="closuresStatus" class="chip">No-fishing areas: loading...</span>
+        <span id="coastalAccessStatus" class="chip">Coastal access layers: loading...</span>
         <details id="healthDetails" class="health-details">
           <summary id="healthSummary" class="chip warn">Data health: loading...</summary>
           <div id="healthContent" class="health-content"><h3>System diagnostics</h3><p>Waiting for the latest published data report.</p></div>
@@ -388,7 +395,7 @@ const REGIONS = {
   canada: { name: "Atlantic Canada & North", bounds: [[-70.0, 42.0], [-50.0, 52.0]], filter: s => s.coords[1] >= 42.0 && s.coords[1] <= 52.0 && s.coords[0] >= -70.0 && s.coords[0] <= -50.0 },
   gulf_mex: { name: "Gulf of Mexico & Mexico", bounds: [[-98.0, 15.0], [-81.0, 30.0]], filter: s => s.coords[1] >= 15.0 && s.coords[1] <= 30.0 && s.coords[0] >= -98.0 && s.coords[0] <= -81.0 }
 };
-let FISH = null, CATALOG = null, BUOYS = null, CLOSURES = null, LATEST = null, SELECTED_SPECIES = [], REGION_FILTER = store.get("fhm.region") || "south_fl";
+let FISH = null, CATALOG = null, BUOYS = null, CLOSURES = null, LATEST = null, DEP_ACCESS = null, FWC_STRUCTURES = null, SELECTED_SPECIES = [], REGION_FILTER = store.get("fhm.region") || "south_fl";
 let NOLA_MODE = false;
 let V1_MODE = false, V1_INDEX = null, V1_LOADING = false, V1_ERROR = "", V1_LOAD_SEQUENCE = 0;
 const V1_DETAIL_CACHE = new Map();
@@ -814,6 +821,82 @@ function spotHTML(id) {
     </div>`;
 }
 
+
+function accessValue(value) {
+  if (value === null || value === undefined || String(value).trim() === "" || String(value).trim().toLowerCase() === "none") return "Not reported";
+  return String(value);
+}
+function accessRows(rows) {
+  return rows.filter(row => row[1] !== undefined && row[1] !== null && String(row[1]).trim() !== "")
+    .map(row => `<dt>${icon(row[2] || "info")}${esc(row[0])}</dt><dd>${esc(accessValue(row[1]))}</dd>`).join("");
+}
+function fwcStructureHTML(p) {
+  const rows = [
+    ["County", p.County, "pin"], ["City", p.City, "pin"], ["Address", p.Address, "pin"],
+    ["Water body", p.Water_Body, "waves"], ["Structure type", p.Pier_Jetty, "anchor"],
+    ["Managing entity", p.Managing_E || p.Manage_Are, "shield"], ["Source-listed hours", p.Hours, "clock"],
+    ["License provided by owner", p.License_Pr, "shield"], ["Park admission required", p.Park_Entra, "info"],
+    ["Pier admission required", p.Pier_Entra, "info"], ["Source-listed fees / notes", p.Comments, "info"],
+    ["FWC source status", p.Status, "info"]
+  ];
+  return `
+    <div class="hero compact" style="--c:#f59e0b"><div><h2>${esc(p.Name || "FWC fishing structure")}</h2><small>FWC Fishing Pier Finder · ${esc(p.Pier_Jetty || "Listed structure")}</small></div></div>
+    <div class="banner" style="border-color:#f59e0b;color:#fcd34d">FWC-listed fishing structure. Source status is not a live confirmation of access, safety, operating hours or fishing permission. Verify with the managing entity.</div>
+    <div class="sec"><h3>${icon("anchor")}Source details</h3><dl>${accessRows(rows)}</dl></div>
+    <div class="sec"><h3>${icon("info")}Evidence limits</h3><p>Coordinates are the FWC source point, not a surveyed structure footprint or exact casting position. This marker is an access-structure record, not a fish observation or prediction.</p>
+      <a href="https://myfwc.com/research/gis/fisheries/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">FWC fisheries GIS source</a>
+    </div>`;
+}
+function depAccessHTML(p) {
+  const rows = [
+    ["County", p.COUNTY, "pin"], ["Beach / city", p.BEACH_OR_CITY_NAME, "pin"], ["Address / location", p.LOCATION_ADDRESS, "pin"],
+    ["Public access status", p.ACCESS_STATUS, "info"], ["Fishing-pier amenity field", p.FISHING_PIER, "anchor"],
+    ["Parking available", p.REGULAR_PARKING, "info"], ["Parking fee", p.PARKING_FEE_AMOUNT || p.PARKING_FEE, "info"],
+    ["Lifeguard field", p.LIFEGUARD, "shield"], ["Restroom field", p.RESTROOM, "info"],
+    ["Boardwalk / trail", p.BOARDWALK_TRAIL, "info"], ["Source notes", p.NOTES, "info"]
+  ];
+  const url = /^https?:\\/\\//i.test(p.WEB_URL || "") ? `<a href="${esc(p.WEB_URL)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Managing authority / site link</a>` : "";
+  return `
+    <div class="hero compact" style="--c:#38bdf8"><div><h2>${esc(p.ACCESS_NAME || "DEP coastal access reference")}</h2><small>Florida DEP · Public coastal access</small></div></div>
+    <div class="banner" style="border-color:#38bdf8;color:#7dd3fc">Public coastal access reference only. This does not establish permission to fish here, a specific casting position, or fish presence.</div>
+    <div class="sec"><h3>${icon("pin")}Source details</h3><dl>${accessRows(rows)}</dl>${url}</div>
+    <div class="sec"><h3>${icon("info")}Evidence limits</h3><p>The DEP point is a public-access reference, not a surveyed shoreline boundary. A Fishing Pier value is an amenity attribute, not a legal fishing-permission determination. Confirm current rules, swimming zones and closures with the managing authority.</p>
+      <a href="https://floridadep.gov/rcp/coastal-access-guide/content/florida-coastal-access-guide" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Florida DEP Coastal Access Guide</a>
+    </div>`;
+}
+function fwcAccessVisible() { return document.getElementById("fwcStructuresToggle").checked; }
+function depAccessVisible() { return document.getElementById("depAccessToggle").checked; }
+function addAccessLayers() {
+  if (DEP_ACCESS && !map.getSource("dep-access")) {
+    map.addSource("dep-access", { type: "geojson", data: DEP_ACCESS });
+    map.addLayer({ id: "dep-access", type: "circle", source: "dep-access",
+      layout: { visibility: depAccessVisible() ? "visible" : "none" },
+      paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 2.5, 9, 5.5, 13, 7],
+        "circle-color": "#38bdf8", "circle-opacity": 0.82, "circle-stroke-color": "#e0f2fe", "circle-stroke-width": 1 } });
+  }
+  if (FWC_STRUCTURES && !map.getSource("fwc-structures")) {
+    map.addSource("fwc-structures", { type: "geojson", data: FWC_STRUCTURES });
+    map.addLayer({ id: "fwc-structures", type: "circle", source: "fwc-structures",
+      layout: { visibility: fwcAccessVisible() ? "visible" : "none" },
+      paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 3.5, 9, 6.5, 13, 8],
+        "circle-color": "#f59e0b", "circle-opacity": 0.96, "circle-stroke-color": "#fff7ed", "circle-stroke-width": 1.5 } });
+  }
+  renderCoastalAccessStatus();
+}
+function renderCoastalAccessStatus() {
+  const chip = document.getElementById("coastalAccessStatus");
+  if (!chip) return;
+  if (!DEP_ACCESS && !FWC_STRUCTURES) {
+    chip.textContent = "Coastal access layers: unavailable";
+    chip.className = "chip warn";
+    return;
+  }
+  const depCount = DEP_ACCESS && Array.isArray(DEP_ACCESS.features) ? DEP_ACCESS.features.length : 0;
+  const fwcCount = FWC_STRUCTURES && Array.isArray(FWC_STRUCTURES.features) ? FWC_STRUCTURES.features.length : 0;
+  chip.textContent = `Research access: ${fwcCount} FWC · ${depCount} DEP`;
+  chip.className = "chip ok";
+}
+
 function closureHTML(p) {
   const link = /^https?:\/\//i.test(p.url || "") ? `<dt>${icon("info")}More info</dt><dd><a href="${esc(p.url)}" target="_blank" rel="noopener">Managing agency page</a></dd>` : "";
   return `
@@ -1000,6 +1083,7 @@ function addData() {
     paint: { "circle-radius": ["interpolate", ["linear"], ["coalesce", ["get", "score"], 0.6], 0.4, 6, 1, 11],
              "circle-color": col, "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 } });
   addBuoys();
+  addAccessLayers();
   bindHandlers();
   if (FISH) {
     if (REGION_FILTER && REGION_FILTER !== "all" && REGIONS[REGION_FILTER]) {
@@ -1081,7 +1165,7 @@ function addBuoys() {
 function bindHandlers() {
   if (handlersBound) return;
   handlersBound = true;
-  const tappable = ["spots", "buoys", "zones-fill", "closures-fill", "stream-line"];
+  const tappable = ["spots", "buoys", "zones-fill", "closures-fill", "stream-line", "fwc-structures", "dep-access"];
   tappable.forEach(layer => {
     map.on("mouseenter", layer, () => { map.getCanvas().style.cursor = "pointer"; });
     map.on("mouseleave", layer, () => { map.getCanvas().style.cursor = ""; });
@@ -1092,7 +1176,9 @@ function bindHandlers() {
     const hits = map.queryRenderedFeatures(box, { layers });
     if (!hits.length) { closeSheet(); return; }
     const f = hits[0];
-    if (f.layer.id === "buoys") { openSheet(buoyHTML(BUOYS[f.properties.idx]), f.geometry.coordinates); setSelected(null); }
+    if (f.layer.id === "fwc-structures") { openSheet(fwcStructureHTML(f.properties), f.geometry.coordinates); setSelected(null); }
+    else if (f.layer.id === "dep-access") { openSheet(depAccessHTML(f.properties), f.geometry.coordinates); setSelected(null); }
+    else if (f.layer.id === "buoys") { openSheet(buoyHTML(BUOYS[f.properties.idx]), f.geometry.coordinates); setSelected(null); }
     else if (f.layer.id === "stream-line") { openSheet(streamHTML(f.properties), e.lngLat); setSelected(null); }
     else if (f.layer.id === "closures-fill") { openSheet(closureHTML(f.properties), e.lngLat); setSelected(null); }
     else if (f.layer.id === "spots") { openSheet(spotHTML(f.properties.spotId), f.geometry.coordinates); setSelected(f.properties.spotId); }
@@ -1224,6 +1310,16 @@ document.getElementById("closuresToggle").checked = store.get("fhm.closures") !=
 document.getElementById("closuresToggle").addEventListener("change", e => {
   store.set("fhm.closures", e.target.checked ? "on" : "off");
   setClosuresVisible(e.target.checked);
+});
+document.getElementById("fwcStructuresToggle").checked = store.get("fhm.fwcStructures") !== "off";
+document.getElementById("fwcStructuresToggle").addEventListener("change", e => {
+  store.set("fhm.fwcStructures", e.target.checked ? "on" : "off");
+  if (map.getLayer("fwc-structures")) map.setLayoutProperty("fwc-structures", "visibility", e.target.checked ? "visible" : "none");
+});
+document.getElementById("depAccessToggle").checked = store.get("fhm.depAccess") === "on";
+document.getElementById("depAccessToggle").addEventListener("change", e => {
+  store.set("fhm.depAccess", e.target.checked ? "on" : "off");
+  if (map.getLayer("dep-access")) map.setLayoutProperty("dep-access", "visibility", e.target.checked ? "visible" : "none");
 });
 function renderClosuresChip() {
   const chip = document.getElementById("closuresStatus");
@@ -1490,6 +1586,13 @@ async function load() {
   if (map.getSource("spots")) addClosures();
   try { STREAM = await getJSON("stream.json"); } catch (err) { console.warn("stream.json failed:", err); STREAM = null; }
   if (map.getSource("spots")) addStream();
+
+  try { DEP_ACCESS = await getJSON("spatial/research/coastal-fishing-access/dep_public_beach_access.geojson"); }
+  catch (err) { console.warn("DEP public coastal access map layer unavailable:", err); DEP_ACCESS = null; }
+  try { FWC_STRUCTURES = await getJSON("spatial/research/coastal-fishing-access/fwc_pier_finder_south_florida.geojson"); }
+  catch (err) { console.warn("FWC fishing structure map layer unavailable:", err); FWC_STRUCTURES = null; }
+  if (map.getSource("spots")) addAccessLayers();
+  renderCoastalAccessStatus();
 
   const chip = document.getElementById("buoyStatus");
   try {
