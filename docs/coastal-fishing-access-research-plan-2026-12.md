@@ -255,3 +255,19 @@ The official FWC GIS page links to the Florida Fishing Pier Finder ArcGIS Web Ap
 The manual FWC service audit in workflow [#48319311904](https://github.com/markeetox/LUPITA/actions/runs/48319311904) succeeded. The official app item `bd38784e43d74550b682e448ef1f7a71` references web map `8460570c0aa04dfb85e31499e2fd0626`, which contains one point FeatureServer layer: `Fishing_Piers_Jetties_and_Bridges_Public/FeatureServer/0` (service item `6158f62bd4fc411f82e5d9dc58ad9238`). Its schema includes county, name/address, source longitude/latitude, structure type, water body, managing entity, hours/days, condition, amenities, accessibility, license provision, fees, feature-verification and visit-date fields. The layer advertises a 2,000-record maximum response.
 
 A bounded research extractor has been added. It discovers the exact source county values, selects the South Florida target counties (Miami-Dade/Dade, Broward, Palm Beach, Monroe, Collier, Lee, Martin and St. Lucie where present), and downloads only those records with original attributes and point geometry. Feature extraction is pending the next manual workflow run. Source point locations are not surveyed structure footprints; operational attributes may be stale; no record proves fish presence or current permission.
+
+## Coastal access verification matrix | 2026-12-09
+
+A reproducible matrix builder now combines the research artifacts without collapsing distinct evidence types:
+
+- FWC fishing-structure inventory records are tracked as official source listings, not current permission confirmations.
+- FWC regional named-destination candidates remain regional discovery evidence, not site-specific access or species evidence.
+- DEP public beach-access records remain supporting access references, not fishing-permission determinations.
+- Nearest-point matches are candidate crosswalks only. No records are merged or assigned same-site identity based on distance.
+- Each FWC structure carries separate verification states for site identity, managing authority, public access, fishing permission, operating status, restrictions/closures and ecological evidence.
+- Unknown values remain unknown; all records default to research-only and production_eligible=false.
+
+Implementation: scripts/build_coastal_access_verification_matrix.py; tests: tests/test_coastal_access_verification_matrix.py; workflow: .github/workflows/coastal-inlet-audit.yml. Manual workflow output is coastal-access-verification-matrix.json.
+
+Next acceptance gate: pass focused tests, generate the manual artifact, confirm counts and unresolved-record flags, then verify current access and fishing permission directly with each managing authority. No production scoring, species-site association or data export is authorized by this matrix.
+
