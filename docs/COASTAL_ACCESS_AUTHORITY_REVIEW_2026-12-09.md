@@ -13,6 +13,7 @@ The first review queue favors FWC fishing-structure records with close DEP publi
 | 1 | Deerfield Beach International Pier (FID 119) | International Fishing Pier (OBJECTID 2101) | 8.32 m | Current City pier page documents fishing access, hours and fees |
 | 2 | Fisher Family Pier (FID 417) | Pompano Beach Fishing Pier (OBJECTID 1878) | 36.60 m | Current City page documents fishing access, hours, fees and pier rules |
 | 3 | Naples Pier (FID 348) | 12th Ave. South / Naples City Pier (OBJECTID 579) | 2.13 m | Official City materials contain stale/conflicting fishing-status information; direct current confirmation needed |
+| 4 | Annie's Dock (FID 20) | East Inlet Dr. Public Dock (OBJECTID 2117) | 8.57 m | Town ordinance explicitly permits fishing from this named dock subject to restrictions; current visit conditions still need checking |
 
 All three distances are nearest-point crosswalk measurements. They do not establish that the DEP point is the pier structure footprint or prove legal access.
 
@@ -107,6 +108,47 @@ Official source:
 - DEP/FWC same-site identity: very close spatial/name candidate, but still a candidate crosswalk, not a formal source identity match.
 
 **Decision:** Do not label Naples Pier as currently open or currently closed to fishing based on the old program guide. Keep current status unknown until the City confirms it or a clearly current official source resolves it.
+
+## 4. Annie's Dock (Palm Beach North End Municipal Dock)
+
+**Source record**
+- FWC FID: 20
+- FWC source name: Annie's Dock
+- FWC source managing entity: Town of Palm Beach
+- FWC source address: N Ocean Blvd. and E Inlet Dr.
+- FWC source water body: Lake Worth Lagoon
+- FWC source hours/days: Sunrise to sunset; Open Daily (source attributes, not independently verified as current)
+- Nearest DEP reference: OBJECTID 2117, “East Inlet Dr. Public Dock”
+- Point separation: 8.57 m
+
+**Official Town evidence**
+
+Town of Palm Beach Ordinance No. 003-2025 amends Town Code Chapter 74. Section 74-162(b) states that fishing is unlawful from Town-owned bridges or docks except that fishing (but not casting a net) is lawful from the Palm Beach North End Municipal Dock, also known as Annie's Dock. Section 74-162(a) prohibits fishing from Town-owned property or adjacent right-of-way along Lake Worth between sunset and sunrise. Section 74-162(e) prohibits fishing within 50 yards north or south of a Town public beach operated, patrolled and guarded by lifeguards. The ordinance was passed on first reading February 11, 2025 and on second/final reading March 4, 2025, and states it takes effect immediately upon passage and approval.
+
+Official source: https://palmbeach.novusagenda.com/agendapublic/AttachmentViewer.ashx?AttachmentID=42594&ItemID=15867
+
+The Town's Recreation and Open Space Element lists Annie's Dock among passive parks and open-space areas maintained by Public Works for the benefit of Town residents, employees and guests. It gives the dock area as 5,406 square feet and locates it north of East Inlet Drive and North Ocean Boulevard. This supports its status as a Town-maintained public place, but is not a current condition, hours or accessibility inspection.
+
+Official source: https://palmbeach.novusagenda.com/agendapublic/AttachmentViewer.ashx?AttachmentID=37185&ItemID=14215#page=13
+
+**Recent rulemaking lead requiring follow-up**
+
+A secondary meeting-transcript service reports that on December 8, 2026 the Town Council approved Ordinance 30-2026 by a 4-1 vote on first reading, with revisions expected before a second reading. The proposal concerns swimming, diving, jumping or otherwise entering the water from specified Town docks and seawalls, including Annie's Dock. The available report does not say that fishing from the dock itself is prohibited. The final ordinance text, second-reading outcome and current codified language have not been independently confirmed from the Town's official meeting record in this review.
+
+Secondary meeting report: https://citizenportal.ai/articles/12785711/florida/palm-beach-county/town-of-palm-beach/palm-beach-advances-dock-and-seawall-swimming-ban-after-4-1-vote
+
+Do not treat the reported first-reading action as a final enacted amendment. Recheck the official Town record before interpreting any new water-entry restriction. Keep it distinct from the existing fishing rule in Ordinance 003-2025.
+
+**Evidence disposition**
+- Fishing from the named Annie's Dock: supported by adopted Town Ordinance 003-2025, with no cast-net use.
+- Fishing time: the Town ordinance prohibits fishing from Town-owned property or adjacent Lake Worth right-of-way between sunset and sunrise; verify exact site signage and current codified text before operational use.
+- Public place context: supported by the Town's passive-park inventory; current physical access, construction and facility conditions still require a live check.
+- Hours: FWC source says sunrise to sunset, but that source attribute is not independently verified as current.
+- Recent 2026 water-entry rulemaking: secondary report indicates first-reading approval; final status/text remains unresolved.
+- DEP/FWC same-site identity: strong name/proximity candidate, not established solely by distance.
+- Species presence and catch evidence: not assessed.
+
+**Disposition:** This is the strongest reviewed example so far of a local authority source explicitly distinguishing one permitted fishing dock from other prohibited Town-owned docks. Keep it research-only and production-ineligible pending current operational and rulemaking checks.
 
 ## What this establishes, and what it does not
 
