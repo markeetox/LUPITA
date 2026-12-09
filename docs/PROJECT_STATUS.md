@@ -1,3 +1,12 @@
+## 2026-12-09 | Miami-Dade ParkFinder audit implemented
+
+Added `scripts/audit_miami_dade_parkfinder.py`, focused tests, and manual workflow integration. The research audit queries source records marked `FISHING='Yes'` in both native ArcGIS JSON (WKID 102658) and service-transformed WGS84 GeoJSON. It preserves complete native source features, compares unique OBJECTID sets between representations, validates point coordinates, records metadata and SHA-256 hashes, and refuses partial pagination.
+
+Focused tests are wired into the Coastal access source audit push workflow. The actual source query runs only on manual dispatch and remains pending. No feature count or extraction result is claimed. No production or `data` branch changes.
+
+Next: wait for push-triggered tests, then manually dispatch the Coastal access source audit and inspect the Miami-Dade artifact before designing a reusable adapter.
+
+---
 ## 2026-12-09 | South Florida coastal source discovery
 
 Created [South Florida Coastal Source Discovery](SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md) and registered four new authoritative sources in `data/spatial/coastal-fishing-access-sources.json`:
