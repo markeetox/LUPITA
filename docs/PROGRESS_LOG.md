@@ -1949,4 +1949,4 @@ Next: review the three FWC geometry-vs-coordinate-attribute discrepancies and th
 - Added focused tests in `tests/test_fwc_dep_coastal_access_crosswalk.py` for coordinate validation, haversine distance, nearest DEP matching, coordinate discrepancies and Monroe locator matching.
 - Wired the test and crosswalk into `.github/workflows/coastal-inlet-audit.yml`. Manual runs now upload `fwc-dep-coastal-access-crosswalk.json` alongside the source extracts.
 - The tool preserves all source records and labels proximity results as candidates only. It does not infer fishing permission, fish presence or same-site identity.
-- Push-triggered workflow validation is pending. After it passes, manually dispatch the coastal audit again to verify the generated crosswalk artifact.
+- Push-triggered Coastal access audit [#48331526090](https://github.com/markeetox/LUPITA/actions/runs/48331526090) passed. The new crosswalk test module passed; manual extraction steps were skipped as expected on a push event. Next, manually dispatch the coastal audit to generate and inspect the combined crosswalk artifact.
