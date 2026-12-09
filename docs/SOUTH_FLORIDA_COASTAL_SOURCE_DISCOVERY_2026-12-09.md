@@ -71,6 +71,18 @@ The source-selection rule remains: ingest original records without assuming they
 | Broward County Fishing page | No, named/narrative list | Yes | Section updated Aug 12, 2026 | High authority reference |
 | Broward QAlert ParkAllMerged | Yes, park layer | No confirmed fishing field | Effective 2021, as-needed updates | Low/context only |
 
+## Miami-Dade ParkFinder audit implementation
+
+Added `scripts/audit_miami_dade_parkfinder.py` and `tests/test_miami_dade_parkfinder.py`, integrated into `.github/workflows/coastal-inlet-audit.yml`.
+
+The audit performs a bounded `FISHING = 'Yes'` query in two representations:
+- Native ArcGIS JSON at source WKID 102658, preserving the complete native source feature attributes and x/y geometry.
+- GeoJSON transformed by the ArcGIS service to EPSG:4326.
+
+It requires both queries to return identical unique OBJECTID sets, validates native and WGS84 point geometry, records layer metadata and query parameters, and writes SHA-256 hashes for both output files. It refuses partial pagination and keeps every output research-only. The two representations are not reconciled by overwriting source coordinates.
+
+Focused tests cover native geometry, source fishing attribute, WGS84 bounds and source identity. The push-triggered workflow will validate the tests; the actual source query runs only on manual dispatch. No feature count or extraction result is claimed until that manual workflow completes and the artifact is inspected.
+
 ## Next execution sequence
 
 1. Build a bounded Miami-Dade ParkFinder audit: query FISHING='Yes', preserve complete original features, OBJECTIDs, metadata and source geometry; request WGS84 output while retaining original spatial reference and coordinate attributes.
