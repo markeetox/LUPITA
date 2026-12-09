@@ -1649,3 +1649,15 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 - The beach-access extraction is pending workflow execution. No feature count, current access status or fishing permission is claimed.
 - `ACCESS_STATUS` and `FISHING_PIER` remain source attributes only. Public beach access and a listed amenity do not establish legal fishing permission or current conditions.
 - No species profiles, ecological evidence links, production geometry, scores, model behavior, API outputs, predictions, NOAA settings or `data` branch exports changed.
+
+
+## 2026-12-09 | DEP coastal access extraction completed
+
+- Manual workflow [#48313031245](https://github.com/markeetox/LUPITA/actions/runs/48313031245) completed successfully on `main`; both DEP extraction steps ran and uploaded artifact `coastal-access-research`.
+- DEP Public Beach Access Sites: 644 Point features, 1 page, unique source OBJECTIDs, all geometries and WGS84 coordinates validated. County counts: Broward 180, Collier 53, Lee 55, Martin 18, Miami-Dade 131, Monroe 48, Palm Beach 156, St Lucie 3.
+- Core South Florida counties Miami-Dade, Broward, Palm Beach and Monroe contain 515 records. The rectangular query envelope also returns 129 records in Collier, Lee, Martin and St Lucie; this is not a strict county-filtered query.
+- `FISHING_PIER` is `Yes` for 23 records across all returned counties, including 20 in the four core counties (Miami-Dade 9, Broward 4, Palm Beach 6, Monroe 1). Most records have blank/unspecified values; blank must not be interpreted as `No`. The attribute is not a comprehensive fishing-pier inventory and does not establish permission.
+- Access status values: 355 `Full Access With Parking`, 250 `Full Access`, 39 `Limited Access`. These are source attributes, not independently verified current conditions.
+- DEP Coastal Inlet Management: 24 points, unique source IDs, validated geometry; county coverage includes Dade 4, Broward 2, Palm Beach 4, plus Collier 8, Lee 5 and Martin 1. 18 marked managed, 6 unmanaged.
+- The beach-access layer has no fish observations, species associations or catch evidence. Its points are access reference locations, not exact casting positions or surveyed shoreline geometry.
+- Artifact inspected locally; no raw DEP data was committed to `main` or exported to `data`. No production scoring, predictions, species profiles or NOAA configuration changed.
