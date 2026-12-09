@@ -2194,3 +2194,9 @@ Key source-access findings:
 - Eggenberger et al. (2025) identifies an EDI package for the Everglades telemetry data: 92 fish (69 Snook, 23 Tarpon), with 326 seasonal movements. DOI verified; package metadata/entities and row-level records not yet inspected.
 
 No raw records were ingested and no coordinates, sites, model factors, profiles, weights, gates, scoring, predictions, APIs, production inputs, or `data` exports changed. Next: implement a bounded research-only validator for the 2014 SEFCRI CSV and inspect the EDI package metadata before any extraction.
+
+## 2026-12-09 | NOAA 2014 Yellowtail research-only validator added
+
+Added `scripts/audit_sefcri_yellowtail_2014.py`, `tests/test_audit_sefcri_yellowtail_2014.py`, and `.github/workflows/south-florida-species-data-audit.yml`. The manual-only workflow downloads the public NCEI 2014 SEFCRI CSV and NOAA species code dictionary, validates schema/year/sample identity/coordinates/sample-context consistency and species code/number mapping, then emits Yellowtail source rows, per-sample status, and a JSON audit. It distinguishes positive rows, explicit zero rows, unknown count values, and sample units with no Yellowtail record. No missing row is turned into zero or absence; no data-branch publishing is configured.
+
+Focused tests passed in workflow [#48395307525](https://github.com/markeetox/LUPITA/actions/runs/48395307525). The live download step was skipped on the push event by design. Full Python tests [#48395307370](https://github.com/markeetox/LUPITA/actions/runs/48395307370) were in progress at log time. Earlier failed focused runs identified code/test-fixture defects and were corrected; they did not run the live NOAA source step. Manual dispatch remains pending after full CI validation.
