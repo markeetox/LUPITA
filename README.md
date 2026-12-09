@@ -1,3 +1,7 @@
+## NOAA Yellowtail SEFCRI raw-data audit (2026-12-09)
+
+A manual-only research workflow now validates NOAA NCEI's 2014 SEFCRI RVC CSV and extracts Yellowtail records with explicit sample statuses. It keeps positive, explicit-zero, unknown-count, and no-target-row states separate; no data-branch export is configured. Focused tests passed; live source acquisition remains pending manual dispatch after full CI. See [workflow](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml) and [data-access audit](docs/SOUTH_FLORIDA_SPECIES_DATA_ACCESS_AUDIT_2026-12-09.md).
+
 ## South Florida five-species data-access audit (2026-12-09)
 
 The five-species cohort is Bonefish, Permit, Common Snook, Atlantic Tarpon, and Yellowtail Snapper. The source-access audit identified a public NOAA NCEI 2014 SEFCRI analysis-ready CSV with sample-unit coordinates, depth, habitat, visibility, species, length, and count fields, plus an EDI data package for the 2025 Everglades Snook/Tarpon telemetry study. Metadata is verified; row-level data and zero/non-detection semantics remain pending inspection. See [South Florida Species Data-Access Audit](docs/SOUTH_FLORIDA_SPECIES_DATA_ACCESS_AUDIT_2026-12-09.md) and [Five-Species Evidence Comparison](docs/SOUTH_FLORIDA_FIVE_SPECIES_EVIDENCE_COMPARISON_2026-12-09.md). No raw observations or production/model changes have been made.
