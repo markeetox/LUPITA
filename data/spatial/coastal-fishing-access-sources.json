@@ -527,12 +527,15 @@
         "FISHING=Yes is not a substitute for current park rules, operating conditions or fishing-zone restrictions.",
         "Query/feature extraction and source licensing/redistribution terms must be confirmed before adapter implementation."
       ],
-      "next_action": "Perform a bounded query for FISHING='Yes'; inspect actual records, unique OBJECTIDs, source metadata, coordinate validity and licensing/terms before designing an adapter.",
+      "next_action": "Dispatch the Coastal access source audit on main; inspect bounded FISHING='Yes' query counts, source IDs, native and WGS84 geometry agreement, metadata, hashes and artifact before deciding on a reusable source adapter.",
       "source_notes": "Official ArcGIS REST layer metadata confirms a point Feature Layer, maxRecordCount 1,000, JSON/GeoJSON/PBF query formats, pagination support, and a FISHING Yes/No field. The schema includes park identity, address, city, managing agency, LAT/LON and amenity attributes. Miami-Dade's GIS data service states most publicly available production data can be downloaded free from its Open Data Hub and that maintenance is performed by the responsible department. Feature count and query result count have not been verified.",
       "references": [
         "https://gisweb.miamidade.gov/ArcGIS/rest/services/ParkFinder/MapServer/0",
         "https://www.miamidade.gov/global/service.page?Mduid_service=ser1468850841882434",
-        "https://opendata.miamidade.gov/"
+        "https://opendata.miamidade.gov/",
+        "scripts/audit_miami_dade_parkfinder.py",
+        "tests/test_miami_dade_parkfinder.py",
+        ".github/workflows/coastal-inlet-audit.yml"
       ]
     },
     {
@@ -806,6 +809,12 @@
     "new_source_records": 4,
     "feature_extraction_performed": false,
     "production_change": false,
-    "data_branch_export": false
+    "data_branch_export": false,
+    "miami_dade_audit_implementation": {
+      "script": "scripts/audit_miami_dade_parkfinder.py",
+      "tests": "tests/test_miami_dade_parkfinder.py",
+      "workflow": ".github/workflows/coastal-inlet-audit.yml",
+      "manual_source_query_pending": true
+    }
   }
 }
