@@ -2110,3 +2110,10 @@ Commits: diagnostic `a709c4fc699b89cbc3a60635fc072a330ebeb0a3`; tests `5bab9c01d
 Next: allow push CI to validate the diagnostic, then manually run Coastal access source audit. The live result will determine whether the City layer can be considered for a separately approved full source-preserving extraction.
 
 ---
+
+
+## 2026-12-09 | West Palm Beach live access check
+
+Manual workflow [#48382051181](https://github.com/markeetox/LUPITA/actions/runs/48382051181) passed the focused tests, including the three WPB diagnostic tests, but the live ArcGIS endpoint returned **499: Token Required**. The request stopped before the total count or five-record sample. No source records, geometry or artifact were retrieved. Downstream extraction and artifact steps were skipped.
+
+This confirms that the layer is not publicly queryable from the GitHub Actions runner without an authorized token. It does not indicate an empty layer. Keep the source restricted and discovery-only; do not attempt to bypass authentication or build a full extractor without City authorization and reuse terms. Next: assess Palm Beach County Parks and Recreation's official Fishing page as a textual authority source. Preserve freshwater/saltwater and shore/pier/jetty categories; no geocoding or production promotion.
