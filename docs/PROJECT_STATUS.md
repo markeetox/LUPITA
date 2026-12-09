@@ -1891,3 +1891,10 @@ Decision: retain the official metadata as discovery evidence only; mark public q
 Reviewed the official Palm Beach County Parks and Recreation Fishing page and persisted 47 category-specific named entries: 15 freshwater shore, 4 freshwater pier, 19 saltwater shore and 9 saltwater pier/jetty. Repeated parks remain separate by source category. The source page's guarded-swimming-area restriction, license notes, Juno Beach Park pier admission/license note, and Caloosa/Okeeheelee Urban Fishing Program context are preserved.
 
 Added `data/spatial/research/coastal_fishing/pbc_parks_fishing_named_candidates.json` and `tests/test_pbc_parks_fishing_named_candidates.py`. The page provides names/localities only; no coordinates or exact access points were created. All 47 records remain research-only and production-ineligible. No production/model/data-branch changes. Next: create the equivalent source-preserving named-candidate list from Broward County Parks' official Fishing guidance.
+
+
+## 2026-12-09 | Broward County fishing access candidates added
+
+Added 28 source-specific fishing access entries from Broward County Parks' official Fishing guidance to `data/spatial/research/coastal_fishing/broward_county_parks_fishing_named_candidates.json`. Distinct access modes and segments remain separate, including shore/shoreline, pier, dock, boat, bridge, boardwalk/pier, levee, canal, lake-bank and rental-boat descriptions. The source's site-level fishery context and restrictions are retained without turning general park descriptions into dated fish observations.
+
+Added `tests/test_broward_county_parks_fishing_named_candidates.py`. All records remain non-spatial and production-ineligible because the source page supplies no exact fishing-access geometry. No species-site predictions, model behavior, production inputs or data-branch exports changed. Next: find authoritative spatial sources and current site-level authority details for Broward/Palm Beach access candidates.
