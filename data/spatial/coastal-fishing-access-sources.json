@@ -484,6 +484,159 @@
         "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers.html",
         "https://gis.myfwc.com/boating_guides/florida_keys/pages/sport_fish.html"
       ]
+    },
+    {
+      "id": "miami-dade-parkfinder-parks",
+      "publisher": "Miami-Dade County",
+      "title": "ParkFinder - Parks (MapServer layer 0)",
+      "source_url": "https://gisweb.miamidade.gov/ArcGIS/rest/services/ParkFinder/MapServer/0",
+      "landing_page": "https://opendata.miamidade.gov/",
+      "source_type": "county_park_inventory_with_fishing_attribute",
+      "intended_use": [
+        "identify Miami-Dade County park candidates with source FISHING=Yes",
+        "cross-check park names and addresses against FWC and DEP access references"
+      ],
+      "known_fields_or_filters": [
+        "OBJECTID",
+        "ID",
+        "NAME",
+        "ADDRESS",
+        "CITY",
+        "ZIPCODE",
+        "PHONE",
+        "CONTACT",
+        "CLASS",
+        "TYPE",
+        "MNGTAGCY",
+        "LAT",
+        "LON",
+        "FISHING",
+        "BOATING",
+        "SWIMMING",
+        "RESTROOM",
+        "ADACOMPLY",
+        "MunicipalCounty"
+      ],
+      "coverage": "Miami-Dade County ParkFinder layer extent; actual returned feature coverage and FISHING=Yes count not yet extracted.",
+      "geometry_status": "Point geometry; source spatial reference WKID 102658 (2236); separate LAT/LON and POINT_X/POINT_Y attributes exist. Extraction must request EPSG:4326 and compare coordinate representations without overwriting.",
+      "access_evidence_status": "FISHING attribute is a source amenity indicator only; current site-level permission and restrictions require authority review.",
+      "limitations": [
+        "Layer metadata does not publish a layer-specific update cadence or last-modified date.",
+        "Miami-Dade GIS says layer maintenance is performed by the responsible department; the County Open Data Hub provides downloadable machine-readable spatial data.",
+        "Point geometry is a park reference, not a surveyed shoreline, pier footprint or casting position.",
+        "FISHING=Yes is not a substitute for current park rules, operating conditions or fishing-zone restrictions.",
+        "Query/feature extraction and source licensing/redistribution terms must be confirmed before adapter implementation."
+      ],
+      "next_action": "Perform a bounded query for FISHING='Yes'; inspect actual records, unique OBJECTIDs, source metadata, coordinate validity and licensing/terms before designing an adapter.",
+      "source_notes": "Official ArcGIS REST layer metadata confirms a point Feature Layer, maxRecordCount 1,000, JSON/GeoJSON/PBF query formats, pagination support, and a FISHING Yes/No field. The schema includes park identity, address, city, managing agency, LAT/LON and amenity attributes. Miami-Dade's GIS data service states most publicly available production data can be downloaded free from its Open Data Hub and that maintenance is performed by the responsible department. Feature count and query result count have not been verified.",
+      "references": [
+        "https://gisweb.miamidade.gov/ArcGIS/rest/services/ParkFinder/MapServer/0",
+        "https://www.miamidade.gov/global/service.page?Mduid_service=ser1468850841882434",
+        "https://opendata.miamidade.gov/"
+      ]
+    },
+    {
+      "id": "west-palm-beach-water-resources",
+      "publisher": "City of West Palm Beach",
+      "title": "Water Resources - fishing access and boat launch parks",
+      "source_url": "https://wpbgisportal.wpb.org/server/rest/services/Watershed/Water_Resources/FeatureServer/0",
+      "source_type": "municipal_fishing_access_and_boat_launch_reference",
+      "intended_use": [
+        "identify City parks categorized as Fishing Site",
+        "identify City parks categorized as Boat Launch or Marina"
+      ],
+      "known_fields_or_filters": [
+        "OBJECTID",
+        "siteid",
+        "name",
+        "fulladdr",
+        "locdesc",
+        "type"
+      ],
+      "coverage": "City of West Palm Beach parks; actual feature count and geographic completeness not yet extracted.",
+      "geometry_status": "Point geometry; source spatial reference WKID 2881 (Florida State Plane East, feet). Must be projected to WGS84 by a validated adapter while preserving source geometry and spatial reference.",
+      "access_evidence_status": "Layer purpose explicitly identifies parks with fishing access or boat launches; it is a location/amenity reference, not a current legal permission or condition determination.",
+      "limitations": [
+        "Source metadata explicitly says the data is not on an update workflow.",
+        "Service is intended as reference for the Water Resource Locator web map.",
+        "Source points represent parks, not surveyed fishing positions or structure footprints.",
+        "Live feature query could not be verified through the research browser because the service redirected to a login page; endpoint/schema metadata is indexed, but public extraction availability remains unresolved.",
+        "Fishing Site, Boat Launch and Marina are distinct source categories and must not be collapsed."
+      ],
+      "next_action": "Verify whether the FeatureServer query endpoint is publicly accessible from a GitHub Actions runner; if so, inspect all records, source IDs, full field schema and original geometry before implementation. Do not build an adapter until access and terms are confirmed.",
+      "source_notes": "Official ArcGIS service metadata states the layer displays City parks with fishing access or boat launches, is maintained by Parks and Recreation/Public Utilities, and is not on an update workflow. The service advertises categories Fishing Site, Boat Launch and Marina. Layer schema fields confirmed in indexed metadata include OBJECTID, siteid, name, fulladdr, locdesc and type. Full record query not yet verified.",
+      "references": [
+        "https://wpbgisportal.wpb.org/server/rest/services/Watershed/Water_Resources/FeatureServer",
+        "https://wpbgisportal.wpb.org/server/rest/services/Watershed/Water_Resources/FeatureServer/0"
+      ]
+    },
+    {
+      "id": "pbc-parks-fishing-authority-list",
+      "publisher": "Palm Beach County Parks and Recreation",
+      "title": "Fishing - official park access and facility list",
+      "source_url": "https://discover.pbc.gov/parks/Amenities/Fishing.aspx",
+      "source_type": "official_park_fishing_access_reference",
+      "intended_use": [
+        "authority reference for named freshwater shore and pier locations",
+        "authority reference for saltwater shore and pier/jetty locations and swimming-area restrictions"
+      ],
+      "known_fields_or_filters": [
+        "named park",
+        "fishing environment",
+        "shore or pier/jetty access",
+        "guarded swimming-area restriction",
+        "license notice"
+      ],
+      "coverage": "Palm Beach County Parks and Recreation managed locations listed on the official Fishing page.",
+      "geometry_status": "No coordinates or geometry supplied by the page; park names only.",
+      "access_evidence_status": "Official county page explicitly describes freshwater shore, freshwater pier, saltwater shore and saltwater pier/jetty fishing locations. Saltwater shore fishing is stated to be permitted outside designated guarded swimming areas.",
+      "limitations": [
+        "Web page is a textual authority list, not a GIS dataset or complete inventory of all public, municipal or private fishing locations.",
+        "Park-level permission does not define exact shoreline segment, pier footprint or casting point.",
+        "Page includes freshwater and saltwater records; environment and access mode must remain separate.",
+        "Current hours, closures, fees and temporary restrictions need separate checks."
+      ],
+      "next_action": "Use as an authority cross-check and named-candidate source; link park names to GIS features only through reviewed candidate matching, not automatic identity.",
+      "source_notes": "Official Palm Beach County page separates freshwater shore, freshwater pier, saltwater shore and saltwater pier/jetty. It explicitly states saltwater shore fishing is permitted outside designated guarded swimming areas and lists individual parks. It is not a downloadable spatial dataset.",
+      "references": [
+        "https://discover.pbc.gov/parks/Amenities/Fishing.aspx",
+        "https://maps.co.palm-beach.fl.us/EGISdata_catalog/"
+      ]
+    },
+    {
+      "id": "broward-county-parks-fishing-guide",
+      "publisher": "Broward County Parks and Recreation",
+      "title": "Things to Do - Fishing",
+      "source_url": "https://www.broward.org/Parks/ThingsToDo",
+      "source_type": "official_park_fishing_access_reference",
+      "intended_use": [
+        "authority reference for named freshwater and saltwater park fishing locations",
+        "distinguish shore-only, pier, dock, boat and restricted areas",
+        "identify municipal/county managed park candidates for GIS discovery"
+      ],
+      "known_fields_or_filters": [
+        "park name",
+        "fishing location description",
+        "shore/pier/dock/boat access",
+        "species/context descriptions",
+        "site-specific restrictions"
+      ],
+      "coverage": "Broward County Parks system; page also references some water access features and facilities.",
+      "geometry_status": "No geometry supplied by the fishing page; named places and narrative location descriptions only.",
+      "access_evidence_status": "Official County Parks content explicitly describes fishing at named locations and includes site-specific mode/restriction statements. It is not a GIS feature layer.",
+      "limitations": [
+        "Page combines fishing opportunities and narrative fishery information; descriptions are not standardized records or georeferenced observations.",
+        "Some entries describe freshwater lakes/canals and others saltwater or Intracoastal locations; do not conflate environments.",
+        "Fishing rules and facilities may change; site pages and managing authority confirmation remain necessary.",
+        "County GIS GeoHub exists, but no fishing-specific GIS layer has yet been verified."
+      ],
+      "next_action": "Create a normalized research-only list of named Broward fishing places from the official page, preserve original page text and section context, then search the GeoHub and municipal portals for matching authoritative spatial layers.",
+      "source_notes": "Official Broward County page section marked Fishing, updated August 12, 2026, names fishing locations including Anne Kolb Nature Center, Brian Piccolo Park, C.B. Smith Park, Hollywood North Beach Park, Markham Park, West Lake Park and others. It distinguishes shoreline, pier, dock and boat fishing and states several local restrictions. County GeoHub is the official GIS discovery portal, but a fishing-specific layer has not been established.",
+      "references": [
+        "https://www.broward.org/Parks/ThingsToDo",
+        "https://geohub-bcgis.opendata.arcgis.com/",
+        "https://www.broward.org/Planning/Pages/GIS.aspx/GISData.htm"
+      ]
     }
   ],
   "planned_location_classes": [
@@ -645,6 +798,14 @@
     },
     "report": "docs/COASTAL_STRUCTURE_BULK_INGESTION_RUN_2026-12-09.md",
     "production_export": false,
+    "data_branch_export": false
+  },
+  "last_source_discovery": {
+    "date": "2026-12-09",
+    "report": "docs/SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md",
+    "new_source_records": 4,
+    "feature_extraction_performed": false,
+    "production_change": false,
     "data_branch_export": false
   }
 }
