@@ -88,7 +88,7 @@ def load_yellowtail_codes(dictionary_path: Path) -> dict:
         sample = handle.read(8192)
         handle.seek(0)
         try:
-            dialect = csv.Sniffer().sniff(sample, delimiters=",;\\t|")
+            dialect = csv.Sniffer().sniff(sample, delimiters=",;\t|")
         except csv.Error:
             dialect = csv.excel
         reader = csv.DictReader(handle, dialect=dialect)
