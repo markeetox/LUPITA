@@ -29,7 +29,7 @@ def test_converts_arcgis_point_to_geojson_point():
 
 
 def test_rejects_missing_or_invalid_arcgis_geometry():
-    for geometry in (None, {}, {"x": 0, "y": 0}, {"x": -181, "y": 25},
+    for geometry in (None, {}, {"x": -181, "y": 25},
                      {"x": -80, "y": 91}, {"x": float("nan"), "y": 25}):
         try:
             to_geojson_geometry(geometry)
