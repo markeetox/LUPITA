@@ -2,7 +2,7 @@
 
 Added `scripts/audit_miami_dade_parkfinder.py`, focused tests, and manual workflow integration. The research audit queries source records marked `FISHING='Yes'` in both native ArcGIS JSON (WKID 102658) and service-transformed WGS84 GeoJSON. It preserves complete native source features, compares unique OBJECTID sets between representations, validates point coordinates, records metadata and SHA-256 hashes, and refuses partial pagination.
 
-Focused tests are wired into the Coastal access source audit push workflow. The actual source query runs only on manual dispatch and remains pending. No feature count or extraction result is claimed. No production or `data` branch changes.
+Focused tests passed in Coastal access source audit [#33](https://github.com/markeetox/LUPITA/actions/runs/48362417718), including the Miami-Dade audit test step. The actual source query was skipped on push by design and remains pending manual dispatch. No feature count or extraction result is claimed. No production or `data` branch changes.
 
 Next: wait for push-triggered tests, then manually dispatch the Coastal access source audit and inspect the Miami-Dade artifact before designing a reusable adapter.
 
