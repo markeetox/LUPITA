@@ -1,3 +1,15 @@
+## 2026-12-09 | Species-profile audit baseline generated and inspected
+
+Manual workflow [#48388057651](https://github.com/markeetox/LUPITA/actions/runs/48388057651) succeeded. JavaScript syntax validation passed and the Python suite reported **509 passed, 0 failed, 115 warnings**. Artifact `lupita-species-audit` ID `16326949329`, SHA-256 `0e31080a28f58ba0045089ee50bceede4ff4837a16801ddb4b9f25c88a15c796`; files: `species-audit.csv`, `species-audit.json`, `species-audit.md`.
+
+Audit summary: 130/130 profiles parsed and structurally valid; zero JSON parse errors and zero model-compatibility issues. All 130 still need biological research or model rebuilding (127 `NEEDS MODEL REBUILD`, 3 `NEEDS RESEARCH`). There are 23 temperature-only site pilots, 68 elevated active-evidence profiles, 590 warnings and 120 info findings. Evidence quality is low for 124 profiles, moderate for 5 and source-documented for 1. The six biological dimensions are a structural review proxy only, not a scientific completeness score; source metadata presence does not prove source credibility or interpretation, and prediction scores/confidence are not calibrated probabilities.
+
+Bonefish and Permit, the initial South Florida habitat-validation pair, each have one active temperature factor, only 1/6 biological review dimensions represented, low evidence quality, elevated evidence risk, provisional SST contribution and no timing source support. This establishes a research baseline, not permission to change model factors or weights. No profiles, scoring, prediction behavior, production inputs or `data` exports changed.
+
+Next: prioritize source-backed Bonefish and Permit research, then review other South Florida species. Record source, date, geographic/ecological scope, life stage, method and limitations for each claim; distinguish habitat suitability from observed occurrence and catch.
+
+---
+
 ## 2026-12-09 | Miami-Dade ParkFinder full-field diagnostic added
 
 Implemented an unfiltered ParkFinder diagnostic in `scripts/audit_miami_dade_parkfinder.py`. It obtains the total layer count, pages through all OBJECTID/FISHING values, checks for duplicate IDs and count mismatches, distinguishes null from blank values, reports normalized Yes/No/unknown/other counts, and preserves the source coded-value domain. The existing bounded native/WGS84 FISHING='Yes' query is unchanged.
