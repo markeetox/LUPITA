@@ -1,0 +1,143 @@
+import csv
+import json
+from pathlib import Path
+
+import pytest
+
+from scripts.audit_sefcri_yellowtail_2014 import (
+    audit_csv,
+    load_yellowtail_codes,
+)
+
+
+COLUMNS = [
+    "PRIMARY_SAMPLE_UNIT", "Year", "Month", "DAY", "STATION_NR",
+    "LAT_DEGREES", "LON_DEGREES", "DEPTH", "UNDERWATER_VISIBILITY",
+    "HABITAT_CD", "RUGOSITY_CD", "SUBREGION_NR", "SPECIES_NR",
+    "SPECIES_CD", "LEN", "NUM", "TIME_SEEN", "MPA_NR", "PROT",
+    "STRAT", "REGION",
+]
+
+
+def write_csv(path: Path, rows):
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=COLUMNS)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def row(psu, station, species_nr, species_code, num, lat=-80.2, lon=26.1, length=20):
+    return {
+        "PRIMARY_SAMPLE_UNIT": str(psu), "Year": "2014", "Month": "6", "DAY": "12",
+        "STATION_NR": str(station), "LAT_DEGREES": str(lat), "LON_DEGREES": str(lon),
+        "DEPTH": "12.5", "UNDERWATER_VISIBILITY": "8", "HABITAT_CD": "A",
+        "RUGOSITY_CD": "1", "SUBREGION_NR": "1", "SPECIES_NR": str(species_nr),
+        "SPECIES_CD": species_code, "LEN": str(length), "NUM": str(num),
+        "TIME_SEEN": "1", "MPA_NR": "0", "PROT": "0", "STRAT": "A",
+        "REGION": "SEFCRI",
+    }
+
+
+def write_dictionary(path: Path):
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=["SPECIES_NR", "Species_Code", "Scientific_name", "Common_name"],
+        )
+        writer.writeheader()
+        writer.writerow({
+            "SPECIES_NR": "123", "Species_Code": "OCY_CHR",
+            "Scientific_name": "Ocyurus chrysurus", "Common_name": "Yellowtail Snapper",
+        })
+        writer.writerow({
+            "SPECIES_NR": "456", "Species_Code": "CEN_UND",
+            "Scientific_name": "Centropomus undecimalis", "Common_name": "Common Snook",
+        })
+
+
+def test_species_dictionary_resolves_yellowtail_code(tmp_path):
+    path = tmp_path / "species.csv"
+    write_dictionary(path)
+    result = load_yellowtail_codes(path)
+    assert result["species_code"] == "OCY_CHR"
+    assert result["species_nr"] == "123"
+
+
+def test_audit_separates_positive_zero_and_missing_species_rows(tmp_path):
+    source = tmp_path / "source.csv"
+    output = tmp_path / "out"
+    write_csv(source, [
+        row(1, 1, 123, "OCY_CHR", 2),
+        row(1, 2, 123, "OCY_CHR", 0),
+        row(1, 3, 456, "CEN_UND", 1),
+        row(1, 4, 123, "OCY_CHR", ""),
+    ])
+    dictionary = {
+        "species_code": "OCY_CHR", "species_nr": "123",
+        "scientific_name": "Ocyurus chrysurus",
+        "common_name": "Yellowtail Snapper", "dictionary_matches": [],
+    }
+    summary = audit_csv(source, dictionary, output)
+    counts = summary["counts"]
+    assert counts["source_rows"] == 4
+    assert counts["unique_sample_units"] == 4
+    assert counts["yellowtail_positive_rows"] == 1
+    assert counts["yellowtail_explicit_zero_rows"] == 1
+    assert counts["yellowtail_unknown_count_rows"] == 1
+    assert counts["sample_units_with_no_yellowtail_record"] == 1
+    assert summary["interpretation"]["no_yellowtail_record_is_absence"] is False
+    statuses = list(csv.DictReader((output / "yellowtail_2014_sefcri_sample_status.csv").open()))
+    assert {item["yellowtail_sample_status"] for item in statuses} == {
+        "positive_observation", "explicit_zero_record",
+        "yellowtail_record_count_unknown", "no_yellowtail_record",
+    }
+
+
+def test_audit_rejects_coordinates_outside_accession_bounds(tmp_path):
+    source = tmp_path / "source.csv"
+    write_csv(source, [row(1, 1, 123, "OCY_CHR", 1, lat=28.0)])
+    dictionary = {
+        "species_code": "OCY_CHR", "species_nr": "123",
+        "scientific_name": "Ocyurus chrysurus",
+        "common_name": "Yellowtail Snapper", "dictionary_matches": [],
+    }
+    with pytest.raises(ValueError, match="outside NCEI accession bounds"):
+        audit_csv(source, dictionary, tmp_path / "out")
+
+
+def test_audit_rejects_species_code_number_disagreement(tmp_path):
+    source = tmp_path / "source.csv"
+    write_csv(source, [row(1, 1, 123, "CEN_UND", 1)])
+    dictionary = {
+        "species_code": "OCY_CHR", "species_nr": "123",
+        "scientific_name": "Ocyurus chrysurus",
+        "common_name": "Yellowtail Snapper", "dictionary_matches": [],
+    }
+    with pytest.raises(ValueError, match="code/number disagreement"):
+        audit_csv(source, dictionary, tmp_path / "out")
+
+
+def test_audit_rejects_inconsistent_sample_context(tmp_path):
+    source = tmp_path / "source.csv"
+    first = row(1, 1, 123, "OCY_CHR", 1)
+    second = row(1, 1, 456, "CEN_UND", 1, lat=-80.5)
+    write_csv(source, [first, second])
+    dictionary = {
+        "species_code": "OCY_CHR", "species_nr": "123",
+        "scientific_name": "Ocyurus chrysurus",
+        "common_name": "Yellowtail Snapper", "dictionary_matches": [],
+    }
+    with pytest.raises(ValueError, match="Inconsistent sample context"):
+        audit_csv(source, dictionary, tmp_path / "out")
+
+
+def test_audit_rejects_missing_required_columns(tmp_path):
+    source = tmp_path / "source.csv"
+    source.write_text("Year,NUM\n2014,1\n", encoding="utf-8")
+    dictionary = {
+        "species_code": "OCY_CHR", "species_nr": "123",
+        "scientific_name": "Ocyurus chrysurus",
+        "common_name": "Yellowtail Snapper", "dictionary_matches": [],
+    }
+    with pytest.raises(ValueError, match="missing required columns"):
+        audit_csv(source, dictionary, tmp_path / "out")
