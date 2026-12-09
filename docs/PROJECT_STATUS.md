@@ -1877,3 +1877,10 @@ A secondary meeting-transcript service reports Ordinance 30-2026 passed first re
 Added Annie's Dock as authority review order 4 in data/spatial/research/coastal_fishing/coastal_access_authority_review_queue.json, added the evidence to docs/COASTAL_ACCESS_AUTHORITY_REVIEW_2026-12-09.md, and registered it in data/spatial/coastal-fishing-access-sources.json. FWC/DEP proximity remains candidate-only; current site conditions and the 2026 ordinance require follow-up. Species presence is not assessed and production_eligible=false.
 
 No source geometry or source attributes were changed. No records were merged/deleted. No production access, ecological links, scores, predictions or data-branch exports were created.
+
+
+## 2026-12-09 | West Palm Beach source access result
+
+Manual source audit [#48382051181](https://github.com/markeetox/LUPITA/actions/runs/48382051181) passed all focused test steps, then the live West Palm Beach Water Resources diagnostic received ArcGIS REST **499: Token Required**. It stopped before count or sample retrieval. No records or artifact were produced. This is an authenticated-access restriction, not an empty dataset or a code/test failure.
+
+Decision: retain the official metadata as discovery evidence only; mark public query access restricted. Do not build an extractor or attempt to bypass authentication. Reconsider only if the City supplies authorized access and reuse terms. Next source: Palm Beach County Parks and Recreation's official Fishing page, treated as a textual authority list rather than spatial data. No production or data branch changes.
