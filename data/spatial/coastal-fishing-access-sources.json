@@ -612,5 +612,39 @@
     "production_input": false,
     "data_branch_export": false,
     "report": "docs/COASTAL_ACCESS_VERIFICATION_MATRIX_RUN_2026-12-09.md"
+  },
+  "last_bulk_inventory_audit": {
+    "workflow_run_id": 48358322238,
+    "workflow_url": "https://github.com/markeetox/LUPITA/actions/runs/48358322238",
+    "branch": "main",
+    "commit": "2a67be3935c7986416de5b2e6984fea211ce1029",
+    "artifact_name": "coastal-access-research",
+    "artifact_id": 16311417530,
+    "artifact_sha256": "0d52872a566e05bb33e0d5ea9cc2783cc8d639d430affe29fc83df652290f061",
+    "inventory_generated_utc": "2026-12-09T17:11:16.457531+00:00",
+    "status": "research_only",
+    "counts": {
+      "fwc_fishing_structures": 133,
+      "dep_public_access_references": 644,
+      "dep_inlet_management_references": 24,
+      "total_source_records": 801,
+      "verification_matrix_named_candidates": 36
+    },
+    "validation": {
+      "all_source_ids_unique": true,
+      "all_source_features_exactly_preserved": true,
+      "source_role_separation": true,
+      "exact_coordinate_co_location_groups_flagged_not_merged": 2,
+      "all_records_production_eligible_false": true,
+      "verification_matrix_all_structures_and_named_candidates_production_eligible_false": true
+    },
+    "source_input_sha256": {
+      "fwc": "7a8d19545bcfe39ef0a9650628022e518ee1c26af2c09a89f357aabc7f8f5362",
+      "dep_public_access": "2899093b479d6bd08e0f52978f9df13ba25fc96b911085ba7dd8b9ea30091819",
+      "dep_inlet_management": "2781fbcb6a0edf643d004dceef0626bc329b533625e5977d6bf4fd64d4a4599b"
+    },
+    "report": "docs/COASTAL_STRUCTURE_BULK_INGESTION_RUN_2026-12-09.md",
+    "production_export": false,
+    "data_branch_export": false
   }
 }
