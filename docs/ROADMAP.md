@@ -1,12 +1,13 @@
 ## Immediate execution checkpoint: Miami-Dade ParkFinder source audit
 
-**Implemented; manual source query pending.** The new `scripts/audit_miami_dade_parkfinder.py` runs a bounded `FISHING='Yes'` query in native WKID 102658 ArcGIS JSON and service-transformed EPSG:4326 GeoJSON, preserving native source features, validating matching unique OBJECTID sets and writing SHA-256 hashes. Six focused tests are wired into the Coastal access audit workflow.
+**Implementation corrected; fresh manual source query pending.** The manual run [#48366684578](https://github.com/markeetox/LUPITA/actions/runs/48366684578) passed focused tests but stopped at metadata validation because the service reported current `latestWkid=2236` while the script accepted only legacy WKID 102658. The audit now accepts the documented equivalent identifiers 102658/2236, requests native output using 2236, preserves the source spatial-reference metadata, and rejects unrelated WKIDs. Three tests were added. Commits: `b43e1cea508f06ac64bdf44f275fd8bfb75e06ec` and `18bb8ce210129eb1343bda9bb06d70c8a5cf5ec3`.
 
-1. **Completed:** push-triggered Coastal audit [#33](https://github.com/markeetox/LUPITA/actions/runs/48362417718) passed all focused steps, including the Miami-Dade audit tests.
-2. **First manual attempt failed safely:** [run #48362805608](https://github.com/markeetox/LUPITA/actions/runs/48362805608) reached ParkFinder but stopped at a field-name casing mismatch (`MUNICIPALCOUNTY` vs source `MunicipalCounty`); no records were extracted. The validator was corrected in commit `f645008670e414e43e590aca4d0469725c14b1bb`.
-3. **Push tests reconfirmed:** Coastal source audit [#35](https://github.com/markeetox/LUPITA/actions/runs/48363922919) passed all focused steps, including the Miami-Dade audit tests. Rerun the manual Coastal access source audit on `main` to execute the actual query.
-3. Inspect actual query count, IDs, county/municipal classes, geometry, metadata, hashes and source terms.
+1. **Completed:** focused tests in run #48366684578 passed before the live query step.
+2. **Corrected:** WKID alias handling and regression tests are committed on `main`.
+3. **Pending:** manually rerun the Coastal access source audit on `main`; inspect actual feature count, IDs, county/municipal classes, native/WGS84 geometry identity, metadata, hashes and artifact.
 4. Only then decide whether to build a production-independent reusable source adapter. Keep research-only.
+
+Run #48366684578 produced no feature records or artifact. No production or `data` branch changes.
 
 Implementation: `scripts/audit_miami_dade_parkfinder.py`, `tests/test_miami_dade_parkfinder.py`.
 
