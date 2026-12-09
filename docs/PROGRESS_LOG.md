@@ -4,7 +4,7 @@ Implemented an unfiltered ParkFinder diagnostic in `scripts/audit_miami_dade_par
 
 Commits: `c5b8372fdccbba147fc692f22f0140c417a1c559`, `46c57278e43f4cf02a1d64712ab288bb508ba373`, `268ddf2eab480bb60f9c738e3ee911a8af1956d6`.
 
-Validation runs are pending: [Coastal source audit #42](https://github.com/markeetox/LUPITA/actions/runs/48374740231) and [Python tests #774](https://github.com/markeetox/LUPITA/actions/runs/48374740051). After CI passes, manually run the source audit to collect the actual distribution. No production or `data` export changes.
+Validation passed: [Coastal source audit #42](https://github.com/markeetox/LUPITA/actions/runs/48374740231) passed all focused audit tests; [Python tests #774](https://github.com/markeetox/LUPITA/actions/runs/48374740051) passed **495 tests, 0 failures**. Next, manually run the source audit to collect the actual distribution. No production or `data` export changes.
 
 ---
 
