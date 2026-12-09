@@ -1941,3 +1941,12 @@ Next: review the three FWC geometry-vs-coordinate-attribute discrepancies and th
 - Three geometry/coordinate-attribute discrepancies (FIDs 709, 714, 715) and two co-located coordinate pairs (85/86 and 168/169) remain unresolved and are not silently reconciled or deduplicated.
 - Detailed results and next gates: `docs/FWC_DEP_COASTAL_ACCESS_CROSSWALK_2026-12-09.md`.
 - No research records were exported to `data`; no production, species, scoring, prediction or NOAA/source-configuration behavior changed.
+
+
+## 2026-12-09 | Reproducible coastal access crosswalk implemented
+
+- Added `scripts/crosswalk_fwc_dep_coastal_access.py` to calculate nearest FWC-to-DEP point distances, distance threshold counts, Monroe FWC locator comparisons, geometry-vs-coordinate-attribute discrepancies and exact co-located coordinate groups.
+- Added focused tests in `tests/test_fwc_dep_coastal_access_crosswalk.py` for coordinate validation, haversine distance, nearest DEP matching, coordinate discrepancies and Monroe locator matching.
+- Wired the test and crosswalk into `.github/workflows/coastal-inlet-audit.yml`. Manual runs now upload `fwc-dep-coastal-access-crosswalk.json` alongside the source extracts.
+- The tool preserves all source records and labels proximity results as candidates only. It does not infer fishing permission, fish presence or same-site identity.
+- Push-triggered workflow validation is pending. After it passes, manually dispatch the coastal audit again to verify the generated crosswalk artifact.
