@@ -1205,3 +1205,8 @@ Focused tests passed and full Python suite [#48395307370](https://github.com/mar
 The first manual run [#48397428622](https://github.com/markeetox/LUPITA/actions/runs/48397428622) downloaded both NOAA files but failed at species dictionary parsing. No artifact or extracted observations were produced. The adapter now detects common CSV delimiters and reports actual headers; the workflow retains source files and a download manifest on failure. Focused validation [#48398613657](https://github.com/markeetox/LUPITA/actions/runs/48398613657) passed 7/7 tests. Full Python CI [#48398539998](https://github.com/markeetox/LUPITA/actions/runs/48398539998) was still in progress at this checkpoint.
 
 After full CI passes, manually rerun [South Florida Yellowtail SEFCRI data audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml). Inspect the retained source artifact if parsing still fails. Do not interpret zero/no-record states or publish data until source encoding and sampling denominator are verified.
+
+
+## Validation checkpoint: Yellowtail adapter ready for next live run
+
+The corrected NOAA dictionary adapter passed 7/7 focused tests in [#48398633513](https://github.com/markeetox/LUPITA/actions/runs/48398633513). Full Python CI [#48398633320](https://github.com/markeetox/LUPITA/actions/runs/48398633320) passed 526 tests, 0 failures, 115 warnings. Push events skip the manual NOAA download. The manual workflow now preserves downloaded source files and a manifest on failure. Next: manually dispatch the [Yellowtail SEFCRI audit workflow](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml), then inspect either the completed audit or diagnostic artifact.
