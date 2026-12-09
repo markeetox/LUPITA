@@ -51,9 +51,9 @@
       "id": "fdep-coastal-access-guide",
       "publisher": "Florida Department of Environmental Protection, Florida Coastal Management Program",
       "title": "Florida Coastal Access Guide",
-      "source_url": "https://floridadep.gov/rcp/coastal-access-guide/content/florida-coastal-access-guide",
+      "source_url": "https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/ORP_APP/MapServer/1",
       "access_map_url": "https://ca.dep.state.fl.us/",
-      "source_type": "official_public_coastal_access_inventory",
+      "source_type": "official_public_coastal_beach_access_feature_layer",
       "intended_use": [
         "public beach access",
         "shoreline access context",
@@ -63,17 +63,39 @@
         "fees"
       ],
       "coverage": "Florida coastline, including Atlantic coast and South Florida",
-      "geometry_status": "official_interactive_map_identified_raw_layer_pending",
+      "geometry_status": "official_feature_layer_and_schema_verified; extraction_implemented_pending_workflow_run",
       "access_evidence_status": "public_coastal_access_only_not_fishing_permission",
       "limitations": [
         "Public beach access does not establish that fishing is permitted at that access point.",
-        "Site-specific municipal, county, state-park, swimming-zone, wildlife, and time restrictions must be checked independently.",
-        "Raw feature-service endpoint and update cadence remain to be verified."
+        "FISHING_PIER is an amenity attribute in a beach-access record, not a legal fishing-permission determination.",
+        "ACCESS_STATUS and amenity fields preserve DEP source values but do not replace current verification with the managing authority.",
+        "Point geometry is a public-access reference point, not a surveyed shoreline boundary or exact casting position.",
+        "Site-specific municipal, county, state-park, swimming-zone, wildlife and time restrictions must be checked independently.",
+        "The layer contains no fish observations, species associations, catch rates or fishing predictions."
       ],
-      "next_action": "The FWC regional guide provides named fishing destinations; continue identifying the DEP guide's raw beach-access service separately and do not treat inlet-management points as beach access.",
+      "next_action": "Run the coastal access audit workflow to extract the South Florida envelope, inspect county coverage and source attributes, and verify source freshness/update metadata before using records as candidate access context.",
       "references": [
+        "https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/ORP_APP/MapServer/1",
+        "https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/ORP_APP/MapServer/1/iteminfo",
         "https://floridadep.gov/rcp/coastal-access-guide/content/florida-coastal-access-guide",
         "https://floridadep.gov/comm/comm/content/florida-beach-access"
+      ],
+      "service_url": "https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/ORP_APP/MapServer",
+      "layer_id": 1,
+      "service_item_id": "449259d6e7f64156880397939e7552f2",
+      "geometry_type": "Point",
+      "source_spatial_reference": "WKID 102967 (latest WKID 6439)",
+      "output_spatial_reference": "EPSG:4326",
+      "known_fields_or_filters": [
+        "county and access/site names",
+        "source longitude and latitude attributes plus point geometry",
+        "location address",
+        "access status",
+        "entrance and parking fee fields",
+        "parking capacity and ADA parking fields",
+        "lifeguard, restroom, shower and accessibility fields",
+        "boat ramp, fishing pier and marina amenity fields",
+        "public website and notes"
       ]
     },
     {
