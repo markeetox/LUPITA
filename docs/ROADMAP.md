@@ -1143,3 +1143,6 @@ Added a provenance-checked publisher for the complete DEP public beach-access an
 Prepared a bounded South Florida FWC/FWRI Inshore FIM SRS positive-catch extraction and a manual workflow that publishes its source-preserving GeoJSON and summary to the data branch. The web map now has a separate clustered fish-survey layer filtered by selected species using exact normalized canonical names. The source is positive-catch-only and has no zero-catch denominator; points are inshore survey stations, not beach-access points, recreational catches, or proof of current occupancy. The first live extraction and data-branch publish are pending manual dispatch.
 
 **Next:** run and inspect the FWC fish-observation workflow; review record counts, species/gear/date coverage and unmatched catalog names. Then identify direct surf-zone/beach observation sources. Do not label the FIM points as beach sightings or infer absence from missing records.
+
+
+**Code validation complete:** Python tests #791 passed (519 passed, 115 warnings); map JavaScript syntax check passed; coastal access audit #50 passed focused publisher tests. **Operational step pending:** manually dispatch the coastal access source audit and the FWC fish-observation map workflow so the validated source layers are generated and published to the data branch.
