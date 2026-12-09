@@ -79,7 +79,7 @@
         "A listed structure does not establish current public access, fishing permission, target-species presence, abundance or catch probability.",
         "Blank or unknown source attributes remain unknown, not No."
       ],
-      "next_action": "Resolve FWC FIDs 709, 714 and 715 against the live source; investigate co-located FID pairs 85/86 and 168/169 and Monroe locator mismatches; verify current access and fishing permission with managing authorities before promotion.",
+      "next_action": "Obtain FWC source-owner confirmation for FIDs 709, 714, 715, 85/86 and 168/169; retain all source representations until then. Verify current access and fishing permission with managing authorities before promotion.",
       "source_notes": "FWC's official GIS page links to the ArcGIS Web AppBuilder application (item ID bd38784e43d74550b682e448ef1f7a71). FWC describes the finder as covering publicly accessible fishing piers, jetties, fishing-specific bridges and fishing fingers, with filters for county, feature name, city, feature type and whether pier owners provide a fishing license. Direct access to the ArcGIS item data endpoint was not available during this inspection; no underlying feature service or feature count is claimed. An automated research-only audit was added at scripts/audit_fwc_pier_finder.py and wired into the manual Coastal access source audit workflow. It resolves the app item, linked web map, operational layer URLs and layer schemas without downloading features. The workflow artifact must be reviewed before any extraction is designed. Workflow #48319311904 successfully resolved the app to web map 8460570c0aa04dfb85e31499e2fd0626 and one point FeatureServer layer, Fishing_Piers_Jetties_and_Bridges_Public/0 (service item 6158f62bd4fc411f82e5d9dc58ad9238). Layer maxRecordCount is 2,000; source layer description is Piers_Jetties_Bridges_01032020. A bounded research extraction script now discovers actual County values and queries only the South Florida target county set. Feature records have not yet been downloaded. Manual extraction workflow #48322885849 returned 133 records: Broward 19, Collier 6, Lee 23, Martin 12, Miami-Dade 10, Monroe 21, Palm Beach 28 (one source value is `Palm beach`) and St. Lucie 14. Structure types: 106 Fishing Pier, 16 Fishing Bridge, 10 Fishing Jetty and 1 Fishing Fingers. Review found that the first artifact serialized ArcGIS x/y geometry objects without GeoJSON conversion; extractor corrected in commit 3f844f836f14343397e499a58ffbf64d0bd6359d, with focused tests in c030ced4f764e5808ea204f78be560d8ec9bc1f4. Corrected artifact is pending a fresh manual run. First artifact is not valid GeoJSON for spatial consumers and must not be used in maps or overlays. Corrected manual extraction workflow #48328657124 completed successfully on 2026-12-09 (artifact 16295249026). The corrected GeoJSON contains 133 valid WGS84 Point features and 133 unique FIDs. County counts: Broward 19, Collier 6, Lee 23, Martin 12, Miami-Dade 10, Monroe 21, Palm Beach 27 plus one source value `Palm beach`, St. Lucie 14. Structure types: 106 Fishing Pier, 16 Fishing Bridge, 10 Fishing Jetty, 1 Fishing Fingers. Three records have geometry coordinates that differ from LonDD/LatDD attributes: FID 709, 714 and 715; both representations are preserved. Two exact geometry-coordinate pairs occur in separate records: FIDs 85/86 and 168/169; no duplicate was removed. The corrected artifact passed geometry type, coordinate-pair, finite-value, WGS84 bounds and source-FID uniqueness checks. DEP extraction in the same workflow returned 24 inlet-management reference points and 644 public beach-access reference points. The FWC and DEP artifacts remain research-only; no production or data-branch export occurred. Manual bounded South Florida extraction and crosswalk are now operational: corrected extraction workflow #48328657124 returned 133 valid WGS84 GeoJSON Point records; workflow #48331788013 generated and verified artifact 16300550523. Automated nearest-point screening compared these 133 records to 644 DEP beach-access points and 20 Monroe Map It locator candidates to 21 Monroe FWC records. Full threshold counts and unresolved coordinate discrepancies/co-located FID pairs are documented in docs/FWC_DEP_COASTAL_ACCESS_CROSSWALK_2026-12-09.md. Proximity does not establish identity, permission, public access or fish presence.",
       "references": [
         "https://myfwc.com/research/gis/fisheries/",
@@ -204,6 +204,64 @@
           "interpretation": "Possible attribute/coordinate quality issues only; no coordinate corrections, record merges or deletions authorized.",
           "report": "docs/FWC_DEP_COASTAL_ACCESS_CROSSWALK_2026-12-09.md"
         }
+      },
+      "flagged_record_verification_review": {
+        "review_date": "2026-12-09",
+        "review_status": "public_authority_cross_check_completed_source_owner_confirmation_pending",
+        "research_only": true,
+        "source_requery_performed": false,
+        "records": {
+          "709": {
+            "name": "C.B. Smith Park - West Pier",
+            "independent_evidence": "Broward County official fishing guidance confirms shoreline and pier fishing at C.B. Smith Park.",
+            "evidence_url": "https://www.broward.org/Parks/ThingsToDo",
+            "unresolved": "Official guidance does not identify the West Pier footprint or determine whether GeoJSON geometry or LonDD/LatDD is authoritative; 298.4 m separation remains unresolved."
+          },
+          "714": {
+            "name": "John Prince Park, South - Square Lake",
+            "independent_evidence": "Palm Beach County confirms four park fishing piers and identifies Square Lake and Lake Osborne on its park map.",
+            "evidence_urls": [
+              "https://discover.pbc.gov/parks/locations/John-Prince.aspx",
+              "https://discover.pbc.gov/parks/Publications/JohnPrinceParkMap.pdf"
+            ],
+            "unresolved": "Official map does not provide a coordinate-to-record crosswalk; 1,628.4 m geometry/attribute separation remains unresolved."
+          },
+          "715": {
+            "name": "John Prince Park, North - PAvillion 3",
+            "independent_evidence": "Palm Beach County confirms four park fishing piers and identifies Square Lake and Lake Osborne on its park map.",
+            "evidence_urls": [
+              "https://discover.pbc.gov/parks/locations/John-Prince.aspx",
+              "https://discover.pbc.gov/parks/Publications/JohnPrinceParkMap.pdf"
+            ],
+            "unresolved": "Official map does not provide a coordinate-to-record crosswalk; 549.0 m geometry/attribute separation remains unresolved."
+          },
+          "85/86": {
+            "names": [
+              "Channel Five Fishing Pier - East",
+              "Channel Five Fishing Pier - West"
+            ],
+            "independent_evidence": "FWC official Keys directory and West detail page document Channel Five West at US-1 MM 71; directory does not list an East counterpart.",
+            "evidence_urls": [
+              "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers.html",
+              "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/channel_five_west/index.html"
+            ],
+            "unresolved": "No independent official evidence found in this pass proving a separate East structure; East/West records share exact coordinates. Preserve both pending FWC confirmation."
+          },
+          "168/169": {
+            "names": [
+              "Ft. Pierce Fishing Jetty Park",
+              "Ft. Pierce Jetty Park"
+            ],
+            "independent_evidence": "City of Fort Pierce official materials confirm the Jetty Park fishing jetty and state the City leases the area subject to a USACE jurisdiction agreement.",
+            "evidence_urls": [
+              "https://cityoffortpierce.com/DocumentCenter/View/5881/Fort-Pierce-Community-Snapshot",
+              "https://www.cityoffortpierce.com/CivicSend/ViewMessage/Message/265401",
+              "https://public.destinyhosted.com/fortpdocs/2025/CCREG/20250707_4229/26090_July_2025_City_Manager%27s_Report_spread.pdf"
+            ],
+            "unresolved": "Exact co-location does not establish whether records are duplicates or alternate labels. FID 169 manager value 'City of Fort Worth' conflicts with City materials but remains uncorrected pending FWC confirmation."
+          }
+        },
+        "decision": "No coordinates or source attributes changed; no records merged or deleted; all remain research-only."
       }
     },
     {
