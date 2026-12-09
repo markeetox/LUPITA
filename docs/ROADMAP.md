@@ -1015,3 +1015,17 @@ The spatial crosswalk is now reproducible through `scripts/crosswalk_fwc_dep_coa
 ## 2026-12-09 | Automated crosswalk artifact verified
 
 The manual Coastal access source audit [#48331788013](https://github.com/markeetox/LUPITA/actions/runs/48331788013) completed successfully and generated artifact `16300550523`. Its JSON crosswalk has been inspected and reproduces the documented FWC/DEP and Monroe locator screening results, including all unresolved coordinate discrepancies and co-located records. The next research gate is now source-level resolution of FWC FIDs 709/714/715 and 85/86, 168/169, plus verification of current access and fishing permission. Keep all data research-only until verified.
+
+## 2026-12-09 | Coastal access verification matrix implementation
+
+Implemented the first structured South Florida coastal access verification matrix. The builder combines the audited FWC structure inventory, FWC regional named-destination candidates, DEP public beach-access references and the generated proximity crosswalk into one research artifact.
+
+The matrix keeps three record classes separate:
+- FWC fishing-structure inventory records;
+- FWC regional named-destination candidates;
+- DEP public beach-access reference points.
+
+Each FWC structure has independent verification states for site identity, managing authority, public access, fishing permission, operating status, restrictions/closures and ecological evidence. All remain unverified by default and production_eligible=false. Nearest-point matches are candidate relationships only. Coordinate discrepancies and co-located FWC records remain flagged and unchanged.
+
+The manual Coastal access source audit now tests the matrix builder on pushes and generates coastal-access-verification-matrix.json on manual dispatch. Next: validate the push-triggered tests, manually dispatch the workflow, inspect matrix counts/flags, then start current-authority access and permission verification for the strongest crosswalk candidates. Do not promote records, infer species-site links or change production scoring.
+
