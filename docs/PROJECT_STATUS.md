@@ -1738,3 +1738,15 @@ Manual Coastal access source audit [#48331788013](https://github.com/markeetox/L
 ## 2026-12-09 | FWC source-attribute review of flagged records
 
 Reviewed the downloaded FWC source attributes for FIDs 709, 714, 715, 85, 86, 168 and 169. Geometry-vs-LonDD/LatDD separations are 298.4 m, 1,628.4 m and 549.0 m respectively. FIDs 714 and 715 have different names, addresses and water-body values but share one LonDD/LatDD coordinate pair. Co-located FIDs 85/86 are East/West Channel Five fishing bridge records with otherwise near-identical attributes; FIDs 168/169 are two Ft. Pierce Jetty Park names with a source managing-entity conflict (“City of Fort Pierce” vs “City of Fort Worth”). These patterns are documented as possible source-quality issues, not confirmed errors or duplicates. Direct live ArcGIS query access was unavailable in this pass, so no source-owner correction was made. Details and decisions are in `docs/FWC_DEP_COASTAL_ACCESS_CROSSWALK_2026-12-09.md`.
+
+
+## 2026-12-09 | Independent authority cross-check for flagged FWC access records
+
+Reviewed public official sources for FWC FIDs 709, 714, 715, 85, 86, 168 and 169 and documented the findings in `docs/FWC_DEP_COASTAL_ACCESS_CROSSWALK_2026-12-09.md`.
+
+- Broward County confirms fishing from shorelines and piers at C.B. Smith Park, but does not publish a pier-level point for FID 709. Its 298.4 m geometry/attribute discrepancy remains unresolved.
+- Palm Beach County confirms four fishing piers at John Prince Park and identifies Square Lake and Lake Osborne on its park map. The available official map does not establish an unambiguous coordinate-to-record crosswalk for FIDs 714/715. Their 1,628.4 m and 549.0 m discrepancies remain unresolved.
+- FWC's official Florida Keys directory and individual detail page document Channel Five West at MM 71, but the directory does not list an East counterpart. No independent official evidence found in this pass proves a separate East structure for FID 85. Preserve both FIDs 85/86 pending FWC confirmation.
+- City of Fort Pierce sources confirm the Jetty Park fishing jetty and state that the City leases the area under an agreement where the U.S. Army Corps of Engineers has jurisdiction. FID 169's `City of Fort Worth` manager value conflicts with City sources, but remains uncorrected. The two co-located records remain unresolved as duplicate vs alternate facility labels.
+
+No coordinates or source attributes were changed, no records were merged or deleted, and no access records were promoted. This was public-source corroboration, not a live ArcGIS re-query or FWC source-owner response. Research-only.
