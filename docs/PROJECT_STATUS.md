@@ -1,3 +1,15 @@
+## 2026-12-09 | Full species-profile audit baseline
+
+Manual Python/species audit workflow [#48388057651](https://github.com/markeetox/LUPITA/actions/runs/48388057651) completed successfully on `main` at commit `2e7ed1cecb28c746384bb55ab591c17cda52bcf3`. The job passed JavaScript syntax validation and **509 Python tests, 0 failures, 115 warnings**. The generated `lupita-species-audit` artifact (ID `16326949329`, SHA-256 `0e31080a28f58ba0045089ee50bceede4ff4837a16801ddb4b9f25c88a15c796`) contains CSV, JSON and Markdown reports.
+
+The audit inspected 130 profiles: 130 parsed, 0 JSON errors, 130 structurally valid and 0 model-compatibility issues. However, all 130 require biological research or model rebuilding: 127 classified `NEEDS MODEL REBUILD`, 3 `NEEDS RESEARCH`. There are 23 temperature-only site pilots, 68 profiles with elevated active-evidence risk, 590 warnings and 120 informational findings. Evidence-quality classifications: 124 low, 5 moderate, 1 source-documented. The six biological dimensions are explicitly a structural review proxy, not a scientific validity or completeness score; environmental input availability is not biological completeness; prediction scores/confidence are not calibrated fish-presence probabilities.
+
+The agreed South Florida pilot species Bonefish and Permit each currently have only temperature represented, one active factor, low evidence quality, elevated evidence risk, a provisional SST contribution and no timing source support. This confirms the need for source-backed biological research before model changes. No species profiles, factor weights, scoring, gates, prediction behavior, production inputs or `data` branch exports changed.
+
+Next: use the audit as a baseline; review and enrich Bonefish and Permit evidence first, preserving citations/provenance and separating temperature, habitat/structure, depth, seasonality, tides, light and timing evidence. Do not rebuild weights or promote provisional factors until supporting evidence and validation are documented.
+
+---
+
 ## 2026-12-09 | Miami-Dade ParkFinder diagnostic result
 
 Manual source audit [#48376020066](https://github.com/markeetox/LUPITA/actions/runs/48376020066) succeeded. Artifact ID `16322500554`, ZIP SHA-256 `fa369d0be06d98d1c859223fa55ceaf979a0971de5472590656f507109764db0`.
