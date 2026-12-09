@@ -630,11 +630,12 @@
         "Source metadata explicitly says the data is not on an update workflow.",
         "Service is intended as reference for the Water Resource Locator web map.",
         "Source points represent parks, not surveyed fishing positions or structure footprints.",
-        "Live feature query could not be verified through the research browser because the service redirected to a login page; endpoint/schema metadata is indexed, but public extraction availability remains unresolved.",
-        "Fishing Site, Boat Launch and Marina are distinct source categories and must not be collapsed."
+        "Fishing Site, Boat Launch and Marina are distinct source categories and must not be collapsed.",
+        "Live GitHub Actions diagnostic on 2026-12-09 returned ArcGIS REST error 499: Token Required before count or sample retrieval; no public query access from the runner.",
+        "Do not attempt to bypass authentication or infer an empty dataset; authorized City access and reuse terms are required before extraction."
       ],
-      "next_action": "Run the newly added read-only GitHub Actions diagnostic to verify public query access, metadata, total count and a five-record attribute-only sample. If accessible, inspect actual values and terms before proposing a full source-preserving extraction. No full extraction or production export yet.",
-      "source_notes": "Official ArcGIS service metadata states the layer displays City parks with fishing access or boat launches, is maintained by Parks and Recreation/Public Utilities, and is not on an update workflow. The service advertises categories Fishing Site, Boat Launch and Marina. Layer schema fields confirmed in indexed metadata include OBJECTID, siteid, name, fulladdr, locdesc and type. Full record query not yet verified. 2026-12-09: official indexed ArcGIS layer metadata confirms point geometry, WKID 2881, max record count 2,000, query capability, fields including fishing (alias Fishing Allowed), fishpier and type, and renderer categories Fishing Site / Boat Launch / Marina. Layer metadata says not on an update workflow. Direct browser access previously redirected to login; runner-based public query access remains unconfirmed. Added read-only diagnostic scripts/audit_wpb_water_resources.py and tests/test_wpb_water_resources.py; checks metadata, count and at most five attribute-only records, with no full extraction.",
+      "next_action": "Keep as restricted discovery-only metadata. Reconsider only if the City provides authorized query access and reuse terms. Proceed to Palm Beach County Parks and Recreation's official Fishing page as a textual authority source; do not build an extractor or production export.",
+      "source_notes": "Official ArcGIS service metadata states the layer displays City parks with fishing access or boat launches, is maintained by Parks and Recreation/Public Utilities, and is not on an update workflow. The service advertises categories Fishing Site, Boat Launch and Marina. Layer schema fields confirmed in indexed metadata include OBJECTID, siteid, name, fulladdr, locdesc and type. Full record query not yet verified. 2026-12-09: official indexed ArcGIS layer metadata confirms point geometry, WKID 2881, max record count 2,000, query capability, fields including fishing (alias Fishing Allowed), fishpier and type, and renderer categories Fishing Site / Boat Launch / Marina. Layer metadata says not on an update workflow. Direct browser access previously redirected to login; runner-based public query access remains unconfirmed. Added read-only diagnostic scripts/audit_wpb_water_resources.py and tests/test_wpb_water_resources.py; checks metadata, count and at most five attribute-only records, with no full extraction. Manual GitHub Actions diagnostic #48382051181 passed all focused tests but the live layer request returned ArcGIS REST error 499: Token Required. The diagnostic stopped before count or sample retrieval; no records or artifact were produced. Public query access is restricted from the runner without an authorized token. No bypass or extraction attempted.",
       "references": [
         "https://wpbgisportal.wpb.org/server/rest/services/Watershed/Water_Resources/FeatureServer",
         "https://wpbgisportal.wpb.org/server/rest/services/Watershed/Water_Resources/FeatureServer/0"
@@ -662,8 +663,33 @@
         "full_extraction": false,
         "production_input": false,
         "data_branch_export": false,
-        "push_validation_pending": true,
-        "live_query_pending": true
+        "push_validation_pending": false,
+        "live_query_pending": false,
+        "push_validation": {
+          "coastal_source_audit_run_id": 48378149576,
+          "coastal_source_audit_url": "https://github.com/markeetox/LUPITA/actions/runs/48378149576",
+          "focused_tests": "passed",
+          "python_tests_run_id": 48378149417,
+          "python_tests_url": "https://github.com/markeetox/LUPITA/actions/runs/48378149417",
+          "python_test_result": "full Python test suite passed"
+        }
+      },
+      "live_query_result": {
+        "date": "2026-12-09",
+        "workflow_run_id": 48382051181,
+        "workflow_url": "https://github.com/markeetox/LUPITA/actions/runs/48382051181",
+        "conclusion": "failure",
+        "source_response": "ArcGIS REST 499: Token Required",
+        "failure_stage": "live layer request before total count and sample retrieval",
+        "total_count_retrieved": false,
+        "sample_records_retrieved": false,
+        "source_records_extracted": false,
+        "artifact_produced": false,
+        "interpretation": "Public query access is restricted from the GitHub Actions runner without an authorized token; this is not evidence that the layer is empty.",
+        "authorized_access_required": true,
+        "full_extraction": false,
+        "production_input": false,
+        "data_branch_export": false
       }
     },
     {
@@ -907,7 +933,7 @@
       "script": "scripts/audit_miami_dade_parkfinder.py",
       "tests": "tests/test_miami_dade_parkfinder.py",
       "workflow": ".github/workflows/coastal-inlet-audit.yml",
-      "manual_source_query_pending": true,
+      "manual_source_query_pending": false,
       "push_validation": {
         "workflow_run_id": 48363922919,
         "run_number": 35,
@@ -930,7 +956,27 @@
           "18bb8ce210129eb1343bda9bb06d70c8a5cf5ec3"
         ],
         "correction": "Accept equivalent ArcGIS WKIDs 102658 and 2236; query native output using 2236; add three regression tests."
+      },
+      "live_unfiltered_result": {
+        "workflow_run_id": 48376020066,
+        "total_features": 762,
+        "fishing_yes": 0,
+        "fishing_no": 762,
+        "conclusion": "No fishing-positive candidates in this ParkFinder layer snapshot; not evidence of no fishable parks."
       }
-    }
+    },
+    "west_palm_beach_live_query": {
+      "workflow_run_id": 48382051181,
+      "workflow_url": "https://github.com/markeetox/LUPITA/actions/runs/48382051181",
+      "result": "ArcGIS REST 499: Token Required",
+      "public_query_access": "restricted",
+      "count_or_sample_retrieved": false,
+      "records_extracted": false,
+      "artifact_produced": false,
+      "next_source": "pbc-parks-fishing-authority-list",
+      "production_change": false,
+      "data_branch_export": false
+    },
+    "next_source": "pbc-parks-fishing-authority-list"
   }
 }
