@@ -81,7 +81,7 @@ The audit performs a bounded `FISHING = 'Yes'` query in two representations:
 
 It requires both queries to return identical unique OBJECTID sets, validates native and WGS84 point geometry, records layer metadata and query parameters, and writes SHA-256 hashes for both output files. It refuses partial pagination and keeps every output research-only. The two representations are not reconciled by overwriting source coordinates.
 
-Focused tests cover native geometry, source fishing attribute, WGS84 bounds and source identity. The push-triggered workflow will validate the tests; the actual source query runs only on manual dispatch. No feature count or extraction result is claimed until that manual workflow completes and the artifact is inspected.
+Focused tests cover native geometry, source fishing attribute, WGS84 bounds and source identity. The push-triggered workflow [#33](https://github.com/markeetox/LUPITA/actions/runs/48362417718) passed all focused steps, including the six Miami-Dade tests. The actual source query was skipped on push by design and runs only on manual dispatch. No feature count or extraction result is claimed until that manual workflow completes and the artifact is inspected.
 
 ## Next execution sequence
 
