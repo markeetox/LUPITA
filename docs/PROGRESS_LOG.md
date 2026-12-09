@@ -1890,3 +1890,14 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 - Focused test results: DEP inlet 15 passed; DEP beach access 14 passed; FWC Pier Finder service discovery 7 passed.
 - Because this was a push-triggered run, all manual extraction steps were correctly skipped. No FWC metadata or feature records were downloaded in this run.
 - Next action is a manual dispatch of the workflow to produce and inspect the FWC app/web-map/service-schema artifact.
+
+
+## 2026-12-09 | FWC Pier Finder service resolved; South Florida extraction prepared
+
+- Manual workflow [#48319311904](https://github.com/markeetox/LUPITA/actions/runs/48319311904) completed successfully. The artifact resolved the FWC app item to web map `8460570c0aa04dfb85e31499e2fd0626` and a single point FeatureServer layer, `Fishing_Piers_Jetties_and_Bridges_Public/FeatureServer/0`.
+- Service item ID: `6158f62bd4fc411f82e5d9dc58ad9238`; layer name `Piers_Jetties_Bridges`; source description `Piers_Jetties_Bridges_01032020`; maximum record count 2,000.
+- Retrieved schema includes 47 source fields, including FID, Name, Address, City, County, LonDD, LatDD, Pier_Jetty, Water_Body, Manage_Are, Managing_E, Hours, Days, Pier_Condi, Handicap_A, License_Pr, Park_Entra, Pier_Entra, Feature_Ve and Date_Visit. Original field names will be preserved.
+- Added bounded extractor `scripts/extract_fwc_pier_finder_south_florida.py`. It first discovers actual County values, selects only the configured South Florida target counties, queries those records with original attributes and geometry, and emits research-only GeoJSON plus summary counts. Empty county selection fails closed.
+- Added `tests/test_fwc_pier_finder_extraction.py` and workflow integration. The extraction itself has not yet run; no feature count or county count is claimed.
+- The source layer description and app/web-map modified timestamps indicate historical source content; current update cadence and freshness remain unverified. Verify managing entity details before relying on hours, condition, fees, accessibility or permissions.
+- No records have been committed to production inputs or `data`; no predictions, scores, species profiles or NOAA configuration changed.
