@@ -70,8 +70,8 @@
         "Status"
       ],
       "coverage": "Statewide Florida; South Florida subset to be extracted and verified",
-      "geometry_status": "official_web_app_webmap_feature_layer_and_schema_verified; bounded_south_florida_research_extraction_script_added; feature_records_pending_next_manual_run",
-      "access_evidence_status": "official_fishing_access_inventory_but_each_record_and_current_operating_conditions_require_review",
+      "geometry_status": "133_records_extracted_2026-12-09; first_artifact_geometry_serialization_issue_found_and_extractor_corrected; corrected_artifact_pending_rerun",
+      "access_evidence_status": "official_fishing_structure_inventory; individual_current_access_and_permission_require_verification",
       "limitations": [
         "The FWC source is a point Feature Layer; its points are source feature locations, not surveyed structure footprints or exact casting positions.",
         "Hours, condition, fees, accessibility and feature verification are source attributes that may be stale; verify with managing entity.",
@@ -79,8 +79,8 @@
         "A listed structure does not establish current public access, fishing permission, target-species presence, abundance or catch probability.",
         "Blank or unknown source attributes remain unknown, not No."
       ],
-      "next_action": "Run the bounded South Florida research extraction, review county and structure-type counts, then crosswalk records against DEP beach-access points and the 36 FWC regional destination candidates without promoting them to production.",
-      "source_notes": "FWC's official GIS page links to the ArcGIS Web AppBuilder application (item ID bd38784e43d74550b682e448ef1f7a71). FWC describes the finder as covering publicly accessible fishing piers, jetties, fishing-specific bridges and fishing fingers, with filters for county, feature name, city, feature type and whether pier owners provide a fishing license. Direct access to the ArcGIS item data endpoint was not available during this inspection; no underlying feature service or feature count is claimed. An automated research-only audit was added at scripts/audit_fwc_pier_finder.py and wired into the manual Coastal access source audit workflow. It resolves the app item, linked web map, operational layer URLs and layer schemas without downloading features. The workflow artifact must be reviewed before any extraction is designed. Workflow #48319311904 successfully resolved the app to web map 8460570c0aa04dfb85e31499e2fd0626 and one point FeatureServer layer, Fishing_Piers_Jetties_and_Bridges_Public/0 (service item 6158f62bd4fc411f82e5d9dc58ad9238). Layer maxRecordCount is 2,000; source layer description is Piers_Jetties_Bridges_01032020. A bounded research extraction script now discovers actual County values and queries only the South Florida target county set. Feature records have not yet been downloaded.",
+      "next_action": "Rerun the corrected manual extraction; validate GeoJSON geometry and coordinates; crosswalk records against DEP beach-access points and FWC regional destination candidates; retain as research-only.",
+      "source_notes": "FWC's official GIS page links to the ArcGIS Web AppBuilder application (item ID bd38784e43d74550b682e448ef1f7a71). FWC describes the finder as covering publicly accessible fishing piers, jetties, fishing-specific bridges and fishing fingers, with filters for county, feature name, city, feature type and whether pier owners provide a fishing license. Direct access to the ArcGIS item data endpoint was not available during this inspection; no underlying feature service or feature count is claimed. An automated research-only audit was added at scripts/audit_fwc_pier_finder.py and wired into the manual Coastal access source audit workflow. It resolves the app item, linked web map, operational layer URLs and layer schemas without downloading features. The workflow artifact must be reviewed before any extraction is designed. Workflow #48319311904 successfully resolved the app to web map 8460570c0aa04dfb85e31499e2fd0626 and one point FeatureServer layer, Fishing_Piers_Jetties_and_Bridges_Public/0 (service item 6158f62bd4fc411f82e5d9dc58ad9238). Layer maxRecordCount is 2,000; source layer description is Piers_Jetties_Bridges_01032020. A bounded research extraction script now discovers actual County values and queries only the South Florida target county set. Feature records have not yet been downloaded. Manual extraction workflow #48322885849 returned 133 records: Broward 19, Collier 6, Lee 23, Martin 12, Miami-Dade 10, Monroe 21, Palm Beach 28 (one source value is `Palm beach`) and St. Lucie 14. Structure types: 106 Fishing Pier, 16 Fishing Bridge, 10 Fishing Jetty and 1 Fishing Fingers. Review found that the first artifact serialized ArcGIS x/y geometry objects without GeoJSON conversion; extractor corrected in commit 3f844f836f14343397e499a58ffbf64d0bd6359d, with focused tests in c030ced4f764e5808ea204f78be560d8ec9bc1f4. Corrected artifact is pending a fresh manual run. First artifact is not valid GeoJSON for spatial consumers and must not be used in maps or overlays.",
       "references": [
         "https://myfwc.com/research/gis/fisheries/",
         "https://myfwc.com/news/all-news/pier-finder-521/",
@@ -90,7 +90,33 @@
         "scripts/extract_fwc_pier_finder_south_florida.py",
         "tests/test_fwc_pier_finder_extraction.py"
       ],
-      "arcgis_web_app_item_id": "bd38784e43d74550b682e448ef1f7a71"
+      "arcgis_web_app_item_id": "bd38784e43d74550b682e448ef1f7a71",
+      "last_audit": {
+        "workflow_run_id": 48322885849,
+        "artifact_id": 16292739928,
+        "artifact_name": "coastal-access-research",
+        "feature_count": 133,
+        "county_counts": {
+          "Broward": 19,
+          "Collier": 6,
+          "Lee": 23,
+          "Martin": 12,
+          "Miami-Dade": 10,
+          "Monroe": 21,
+          "Palm Beach": 27,
+          "Palm beach": 1,
+          "St. Lucie": 14
+        },
+        "structure_type_counts": {
+          "Fishing Bridge": 16,
+          "Fishing Fingers": 1,
+          "Fishing Jetty": 10,
+          "Fishing Pier": 106
+        },
+        "source_object_ids_unique": true,
+        "geometry_status": "ArcGIS x/y objects were not converted to GeoJSON Point; extractor correction committed; rerun pending",
+        "production_input": false
+      }
     },
     {
       "id": "fdep-coastal-access-guide",
