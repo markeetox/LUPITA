@@ -1,3 +1,13 @@
+## 2026-12-09 | Source-preserving coastal bulk ingestion v1 implemented
+
+Added a research-only bulk inventory builder for the three audited South Florida source layers: FWC fishing structures, DEP public beach-access references, and DEP inlet-management references. Each record has a namespaced source identity, a limited normalized view, and the complete original GeoJSON feature with all source attributes and geometry preserved. The source manifest records input SHA-256 hashes and source metadata. The builder validates Point/WGS84 geometry and unique source IDs, flags exact co-located points without merging, keeps source roles distinct, and makes every record production-ineligible. Blank source attributes are preserved verbatim while normalized fields remain unknown.
+
+Integrated focused tests and a manual-dispatch build step into the existing Coastal access source audit workflow. Push run [#31](https://github.com/markeetox/LUPITA/actions/runs/48357640804) is in progress; validation outcome and generated artifact are pending. No production model or `data` export changes.
+
+See [COASTAL_STRUCTURE_BULK_INGESTION_2026-12-09.md](COASTAL_STRUCTURE_BULK_INGESTION_2026-12-09.md).
+
+---
+
 ## 2026-12-09 | FWC Fishing Pier Finder app item identified
 
 Confirmed the official FWC GIS page links to the Florida Fishing Pier Finder ArcGIS Web AppBuilder item `bd38784e43d74550b682e448ef1f7a71`. FWC describes the inventory as publicly accessible fishing piers, jetties, fishing-specific bridges and fishing fingers, with filters for county, feature name, city, feature type and whether the owner provides a fishing license. The underlying operational service URLs, layer schema and downloadable records have not yet been recovered; no service endpoint or feature count is claimed. The source registry now records the verified app item and its scope. References: [FWC GIS page](https://myfwc.com/research/gis/fisheries/) and [FWC launch announcement](https://myfwc.com/news/all-news/pier-finder-521/).
