@@ -19,7 +19,7 @@ The source-selection rule remains: ingest original records without assuming they
 - FISHING is coded Yes/No. This is a candidate-discovery attribute, not legal permission or proof of current access.
 - Miami-Dade's GIS data service says most publicly available production data can be downloaded free from the County Open Data Hub and that layer maintenance is performed by the responsible department.
 - Layer-specific update cadence, last-modified timestamp, feature count, query result and reuse terms have not yet been verified.
-- Decision: **high-priority extraction candidate**, conditional on a bounded live query, source metadata/terms review and coordinate validation.
+- Decision: **audited, no positive yield in this layer snapshot**. The live unfiltered query returned 762 records, all coded `FISHING=No`. Retain the diagnostic as research evidence only; do not treat this as evidence that Miami-Dade has no fishable parks or access.
 
 ### 2. City of West Palm Beach - Water Resources layer
 
@@ -31,7 +31,7 @@ The source-selection rule remains: ingest original records without assuming they
 - Metadata says the layer is intended as a reference for the Water Resource Locator web map and is **not on an update workflow**.
 - Schema fields confirmed in indexed metadata include OBJECTID, siteid, name, fulladdr, locdesc and type. Full schema and records have not yet been retrieved.
 - The research browser was redirected to a login page on direct open, so public query access is not yet established.
-- Decision: **high-value, conditional candidate**. First test public query access from a GitHub Actions runner and confirm terms. Do not implement if access is not public/reliable.
+- Decision: **high-value, conditional candidate**. Indexed ArcGIS metadata documents a query-capable point layer, WKID 2881, max record count 2,000, and a `Fishing Allowed` field alongside distinct `type` categories. The metadata describes park locations with fishing access or boat launches, but says the layer is not on an update workflow. A direct tool open redirected to login, so runner-based public query access remains unconfirmed. A read-only diagnostic has now been added to the Coastal access source audit to test metadata, count and a five-record attribute sample. No full extraction is included.
 
 ### 3. Palm Beach County Parks and Recreation - Fishing page
 
@@ -85,8 +85,8 @@ Focused tests cover native geometry, source fishing attribute, WGS84 bounds and 
 
 ## Next execution sequence
 
-1. **Diagnostic implemented; push validation pending:** the ParkFinder audit now performs an unfiltered total-count query and paginated OBJECTID/FISHING extraction, compares extracted count with the count endpoint, rejects duplicate IDs and partial pages, and reports raw plus normalized Yes/No/unknown/other counts. It also preserves the source coded-value domain. After push validation, manually rerun the audit to obtain the live distribution. The prior zero-match result remains unresolved until then.
-2. Test West Palm Beach public query access from GitHub Actions. If access is denied or terms cannot be established, retain the source as documented but do not build an adapter.
+1. **Completed:** the ParkFinder diagnostic found 762 records, all `FISHING=No`, with complete pagination and unique IDs. This layer yields no fishing-positive candidates; it does not prove there are no fishable parks. Workflow [#48376020066](https://github.com/markeetox/LUPITA/actions/runs/48376020066).
+2. **In progress:** test West Palm Beach public query access from GitHub Actions. The new diagnostic checks metadata, total count and a small attribute-only sample; it does not ingest a full dataset. If access is denied or terms cannot be established, retain the source as documented but do not build an adapter.
 3. Convert the official PBC and Broward fishing pages into source-preserving named-candidate lists, keeping freshwater/saltwater and shore/pier/dock/boat categories distinct. These lists are authority references, not spatial records.
 4. Search Broward municipal GIS portals and Miami-Dade municipal GIS sources for fishing-specific pier, shoreline and park layers.
 5. Compare new candidates with the existing FWC/DEP inventory using proximity-only candidate links. Never auto-merge.
@@ -160,3 +160,25 @@ Conclusion: the Miami-Dade ParkFinder `FISHING` attribute yields no fishing-posi
 The separate unfiltered diagnostic artifact is `miami_dade_parkfinder_fishing_attribute_distribution.json`. The bounded `FISHING='Yes'` native/WGS84 extraction remains empty, correctly. No production inputs, model behavior, or `data` branch exports changed.
 
 Next source: assess West Palm Beach Water Resources FeatureServer layer 0. First establish public query accessibility and metadata/schema; do not ingest or normalize records until access and semantics are verified.
+
+
+## West Palm Beach Water Resources diagnostic implementation
+
+Added `scripts/audit_wpb_water_resources.py` and `tests/test_wpb_water_resources.py`, integrated into the manual Coastal access source audit workflow.
+
+The diagnostic is deliberately limited to:
+- retrieving layer metadata and verifying point geometry, source WKID 2881 and required fields;
+- querying the total feature count;
+- retrieving at most five attribute-only sample records with stable OBJECTID ordering;
+- preserving the source field schema and renderer's facility categories;
+- failing closed on missing fields, unexpected spatial reference, invalid counts, duplicate sample IDs or incomplete sample results.
+
+It does not perform full extraction, save geometry, normalize records, merge with any source, or export to production/`data`. Indexed official ArcGIS metadata describes facility categories Fishing Site, Boat Launch and Marina, a `Fishing Allowed` attribute, max record count 2,000, and no update workflow. Public query access remains unconfirmed until the manual GitHub Actions run completes.
+
+Code commits:
+- Diagnostic: `a709c4fc699b89cbc3a60635fc072a330ebeb0a3`
+- Tests: `5bab9c01da8d1b2e442d6989c059e6cd372587b4`
+- Workflow integration: `8c9431f5e9ca04e52c5f833a0488fdd43371649f`
+- Artifact newline fix: `e25814189516c816af6306e670e1078082032a1b`
+
+Official indexed layer metadata: https://wpbgisportal.wpb.org/server/rest/services/Watershed/Water_Resources/FeatureServer/0
