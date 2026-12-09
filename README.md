@@ -1,3 +1,7 @@
+## South Florida five-species data-access audit (2026-12-09)
+
+The five-species cohort is Bonefish, Permit, Common Snook, Atlantic Tarpon, and Yellowtail Snapper. The source-access audit identified a public NOAA NCEI 2014 SEFCRI analysis-ready CSV with sample-unit coordinates, depth, habitat, visibility, species, length, and count fields, plus an EDI data package for the 2025 Everglades Snook/Tarpon telemetry study. Metadata is verified; row-level data and zero/non-detection semantics remain pending inspection. See [South Florida Species Data-Access Audit](docs/SOUTH_FLORIDA_SPECIES_DATA_ACCESS_AUDIT_2026-12-09.md) and [Five-Species Evidence Comparison](docs/SOUTH_FLORIDA_FIVE_SPECIES_EVIDENCE_COMPARISON_2026-12-09.md). No raw observations or production/model changes have been made.
+
 ## South Florida coastal source expansion (2026-12-09)
 
 The next coastal inventory phase now has four additional authoritative sources registered: Miami-Dade ParkFinder Parks, West Palm Beach Water Resources, Palm Beach County Parks Fishing, and Broward County Parks Fishing. Their different evidence roles, geometry, freshness limitations and next gates are documented in [South Florida Coastal Source Discovery](docs/SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md).
