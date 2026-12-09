@@ -139,7 +139,6 @@ def audit_csv(csv_path: Path, dictionary: dict, output_dir: Path) -> dict:
     duplicate_exact_rows = 0
     region_counts = Counter()
     missing_count_rows = 0
-    nonnumeric_count_rows = 0
     target_code_hits = 0
     target_number_hits = 0
 
@@ -248,7 +247,7 @@ def audit_csv(csv_path: Path, dictionary: dict, output_dir: Path) -> dict:
     state_counts = Counter(row["COUNT_STATE"] for row in target_rows)
     fish_count_sum = sum(
         float(row["NUM"]) for row in target_rows
-        if (row["NUM"] or "").strip()
+        if (row["NUM"] or "").strip().casefold() not in {"", ".", "na", "n/a", "null", "unknown"}
     )
     summary = {
         "source": {
