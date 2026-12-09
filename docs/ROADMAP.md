@@ -1110,3 +1110,10 @@ See docs/COASTAL_ACCESS_AUTHORITY_REVIEW_2026-12-09.md and data/spatial/research
 Added Annie's Dock (FWC FID 20; DEP OBJECTID 2117; 8.57 m proximity) as authority review order 4. Town Ordinance 003-2025 explicitly permits fishing, but not cast-netting, from Annie's Dock and sets time and guarded-beach restrictions. A Town planning document identifies it as a maintained passive park/open-space area. A secondary report says Ordinance 30-2026 passed first reading on 2026-12-08 and will be revised before second reading; final official text remains unverified. Do not interpret the proposed water-entry rule as a fishing ban.
 
 Next: obtain the official final/second-reading status and current Town site conditions; continue to the next high-proximity candidates only with source-specific authority evidence. Keep all records research-only and production-ineligible.
+
+
+## 2026-12-09 | Coastal access source feasibility decision
+
+West Palm Beach Water Resources public query diagnostic [#48382051181](https://github.com/markeetox/LUPITA/actions/runs/48382051181) returned ArcGIS REST **499: Token Required**. No count, sample, records or artifact were retrieved. Treat the layer as restricted and discovery-only; do not bypass authentication or build an extractor without City-authorized access and reuse terms.
+
+**Next:** move to the Palm Beach County Parks and Recreation official Fishing page as a textual authority list. Preserve freshwater versus saltwater and shore versus pier/jetty distinctions. Keep named parks separate from exact access geometry and do not infer coordinates, site-specific permission beyond the page's stated scope, or fish presence. No production or data branch export.
