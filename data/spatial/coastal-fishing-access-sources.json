@@ -816,11 +816,17 @@
       "workflow": ".github/workflows/coastal-inlet-audit.yml",
       "manual_source_query_pending": true,
       "push_validation": {
-        "workflow_run_id": 48362417718,
-        "run_number": 33,
+        "workflow_run_id": 48363922919,
+        "run_number": 35,
         "conclusion": "success",
         "manual_source_query_executed": false,
         "manual_source_query_pending": true
+      },
+      "first_manual_attempt": {
+        "workflow_run_id": 48362805608,
+        "conclusion": "failure",
+        "failure": "Expected MUNICIPALCOUNTY but source field is MunicipalCounty; no records extracted and no artifact produced.",
+        "fix_commit": "f645008670e414e43e590aca4d0469725c14b1bb"
       }
     }
   }
