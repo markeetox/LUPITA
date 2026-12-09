@@ -8,8 +8,10 @@ on:
       - ".github/workflows/coastal-inlet-audit.yml"
       - "scripts/audit_dep_coastal_inlets.py"
       - "scripts/audit_dep_coastal_beach_access.py"
+      - "scripts/audit_fwc_pier_finder.py"
       - "tests/test_dep_coastal_inlets.py"
       - "tests/test_dep_coastal_beach_access.py"
+      - "tests/test_fwc_pier_finder.py"
       - "data/spatial/research/coastal_fishing/fwc_south_florida_destination_candidates.json"
   workflow_dispatch: {}
 
@@ -38,6 +40,11 @@ jobs:
         run: python -m pytest -q tests/test_dep_coastal_inlets.py
       - name: Test DEP beach-access extractor
         run: python -m pytest -q tests/test_dep_coastal_beach_access.py
+      - name: Test FWC Pier Finder service discovery audit
+        run: python -m pytest -q tests/test_fwc_pier_finder.py
+      - name: Discover FWC Pier Finder operational services
+        if: github.event_name == 'workflow_dispatch'
+        run: python scripts/audit_fwc_pier_finder.py --output-dir artifacts/fwc-pier-finder-audit
       - name: Extract DEP inlet-management reference points
         if: github.event_name == 'workflow_dispatch'
         run: python scripts/audit_dep_coastal_inlets.py --output-dir artifacts/coastal-access-research
@@ -49,6 +56,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: coastal-access-research
-          path: artifacts/coastal-access-research/
+          path: |
+            artifacts/coastal-access-research/
+            artifacts/fwc-pier-finder-audit/
           if-no-files-found: error
           retention-days: 14
