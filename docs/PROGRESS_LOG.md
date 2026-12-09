@@ -2205,3 +2205,10 @@ Focused tests passed in workflow [#48395307525](https://github.com/markeetox/LUP
 ## 2026-12-09 | Yellowtail audit code and full CI validated
 
 Focused research audit workflow [#48395307525](https://github.com/markeetox/LUPITA/actions/runs/48395307525) passed. Full Python workflow [#48395307370](https://github.com/markeetox/LUPITA/actions/runs/48395307370) passed **525 tests, 0 failures, 115 warnings**. The live NOAA download/extraction step was skipped because the runs were push-triggered. Manual workflow dispatch is now the next action; no source rows have been ingested and no model or production data changed.
+
+
+## 2026-12-09 | Yellowtail live audit: dictionary parsing diagnostic
+
+Manual run [#48397428622](https://github.com/markeetox/LUPITA/actions/runs/48397428622) downloaded the NOAA 2014 CSV and species dictionary, but failed when the adapter could not recognize the dictionary schema. Six focused tests passed; no artifact or extracted observations resulted. NOAA InPort metadata specifies `SPECIES_NR`, `Species_Code`, `Scientific_name`, and `Common_name`, but the actual downloaded file header and delimiter have not yet been inspected.
+
+Adapter correction added common-delimiter detection and more informative schema errors. The manual workflow now uploads the downloaded files and manifest even if parsing fails. New focused test included. Push run [#48398613657](https://github.com/markeetox/LUPITA/actions/runs/48398613657) passed 7/7 focused tests; live acquisition skipped. Full Python CI [#48398539998](https://github.com/markeetox/LUPITA/actions/runs/48398539998) was in progress at log time. Next: confirm CI and manually rerun for retained source diagnostics. No data or model behavior changed.
