@@ -1677,3 +1677,13 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 - Coastal access source audit push run [#48318543526](https://github.com/markeetox/LUPITA/actions/runs/48318543526) succeeded.
 - Focused tests: 15 DEP inlet tests, 14 DEP beach-access tests and 7 FWC Pier Finder discovery tests passed.
 - This was a push-triggered test run. Manual extraction/discovery steps were skipped as designed; the FWC service endpoint and layer schema remain pending the manual workflow artifact.
+
+
+## 2026-12-09 | FWC Pier Finder service resolved
+
+- Manual workflow [#48319311904](https://github.com/markeetox/LUPITA/actions/runs/48319311904) succeeded, including the app/web-map/service discovery step.
+- App item: `bd38784e43d74550b682e448ef1f7a71`; linked web map: `8460570c0aa04dfb85e31499e2fd0626`.
+- One operational point layer was found: `Fishing_Piers_Jetties_and_Bridges_Public/FeatureServer/0`; service item `6158f62bd4fc411f82e5d9dc58ad9238`; max record count 2,000.
+- Schema includes county/name/address, source LonDD/LatDD, structure type, water body, managing entity, hours/days, condition, amenities, license provision, fees, feature verification and visit date.
+- Added `scripts/extract_fwc_pier_finder_south_florida.py` to discover exact source county values and query only the South Florida target county set. Added focused tests and wired both into the manual workflow.
+- Feature records have not yet been downloaded. Source points and operating attributes require current verification; this inventory is not species/catch evidence and is not a production input.
