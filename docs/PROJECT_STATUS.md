@@ -1,3 +1,9 @@
+## 2026-12-09 | NOAA dictionary adapter diagnostic correction
+
+Reviewed manual acquisition run [#48397428622](https://github.com/markeetox/LUPITA/actions/runs/48397428622): both NOAA source files downloaded, and six focused tests passed, but parsing stopped because the species dictionary header was not recognized. No artifact was produced and no observations were ingested. NOAA InPort metadata lists the expected fields `SPECIES_NR`, `Species_Code`, `Scientific_name`, and `Common_name` ([source metadata](https://www.fisheries.noaa.gov/inport/item/37078/full-list)); the downloaded file's actual header/delimiter remains to be inspected rather than guessed.
+
+Hardened the adapter with delimiter detection and explicit header diagnostics. The workflow now retains the downloaded source files and manifest on failure. Added a seventh focused test. Push validation [#48398613657](https://github.com/markeetox/LUPITA/actions/runs/48398613657) passed 7/7 focused tests; live source acquisition was skipped on push. Full Python CI [#48398539998](https://github.com/markeetox/LUPITA/actions/runs/48398539998) was still running at update time. Next: confirm full CI and manually rerun the workflow. No source observations, data exports, model changes, or prediction changes.
+
 ## 2026-12-09 | NOAA Yellowtail audit validation complete
 
 The focused audit workflow [#48395307525](https://github.com/markeetox/LUPITA/actions/runs/48395307525) passed, and full Python workflow [#48395307370](https://github.com/markeetox/LUPITA/actions/runs/48395307370) completed with **525 passed, 0 failures, 115 warnings**. Push-triggered runs validated code/tests only; live NOAA acquisition was skipped by design. The next step is manual dispatch of [South Florida Yellowtail SEFCRI data audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml) and inspection of its artifact. No NOAA data rows have yet been downloaded or interpreted.
