@@ -132,6 +132,18 @@ def test_audit_separates_positive_zero_and_missing_species_rows(tmp_path):
     }
 
 
+def test_audit_accepts_observed_northern_sefcri_coordinate(tmp_path):
+    source = tmp_path / "source.csv"
+    write_csv(source, [row(1, 1, 123, "OCY_CHR", 1, lat=27.18972, lon=-80.04268)])
+    dictionary = {
+        "species_code": "OCY_CHR", "species_nr": "123",
+        "scientific_name": "Ocyurus chrysurus",
+        "common_name": "Yellowtail Snapper", "dictionary_matches": [],
+    }
+    summary = audit_csv(source, dictionary, tmp_path / "out")
+    assert summary["counts"]["yellowtail_positive_rows"] == 1
+
+
 def test_audit_rejects_coordinates_outside_accession_bounds(tmp_path):
     source = tmp_path / "source.csv"
     write_csv(source, [row(1, 1, 123, "OCY_CHR", 1, lat=28.0)])
