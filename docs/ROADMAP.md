@@ -1198,3 +1198,10 @@ After full CI is green, manually dispatch the workflow and inspect the artifact.
 ## Validation checkpoint: Yellowtail audit ready for manual acquisition
 
 Focused tests passed and full Python suite [#48395307370](https://github.com/markeetox/LUPITA/actions/runs/48395307370) completed with **525 passed, 0 failures, 115 warnings**. The source acquisition step is intentionally manual-only and has not run yet. Next action: manually dispatch [South Florida Yellowtail SEFCRI data audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml), inspect the uploaded artifact and validate actual zero/non-detection semantics before any spatial comparison.
+
+
+## Yellowtail audit: next diagnostic run
+
+The first manual run [#48397428622](https://github.com/markeetox/LUPITA/actions/runs/48397428622) downloaded both NOAA files but failed at species dictionary parsing. No artifact or extracted observations were produced. The adapter now detects common CSV delimiters and reports actual headers; the workflow retains source files and a download manifest on failure. Focused validation [#48398613657](https://github.com/markeetox/LUPITA/actions/runs/48398613657) passed 7/7 tests. Full Python CI [#48398539998](https://github.com/markeetox/LUPITA/actions/runs/48398539998) was still in progress at this checkpoint.
+
+After full CI passes, manually rerun [South Florida Yellowtail SEFCRI data audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml). Inspect the retained source artifact if parsing still fails. Do not interpret zero/no-record states or publish data until source encoding and sampling denominator are verified.
