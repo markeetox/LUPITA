@@ -1124,3 +1124,8 @@ West Palm Beach Water Resources public query diagnostic [#48382051181](https://g
 Persisted 47 category-specific entries from the official County Fishing page: 15 freshwater shore, 4 freshwater pier, 19 saltwater shore and 9 saltwater pier/jetty. Repeated park names remain in separate source categories. The County's guarded-swimming-area restriction and page-level license notes are preserved. Dataset: `data/spatial/research/coastal_fishing/pbc_parks_fishing_named_candidates.json`; tests: `tests/test_pbc_parks_fishing_named_candidates.py`.
 
 These records have names/localities only, no geometry, and remain production-ineligible. **Next:** extract Broward County Parks' official Fishing guidance into the same source-preserving structure, keeping environment, access mode and site restrictions distinct.
+
+
+## 2026-12-09 | Broward County fishing access inventory
+
+Added 28 research-only access entries from Broward County Parks' official Fishing guidance. The inventory preserves distinct access modes and the source's fishery/restriction notes; it does not invent exact shoreline or structure coordinates. All entries remain non-spatial and production-ineligible. Next: discover authoritative GIS geometry and current site-specific access/permission details for Broward and Palm Beach candidates. Do not turn County-level fishery descriptions into site-specific species observations or prediction inputs.
