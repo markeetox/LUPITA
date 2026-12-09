@@ -1,3 +1,7 @@
+## 2026-12-09 | Yellowtail adapter correction validated
+
+The corrected source adapter passed **7/7 focused tests** in [workflow #11](https://github.com/markeetox/LUPITA/actions/runs/48398633513). Full Python CI [#801](https://github.com/markeetox/LUPITA/actions/runs/48398633320) passed **526 tests, 0 failures, 115 warnings**. Both runs validated code only; push-triggered execution skipped the live NOAA download. The manual workflow now preserves downloaded files and a manifest if parsing fails. Next: manually rerun [South Florida Yellowtail SEFCRI data audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml) and inspect the resulting audit or diagnostic artifact. No observations or production/model data changed.
+
 ## 2026-12-09 | NOAA dictionary adapter diagnostic correction
 
 Reviewed manual acquisition run [#48397428622](https://github.com/markeetox/LUPITA/actions/runs/48397428622): both NOAA source files downloaded, and six focused tests passed, but parsing stopped because the species dictionary header was not recognized. No artifact was produced and no observations were ingested. NOAA InPort metadata lists the expected fields `SPECIES_NR`, `Species_Code`, `Scientific_name`, and `Common_name` ([source metadata](https://www.fisheries.noaa.gov/inport/item/37078/full-list)); the downloaded file's actual header/delimiter remains to be inspected rather than guessed.
