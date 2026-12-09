@@ -33,19 +33,22 @@
         "whether pier owner provides a fishing license"
       ],
       "coverage": "Statewide Florida; South Florida subset to be extracted and verified",
-      "geometry_status": "official_web_application_and_item_id_verified; underlying_operational_layer_urls_and_schema_not_yet_extracted",
+      "geometry_status": "official_app_item_verified; automated_app_webmap_and_layer_metadata_audit_implemented; operational_layers_pending_workflow_run",
       "access_evidence_status": "official_fishing_access_inventory_but_each_record_and_current_operating_conditions_require_review",
       "limitations": [
-        "The public web map is identified, but its underlying queryable feature service and export schema have not yet been verified.",
+        "The public web map and app item ID are verified, but its operational service URLs and schemas remain unverified until the automated audit artifact is reviewed.",
         "Do not infer beach fishing permission from this pier/structure inventory.",
-        "A listed fishing structure does not establish target-species presence or current catch conditions."
+        "A listed fishing structure does not establish target-species presence or current catch conditions.",
+        "A successful app metadata audit does not by itself verify current site access, operating conditions, fees or local restrictions."
       ],
-      "next_action": "Inspect ArcGIS item metadata, operational layers, service URLs, layer schemas, and South Florida records before extraction.",
-      "source_notes": "FWC's official GIS page links to the ArcGIS Web AppBuilder application (item ID bd38784e43d74550b682e448ef1f7a71). FWC describes the finder as covering publicly accessible fishing piers, jetties, fishing-specific bridges and fishing fingers, with filters for county, feature name, city, feature type and whether pier owners provide a fishing license. Direct access to the ArcGIS item data endpoint was not available during this inspection; no underlying feature service or feature count is claimed.",
+      "next_action": "Manually dispatch Coastal access source audit on main; inspect the FWC app/web-map metadata and operational-layer schema artifact, then query only verified South Florida service layers.",
+      "source_notes": "FWC's official GIS page links to the ArcGIS Web AppBuilder application (item ID bd38784e43d74550b682e448ef1f7a71). FWC describes the finder as covering publicly accessible fishing piers, jetties, fishing-specific bridges and fishing fingers, with filters for county, feature name, city, feature type and whether pier owners provide a fishing license. Direct access to the ArcGIS item data endpoint was not available during this inspection; no underlying feature service or feature count is claimed. An automated research-only audit was added at scripts/audit_fwc_pier_finder.py and wired into the manual Coastal access source audit workflow. It resolves the app item, linked web map, operational layer URLs and layer schemas without downloading features. The workflow artifact must be reviewed before any extraction is designed.",
       "references": [
         "https://myfwc.com/research/gis/fisheries/",
         "https://myfwc.com/news/all-news/pier-finder-521/",
-        "https://myfwc.maps.arcgis.com/apps/webappviewer/index.html?id=bd38784e43d74550b682e448ef1f7a71"
+        "https://myfwc.maps.arcgis.com/apps/webappviewer/index.html?id=bd38784e43d74550b682e448ef1f7a71",
+        "scripts/audit_fwc_pier_finder.py",
+        ".github/workflows/coastal-inlet-audit.yml"
       ],
       "arcgis_web_app_item_id": "bd38784e43d74550b682e448ef1f7a71"
     },
