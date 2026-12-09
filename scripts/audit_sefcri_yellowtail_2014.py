@@ -54,6 +54,8 @@ def download_file(url: str, destination: Path, session=None) -> dict:
     client = session or requests.Session()
     response = client.get(url, stream=True, timeout=(20, 180))
     response.raise_for_status()
+    content_type = response.headers.get("Content-Type", "")
+    content_disposition = response.headers.get("Content-Disposition", "")
     digest = hashlib.sha256()
     byte_count = 0
     with destination.open("wb") as handle:
@@ -65,7 +67,16 @@ def download_file(url: str, destination: Path, session=None) -> dict:
             byte_count += len(chunk)
     if byte_count == 0:
         raise RuntimeError(f"Downloaded empty source file: {url}")
-    return {"url": url, "bytes": byte_count, "sha256": digest.hexdigest()}
+    with destination.open("rb") as handle:
+        preview = handle.read(2048).decode("utf-8-sig", errors="replace")
+    return {
+        "url": url,
+        "bytes": byte_count,
+        "sha256": digest.hexdigest(),
+        "content_type": content_type,
+        "content_disposition": content_disposition,
+        "first_2kb_preview": preview,
+    }
 
 
 def normalized_column_map(fieldnames: Iterable[str]) -> dict[str, str]:
@@ -74,12 +85,22 @@ def normalized_column_map(fieldnames: Iterable[str]) -> dict[str, str]:
 
 def load_yellowtail_codes(dictionary_path: Path) -> dict:
     with dictionary_path.open("r", encoding="utf-8-sig", newline="") as handle:
-        reader = csv.DictReader(handle)
+        sample = handle.read(8192)
+        handle.seek(0)
+        try:
+            dialect = csv.Sniffer().sniff(sample, delimiters=",;\\t|")
+        except csv.Error:
+            dialect = csv.excel
+        reader = csv.DictReader(handle, dialect=dialect)
         columns = normalized_column_map(reader.fieldnames or [])
         needed = {"species_code", "scientific_name", "common_name", "species_nr"}
         missing = needed - set(columns)
         if missing:
-            raise ValueError(f"Species dictionary missing columns: {sorted(missing)}")
+            raise ValueError(
+                "Species dictionary schema mismatch: "
+                f"delimiter={dialect.delimiter!r}, "
+                f"headers={reader.fieldnames!r}, missing={sorted(missing)}"
+            )
         matches = []
         for row in reader:
             scientific = (row[columns["scientific_name"]] or "").strip().casefold()
@@ -304,6 +325,15 @@ def run(output_dir: Path, session=None) -> dict:
     dictionary_path = source_dir / "CodeDictionary_Sept2018_SPECIES.csv"
     csv_download = download_file(CSV_URL, csv_path, session=session)
     dictionary_download = download_file(SPECIES_DICTIONARY_URL, dictionary_path, session=session)
+    download_manifest = {
+        "ncei_accession": NCEI_ACCESSION,
+        "csv_download": csv_download,
+        "species_dictionary_download": dictionary_download,
+    }
+    (output_dir / "source-download-manifest.json").write_text(
+        json.dumps(download_manifest, indent=2, sort_keys=True) + "\\n",
+        encoding="utf-8",
+    )
     dictionary = load_yellowtail_codes(dictionary_path)
     summary = audit_csv(csv_path, dictionary, output_dir)
     summary["source"]["csv_download"] = csv_download
