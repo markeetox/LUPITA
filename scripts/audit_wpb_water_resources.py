@@ -35,9 +35,14 @@ def run(output_dir: Path, session: requests.Session | None = None) -> dict[str, 
     if metadata.get("geometryType") != "esriGeometryPoint":
         raise RuntimeError(f"Expected Point geometry, received {metadata.get('geometryType')!r}")
     spatial_reference = metadata.get("extent", {}).get("spatialReference", {})
-    wkid = spatial_reference.get("latestWkid") or spatial_reference.get("wkid")
-    if wkid != 2881:
-        raise RuntimeError(f"Unexpected West Palm Beach source WKID: {wkid!r}")
+    identifiers = {
+        int(value)
+        for value in (spatial_reference.get("wkid"), spatial_reference.get("latestWkid"))
+        if value is not None
+    }
+    if not identifiers or identifiers != {2881}:
+        raise RuntimeError(f"Unexpected West Palm Beach source WKID values: {sorted(identifiers)}")
+    wkid = 2881
 
     fields = metadata.get("fields")
     if not isinstance(fields, list):
