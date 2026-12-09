@@ -1129,3 +1129,10 @@ These records have names/localities only, no geometry, and remain production-ine
 ## 2026-12-09 | Broward County fishing access inventory
 
 Added 28 research-only access entries from Broward County Parks' official Fishing guidance. The inventory preserves distinct access modes and the source's fishery/restriction notes; it does not invent exact shoreline or structure coordinates. All entries remain non-spatial and production-ineligible. Next: discover authoritative GIS geometry and current site-specific access/permission details for Broward and Palm Beach candidates. Do not turn County-level fishery descriptions into site-specific species observations or prediction inputs.
+
+
+## 2026-12-09 | Coastal access research layers in map
+
+Added a provenance-checked publisher for the complete DEP public beach-access and FWC South Florida fishing-structure GeoJSON layers. The manual coastal audit workflow now has a separate write-scoped job that publishes only these research exports and a manifest to `data/spatial/research/coastal-fishing-access/` on the `data` branch. The web map has separate FWC structure and DEP public-access toggles and detail panels. FWC markers are enabled by default; DEP references are optional. All access evidence remains research-only and explicitly distinct from legal permission and fish presence.
+
+**Next:** manually dispatch the coastal access workflow to publish the layers, confirm the data-branch publish job, and visually verify the map. Then build a separate species-evidence layer from georeferenced observations/surveys with source, date, method, effort and spatial support. Never place a fish marker at a generic access point or treat park-level fishery guidance as a site-specific observation.
