@@ -1990,3 +1990,11 @@ Next: review the three FWC geometry-vs-coordinate-attribute discrepancies and th
 - Added tests for access/permission/ecology separation and preservation of coordinate/co-location flags. Added workflow test and manual artifact-generation steps.
 - The workflow push run and subsequent manual matrix artifact inspection are pending. No production data, species, scoring, predictions, NOAA settings or data exports changed.
 
+## 2026-12-09 | Official authority review: first three coastal candidates
+
+- Inspected the downloaded FWC/DEP source artifact to confirm source IDs, names, managing entities and exact nearest DEP reference IDs for three high-proximity candidate pairs.
+- Deerfield Beach International Pier: FWC FID 119; DEP OBJECTID 2101; 8.32 m. Current City page documents fishing access, 6 AM-11 PM hours, $4 daily fishing fee and dynamic parking/rental details.
+- Fisher Family Pier: FWC FID 417; DEP OBJECTID 1878; 36.60 m. Current City pages document 7 AM-10 PM hours, $7 daily fishing, local pier rules and no Florida fishing license requirement on this pier. City parking changes effective November 9, 2026 are recorded separately.
+- Naples Pier: FWC FID 348; DEP OBJECTID 579; 2.13 m. City sources include a stale 2018 fishing-closure notice, a FY2020 report documenting full reopening in August 2018 and 2021 fishing-pier rules. Current 2026 status remains unknown and requires direct confirmation.
+- Added a structured research queue and source review report. Proximity remains candidate-only, not formal same-site identity. No ecological evidence or production eligibility is inferred.
+
