@@ -1,3 +1,11 @@
+## 2026-12-09 | Coastal structure bulk inventory v1 validated
+
+Manual workflow [#32](https://github.com/markeetox/LUPITA/actions/runs/48358322238) passed all steps and uploaded artifact `coastal-access-research` (ID `16311417530`, SHA-256 `0d52872a566e05bb33e0d5ea9cc2783cc8d639d430affe29fc83df652290f061`). The bulk inventory contains 801 records: 133 FWC structures, 644 DEP public-access references and 24 DEP inlet-management references. All source IDs are unique and match their source GeoJSON sets; all 801 embedded source features match the original input features exactly. Input hashes and FWC audit metadata are retained. Two FWC co-location groups (85/86 and 168/169) are flagged without merging.
+
+Verification matrix output contains 133 structures, 36 named candidates and 644 public-access references. Every bulk record and every structure/named candidate remains production-ineligible. No production or `data` branch changes. Detailed audit: [COASTAL_STRUCTURE_BULK_INGESTION_RUN_2026-12-09.md](COASTAL_STRUCTURE_BULK_INGESTION_RUN_2026-12-09.md).
+
+---
+
 ## 2026-12-09 | Source-preserving coastal bulk ingestion v1 implemented
 
 Added a research-only bulk inventory builder for the three audited South Florida source layers: FWC fishing structures, DEP public beach-access references, and DEP inlet-management references. Each record has a namespaced source identity, a limited normalized view, and the complete original GeoJSON feature with all source attributes and geometry preserved. The source manifest records input SHA-256 hashes and source metadata. The builder validates Point/WGS84 geometry and unique source IDs, flags exact co-located points without merging, keeps source roles distinct, and makes every record production-ineligible. Blank source attributes are preserved verbatim while normalized fields remain unknown.
