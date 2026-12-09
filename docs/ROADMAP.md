@@ -1,6 +1,6 @@
 # LUPITA engineering roadmap
 
-**Last updated:** 2026-12-08 | **Code:** `main` | **Generated-data export:** `data` only
+**Last updated:** 2026-12-09 | **Code:** `main` | **Generated-data export:** `data` only
 
 This is the handoff record for future sessions. Read it with [Project Status](PROJECT_STATUS.md) and [Progress Log](PROGRESS_LOG.md). Do not restart completed work or repeat expensive research workflows without a specific reason.
 
