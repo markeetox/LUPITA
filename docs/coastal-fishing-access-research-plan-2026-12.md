@@ -288,3 +288,12 @@ Manual workflow [#48343301463](https://github.com/markeetox/LUPITA/actions/runs/
 All 133 structure records remain unknown for public access, pending authority confirmation for fishing permission, unverified for current operating conditions, not reviewed for restrictions, and not assessed for species presence/catch evidence. All 36 named candidates remain unverified for access, permission and operations. All 169 records have `production_eligible=false`. Proximity links are candidate-only and do not prove same-site identity. No site-specific species associations or production predictions are made.
 
 The matrix is a successful research-only deliverable. Next work is prioritized, site-specific authority verification, with explicit separation of access, fishing permission, current operations, restrictions and ecological evidence. Do not export this matrix to production or the `data` branch without a separate review and approval.
+
+
+## 2026-12-09 | Annie's Dock authority evidence added
+
+Annie's Dock (FWC FID 20; nearest DEP OBJECTID 2117; 8.57 m) is the fourth site-specific authority review. Town Ordinance 003-2025 explicitly permits fishing, but not cast-netting, from the Palm Beach North End Municipal Dock also known as Annie's Dock. It restricts fishing from Town-owned property or adjacent Lake Worth right-of-way between sunset and sunrise and prohibits fishing within 50 yards north or south of a Town lifeguarded public beach. A Town planning document lists the dock as a maintained passive park/open-space area.
+
+A secondary meeting transcript reports first-reading approval of Ordinance 30-2026 on 2026-12-08, with revisions expected before second reading. The proposal concerns swimming/diving/jumping/entering water from Town docks and seawalls; final official text and second-reading outcome are unverified. Do not infer that it prohibits fishing from the dock.
+
+Full evidence and limitations are recorded in docs/COASTAL_ACCESS_AUTHORITY_REVIEW_2026-12-09.md and the authority queue JSON. Annie's Dock remains research-only; current site conditions and final rulemaking need confirmation. No species-site evidence or production eligibility is created.
