@@ -1907,3 +1907,12 @@ Added a source-preserving map-layer publisher and tests. The publisher validates
 Updated `web/index.html` with independent map toggles and detail panels for 133 FWC-listed fishing structures and 644 DEP public coastal-access references. FWC is enabled by default; DEP access references are opt-in. The map labels both as research-only access evidence and explicitly distinguishes them from fishing permission and fish-presence evidence. The map layers will become visible after the user manually dispatches the coastal audit workflow and its publish job succeeds. Existing prediction data and model behavior are unchanged.
 
 Species evidence remains a separate next layer. Do not place fish markers at access points or use park-level species guidance as exact structure sightings. Next: inventory georeferenced, source-backed fish observation/survey records and implement a distinct species-evidence layer with date, method, effort, source and spatial support.
+
+
+## 2026-12-09 | FWC inshore fish survey evidence layer prepared
+
+Added a bounded South Florida FWC/FWRI Inshore FIM SRS positive-catch extractor and focused tests. The query envelope is -82.0,-24.4 to -79.7,27.3. It validates source schema, count/pagination completeness, unique source OBJECTIDs, WGS84 Point geometry and agreement with source latitude/longitude attributes, then preserves complete source properties and emits species/gear/date diagnostics.
+
+Added manual workflow `.github/workflows/south-florida-fish-observation-map.yml`. A separate write-scoped publish job exports only the GeoJSON and summary to `spatial/research/fish-observations/` on the `data` branch. The map now has a separate clustered FWC fish-survey layer, filtered by selected species with exact normalized canonical common/scientific-name matches. Unmatched records are excluded from display but counted in diagnostics.
+
+This source is positive-catch-only and has no zero-catch denominator. These are fisheries-independent inshore survey stations, not beach access points, recreational catch reports or current fish-presence guarantees. The live extract and data-branch publication are pending manual workflow dispatch. No production model/profile/API/prediction behavior changed. Next: inspect the first artifact and then pursue directly beach/surf-zone species evidence.
