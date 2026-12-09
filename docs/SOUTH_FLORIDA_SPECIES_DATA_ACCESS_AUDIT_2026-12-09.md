@@ -152,3 +152,18 @@ For the 2014 RVC archive, NOAA's metadata indicates zeros are included in the an
 - Survey counts are not recreational catch rates or bite probabilities.
 - Fish, sample, and movement records are not independent replicates merely because the file has multiple rows.
 - No coordinates, site polygons, aggregation nodes, movement edges, or production fishing spots are created by this audit.
+
+
+## 5. Research-only NOAA extraction validator implemented
+
+Added the first bounded raw-data audit for the NOAA 2014 SEFCRI archive:
+
+- `scripts/audit_sefcri_yellowtail_2014.py`
+- `tests/test_audit_sefcri_yellowtail_2014.py`
+- `.github/workflows/south-florida-species-data-audit.yml`
+
+The manual-only workflow downloads the NCEI 2014 SEFCRI analysis-ready CSV and NOAA species code dictionary, validates the documented schema, sample-unit identity, year, coordinates, consistent sample context, and Yellowtail code/number agreement, then writes research-only Yellowtail rows, a per-sample status file, and a JSON audit summary. It distinguishes positive rows, explicit zero rows, unknown count markers, and sample units with no Yellowtail record. It deliberately does **not** call no-record samples absences or classify explicit zero as a biological absence. It does not publish to `data`.
+
+Focused tests passed in workflow run [#5](https://github.com/markeetox/LUPITA/actions/runs/48395307525). The actual source download step was skipped on the push-triggered test run by design. The full Python test workflow [#797](https://github.com/markeetox/LUPITA/actions/runs/48395307370) was still running at the time this note was written. The first test attempts caught and corrected a header-normalization issue, swapped test-fixture coordinates, and missing-count aggregation; these were test/implementation defects, not NOAA source findings.
+
+**Manual source acquisition remains pending.** After full CI is green, dispatch [South Florida Yellowtail SEFCRI data audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml) manually and inspect its artifact before interpreting the zero/non-detection structure.
