@@ -147,6 +147,12 @@ def test_audit_rejects_missing_required_columns(tmp_path):
 
 def test_species_dictionary_reports_actual_headers_when_schema_differs(tmp_path):
     path = tmp_path / "species.csv"
-    path.write_text("SPECIES_NR;Species_Code;Scientific_name;Common_name\\n123;OCY_CHR;Ocyurus chrysurus;Yellowtail Snapper\\n", encoding="utf-8")
+    path.write_text(
+        "\n".join([
+            "SPECIES_NR;Species_Code;Scientific_name;Common_name",
+            "123;OCY_CHR;Ocyurus chrysurus;Yellowtail Snapper",
+        ]) + "\n",
+        encoding="utf-8",
+    )
     result = load_yellowtail_codes(path)
     assert result["species_code"] == "OCY_CHR"
