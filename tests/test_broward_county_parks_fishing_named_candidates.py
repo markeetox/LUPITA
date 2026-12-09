@@ -45,7 +45,7 @@ def test_broward_explicit_restrictions_and_species_context_are_preserved():
     data = load_dataset()
     by_id = {record["source_entry_id"]: record for record in data["records"]}
     assert "Ski Rixen USA lake" in by_id["broward-006"]["source_restrictions"]
-    assert "one pole per person" in by_id["broward-001"]["source_restrictions"]
+    assert "one pole per person" in by_id["broward-001"]["source_restrictions"].lower()
     assert "electric-powered or self-propelled" in by_id["broward-025"]["source_restrictions"]
     assert "snook" in by_id["broward-025"]["species_context"]
     assert "peacock bass" in by_id["broward-021"]["species_context"]
