@@ -1029,3 +1029,12 @@ Each FWC structure has independent verification states for site identity, managi
 
 The manual Coastal access source audit now tests the matrix builder on pushes and generates coastal-access-verification-matrix.json on manual dispatch. Next: validate the push-triggered tests, manually dispatch the workflow, inspect matrix counts/flags, then start current-authority access and permission verification for the strongest crosswalk candidates. Do not promote records, infer species-site links or change production scoring.
 
+## 2026-12-09 | Municipal authority review queue started
+
+Created a structured authority-review queue and completed the first three source checks:
+- Deerfield Beach International Pier (FWC FID 119 / DEP OBJECTID 2101): current City facility page documents fishing access, hours, fees and dynamic operating details.
+- Fisher Family Pier (FWC FID 417 / DEP OBJECTID 1878): current City pages document fishing access, hours, fees and pier rules; parking arrangements changed in November 2026.
+- Naples Pier (FWC FID 348 / DEP OBJECTID 579): official historical sources disagree in freshness. A 2018 guide retains a closure notice, while a FY2020 City report says repairs were completed and the pier fully reopened in August 2018; 2021 City code contains pier fishing rules. Current 2026 status remains unknown pending direct confirmation.
+
+See docs/COASTAL_ACCESS_AUTHORITY_REVIEW_2026-12-09.md and data/spatial/research/coastal_fishing/coastal_access_authority_review_queue.json. These reviews establish authority-published access details for named piers, not fish presence, species-site evidence, or exact FWC/DEP same-site identity. Continue current-authority verification; no production promotion.
+
