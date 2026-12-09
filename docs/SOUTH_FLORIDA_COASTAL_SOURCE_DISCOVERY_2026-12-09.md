@@ -1,0 +1,102 @@
+# South Florida coastal access source discovery - 2026-12-09
+
+## Purpose and decision
+
+This source-discovery milestone follows validation of the 801-record coastal bulk inventory. It identifies additional authoritative county and municipal sources for future research ingestion. It does not add features to the bulk inventory, approve fishing locations, or change production behavior.
+
+The source-selection rule remains: ingest original records without assuming they are accurate, preserve publisher IDs, attributes and geometry, keep source roles separate, and never infer fishing permission or fish presence from proximity.
+
+## Sources reviewed
+
+### 1. Miami-Dade County ParkFinder - Parks layer
+
+- Publisher: Miami-Dade County.
+- REST layer: https://gisweb.miamidade.gov/ArcGIS/rest/services/ParkFinder/MapServer/0
+- Open Data Hub: https://opendata.miamidade.gov/
+- Geometry: Point; source spatial reference WKID 102658 (2236).
+- Query formats: JSON, GeoJSON and PBF; pagination supported; max record count 1,000.
+- Relevant fields: OBJECTID, ID, NAME, ADDRESS, CITY, ZIPCODE, PHONE, CONTACT, CLASS, TYPE, MNGTAGCY, LAT, LON, POINT_X, POINT_Y, FISHING and other amenity attributes.
+- FISHING is coded Yes/No. This is a candidate-discovery attribute, not legal permission or proof of current access.
+- Miami-Dade's GIS data service says most publicly available production data can be downloaded free from the County Open Data Hub and that layer maintenance is performed by the responsible department.
+- Layer-specific update cadence, last-modified timestamp, feature count, query result and reuse terms have not yet been verified.
+- Decision: **high-priority extraction candidate**, conditional on a bounded live query, source metadata/terms review and coordinate validation.
+
+### 2. City of West Palm Beach - Water Resources layer
+
+- Publisher: City of West Palm Beach.
+- FeatureServer: https://wpbgisportal.wpb.org/server/rest/services/Watershed/Water_Resources/FeatureServer/0
+- Geometry: Point; source spatial reference WKID 2881 (Florida State Plane East, feet).
+- Source metadata purpose: displays City parks with fishing access or boat launches.
+- Categories include Fishing Site, Boat Launch and Marina; these must remain separate.
+- Metadata says the layer is intended as a reference for the Water Resource Locator web map and is **not on an update workflow**.
+- Schema fields confirmed in indexed metadata include OBJECTID, siteid, name, fulladdr, locdesc and type. Full schema and records have not yet been retrieved.
+- The research browser was redirected to a login page on direct open, so public query access is not yet established.
+- Decision: **high-value, conditional candidate**. First test public query access from a GitHub Actions runner and confirm terms. Do not implement if access is not public/reliable.
+
+### 3. Palm Beach County Parks and Recreation - Fishing page
+
+- Official page: https://discover.pbc.gov/parks/Amenities/Fishing.aspx
+- This is a textual authority list, not a GIS dataset.
+- It distinguishes freshwater shore, freshwater pier, saltwater shore, and saltwater pier/jetty locations.
+- It explicitly says saltwater shore fishing is permitted outside designated guarded swimming areas.
+- Named saltwater pier/jetty entries include DuBois Park, Jim Barry Light Harbor Park, Juno Beach Park, Jupiter Beach Park, Ocean Inlet Park, Peanut Island Park, Phil Foster Memorial Park, South Inlet Park and Waterway Park.
+- Decision: **high-value authority cross-check and named-candidate source**, not a spatial adapter. Use it to validate or enrich candidate records, retaining environment and access mode separately.
+
+### 4. Broward County Parks and Recreation - Things to Do / Fishing
+
+- Official page: https://www.broward.org/Parks/ThingsToDo
+- The Fishing section is marked updated August 12, 2026.
+- It names county park fishing locations and describes shore, dock, pier, boat and restricted-area conditions.
+- Examples include Anne Kolb Nature Center, Brian Piccolo Park, C.B. Smith Park, Hollywood North Beach Park, Markham Park, West Lake Park and others.
+- The page contains narrative site guidance rather than a structured GIS feature layer.
+- Broward County GeoHub: https://geohub-bcgis.opendata.arcgis.com/
+- The GeoHub is the official GIS discovery portal, but a fishing-specific spatial layer has not yet been verified.
+- Decision: **high-value authority and named-candidate source**; next search the GeoHub and municipal portals for spatial layers. Do not geocode narrative locations and treat them as exact access points.
+
+### 5. Broward County GIS - QAlert ParkAllMerged layer (lower priority)
+
+- Service: https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/QAlert_ParkAllMerged/FeatureServer
+- Description: merged County, City and State parks in Broward County.
+- Effective date: August 3, 2021; update cycle: as needed.
+- This is a general park inventory, not a fishing-access inventory. No fishing-specific attribute has been confirmed.
+- Decision: **context-only candidate** for later cross-checking, not an initial fishing-access source.
+
+## Comparative assessment
+
+| Source | Spatial records? | Fishing-specific? | Freshness evidence | Priority |
+|---|---|---|---|---|
+| Miami-Dade ParkFinder | Yes, point layer | Fishing amenity field | Layer cadence unknown; County says responsible departments maintain layers | High |
+| West Palm Beach Water Resources | Yes, point layer | Yes, purpose/category | Explicitly no update workflow | High, conditional |
+| Palm Beach County Fishing page | No, named list | Yes | Live page; individual conditions still need checking | High authority reference |
+| Broward County Fishing page | No, named/narrative list | Yes | Section updated Aug 12, 2026 | High authority reference |
+| Broward QAlert ParkAllMerged | Yes, park layer | No confirmed fishing field | Effective 2021, as-needed updates | Low/context only |
+
+## Next execution sequence
+
+1. Build a bounded Miami-Dade ParkFinder audit: query FISHING='Yes', preserve complete original features, OBJECTIDs, metadata and source geometry; request WGS84 output while retaining original spatial reference and coordinate attributes.
+2. Test West Palm Beach public query access from GitHub Actions. If access is denied or terms cannot be established, retain the source as documented but do not build an adapter.
+3. Convert the official PBC and Broward fishing pages into source-preserving named-candidate lists, keeping freshwater/saltwater and shore/pier/dock/boat categories distinct. These lists are authority references, not spatial records.
+4. Search Broward municipal GIS portals and Miami-Dade municipal GIS sources for fishing-specific pier, shoreline and park layers.
+5. Compare new candidates with the existing FWC/DEP inventory using proximity-only candidate links. Never auto-merge.
+6. Extend tests so missing permission, restrictions, current status or ecological evidence keeps records production-ineligible.
+
+## Non-negotiable boundaries
+
+- No invented coordinates or geocoded casting positions.
+- No source records merged by name or proximity alone.
+- No blank values interpreted as No.
+- Public park access, fishing permission, operating status, restrictions and ecological evidence remain independent.
+- No production source configuration, model scoring, predictions, API behavior or data branch export changes in this milestone.
+
+## References
+
+- Miami-Dade ParkFinder layer: https://gisweb.miamidade.gov/ArcGIS/rest/services/ParkFinder/MapServer/0
+- Miami-Dade GIS data service: https://www.miamidade.gov/global/service.page?Mduid_service=ser1468850841882434
+- Miami-Dade Open Data Hub: https://opendata.miamidade.gov/
+- West Palm Beach Water Resources FeatureServer: https://wpbgisportal.wpb.org/server/rest/services/Watershed/Water_Resources/FeatureServer
+- Palm Beach County Fishing: https://discover.pbc.gov/parks/Amenities/Fishing.aspx
+- Palm Beach County GIS catalog: https://maps.co.palm-beach.fl.us/EGISdata_catalog/
+- Broward County Parks Fishing: https://www.broward.org/Parks/ThingsToDo
+- Broward County GeoHub: https://geohub-bcgis.opendata.arcgis.com/
+- Broward County GIS: https://www.broward.org/Planning/Pages/GIS.aspx/GISData.htm
+- Broward QAlert ParkAllMerged: https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/QAlert_ParkAllMerged/FeatureServer
