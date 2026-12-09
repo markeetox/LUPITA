@@ -1136,3 +1136,10 @@ Added 28 research-only access entries from Broward County Parks' official Fishin
 Added a provenance-checked publisher for the complete DEP public beach-access and FWC South Florida fishing-structure GeoJSON layers. The manual coastal audit workflow now has a separate write-scoped job that publishes only these research exports and a manifest to `data/spatial/research/coastal-fishing-access/` on the `data` branch. The web map has separate FWC structure and DEP public-access toggles and detail panels. FWC markers are enabled by default; DEP references are optional. All access evidence remains research-only and explicitly distinct from legal permission and fish presence.
 
 **Next:** manually dispatch the coastal access workflow to publish the layers, confirm the data-branch publish job, and visually verify the map. Then build a separate species-evidence layer from georeferenced observations/surveys with source, date, method, effort and spatial support. Never place a fish marker at a generic access point or treat park-level fishery guidance as a site-specific observation.
+
+
+## 2026-12-09 | FWC inshore fish survey evidence layer
+
+Prepared a bounded South Florida FWC/FWRI Inshore FIM SRS positive-catch extraction and a manual workflow that publishes its source-preserving GeoJSON and summary to the data branch. The web map now has a separate clustered fish-survey layer filtered by selected species using exact normalized canonical names. The source is positive-catch-only and has no zero-catch denominator; points are inshore survey stations, not beach-access points, recreational catches, or proof of current occupancy. The first live extraction and data-branch publish are pending manual dispatch.
+
+**Next:** run and inspect the FWC fish-observation workflow; review record counts, species/gear/date coverage and unmatched catalog names. Then identify direct surf-zone/beach observation sources. Do not label the FIM points as beach sightings or infer absence from missing records.
