@@ -104,7 +104,8 @@ def test_blank_attributes_remain_unknown_and_no_production_promotion(tmp_path):
     ])
     result = build_inventory({"fwc_structures": fwc})
     record = result["records"][0]
-    assert record["county_source_value"] == ""
+    assert record["county_source_value"] is None
+    assert record["source_feature"]["properties"]["County"] == ""
     assert "source_county_missing" in record["review_flags"]
     assert record["verification"]["public_access"] == "unknown"
     assert record["verification"]["fishing_permission"] == "unknown_pending_current_authority_check"
