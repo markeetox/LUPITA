@@ -1,3 +1,11 @@
+## 2026-12-09 | Source-preserving coastal bulk ingestion v1 implemented
+
+Added `scripts/build_coastal_structure_bulk_inventory.py` and `tests/test_coastal_structure_bulk_inventory.py`. The builder ingests the audited FWC fishing-structure, DEP public beach-access, and DEP inlet-management GeoJSON artifacts; preserves each complete source feature and source attributes; records input SHA-256 hashes and source identity; normalizes a limited display view; and keeps the three record roles distinct. Exact same-source coordinate co-location is flagged for review without merging records. Blank source values remain intact in the raw feature and normalize to unknown in derived fields. All records remain research-only and `production_eligible:false`.
+
+Integrated the focused tests and manual-dispatch inventory build into `.github/workflows/coastal-inlet-audit.yml`. Push-triggered workflow [#31](https://github.com/markeetox/LUPITA/actions/runs/48357640804) is running; do not treat tests as passed until the run concludes. The manual inventory artifact has not yet been generated. Expected inputs are the already audited 133 FWC structure points, 644 DEP public-access points, and 24 DEP inlet-management points; verify actual artifact counts and preservation after manual dispatch. No production model, species profile, scoring, API, source configuration, or `data` branch export changed.
+
+Design: [Coastal Structure Bulk Ingestion v1](COASTAL_STRUCTURE_BULK_INGESTION_2026-12-09.md).
+
 ## 2026-12-08 | Full CI revalidated after coastal candidate test correction
 
 The earlier Python CI run [#746](https://github.com/markeetox/LUPITA/actions/runs/48161597355) failed during test collection because of a malformed newline in a newly edited test. The follow-up correction was validated by Python CI [#747](https://github.com/markeetox/LUPITA/actions/runs/48161757169) and [#748](https://github.com/markeetox/LUPITA/actions/runs/48161922966). Latest full CI #748 passed: **442 tests passed, 0 failed, 115 warnings**; JavaScript syntax checks, species profile audit and artifact upload also completed. The #746 failure is superseded; current test file on `main` is syntactically valid.
