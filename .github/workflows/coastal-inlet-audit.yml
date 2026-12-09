@@ -9,6 +9,7 @@ on:
       - "scripts/audit_dep_coastal_inlets.py"
       - "scripts/audit_dep_coastal_beach_access.py"
       - "scripts/audit_fwc_pier_finder.py"
+      - "scripts/audit_miami_dade_parkfinder.py"
       - "scripts/extract_fwc_pier_finder_south_florida.py"
       - "scripts/crosswalk_fwc_dep_coastal_access.py"
       - "scripts/build_coastal_access_verification_matrix.py"
@@ -16,6 +17,7 @@ on:
       - "tests/test_dep_coastal_inlets.py"
       - "tests/test_dep_coastal_beach_access.py"
       - "tests/test_fwc_pier_finder.py"
+      - "tests/test_miami_dade_parkfinder.py"
       - "tests/test_fwc_pier_finder_extraction.py"
       - "tests/test_fwc_dep_coastal_access_crosswalk.py"
       - "tests/test_coastal_access_verification_matrix.py"
@@ -50,6 +52,11 @@ jobs:
         run: python -m pytest -q tests/test_dep_coastal_beach_access.py
       - name: Test FWC Pier Finder service discovery audit
         run: python -m pytest -q tests/test_fwc_pier_finder.py
+      - name: Test Miami-Dade ParkFinder source audit
+        run: python -m pytest -q tests/test_miami_dade_parkfinder.py
+      - name: Audit Miami-Dade parks marked for fishing
+        if: github.event_name == 'workflow_dispatch'
+        run: python scripts/audit_miami_dade_parkfinder.py --output-dir artifacts/coastal-access-research
       - name: Discover FWC Pier Finder operational services
         if: github.event_name == 'workflow_dispatch'
         run: python scripts/audit_fwc_pier_finder.py --output-dir artifacts/fwc-pier-finder-audit
