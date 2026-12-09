@@ -167,3 +167,8 @@ The manual-only workflow downloads the NCEI 2014 SEFCRI analysis-ready CSV and N
 Focused tests passed in workflow run [#5](https://github.com/markeetox/LUPITA/actions/runs/48395307525). The actual source download step was skipped on the push-triggered test run by design. The full Python test workflow [#797](https://github.com/markeetox/LUPITA/actions/runs/48395307370) was still running at the time this note was written. The first test attempts caught and corrected a header-normalization issue, swapped test-fixture coordinates, and missing-count aggregation; these were test/implementation defects, not NOAA source findings.
 
 **Manual source acquisition remains pending.** After full CI is green, dispatch [South Florida Yellowtail SEFCRI data audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml) manually and inspect its artifact before interpreting the zero/non-detection structure.
+
+
+### Validation update
+
+The full Python test workflow [#797](https://github.com/markeetox/LUPITA/actions/runs/48395307370) completed successfully: **525 passed, 0 failures, 115 warnings**. The focused Yellowtail audit workflow [#5](https://github.com/markeetox/LUPITA/actions/runs/48395307525) also passed. Both were push-triggered validation runs; the NOAA download step was skipped by design. The live data audit still requires manual dispatch.
