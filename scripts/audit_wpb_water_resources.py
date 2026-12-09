@@ -130,7 +130,7 @@ def run(output_dir: Path, session: requests.Session | None = None) -> dict[str, 
     }
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "wpb-water-resources-access-diagnostic.json").write_text(
-        json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     return report
 
