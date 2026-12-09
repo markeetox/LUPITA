@@ -63,17 +63,20 @@
         "fees"
       ],
       "coverage": "Florida coastline, including Atlantic coast and South Florida",
-      "geometry_status": "official_feature_layer_and_schema_verified; extraction_implemented_pending_workflow_run",
-      "access_evidence_status": "public_coastal_access_only_not_fishing_permission",
+      "geometry_status": "extracted_and_reviewed_2026-12-09; 644_points; unique_source_ids_and_point_geometry_validated",
+      "access_evidence_status": "public_coastal_access_only_not_fishing_permission; source_currentness_unverified",
       "limitations": [
         "Public beach access does not establish that fishing is permitted at that access point.",
         "FISHING_PIER is an amenity attribute in a beach-access record, not a legal fishing-permission determination.",
         "ACCESS_STATUS and amenity fields preserve DEP source values but do not replace current verification with the managing authority.",
         "Point geometry is a public-access reference point, not a surveyed shoreline boundary or exact casting position.",
         "Site-specific municipal, county, state-park, swimming-zone, wildlife and time restrictions must be checked independently.",
-        "The layer contains no fish observations, species associations, catch rates or fishing predictions."
+        "The layer contains no fish observations, species associations, catch rates or fishing predictions.",
+        "The South Florida spatial envelope is not a county-boundary filter; 129 neighboring-county records were returned and retained separately.",
+        "FISHING_PIER is sparse: only 23 Yes values among 644 records, and blank/unspecified values cannot be interpreted as No. It is not a comprehensive fishing-structure inventory.",
+        "The inspected layer metadata does not expose a verified last-updated timestamp; source freshness and update cadence remain unconfirmed."
       ],
-      "next_action": "Run the coastal access audit workflow to extract the South Florida envelope, inspect county coverage and source attributes, and verify source freshness/update metadata before using records as candidate access context.",
+      "next_action": "Identify the FWC Fishing Pier Finder underlying service; cross-check its structure records against DEP access context; verify source freshness and current local fishing/access rules.",
       "references": [
         "https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/ORP_APP/MapServer/1",
         "https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/ORP_APP/MapServer/1/iteminfo",
@@ -96,7 +99,36 @@
         "lifeguard, restroom, shower and accessibility fields",
         "boat ramp, fishing pier and marina amenity fields",
         "public website and notes"
-      ]
+      ],
+      "extraction_run": "https://github.com/markeetox/LUPITA/actions/runs/48313031245",
+      "extraction_counts": {
+        "total_features": 644,
+        "core_counties": {
+          "Miami-Dade": 131,
+          "Broward": 180,
+          "Palm Beach": 156,
+          "Monroe": 48
+        },
+        "core_county_total": 515,
+        "adjacent_counties_returned_by_envelope": {
+          "Collier": 53,
+          "Lee": 55,
+          "Martin": 18,
+          "St Lucie": 3
+        },
+        "fishing_pier_yes_total": 23,
+        "fishing_pier_yes_core_counties": {
+          "Miami-Dade": 9,
+          "Broward": 4,
+          "Palm Beach": 6,
+          "Monroe": 1
+        },
+        "access_status": {
+          "Full Access With Parking": 355,
+          "Full Access": 250,
+          "Limited Access": 39
+        }
+      }
     },
     {
       "id": "fwc-where-to-saltwater-fish",
