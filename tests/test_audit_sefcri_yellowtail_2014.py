@@ -71,6 +71,7 @@ def test_audit_separates_positive_zero_and_missing_species_rows(tmp_path):
         row(1, 2, 123, "OCY_CHR", 0),
         row(1, 3, 456, "CEN_UND", 1),
         row(1, 4, 123, "OCY_CHR", ""),
+        row(1, 5, 123, "OCY_CHR", "."),
     ])
     dictionary = {
         "species_code": "OCY_CHR", "species_nr": "123",
@@ -79,11 +80,12 @@ def test_audit_separates_positive_zero_and_missing_species_rows(tmp_path):
     }
     summary = audit_csv(source, dictionary, output)
     counts = summary["counts"]
-    assert counts["source_rows"] == 4
-    assert counts["unique_sample_units"] == 4
+    assert counts["source_rows"] == 5
+    assert counts["unique_sample_units"] == 5
     assert counts["yellowtail_positive_rows"] == 1
     assert counts["yellowtail_explicit_zero_rows"] == 1
-    assert counts["yellowtail_unknown_count_rows"] == 1
+    assert counts["yellowtail_unknown_count_rows"] == 2
+    assert counts["sample_units_with_unknown_yellowtail_count"] == 2
     assert counts["sample_units_with_no_yellowtail_record"] == 1
     assert summary["interpretation"]["no_yellowtail_record_is_absence"] is False
     statuses = list(csv.DictReader((output / "yellowtail_2014_sefcri_sample_status.csv").open()))
