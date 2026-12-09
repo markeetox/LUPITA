@@ -1872,3 +1872,13 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 - The manual FDEP Coastal Inlet Management extraction has not yet been dispatched. No extracted DEP GeoJSON or inlet feature count is claimed.
 - Current research inventory: 36 South Florida named destination candidates; 20 Monroe fishing structures have FWC Map It locator points, not surveyed footprints; 18 existing canonical species profiles are cross-linked by exact filename across 33 regional guidance occurrences.
 - No production model, scores, predictions, species profile content, API/map behavior, NOAA configuration or `data` branch exports changed.
+
+
+## 2026-12-09 | FWC Pier Finder service-discovery audit implemented
+
+- Direct ArcGIS Sharing REST item-data requests could not be inspected from the current research execution surface. This is an access limitation of the inspection path, not evidence that the FWC application lacks operational layers.
+- Added `scripts/audit_fwc_pier_finder.py` to query the official FWC Web AppBuilder item metadata and item data, resolve the linked web-map item, enumerate operational FeatureServer/MapServer layers and retrieve each layer's schema.
+- Added `tests/test_fwc_pier_finder.py` for app item identity, Web AppBuilder web-map ID resolution, nested operational-layer discovery and URL deduplication.
+- Extended the manual Coastal access source audit workflow to run the new focused tests and produce a separate `fwc-pier-finder-service-audit.json` artifact. A source-unavailable result is retained as a diagnostic artifact rather than silently treated as an empty inventory.
+- The audit does not download feature records or create coordinates. It is research-only; the next gate is manual workflow dispatch and review of the resulting service URLs/schema before a South Florida query is written.
+- No DEP data, production model, species profile, prediction, NOAA configuration or `data` branch export changed.
