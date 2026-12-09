@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "queue_id": "south-florida-coastal-access-authority-review-queue",
+  "status": "research_only",
+  "reviewed_at_utc": "2026-12-09",
+  "ordering_method": "Research sequence based on close FWC-DEP proximity candidates, identifiable managing authority, and availability of official authority evidence; not a fishing-quality score or catch ranking.",
+  "records": [
+    {
+      "review_order": 1,
+      "fwc_source": {
+        "fid": 119,
+        "name": "Deerfield Beach International Pier",
+        "county": "Broward",
+        "managing_entity": "City of Deerfield Beach",
+        "address": "200 NE 21st Ave."
+      },
+      "dep_nearest_reference": {
+        "objectid": 2101,
+        "name": "International Fishing Pier",
+        "county": "Broward",
+        "distance_m": 8.32,
+        "interpretation": "proximity candidate only; not proof of same-site identity"
+      },
+      "authority": "City of Deerfield Beach",
+      "authority_sources": [
+        {
+          "title": "International Fishing Pier",
+          "url": "https://www.deerfield-beach.com/1420/International-Fishing-Pier",
+          "checked_date": "2026-12-09",
+          "source_type": "current_official_facility_page"
+        }
+      ],
+      "documented_fields": {
+        "fishing_facility": "City page identifies the facility as an International Fishing Pier.",
+        "hours": "6:00 AM to 11:00 PM daily; holidays may affect hours.",
+        "daily_fishing_fee_usd": 4,
+        "angler_parking": "$10 per 5 hours when available and when bait shop is open.",
+        "rod_rental": "$20 package or $15 rod only, plus refundable $25 cash deposit; stated 8 AM to 5 PM.",
+        "temporary_operational_note": "City page lists a December 16, 2026 restriction affecting rod rentals and bait-shop access during a specified time window; it does not state that the pier closes."
+      },
+      "verification": {
+        "fishing_at_named_pier": "supported_by_current_city_facility_information",
+        "public_access_to_named_pier": "supported_by_city_operating_and_admission_information",
+        "current_visit_conditions": "recheck_live_city_page",
+        "fwc_dep_same_site_identity": "proximity_and_name_candidate_only",
+        "species_presence": "not_assessed",
+        "production_eligible": false
+      }
+    },
+    {
+      "review_order": 2,
+      "fwc_source": {
+        "fid": 417,
+        "name": "Fisher Family Pier",
+        "county": "Broward",
+        "managing_entity": "City of Pompano Beach",
+        "address": "222 Pompano Beach Blvd."
+      },
+      "dep_nearest_reference": {
+        "objectid": 1878,
+        "name": "Pompano Beach Fishing Pier",
+        "county": "Broward",
+        "distance_m": 36.6,
+        "interpretation": "proximity candidate only; not proof of same-site identity"
+      },
+      "authority": "City of Pompano Beach",
+      "authority_sources": [
+        {
+          "title": "Pier Information",
+          "url": "https://parks.pompanobeachfl.gov/fisher-family-pier/pier-information",
+          "checked_date": "2026-12-09",
+          "source_type": "current_official_facility_page"
+        },
+        {
+          "title": "Beach",
+          "url": "https://parks.pompanobeachfl.gov/beach",
+          "checked_date": "2026-12-09",
+          "source_type": "current_official_facility_page"
+        },
+        {
+          "title": "Beach Parking Lot to Close as W Development Moves Forward",
+          "url": "https://dev.parks.pompanobeachfl.gov/press-release/beach-parking-lot-to-close-as-w-development-moves-forward",
+          "checked_date": "2026-12-09",
+          "source_type": "official_city_press_release",
+          "published_date": "2026-09-16"
+        }
+      ],
+      "documented_fields": {
+        "fishing_facility": "City page explicitly identifies fishing access at Fisher Family Pier.",
+        "hours": "7:00 AM to 10:00 PM daily.",
+        "daily_fishing_fee_usd": 7,
+        "fishing_license": "City page says a Florida fishing license is not required to fish on this pier.",
+        "local_rules": [
+          "Three rods maximum per person",
+          "Children age 10 and under must be accompanied by a guardian",
+          "Shark fishing prohibited"
+        ],
+        "parking": "City states Pier Parking Garage and select street/public lots are available; a separate City release says the beach parking lot north of Atlantic Boulevard permanently closed effective 2026-11-09 and describes a free Circuit shuttle Friday-Sunday and holidays from 11 AM to 10 PM."
+      },
+      "verification": {
+        "fishing_at_named_pier": "supported_by_current_city_facility_information",
+        "public_access_to_named_pier": "supported_by_city_operating_information",
+        "current_visit_conditions": "recheck_live_city_page",
+        "parking": "dynamic; verify current garage/lot/shuttle details",
+        "fwc_dep_same_site_identity": "proximity_and_name_candidate_only",
+        "species_presence": "not_assessed",
+        "production_eligible": false
+      }
+    },
+    {
+      "review_order": 3,
+      "fwc_source": {
+        "fid": 348,
+        "name": "Naples Pier",
+        "county": "Collier",
+        "managing_entity": "City of Naples",
+        "address": "25 12th Ave. S"
+      },
+      "dep_nearest_reference": {
+        "objectid": 579,
+        "name": "12th Ave. South / Naples City Pier",
+        "county": "Collier",
+        "distance_m": 2.13,
+        "interpretation": "proximity candidate only; not proof of same-site identity"
+      },
+      "authority": "City of Naples",
+      "authority_sources": [
+        {
+          "title": "City of Naples 2018 Winter/Spring Program Guide",
+          "url": "https://www.naplesgov.com/media/107026#page=38",
+          "checked_date": "2026-12-09",
+          "source_type": "historical_official_program_guide"
+        },
+        {
+          "title": "City of Naples FY2020 Comprehensive Annual Financial Report",
+          "url": "https://www.naplesgov.com/media/83511#page=14",
+          "checked_date": "2026-12-09",
+          "source_type": "historical_official_financial_report"
+        },
+        {
+          "title": "City Pier Code Material dated 2021-12-15",
+          "url": "https://www.naplesgov.com/media/179391#page=1",
+          "checked_date": "2026-12-09",
+          "source_type": "official_code_material"
+        }
+      ],
+      "documented_fields": {
+        "historical_closure_notice": "2018 program guide says the pier was closed to fishing until Hurricane Irma damage was repaired.",
+        "historical_reopening": "FY2020 City report says repairs were completed and the pier reopened in its entirety on 2018-08-01.",
+        "pier_rules": "2021 City code material regulates fishing on the city fishing pier, including no fishing 11 PM-5 AM, one line/pole at a time, and other gear/behavior restrictions."
+      },
+      "verification": {
+        "fishing_facility_identity": "supported_by_city_code_and_historical_city_material",
+        "current_fishing_permission": "unknown_pending_current_city_confirmation",
+        "current_operating_status": "unknown_pending_current_city_confirmation",
+        "historical_sources_conflict_or_staleness": true,
+        "fwc_dep_same_site_identity": "proximity_and_name_candidate_only",
+        "species_presence": "not_assessed",
+        "production_eligible": false
+      },
+      "next_action": "Obtain current 2026 City confirmation or current official pier-status page; do not infer open or closed from historical sources."
+    }
+  ],
+  "global_interpretation": [
+    "These are access-authority research records, not ecological evidence.",
+    "FWC-to-DEP proximity does not prove same-site identity.",
+    "Current status must be checked against current authority information before being presented as live.",
+    "All records remain research-only and production_eligible=false."
+  ]
+}
