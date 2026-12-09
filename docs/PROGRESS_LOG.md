@@ -1,3 +1,15 @@
+## 2026-12-09 | DEP public beach-access extractor implemented
+
+Identified FDEP's official Coastal Access Guide feature layer at [Public Beach Access Sites, MapServer/1](https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/ORP_APP/MapServer/1), item ID `449259d6e7f64156880397939e7552f2`. Verified Point geometry, source WKID 102967/latest 6439, EPSG:4326 output, pagination, and the layer's access/amenity schema. The schema includes `ACCESS_STATUS`, address, fees, parking, ADA, lifeguard, restroom, shower, boat ramp, `FISHING_PIER`, marina, notes and URL attributes.
+
+Added `scripts/audit_dep_coastal_beach_access.py` and `tests/test_dep_coastal_beach_access.py`; extended the manual coastal access audit workflow to extract both DEP inlet-management points and public beach-access points into a combined research artifact. The extractor preserves original IDs and attributes, validates Point/WGS84 geometry and explicitly prevents public-access or `FISHING_PIER` attributes from being interpreted as fishing permission.
+
+The new extraction is awaiting manual workflow execution. No feature count or current-access claim is made until the artifact is inspected. No production species, access permission, scoring, prediction, API or `data` branch changes.
+
+Implementation commits: `16cb57c768a084d61956fdcae889d49530496a20`, `0c4b7d2e2f005622481156a99d2894525c9e6421`, `3b9e8908e0087822bbe3cd51077cae07938fee5b`, `ac65019d675d7fcbdc23aa2dca9f7f6fc40d18f2`.
+
+---
+
 ## 2026-12-08 | Full CI revalidated after coastal candidate test correction
 
 The earlier Python CI run [#746](https://github.com/markeetox/LUPITA/actions/runs/48161597355) failed during test collection because of a malformed newline in a newly edited test. The follow-up correction was validated by Python CI [#747](https://github.com/markeetox/LUPITA/actions/runs/48161757169) and [#748](https://github.com/markeetox/LUPITA/actions/runs/48161922966). Latest full CI #748 passed: **442 tests passed, 0 failed, 115 warnings**; JavaScript syntax checks, species profile audit and artifact upload also completed. The #746 failure is superseded; current test file on `main` is syntactically valid.
