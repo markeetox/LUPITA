@@ -1162,3 +1162,15 @@ Prepared a bounded South Florida FWC/FWRI Inshore FIM SRS positive-catch extract
 
 
 **Code validation complete:** Python tests #791 passed (519 passed, 115 warnings); map JavaScript syntax check passed; coastal access audit #50 passed focused publisher tests. **Operational step pending:** manually dispatch the coastal access source audit and the FWC fish-observation map workflow so the validated source layers are generated and published to the data branch.
+
+## 2026-12-09 | South Florida five-species research cohort
+
+The South Florida comparison cohort now contains Bonefish, Permit, Common Snook, Atlantic Tarpon and Yellowtail Snapper. See `docs/SOUTH_FLORIDA_FIVE_SPECIES_EVIDENCE_COMPARISON_2026-12-09.md`.
+
+The existing 15-site set remains a shared baseline (8 inlet, 4 cut, 3 flat), not a universal habitat sample. Next research priorities:
+1. Inspect the 2016–2021 Everglades Snook/Tarpon acoustic telemetry dataset and metadata, including spatial/temporal support, environmental covariates, detections and effort/denominator semantics.
+2. Inspect SEDAR 64 juvenile Yellowtail Snapper Florida Bay/Keys survey tables and SEFCRI/NCRMP adult reef survey records; keep life stages separate.
+3. Continue Bonefish/Permit evidence work with separate flats-foraging, nursery, reef occupancy, spawning aggregation and connectivity records.
+4. Build claim-level evidence records and compare each claim to actual available LUPITA source coverage before proposing model changes.
+
+No species profile or production model changes are approved by this research milestone. Do not change factors, ranges, weights, gates, scoring, site eligibility or predictions until evidence review and explicit approval.
