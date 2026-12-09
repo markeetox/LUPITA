@@ -1,3 +1,7 @@
+## Coastal structure bulk ingestion (2026-12-09)
+
+A source-preserving, research-only bulk ingestion builder now combines the audited FWC fishing-structure inventory with DEP public-access and inlet-management reference layers while retaining each original GeoJSON feature and all source attributes. Source IDs remain namespaced and separate; exact co-location is flagged rather than merged; access, fishing permission, operating status and ecological evidence remain independent. Every record is production-ineligible. The builder is documented in [Coastal Structure Bulk Ingestion v1](docs/COASTAL_STRUCTURE_BULK_INGESTION_2026-12-09.md). Push-triggered validation is running; manual artifact generation and inspection remain pending.
+
 
 
 ## Permit reef-habitat geometry and lidar research (2026-12-08)
