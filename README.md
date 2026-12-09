@@ -326,3 +326,8 @@ The DEP Coastal Inlet Management layer has been extracted and reviewed (24 sourc
 ## FWC Fishing Pier Finder service discovery | 2026-12-09
 
 The official FWC Web AppBuilder item has been identified, but its raw ArcGIS item data could not be inspected through the direct research interface. To avoid guessing at a service URL, `scripts/audit_fwc_pier_finder.py` now resolves the app item, linked web map, operational layer URLs and layer schemas on a GitHub Actions runner. The manual [Coastal access source audit workflow](https://github.com/markeetox/LUPITA/actions/workflows/coastal-inlet-audit.yml) runs focused tests and uploads a separate FWC service-audit JSON report. No fishing features are downloaded by this discovery step. The next step is to manually dispatch the workflow and inspect its artifact before designing a bounded South Florida extraction.
+
+
+## FWC Pier Finder service resolved | 2026-12-09
+
+Manual workflow [#48319311904](https://github.com/markeetox/LUPITA/actions/runs/48319311904) successfully resolved the official FWC app to web map `8460570c0aa04dfb85e31499e2fd0626` and one point FeatureServer layer: [Fishing Piers, Jetties, and Bridges](https://services2.arcgis.com/z6TmTIyYXEYhuNM0/arcgis/rest/services/Fishing_Piers_Jetties_and_Bridges_Public/FeatureServer/0). The schema includes source coordinates, county, structure type, water body, managing entity, hours, fees, condition, accessibility, amenities, visit date and feature-verification fields. A bounded South Florida extractor now discovers the source's actual county values and queries only the target county set. Its tests and workflow integration are on `main`; feature extraction is pending the next manual dispatch. No feature records have yet been downloaded or promoted.
