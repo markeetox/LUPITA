@@ -1884,3 +1884,10 @@ No source geometry or source attributes were changed. No records were merged/del
 Manual source audit [#48382051181](https://github.com/markeetox/LUPITA/actions/runs/48382051181) passed all focused test steps, then the live West Palm Beach Water Resources diagnostic received ArcGIS REST **499: Token Required**. It stopped before count or sample retrieval. No records or artifact were produced. This is an authenticated-access restriction, not an empty dataset or a code/test failure.
 
 Decision: retain the official metadata as discovery evidence only; mark public query access restricted. Do not build an extractor or attempt to bypass authentication. Reconsider only if the City supplies authorized access and reuse terms. Next source: Palm Beach County Parks and Recreation's official Fishing page, treated as a textual authority list rather than spatial data. No production or data branch changes.
+
+
+## 2026-12-09 | Palm Beach County fishing named candidates
+
+Reviewed the official Palm Beach County Parks and Recreation Fishing page and persisted 47 category-specific named entries: 15 freshwater shore, 4 freshwater pier, 19 saltwater shore and 9 saltwater pier/jetty. Repeated parks remain separate by source category. The source page's guarded-swimming-area restriction, license notes, Juno Beach Park pier admission/license note, and Caloosa/Okeeheelee Urban Fishing Program context are preserved.
+
+Added `data/spatial/research/coastal_fishing/pbc_parks_fishing_named_candidates.json` and `tests/test_pbc_parks_fishing_named_candidates.py`. The page provides names/localities only; no coordinates or exact access points were created. All 47 records remain research-only and production-ineligible. No production/model/data-branch changes. Next: create the equivalent source-preserving named-candidate list from Broward County Parks' official Fishing guidance.
