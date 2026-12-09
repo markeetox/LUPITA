@@ -950,3 +950,17 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 - DEP Coastal Inlet Management extraction completed: 24 points. Both datasets remain research-only and do not establish fishing permission or fish presence.
 - FWC Florida Fishing Pier Finder ArcGIS Web AppBuilder item identified: `bd38784e43d74550b682e448ef1f7a71`. Underlying service URLs and schemas remain unresolved.
 - Next: recover the FWC map's operational layer endpoints and schema; verify source freshness; cross-check FWC structures against DEP access context; then verify current rules with managing authorities. Do not promote these records to production scoring or predictions.
+
+
+## 2026-12-09 | FWC Pier Finder automated service discovery
+
+The official FWC app item is known, but its raw ArcGIS item data could not be inspected through the current direct research interface. To avoid guessing at a FeatureServer URL, an automated, research-only audit has been added:
+
+1. Run `python scripts/audit_fwc_pier_finder.py --output-dir artifacts/fwc-pier-finder-audit`.
+2. Inspect the app item metadata and linked Web Map item ID.
+3. Inspect every operational layer URL and retrieved layer schema.
+4. Only after reviewing the artifact, design a bounded South Florida feature query that preserves source OBJECTIDs and original attributes.
+
+The manual Coastal access source audit workflow now runs this audit and uploads its JSON report alongside the DEP research artifacts. The script records source-unavailable/partial outcomes explicitly and never treats them as an empty dataset. It does not download feature records, infer coordinates or change production behavior.
+
+**Next gate:** manually dispatch the workflow on `main`, inspect the FWC service audit artifact, and then decide which verified layer(s) warrant South Florida extraction.
