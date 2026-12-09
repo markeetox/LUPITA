@@ -182,3 +182,14 @@ Code commits:
 - Artifact newline fix: `e25814189516c816af6306e670e1078082032a1b`
 
 Official indexed layer metadata: https://wpbgisportal.wpb.org/server/rest/services/Watershed/Water_Resources/FeatureServer/0
+
+
+## West Palm Beach Water Resources live query result — 2026-12-09
+
+Manual Coastal access source audit [#48382051181](https://github.com/markeetox/LUPITA/actions/runs/48382051181) reached the live City of West Palm Beach ArcGIS endpoint after all focused tests passed. The source returned ArcGIS REST error **499: Token Required** on the layer metadata/query request. The diagnostic stopped before retrieving the total count or sample records. No West Palm Beach records, geometry or artifact were produced.
+
+The failure is an access restriction at the source endpoint, not a test failure or evidence of an empty layer. Indexed official metadata remains useful as discovery context, but the layer is not publicly queryable from the GitHub Actions runner without an authorized token. Do not attempt to bypass authentication, scrape the viewer, or assume permission to redistribute the records. Keep this source documented as **restricted / no public extraction**; no adapter or full extraction should be built unless the City provides authorized access and reuse terms.
+
+The manual run's preceding Miami-Dade audit completed successfully and again returned zero FISHING='Yes' candidates. The unfiltered 762-record audit remains the relevant interpretation: all 762 ParkFinder records were coded FISHING=No. Focused test steps passed, including 15 DEP inlet tests, 14 DEP beach-access tests, 7 FWC service-discovery tests, 11 Miami-Dade tests and 3 West Palm Beach diagnostic tests. The live WPB step failed on the token requirement; downstream FWC/DEP extraction and artifact-upload steps were skipped, so this run produced no artifact.
+
+**Decision:** close the public-access feasibility check for West Palm Beach as restricted. Proceed to Palm Beach County Parks and Recreation's official Fishing page as a textual authority source. Preserve freshwater/saltwater and shore/pier/jetty distinctions; do not invent coordinates or treat named parks as exact fishing points. No production inputs, model behavior, spatial source records or data branch exports changed.
