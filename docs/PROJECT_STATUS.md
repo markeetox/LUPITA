@@ -1762,3 +1762,12 @@ No coordinates or source attributes were changed, no records were merged or dele
 - Integrated the matrix test and manual artifact generation into .github/workflows/coastal-inlet-audit.yml. Push-triggered runs test the builder; manual runs generate the matrix alongside the existing source extracts and crosswalk.
 - No production inputs, data branch exports, species profiles, model scoring, predictions, NOAA/source configuration or app/API behavior changed. Manual artifact generation and CI validation are pending the workflow run triggered by these commits.
 
+## 2026-12-09 | First municipal authority review completed
+
+- Downloaded and inspected the verified coastal-access artifact from workflow #48331788013 to identify exact FWC records and DEP nearest-reference IDs for the priority queue.
+- FWC FID 119 Deerfield Beach International Pier is 8.32 m from DEP OBJECTID 2101. The current City of Deerfield Beach facility page identifies the fishing pier and publishes daily hours, a $4 daily fishing fee, parking and rental conditions. A temporary December 16, 2026 bait-shop/rod-rental impact is listed; it is not described as a pier closure.
+- FWC FID 417 Fisher Family Pier is 36.60 m from DEP OBJECTID 1878. Current City of Pompano Beach pages document fishing access, daily hours, $7 fishing fee, pier rules and the City's statement that a Florida fishing license is not required on this pier. A separate 2026 City release documents the November 9 closure of the beach parking lot north of Atlantic Boulevard and a scheduled free shuttle.
+- FWC FID 348 Naples Pier is 2.13 m from DEP OBJECTID 579. Official City sources include a stale 2018 guide closure notice, a FY2020 report stating full reopening on August 1, 2018, and 2021 pier fishing rules. Current 2026 operating/fishing status remains unconfirmed; do not label it open or closed.
+- Added docs/COASTAL_ACCESS_AUTHORITY_REVIEW_2026-12-09.md and data/spatial/research/coastal_fishing/coastal_access_authority_review_queue.json. Queue ordering is a research sequence, not a fishing-quality or catch ranking.
+- All proximity pairs remain candidate crosswalks, not formal same-site determinations. No source geometry or attributes changed; no records merged/deleted; no production access permissions, species-site links, scores, predictions or data exports created.
+
