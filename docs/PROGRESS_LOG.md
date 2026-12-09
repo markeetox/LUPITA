@@ -1968,3 +1968,13 @@ Next: review the three FWC geometry-vs-coordinate-attribute discrepancies and th
 - FIDs 714/715 have different names, addresses and water bodies but share one LonDD/LatDD pair. Preserve both coordinate representations; do not infer which is authoritative.
 - FIDs 85/86 are East/West Channel Five bridge records with identical points and near-identical attributes. FIDs 168/169 are co-located Ft. Pierce jetty records with a source managing-entity conflict (“City of Fort Pierce” vs “City of Fort Worth”).
 - These are unresolved source-quality cases, not confirmed duplicates or corrected coordinates. Direct live ArcGIS query access was unavailable during this pass. Full notes are in `docs/FWC_DEP_COASTAL_ACCESS_CROSSWALK_2026-12-09.md`.
+
+
+## 2026-12-09 | Independent authority review of flagged FWC access records
+
+- Checked official Broward County fishing guidance for C.B. Smith Park. It confirms fishing from shorelines and piers, but does not locate the West Pier precisely. FID 709 coordinate discrepancy remains unresolved.
+- Checked Palm Beach County's John Prince Park page and December 2022 map. They confirm four fishing piers and the Square Lake/Lake Osborne context, but do not identify exact coordinates for FIDs 714/715. Both geometry/attribute discrepancies remain unresolved.
+- Checked FWC's official Florida Keys pier directory and Channel Five West detail page. West is documented at MM 71; the official directory does not list an East counterpart. East/West identity and shared point remain unresolved.
+- Checked City of Fort Pierce's community snapshot, official 2025 Jetty Park release, and City Manager report. They confirm the City-associated Jetty Park fishing jetty and clarify the City lease / USACE jurisdiction relationship. FID 169's `City of Fort Worth` manager attribute conflicts with City materials but was not corrected.
+- Updated the crosswalk report, project status and source registry with provenance and limitations.
+- No source coordinates or attributes changed; no records merged/deleted; no research records promoted or exported to the `data` branch.
