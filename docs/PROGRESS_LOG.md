@@ -2008,3 +2008,12 @@ Next: review the three FWC geometry-vs-coordinate-attribute discrepancies and th
 - All 133 structures and all 36 named candidates remain `production_eligible=false`. Access, permission, current operations, restrictions and ecological evidence remain separate and unverified/unknown as appropriate.
 - Crosswalk proximity does not establish same-site identity. DEP access references do not establish fishing permission. No species associations, scores, predictions or production exports were created.
 - Artifact downloaded and JSON inspected. Full findings: [COASTAL_ACCESS_VERIFICATION_MATRIX_RUN_2026-12-09.md](COASTAL_ACCESS_VERIFICATION_MATRIX_RUN_2026-12-09.md).
+
+
+## 2026-12-09 | Annie's Dock fishing rule verified from Town ordinance
+
+Added the fourth authority-reviewed candidate: Annie's Dock (FWC FID 20; nearest DEP OBJECTID 2117, 8.57 m). Adopted Town of Palm Beach Ordinance 003-2025 expressly permits fishing but not cast-netting from Annie's Dock, while prohibiting fishing from other Town-owned bridges/docks, restricting Lake Worth Town-property fishing to sunrise-through-sunset, and setting a 50-yard buffer around guarded Town beaches. The Town's passive-parks inventory also lists Annie's Dock as a maintained public open-space area.
+
+A secondary meeting transcript reports that Ordinance 30-2026 passed first reading 4-1 on 2026-12-08 and is expected to be revised before second reading. Its subject is entering the water from docks/seawalls, not fishing from the dock itself; final official text and second-reading status are unverified. This remains a follow-up item, not a concluded fishing prohibition.
+
+Updated the authority-review report, machine-readable queue and source registry. Annie's Dock remains research-only and production-ineligible; current conditions and final 2026 rulemaking need confirmation. No ecological evidence or source geometry corrections were created.
