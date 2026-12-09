@@ -2200,3 +2200,8 @@ No raw records were ingested and no coordinates, sites, model factors, profiles,
 Added `scripts/audit_sefcri_yellowtail_2014.py`, `tests/test_audit_sefcri_yellowtail_2014.py`, and `.github/workflows/south-florida-species-data-audit.yml`. The manual-only workflow downloads the public NCEI 2014 SEFCRI CSV and NOAA species code dictionary, validates schema/year/sample identity/coordinates/sample-context consistency and species code/number mapping, then emits Yellowtail source rows, per-sample status, and a JSON audit. It distinguishes positive rows, explicit zero rows, unknown count values, and sample units with no Yellowtail record. No missing row is turned into zero or absence; no data-branch publishing is configured.
 
 Focused tests passed in workflow [#48395307525](https://github.com/markeetox/LUPITA/actions/runs/48395307525). The live download step was skipped on the push event by design. Full Python tests [#48395307370](https://github.com/markeetox/LUPITA/actions/runs/48395307370) were in progress at log time. Earlier failed focused runs identified code/test-fixture defects and were corrected; they did not run the live NOAA source step. Manual dispatch remains pending after full CI validation.
+
+
+## 2026-12-09 | Yellowtail audit code and full CI validated
+
+Focused research audit workflow [#48395307525](https://github.com/markeetox/LUPITA/actions/runs/48395307525) passed. Full Python workflow [#48395307370](https://github.com/markeetox/LUPITA/actions/runs/48395307370) passed **525 tests, 0 failures, 115 warnings**. The live NOAA download/extraction step was skipped because the runs were push-triggered. Manual workflow dispatch is now the next action; no source rows have been ingested and no model or production data changed.
