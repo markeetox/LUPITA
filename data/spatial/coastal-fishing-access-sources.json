@@ -999,7 +999,7 @@
       "production_change": false,
       "data_branch_export": false
     },
-    "next_source": "broward-county-parks-fishing-guide",
+    "next_source": "authoritative_broward_and_palm_beach_access_geometry_and_site_level_verification",
     "pbc_parks_named_candidate_extraction": {
       "date": "2026-12-09",
       "dataset": "data/spatial/research/coastal_fishing/pbc_parks_fishing_named_candidates.json",
@@ -1012,6 +1012,21 @@
         "saltwater_pier_jetty": 9
       },
       "geometry_created": false,
+      "production_eligible": false,
+      "production_change": false,
+      "data_branch_export": false
+    },
+    "broward_county_parks_named_candidate_extraction": {
+      "date": "2026-12-09",
+      "dataset": "data/spatial/research/coastal_fishing/broward_county_parks_fishing_named_candidates.json",
+      "test_file": "tests/test_broward_county_parks_fishing_named_candidates.py",
+      "source_url": "https://www.broward.org/Parks/ThingsToDo",
+      "source_updated_date": "2026-08-12",
+      "total_access_entries": 28,
+      "geometry_created": false,
+      "exact_access_points_created": false,
+      "source_species_context_recorded": true,
+      "species_observations_created": false,
       "production_eligible": false,
       "production_change": false,
       "data_branch_export": false
