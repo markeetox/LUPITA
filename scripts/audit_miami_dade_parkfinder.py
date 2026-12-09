@@ -92,7 +92,7 @@ def fetch_metadata(session: requests.Session) -> dict[str, Any]:
         "source_spatial_reference": payload.get("extent", {}).get("spatialReference"),
         "canonical_source_wkid": native_wkid,
         "fields": [
-            {"name": f.get("name"), "type": f.get("type"), "alias": f.get("alias")}
+            {"name": f.get("name"), "type": f.get("type"), "alias": f.get("alias"), "domain": f.get("domain")}
             for f in payload.get("fields", [])
         ],
         "description": payload.get("description"),
@@ -127,6 +127,99 @@ def _query_pages(session: requests.Session, out_wkid: int, response_format: str)
         if not page or (len(page) < PAGE_SIZE and not payload.get("exceededTransferLimit")):
             return features, page_count
     raise RuntimeError(f"ParkFinder query exceeded {MAX_PAGES} pages; refusing partial output")
+
+
+
+def query_fishing_attribute_distribution(session: requests.Session) -> dict[str, Any]:
+    """Read-only, unfiltered count and complete FISHING-value distribution."""
+    query_url = SERVICE_URL.rstrip("/") + "/query"
+    count_payload = _get_json(session, query_url, {
+        "where": "1=1",
+        "returnCountOnly": "true",
+        "returnGeometry": "false",
+        "f": "json",
+    })
+    total_count = count_payload.get("count")
+    if not isinstance(total_count, int) or total_count < 0:
+        raise RuntimeError("ParkFinder unfiltered count query returned an invalid count")
+
+    records: list[dict[str, Any]] = []
+    seen_ids: set[int] = set()
+    offset = 0
+    page_count = 0
+    while page_count < MAX_PAGES:
+        payload = _get_json(session, query_url, {
+            "where": "1=1",
+            "outFields": "OBJECTID,FISHING",
+            "returnGeometry": "false",
+            "f": "json",
+            "resultOffset": offset,
+            "resultRecordCount": PAGE_SIZE,
+            "orderByFields": "OBJECTID ASC",
+            "returnExceededLimitFeatures": "true",
+        })
+        page = payload.get("features")
+        if not isinstance(page, list):
+            raise RuntimeError("ParkFinder unfiltered attribute query did not return a features array")
+        for feature in page:
+            attributes = feature.get("attributes") if isinstance(feature, dict) else None
+            if not isinstance(attributes, dict) or attributes.get("OBJECTID") is None:
+                raise RuntimeError("ParkFinder unfiltered query returned a record without OBJECTID")
+            object_id = int(attributes["OBJECTID"])
+            if object_id in seen_ids:
+                raise RuntimeError(f"Duplicate OBJECTID {object_id} in unfiltered ParkFinder pages")
+            seen_ids.add(object_id)
+            records.append({"OBJECTID": object_id, "FISHING": attributes.get("FISHING")})
+        page_count += 1
+        offset += len(page)
+        if not page:
+            break
+        if len(page) < PAGE_SIZE and not payload.get("exceededTransferLimit"):
+            break
+    else:
+        raise RuntimeError(f"ParkFinder unfiltered query exceeded {MAX_PAGES} pages; refusing partial output")
+
+    if len(records) != total_count:
+        raise RuntimeError(
+            f"ParkFinder unfiltered query incomplete: count endpoint={total_count}, "
+            f"extracted records={len(records)}"
+        )
+
+    raw_counts: Counter[str] = Counter()
+    normalized_counts: Counter[str] = Counter()
+    for record in records:
+        value = record["FISHING"]
+        if value is None:
+            raw_key = "<null>"
+            normalized_counts["unknown"] += 1
+        else:
+            raw_value = str(value)
+            raw_key = raw_value if raw_value.strip() else "<blank>"
+            normalized = raw_value.strip().casefold()
+            if normalized == "yes":
+                normalized_counts["yes"] += 1
+            elif normalized == "no":
+                normalized_counts["no"] += 1
+            elif not normalized:
+                normalized_counts["unknown"] += 1
+            else:
+                normalized_counts["other"] += 1
+        raw_counts[raw_key] += 1
+
+    return {
+        "status": "complete",
+        "where": "1=1",
+        "count_endpoint_total": total_count,
+        "extracted_record_count": len(records),
+        "page_count": page_count,
+        "unique_objectids": len(seen_ids),
+        "count_matches_extracted_records": len(records) == total_count,
+        "raw_fishing_value_counts": dict(sorted(raw_counts.items())),
+        "normalized_fishing_value_counts": {
+            key: normalized_counts.get(key, 0) for key in ("yes", "no", "unknown", "other")
+        },
+        "records": records,
+    }
 
 
 def _object_id(feature: dict[str, Any]) -> int:
@@ -178,6 +271,7 @@ def run(output_dir: Path, session: requests.Session | None = None) -> dict[str, 
     session = session or requests.Session()
     session.headers.update({"User-Agent": "LUPITA-Miami-Dade-ParkFinder-audit/1.0"})
     metadata = fetch_metadata(session)
+    fishing_distribution = query_fishing_attribute_distribution(session)
     native_features, native_pages = _query_pages(session, SOURCE_WKID, "json")
     geojson_features, geojson_pages = _query_pages(session, OUTPUT_WKID, "geojson")
 
@@ -198,6 +292,22 @@ def run(output_dir: Path, session: requests.Session | None = None) -> dict[str, 
     ordered_ids = sorted(native_by_id)
     if ordered_ids != sorted(geojson_by_id):
         raise RuntimeError("Source feature identity mismatch after ordering")
+
+    distribution_path = output_dir / "miami_dade_parkfinder_fishing_attribute_distribution.json"
+    distribution_document = {
+        "source_url": SOURCE_URL,
+        "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+        "query": {"where": "1=1", "outFields": "OBJECTID,FISHING", "returnGeometry": False},
+        **{key: value for key, value in fishing_distribution.items() if key != "records"},
+        "records": fishing_distribution["records"],
+        "source_field_domain": next(
+            (field.get("domain") for field in metadata["fields"] if field.get("name") == "FISHING"),
+            None,
+        ),
+    }
+    distribution_path.write_text(
+        json.dumps(distribution_document, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+    )
 
     native_document = {
         "source_url": SOURCE_URL,
@@ -236,6 +346,11 @@ def run(output_dir: Path, session: requests.Session | None = None) -> dict[str, 
             "page_size": PAGE_SIZE,
         },
         "feature_count": len(native_features),
+        "unfiltered_fishing_attribute_distribution": {
+            key: value for key, value in fishing_distribution.items() if key != "records"
+        },
+        "unfiltered_distribution_file": distribution_path.name,
+        "unfiltered_distribution_sha256": _sha256(distribution_path),
         "native_page_count": native_pages,
         "wgs84_page_count": geojson_pages,
         "source_objectids_unique": True,
