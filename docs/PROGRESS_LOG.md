@@ -1,3 +1,13 @@
+## 2026-12-09 | Miami-Dade ParkFinder full-field diagnostic added
+
+Implemented an unfiltered ParkFinder diagnostic in `scripts/audit_miami_dade_parkfinder.py`. It obtains the total layer count, pages through all OBJECTID/FISHING values, checks for duplicate IDs and count mismatches, distinguishes null from blank values, reports normalized Yes/No/unknown/other counts, and preserves the source coded-value domain. The existing bounded native/WGS84 FISHING='Yes' query is unchanged.
+
+Commits: `c5b8372fdccbba147fc692f22f0140c417a1c559`, `46c57278e43f4cf02a1d64712ab288bb508ba373`, `268ddf2eab480bb60f9c738e3ee911a8af1956d6`.
+
+Validation runs are pending: [Coastal source audit #42](https://github.com/markeetox/LUPITA/actions/runs/48374740231) and [Python tests #774](https://github.com/markeetox/LUPITA/actions/runs/48374740051). After CI passes, manually run the source audit to collect the actual distribution. No production or `data` export changes.
+
+---
+
 ## 2026-12-09 | Coastal source audit completed; ParkFinder zero-match diagnostic pending
 
 Manual run [#48371315428](https://github.com/markeetox/LUPITA/actions/runs/48371315428) completed all 21 substantive steps successfully and uploaded artifact `coastal-access-research` (ID `16316682754`, SHA-256 `0ea2cff6ac6ef468a44ef9f2cf2ac33b584904ce7d56f3ef594f072b93b7914c`). FWC returned 133 South Florida structures (106 piers, 16 bridges, 10 jetties, 1 fishing-fingers feature); DEP returned 644 beach-access references and 24 inlet-management points. The verification matrix and source-preserving bulk inventory rebuilt successfully.
