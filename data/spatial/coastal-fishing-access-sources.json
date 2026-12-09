@@ -572,5 +572,32 @@
       }
     ],
     "interpretation": "Official authority information can document fishing access at a named pier but does not prove FWC/DEP same-site identity from proximity alone, nor create species-presence or catch evidence. Current status and dynamic conditions must be checked at time of use. No production eligibility is granted."
+  },
+  "last_verification_matrix_audit": {
+    "workflow_run_id": 48343301463,
+    "workflow_url": "https://github.com/markeetox/LUPITA/actions/runs/48343301463",
+    "branch": "main",
+    "commit": "51b345d3fd6da100c211a932376276f825124e37",
+    "artifact_name": "coastal-access-research",
+    "artifact_id": 16305081169,
+    "artifact_sha256": "32165e895d10dce4fcdd7618037e5cafb6402099df85a584c7f0e3b685440661",
+    "matrix_generated_utc": "2026-12-09T16:00:23.408744+00:00",
+    "status": "research_only",
+    "counts": {
+      "fwc_fishing_structure_records": 133,
+      "fwc_named_destination_candidates": 36,
+      "dep_public_beach_access_references": 644,
+      "dep_coastal_inlet_management_reference_points": 24
+    },
+    "validation": {
+      "all_fwc_structures_production_eligible_false": true,
+      "all_named_candidates_production_eligible_false": true,
+      "public_access_separate_from_fishing_permission": true,
+      "proximity_is_not_site_identity": true,
+      "missing_values_remain_unknown": true
+    },
+    "production_input": false,
+    "data_branch_export": false,
+    "report": "docs/COASTAL_ACCESS_VERIFICATION_MATRIX_RUN_2026-12-09.md"
   }
 }
