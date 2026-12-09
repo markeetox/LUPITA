@@ -100,3 +100,41 @@ FID 714 and 715 have different names, addresses and water-body values (Square La
 ### Decision
 
 These are now prioritized source-quality review cases, not confirmed duplicate or coordinate-error resolutions. Preserve original values. Do not substitute LonDD/LatDD for GeoJSON geometry or vice versa, and do not merge co-located records. A live source-owner response or independently authoritative site mapping is needed before correction.
+
+
+## Independent authority cross-check | 2026-12-09
+
+Public-source review was performed for the seven flagged FWC records. This review adds independent context but does not resolve any coordinate or duplicate question strongly enough to edit source records.
+
+### FID 709 | C.B. Smith Park - West Pier
+
+Broward County's official fishing guidance confirms that fishing is permitted from shorelines and piers at C.B. Smith Park, and identifies the park's 80-acre lake as a fishing area: https://www.broward.org/Parks/ThingsToDo. This corroborates the existence of fishing access at the park, but the public guidance does not identify the specific West Pier footprint or publish a pier-level coordinate. It therefore cannot determine whether the FWC GeoJSON geometry or the separate `LonDD`/`LatDD` pair is the better point. The 298.4 m discrepancy remains unresolved.
+
+### FIDs 714 and 715 | John Prince Park
+
+Palm Beach County's official park page confirms four fishing piers at John Prince Park, freshwater fishing, and four designated canoe/kayak access areas on Square Lake: https://discover.pbc.gov/parks/locations/John-Prince.aspx. The county's December 2022 park map identifies Square Lake and Lake Osborne and marks fishing piers as park amenities: https://discover.pbc.gov/parks/Publications/JohnPrinceParkMap.pdf. These official sources confirm the relevant park water bodies and fishing infrastructure, but the accessible map does not provide surveyed coordinates or an unambiguous label-to-coordinate crosswalk for the two named FWC records. A separate non-governmental directory reproduces the FWC names for the four John Prince piers, but says its locations have not been checked on site: https://pierfishingflorida.com/county/palm-beach/.
+
+The identical FWC `LonDD`/`LatDD` pair across two differently named records remains suspicious, but the official material reviewed does not establish which geometry is correct. FID 714's 1,628.4 m and FID 715's 549.0 m geometry/attribute separations remain unresolved. Do not move either point or copy one representation over the other.
+
+### FIDs 85 and 86 | Channel Five Fishing Pier - East/West
+
+FWC's official Florida Keys pier directory lists **Channel Five - West** at US-1 mile marker 71, and its official detail page describes the West fishing pier as adjacent to the US-1 traffic bridge: https://gis.myfwc.com/boating_guides/florida_keys/pages/fishing_piers.html and https://gis.myfwc.com/boating_guides/Florida_Keys/pages/fishing_piers/channel_five_west/index.html. The directory does not list a corresponding East entry. A non-governmental directory does list an East record and explicitly states that its location has not been verified on site: https://pierfishingflorida.com/pier/channel-five-fishing-pier-east/.
+
+The independent official evidence verifies the West feature, but does not independently establish a separate East fishing structure. The FWC Pier Finder's East/West records share one exact point and near-identical attributes. They may describe two sides/segments generalized to one point, or one may be a duplicate/mislabelled feature. This remains unresolved; preserve both FIDs and their original attributes pending FWC confirmation.
+
+### FIDs 168 and 169 | Fort Pierce Jetty Park
+
+The City of Fort Pierce's official community snapshot describes the revitalized Jetty Park as having a fishing jetty popular with local anglers and visitors: https://cityoffortpierce.com/DocumentCenter/View/5881/Fort-Pierce-Community-Snapshot. The City also issued an official 2025 release referring to both Jetty Linear Park and the Jetty Fishing Pier, stating that the City leases the areas and that the U.S. Army Corps of Engineers has jurisdiction under the lease: https://www.cityoffortpierce.com/CivicSend/ViewMessage/Message/265401. A 2025 City Manager report includes a Jetty Park sign bearing the City of Fort Pierce name: https://public.destinyhosted.com/fortpdocs/2025/CCREG/20250707_4229/26090_July_2025_City_Manager%27s_Report_spread.pdf.
+
+This establishes that the named Jetty Park/fishing jetty is a real City-associated fishing destination, while also clarifying that the City leases the area and the Corps retains jurisdiction under the agreement. It does not prove that FIDs 168 and 169 are two separate facilities. Their exact co-location and otherwise similar attributes make a duplicated or alternate-label representation plausible. The FID 169 value `City of Fort Worth` conflicts with the City of Fort Pierce's official materials and appears anomalous, but it remains an uncorrected source attribute until FWC confirms the intended value. Preserve both records and the original manager fields.
+
+### Evidence disposition
+
+| Record group | Independently supported | Still unresolved |
+|---|---|---|
+| 709 | C.B. Smith Park has fishing piers and shoreline fishing | Exact West Pier point; geometry vs `LonDD`/`LatDD` |
+| 714/715 | John Prince Park has four fishing piers; Square Lake and Lake Osborne are park water bodies | Exact pier-to-point mapping; which coordinate representation is authoritative |
+| 85/86 | FWC officially documents Channel Five West at MM 71 | Separate East structure; reason for identical coordinates |
+| 168/169 | City-associated Jetty Park fishing jetty exists; City leases the area subject to USACE jurisdiction | Whether records are duplicates or alternate facility labels; FID 169 manager value |
+
+No FWC record was changed, merged, deleted, re-geocoded, or promoted. This was a public-source cross-check, not a live ArcGIS feature-service re-query or source-owner confirmation. All coastal access records remain research-only.
