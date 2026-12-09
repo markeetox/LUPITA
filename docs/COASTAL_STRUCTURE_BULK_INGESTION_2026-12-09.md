@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-09  
 **Branch:** `main`  
-**Status:** Implementation committed; push-triggered validation is running. Manual artifact generation is the next gate.  
+**Status:** Implementation committed; push-triggered validation passed. Manual artifact generation is the next gate.  
 **Classification:** Research-only. No production fishing locations are published.
 
 ## Purpose
