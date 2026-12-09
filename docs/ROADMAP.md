@@ -1,3 +1,21 @@
+## Completed milestone: source-preserving coastal bulk ingestion v1
+
+**Validated by manual workflow #32.** [Run #48358322238](https://github.com/markeetox/LUPITA/actions/runs/48358322238) generated and uploaded the research-only artifact. Validation confirmed 801 records (133 FWC structures, 644 DEP access references, 24 DEP inlet-management references), unique source IDs, exact preservation of every original GeoJSON feature, source hashes, role separation, and two co-location groups flagged without merging. The verification matrix contains 133 structures, 36 named candidates and 644 DEP references. All records remain production-ineligible.
+
+Detailed results: [Coastal Structure Bulk Ingestion Run 2026-12-09](COASTAL_STRUCTURE_BULK_INGESTION_RUN_2026-12-09.md).
+
+## Next milestone: expand authoritative coastal structure source coverage
+
+1. Identify additional authoritative federal, state, county and municipal datasets for piers, bridges, jetties, shoreline access and coastal facilities.
+2. Evaluate each source independently: publisher, coverage, geometry meaning, update cadence, stable source ID, license/terms, and attribute semantics.
+3. Implement one source adapter and schema tests at a time; preserve complete original features and hashes, and keep source roles distinct.
+4. Run cross-source candidate matching without automatic merges; keep coordinate co-location and proximity as review evidence only.
+5. Extend verification matrix and tests so missing access/permission/conditions/species evidence can never promote a record to production.
+6. Only after inventory expansion, return to species-profile enrichment and evidence-based species/habitat relationships. Do not infer species-site presence from structure proximity.
+7. Keep production source configuration, scoring, predictions and `data` exports unchanged until separately reviewed and approved.
+
+---
+
 ## Active milestone: source-preserving coastal bulk ingestion v1
 
 **Implementation and push validation completed.** Coastal audit run [#31](https://github.com/markeetox/LUPITA/actions/runs/48357640804) passed all focused tests. Full Python CI [#766](https://github.com/markeetox/LUPITA/actions/runs/48357612534) passed 484 tests, 0 failures, 115 warnings. Manual artifact generation remains pending because push events skip extraction/build/upload steps. The new builder consumes the audited FWC structure, DEP public-access and DEP inlet-management GeoJSON artifacts, preserving complete source features, namespaced source IDs, input hashes and source metadata. Source roles remain distinct, co-located points are flagged without merging, and every record is explicitly production-ineligible.
