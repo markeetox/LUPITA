@@ -13,7 +13,7 @@ The source-selection rule remains: ingest original records without assuming they
 - Publisher: Miami-Dade County.
 - REST layer: https://gisweb.miamidade.gov/ArcGIS/rest/services/ParkFinder/MapServer/0
 - Open Data Hub: https://opendata.miamidade.gov/
-- Geometry: Point; source spatial reference WKID 102658 (2236).
+- Geometry: Point; ArcGIS metadata may report legacy WKID 102658 with current `latestWkid` 2236. The audit accepts this documented identifier pair and requests native output using WKID 2236; original spatial-reference metadata is preserved.
 - Query formats: JSON, GeoJSON and PBF; pagination supported; max record count 1,000.
 - Relevant fields: OBJECTID, ID, NAME, ADDRESS, CITY, ZIPCODE, PHONE, CONTACT, CLASS, TYPE, MNGTAGCY, LAT, LON, POINT_X, POINT_Y, FISHING and other amenity attributes.
 - FISHING is coded Yes/No. This is a candidate-discovery attribute, not legal permission or proof of current access.
@@ -112,3 +112,9 @@ Focused tests cover native geometry, source fishing attribute, WGS84 bounds and 
 - Broward County GeoHub: https://geohub-bcgis.opendata.arcgis.com/
 - Broward County GIS: https://www.broward.org/Planning/Pages/GIS.aspx/GISData.htm
 - Broward QAlert ParkAllMerged: https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/QAlert_ParkAllMerged/FeatureServer
+
+## Miami-Dade ParkFinder extraction attempts
+
+- Manual run [#48366684578](https://github.com/markeetox/LUPITA/actions/runs/48366684578) passed all focused tests (including six ParkFinder tests) and reached live source metadata, then failed before feature extraction because the service reported `latestWkid=2236` while the script only accepted 102658. No records or artifact were produced.
+- Corrected the validator to accept the equivalent ArcGIS identifiers 102658 and 2236, use 2236 as the canonical native query WKID, and reject unrelated coordinate systems. Added three tests for the alias pair, current identifier, and unsupported identifier.
+- Code commits: `b43e1cea508f06ac64bdf44f275fd8bfb75e06ec` (audit) and `18bb8ce210129eb1343bda9bb06d70c8a5cf5ec3` (tests). A fresh manual query is still required; no source records have yet been extracted.
