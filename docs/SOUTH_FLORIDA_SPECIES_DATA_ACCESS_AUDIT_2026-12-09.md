@@ -180,3 +180,8 @@ Manual acquisition attempt [#48397428622](https://github.com/markeetox/LUPITA/ac
 The adapter was hardened to detect common CSV delimiters and to include actual headers in schema errors. The workflow now uploads source files and a download manifest even when parsing fails, so the next run will preserve diagnostic evidence rather than discard it. A seventh focused test was added. Push validation [#48398613657](https://github.com/markeetox/LUPITA/actions/runs/48398613657) passed **7/7 focused tests**; as a push event, it skipped live acquisition. Full Python CI [#48398539998](https://github.com/markeetox/LUPITA/actions/runs/48398539998) was still running at the time of this update.
 
 Next: confirm full CI, then manually rerun the workflow. If dictionary parsing fails again, the diagnostic artifact should now contain the exact downloaded file and header preview. No data has been interpreted or exported, and no model or production behavior changed.
+
+
+### Adapter correction validation complete
+
+The delimiter-detection test fixture was corrected and the source adapter now passes all **7 focused tests** in [workflow #11](https://github.com/markeetox/LUPITA/actions/runs/48398633513). Full Python CI [#801](https://github.com/markeetox/LUPITA/actions/runs/48398633320) passed **526 tests, 0 failures, 115 warnings**. These were push-triggered validation runs; live NOAA acquisition remains manual-only and was skipped. The workflow now retains downloaded source files plus a manifest on failure, so the next manual run can provide the exact downloaded dictionary header and raw file if parsing still fails.
