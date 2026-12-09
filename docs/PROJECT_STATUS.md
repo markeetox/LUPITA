@@ -1,3 +1,11 @@
+## 2026-12-09 | Miami-Dade ParkFinder WKID validation corrected
+
+Manual source audit [#48366684578](https://github.com/markeetox/LUPITA/actions/runs/48366684578) passed the focused tests and reached live source metadata, but stopped before querying features because ArcGIS returned `latestWkid=2236` while the validator expected only 102658. The service's documented spatial-reference pair is legacy `wkid=102658` / current `latestWkid=2236`. Updated the audit to accept only that equivalent pair (or either identifier alone), use 2236 for the native query, preserve the complete source spatial-reference object, and reject unrelated WKIDs. Added three focused tests. Commits: audit `b43e1cea508f06ac64bdf44f275fd8bfb75e06ec`; tests `18bb8ce210129eb1343bda9bb06d70c8a5cf5ec3`.
+
+**Current state:** code/tests updated; live extraction still pending. Run #48366684578 produced no source records or artifact. No production, model, or `data` branch changes. Next: manually rerun the Coastal access source audit on `main`; inspect returned feature counts, source IDs, county classes, native/WGS84 geometry identity, hashes and artifact before deciding on adapter implementation.
+
+---
+
 ## 2026-12-09 | Miami-Dade ParkFinder audit implemented
 
 Added `scripts/audit_miami_dade_parkfinder.py`, focused tests, and manual workflow integration. The research audit queries source records marked `FISHING='Yes'` in both native ArcGIS JSON (WKID 102658) and service-transformed WGS84 GeoJSON. It preserves complete native source features, compares unique OBJECTID sets between representations, validates point coordinates, records metadata and SHA-256 hashes, and refuses partial pagination.
