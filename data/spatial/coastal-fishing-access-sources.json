@@ -999,7 +999,7 @@
       "production_change": false,
       "data_branch_export": false
     },
-    "next_source": "georeferenced_south_florida_fish_observation_and_survey_evidence_for_a_separate_species_evidence_map_layer",
+    "next_source": "run_and_review_fwc_fim_south_florida_extract_then_identify_direct_surf_zone_and_beach_species_observation_sources",
     "pbc_parks_named_candidate_extraction": {
       "date": "2026-12-09",
       "dataset": "data/spatial/research/coastal_fishing/pbc_parks_fishing_named_candidates.json",
@@ -1057,6 +1057,36 @@
       "production_eligible": false,
       "production_prediction_changes": false,
       "data_branch_publish_pending_manual_workflow_dispatch": true
+    },
+    "fwc_fim_south_florida_fish_evidence_layer": {
+      "date": "2026-12-09",
+      "source": "FWC/FWRI Inshore Saltwater FIM Stratified-Random Sampling",
+      "service_url": "https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer",
+      "script": "scripts/extract_south_florida_fwc_fim_positive_catches.py",
+      "tests": "tests/test_south_florida_fwc_fim_positive_catches.py",
+      "workflow": ".github/workflows/south-florida-fish-observation-map.yml",
+      "map_client": "web/index.html",
+      "query_envelope": {
+        "west": -82,
+        "south": 24.4,
+        "east": -79.7,
+        "north": 27.3,
+        "crs": "EPSG:4326"
+      },
+      "output": "spatial/research/fish-observations/fwc_fim_south_florida_positive_catches.geojson",
+      "summary_output": "spatial/research/fish-observations/fwc_fim_south_florida_summary.json",
+      "live_query_executed": false,
+      "record_count": null,
+      "source_positive_catch_only": true,
+      "zero_catch_denominator_available": false,
+      "absence_inference_permitted": false,
+      "species_catalog_matching": "Exact normalized scientific or common name; unmatched records excluded from map display and counted in summary",
+      "evidence_type": "Fisheries-independent inshore survey positive-catch record",
+      "beach_specific": false,
+      "access_permission_evidence": false,
+      "production_eligible": false,
+      "production_change": false,
+      "data_branch_publish_pending_manual_dispatch": true
     }
   }
 }
