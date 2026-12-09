@@ -3,7 +3,7 @@
 **Implementation and push validation completed.** Coastal audit run [#31](https://github.com/markeetox/LUPITA/actions/runs/48357640804) passed all focused tests. Full Python CI [#766](https://github.com/markeetox/LUPITA/actions/runs/48357612534) passed 484 tests, 0 failures, 115 warnings. Manual artifact generation remains pending because push events skip extraction/build/upload steps. The new builder consumes the audited FWC structure, DEP public-access and DEP inlet-management GeoJSON artifacts, preserving complete source features, namespaced source IDs, input hashes and source metadata. Source roles remain distinct, co-located points are flagged without merging, and every record is explicitly production-ineligible.
 
 Acceptance sequence:
-1. Confirm push workflow [#31](https://github.com/markeetox/LUPITA/actions/runs/48357640804) completes with the new focused tests passing.
+1. **Completed:** push workflow [#31](https://github.com/markeetox/LUPITA/actions/runs/48357640804) passed the new focused tests; full Python CI [#766](https://github.com/markeetox/LUPITA/actions/runs/48357612534) passed 484 tests.
 2. Manually dispatch the Coastal access source audit on `main` to regenerate the source artifacts and bulk inventory together.
 3. Inspect the inventory artifact for source counts, unique IDs, raw attribute preservation, SHA-256 manifest entries, role separation and co-location handling.
 4. Expand with additional authoritative structure sources only after source-specific adapters, schema tests and provenance requirements are defined.
