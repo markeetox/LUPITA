@@ -1,17 +1,16 @@
-## Immediate execution checkpoint: Miami-Dade ParkFinder source audit
+## Immediate execution checkpoint: Miami-Dade ParkFinder zero-match diagnosis
 
-**Implementation corrected; fresh manual source query pending.** The manual run [#48366684578](https://github.com/markeetox/LUPITA/actions/runs/48366684578) passed focused tests but stopped at metadata validation because the service reported current `latestWkid=2236` while the script accepted only legacy WKID 102658. The audit now accepts the documented equivalent identifiers 102658/2236, requests native output using 2236, preserves the source spatial-reference metadata, and rejects unrelated WKIDs. Three tests were added. Commits: `b43e1cea508f06ac64bdf44f275fd8bfb75e06ec` and `18bb8ce210129eb1343bda9bb06d70c8a5cf5ec3`.
+**The live audit ran successfully, but the fishing filter returned zero features.** Manual Coastal access source audit [#48371315428](https://github.com/markeetox/LUPITA/actions/runs/48371315428) passed all 21 substantive steps and generated artifact `coastal-access-research` (ID `16316682754`). FWC returned 133 South Florida structures; DEP returned 644 public beach-access references and 24 inlet-management references. The research-only verification matrix and bulk inventory rebuilt.
 
-1. **Completed:** focused tests in run #48366684578 passed before the live query step.
-2. **Corrected:** WKID alias handling and regression tests are committed on `main`.
-3. **Pending:** manually rerun the Coastal access source audit on `main`; inspect actual feature count, IDs, county/municipal classes, native/WGS84 geometry identity, metadata, hashes and artifact.
-4. Only then decide whether to build a production-independent reusable source adapter. Keep research-only.
+ParkFinder's `FISHING='Yes'` query returned zero features in both native and WGS84 outputs. The service schema documents a Yes/No coded field, but the full value distribution was not queried. Do not interpret zero matches as absence of fishing parks.
 
-Run #48366684578 produced no feature records or artifact. No production or `data` branch changes.
-
-Implementation: `scripts/audit_miami_dade_parkfinder.py`, `tests/test_miami_dade_parkfinder.py`.
+1. **Next:** add/run a read-only diagnostic for total ParkFinder feature count and distinct/count distribution of `FISHING`, without filtering; preserve metadata and fail closed on partial results.
+2. If the field is populated with Yes records, inspect their names/IDs and decide whether a separate candidate extraction is warranted.
+3. If no Yes values exist, retain the source as a documented zero-yield candidate and move to the West Palm Beach public-query-access test.
+4. No production input, source configuration, scoring, prediction, API or `data` branch change.
 
 ---
+
 ## Next research gate: county and municipal coastal access sources
 
 **Source discovery documented; no new features extracted yet.** See [South Florida Coastal Source Discovery 2026-12-09](SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md). Four authoritative sources are registered in `data/spatial/coastal-fishing-access-sources.json`: Miami-Dade ParkFinder Parks, West Palm Beach Water Resources, Palm Beach County Parks Fishing, and Broward County Parks Fishing. Broward's QAlert merged parks layer is recorded as context-only.
