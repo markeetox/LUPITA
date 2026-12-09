@@ -1661,3 +1661,12 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 - DEP Coastal Inlet Management: 24 points, unique source IDs, validated geometry; county coverage includes Dade 4, Broward 2, Palm Beach 4, plus Collier 8, Lee 5 and Martin 1. 18 marked managed, 6 unmanaged.
 - The beach-access layer has no fish observations, species associations or catch evidence. Its points are access reference locations, not exact casting positions or surveyed shoreline geometry.
 - Artifact inspected locally; no raw DEP data was committed to `main` or exported to `data`. No production scoring, predictions, species profiles or NOAA configuration changed.
+
+
+## 2026-12-09 | FWC Pier Finder service discovery audit added
+
+- Added `scripts/audit_fwc_pier_finder.py` to query the official Web AppBuilder item metadata and data, resolve its linked web map, enumerate operational FeatureServer/MapServer layers, and retrieve their schemas.
+- Added `tests/test_fwc_pier_finder.py` for Web AppBuilder map-ID resolution and nested operational-layer discovery.
+- Extended `.github/workflows/coastal-inlet-audit.yml` so the manual Coastal access source audit runs the FWC discovery tests and uploads `fwc-pier-finder-service-audit.json` alongside the DEP research artifact.
+- Direct ArcGIS item-data inspection was unavailable from the current research interface. The automated runner audit is the next evidence-gathering step; no service URL, layer schema or feature count is claimed yet.
+- No fishing feature records or coordinates were downloaded; no production access records, species profiles, model scores, predictions, NOAA settings or `data` exports changed.
