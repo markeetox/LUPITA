@@ -1,3 +1,9 @@
+## South Florida coastal source expansion (2026-12-09)
+
+The next coastal inventory phase now has four additional authoritative sources registered: Miami-Dade ParkFinder Parks, West Palm Beach Water Resources, Palm Beach County Parks Fishing, and Broward County Parks Fishing. Their different evidence roles, geometry, freshness limitations and next gates are documented in [South Florida Coastal Source Discovery](docs/SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md).
+
+A bounded Miami-Dade ParkFinder audit has been implemented. It preserves native ArcGIS features and compares them against a separate service-transformed WGS84 representation. Focused tests passed in Coastal access audit [#33](https://github.com/markeetox/LUPITA/actions/runs/48362417718). The manual source query has not yet run. No new records have been added to the 801-record inventory and no production or `data` branch changes were made.
+
 ## Coastal structure bulk ingestion v1 validated (2026-12-09)
 
 The source-preserving research inventory was generated and verified in [Coastal access audit run #32](https://github.com/markeetox/LUPITA/actions/runs/48358322238). It contains 801 records: 133 FWC fishing structures, 644 DEP public-access references and 24 DEP inlet-management references. All 801 original source GeoJSON features were preserved exactly, source IDs are unique, and two co-located FWC pairs remain separate and flagged. The verification matrix contains 133 structures, 36 named candidates and 644 DEP access references. All records remain production-ineligible. See [the validation report](docs/COASTAL_STRUCTURE_BULK_INGESTION_RUN_2026-12-09.md) and [the v1 design](docs/COASTAL_STRUCTURE_BULK_INGESTION_2026-12-09.md).
