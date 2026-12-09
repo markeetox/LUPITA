@@ -633,12 +633,38 @@
         "Live feature query could not be verified through the research browser because the service redirected to a login page; endpoint/schema metadata is indexed, but public extraction availability remains unresolved.",
         "Fishing Site, Boat Launch and Marina are distinct source categories and must not be collapsed."
       ],
-      "next_action": "Verify whether the FeatureServer query endpoint is publicly accessible from a GitHub Actions runner; if so, inspect all records, source IDs, full field schema and original geometry before implementation. Do not build an adapter until access and terms are confirmed.",
-      "source_notes": "Official ArcGIS service metadata states the layer displays City parks with fishing access or boat launches, is maintained by Parks and Recreation/Public Utilities, and is not on an update workflow. The service advertises categories Fishing Site, Boat Launch and Marina. Layer schema fields confirmed in indexed metadata include OBJECTID, siteid, name, fulladdr, locdesc and type. Full record query not yet verified.",
+      "next_action": "Run the newly added read-only GitHub Actions diagnostic to verify public query access, metadata, total count and a five-record attribute-only sample. If accessible, inspect actual values and terms before proposing a full source-preserving extraction. No full extraction or production export yet.",
+      "source_notes": "Official ArcGIS service metadata states the layer displays City parks with fishing access or boat launches, is maintained by Parks and Recreation/Public Utilities, and is not on an update workflow. The service advertises categories Fishing Site, Boat Launch and Marina. Layer schema fields confirmed in indexed metadata include OBJECTID, siteid, name, fulladdr, locdesc and type. Full record query not yet verified. 2026-12-09: official indexed ArcGIS layer metadata confirms point geometry, WKID 2881, max record count 2,000, query capability, fields including fishing (alias Fishing Allowed), fishpier and type, and renderer categories Fishing Site / Boat Launch / Marina. Layer metadata says not on an update workflow. Direct browser access previously redirected to login; runner-based public query access remains unconfirmed. Added read-only diagnostic scripts/audit_wpb_water_resources.py and tests/test_wpb_water_resources.py; checks metadata, count and at most five attribute-only records, with no full extraction.",
       "references": [
         "https://wpbgisportal.wpb.org/server/rest/services/Watershed/Water_Resources/FeatureServer",
         "https://wpbgisportal.wpb.org/server/rest/services/Watershed/Water_Resources/FeatureServer/0"
-      ]
+      ],
+      "diagnostic_implementation": {
+        "date": "2026-12-09",
+        "script": "scripts/audit_wpb_water_resources.py",
+        "tests": "tests/test_wpb_water_resources.py",
+        "workflow": ".github/workflows/coastal-inlet-audit.yml",
+        "commits": [
+          "a709c4fc699b89cbc3a60635fc072a330ebeb0a3",
+          "5bab9c01da8d1b2e442d6989c059e6cd372587b4",
+          "8c9431f5e9ca04e52c5f833a0488fdd43371649f",
+          "e25814189516c816af6306e670e1078082032a1b"
+        ],
+        "checks": [
+          "metadata retrieval",
+          "point geometry",
+          "source WKID 2881",
+          "required schema fields",
+          "unfiltered count query",
+          "five-record attribute-only sample",
+          "sample OBJECTID uniqueness and completeness"
+        ],
+        "full_extraction": false,
+        "production_input": false,
+        "data_branch_export": false,
+        "push_validation_pending": true,
+        "live_query_pending": true
+      }
     },
     {
       "id": "pbc-parks-fishing-authority-list",
