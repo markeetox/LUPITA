@@ -7,11 +7,19 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from scripts.crosswalk_fwc_dep_coastal_access import (
-    load_feature_collection,
-    nearest_record,
-    point_coordinates,
-)
+try:
+    from scripts.crosswalk_fwc_dep_coastal_access import (
+        load_feature_collection,
+        nearest_record,
+        point_coordinates,
+    )
+except ModuleNotFoundError:  # Direct execution: python scripts/build_....py
+    from crosswalk_fwc_dep_coastal_access import (
+        load_feature_collection,
+        nearest_record,
+        point_coordinates,
+    )
+
 
 FWC_SOURCE = "https://myfwc.com/research/gis/fisheries/"
 DEP_SOURCE = "https://floridadep.gov/rcp/coastal-access-guide/content/florida-coastal-access-guide"
