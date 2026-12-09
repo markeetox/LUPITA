@@ -193,3 +193,14 @@ The failure is an access restriction at the source endpoint, not a test failure 
 The manual run's preceding Miami-Dade audit completed successfully and again returned zero FISHING='Yes' candidates. The unfiltered 762-record audit remains the relevant interpretation: all 762 ParkFinder records were coded FISHING=No. Focused test steps passed, including 15 DEP inlet tests, 14 DEP beach-access tests, 7 FWC service-discovery tests, 11 Miami-Dade tests and 3 West Palm Beach diagnostic tests. The live WPB step failed on the token requirement; downstream FWC/DEP extraction and artifact-upload steps were skipped, so this run produced no artifact.
 
 **Decision:** close the public-access feasibility check for West Palm Beach as restricted. Proceed to Palm Beach County Parks and Recreation's official Fishing page as a textual authority source. Preserve freshwater/saltwater and shore/pier/jetty distinctions; do not invent coordinates or treat named parks as exact fishing points. No production inputs, model behavior, spatial source records or data branch exports changed.
+
+
+## Palm Beach County Parks and Recreation fishing page extraction — 2026-12-09
+
+Reviewed the official [Fishing (Freshwater and Saltwater)](https://discover.pbc.gov/parks/Amenities/Fishing.aspx) page. It separates named entries into four categories: 15 freshwater shore, 4 freshwater pier, 19 saltwater shore and 9 saltwater pier/jetty entries (47 category-specific entries total). Repeated parks are retained separately where the County lists them under multiple access modes.
+
+Created `data/spatial/research/coastal_fishing/pbc_parks_fishing_named_candidates.json` with the source page URL, source check date, exact category heading, park name, locality text, environment, access mode and applicable page-level notes. The page identifies Caloosa Park and Okeeheelee Park as FWC Urban Fishing Program locations and describes their fish/stocking context. It states saltwater shore fishing is permitted outside designated guarded swimming areas and notes that Juno Beach Park admission includes a fishing license while fishing from its pier.
+
+The source page provides names and localities, not coordinates or geometry. The 47 entries therefore have null geometry, unknown exact access points and `production_eligible=false`. No geocoding, source merging, species-site inference or production export was performed. Added `tests/test_pbc_parks_fishing_named_candidates.py` to validate category counts, stable unique entry IDs, preservation of repeated park/category memberships, explicit guarded-swimming-area language, and research-only/non-spatial status.
+
+Next: inspect the individual County park pages for current access details only where needed, then build the Broward County official fishing-page named-candidate list using the same source-preserving structure. Keep freshwater and saltwater, shore/pier/dock/boat access, and site restrictions separate.
