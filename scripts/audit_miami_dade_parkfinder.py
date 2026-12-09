@@ -22,7 +22,9 @@ import requests
 
 SERVICE_URL = "https://gisweb.miamidade.gov/ArcGIS/rest/services/ParkFinder/MapServer/0"
 SOURCE_URL = SERVICE_URL
-SOURCE_WKID = 102658
+SOURCE_WKID = 2236  # Current EPSG/ArcGIS WKID; legacy alias 102658 is also accepted.
+LEGACY_SOURCE_WKID = 102658
+SUPPORTED_SOURCE_WKIDS = {SOURCE_WKID, LEGACY_SOURCE_WKID}
 OUTPUT_WKID = 4326
 PAGE_SIZE = 500
 MAX_PAGES = 20
@@ -55,6 +57,20 @@ def _get_json(session: requests.Session, url: str, params: dict[str, Any]) -> di
     raise RuntimeError(f"Unable to retrieve ArcGIS JSON: {last_error}") from last_error
 
 
+def validate_source_spatial_reference(spatial_reference: Any) -> int:
+    """Accept the service's equivalent legacy/current ArcGIS WKID identifiers."""
+    if not isinstance(spatial_reference, dict):
+        raise RuntimeError("ParkFinder metadata is missing its source spatial reference")
+    identifiers = {
+        int(value)
+        for value in (spatial_reference.get("wkid"), spatial_reference.get("latestWkid"))
+        if value is not None
+    }
+    if not identifiers or not identifiers.issubset(SUPPORTED_SOURCE_WKIDS):
+        raise RuntimeError(f"Unexpected source spatial reference WKID values: {sorted(identifiers)}")
+    return int(spatial_reference.get("latestWkid") or spatial_reference.get("wkid"))
+
+
 def fetch_metadata(session: requests.Session) -> dict[str, Any]:
     payload = _get_json(session, SERVICE_URL, {"f": "json"})
     fields = {field.get("name") for field in payload.get("fields", [])}
@@ -64,12 +80,8 @@ def fetch_metadata(session: requests.Session) -> dict[str, Any]:
     geometry_type = payload.get("geometryType")
     if geometry_type != "esriGeometryPoint":
         raise RuntimeError(f"Expected Point geometry, received {geometry_type!r}")
-    native_wkid = (
-        payload.get("extent", {}).get("spatialReference", {}).get("latestWkid")
-        or payload.get("extent", {}).get("spatialReference", {}).get("wkid")
-    )
-    if native_wkid != SOURCE_WKID:
-        raise RuntimeError(f"Unexpected source WKID: {native_wkid!r}")
+    spatial_reference = payload.get("extent", {}).get("spatialReference")
+    native_wkid = validate_source_spatial_reference(spatial_reference)
     return {
         "name": payload.get("name"),
         "display_field": payload.get("displayField"),
@@ -78,6 +90,7 @@ def fetch_metadata(session: requests.Session) -> dict[str, Any]:
         "max_record_count": payload.get("maxRecordCount"),
         "supports_pagination": payload.get("advancedQueryCapabilities", {}).get("supportsPagination"),
         "source_spatial_reference": payload.get("extent", {}).get("spatialReference"),
+        "canonical_source_wkid": native_wkid,
         "fields": [
             {"name": f.get("name"), "type": f.get("type"), "alias": f.get("alias")}
             for f in payload.get("fields", [])
