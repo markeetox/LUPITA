@@ -271,3 +271,11 @@ Implementation: scripts/build_coastal_access_verification_matrix.py; tests: test
 
 Next acceptance gate: pass focused tests, generate the manual artifact, confirm counts and unresolved-record flags, then verify current access and fishing permission directly with each managing authority. No production scoring, species-site association or data export is authorized by this matrix.
 
+## Initial managing-authority verification | 2026-12-09
+
+The first three FWC/DEP proximity candidates have been checked against official municipal sources. Deerfield Beach International Pier (FWC FID 119; nearest DEP OBJECTID 2101; 8.32 m) and Fisher Family Pier (FWC FID 417; nearest DEP OBJECTID 1878; 36.60 m) have current City facility pages documenting fishing access, operating hours, fees and selected local rules. Fisher Family Pier parking context changed in November 2026 and must be checked separately from pier access.
+
+Naples Pier (FWC FID 348; nearest DEP OBJECTID 579; 2.13 m) illustrates source freshness problems: a 2018 City guide carries a fishing-closure notice, a FY2020 City report says the pier fully reopened in August 2018, and 2021 City code material contains fishing-pier rules. Current 2026 operating/fishing status remains unknown pending direct City confirmation.
+
+Full source notes and exact URLs are in docs/COASTAL_ACCESS_AUTHORITY_REVIEW_2026-12-09.md; machine-readable queue is data/spatial/research/coastal_fishing/coastal_access_authority_review_queue.json. These proximity pairs are not formal same-site determinations, and none creates species-site evidence or production eligibility.
+
