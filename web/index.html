@@ -827,12 +827,12 @@ function accessValue(value) {
   return String(value);
 }
 function accessRows(rows) {
-  return rows.filter(row => row[1] !== undefined && row[1] !== null && String(row[1]).trim() !== "")
+  return rows.filter(row => row[1] !== undefined && row[1] !== null)
     .map(row => `<dt>${icon(row[2] || "info")}${esc(row[0])}</dt><dd>${esc(accessValue(row[1]))}</dd>`).join("");
 }
 function fwcStructureHTML(p) {
   const rows = [
-    ["County", p.County, "pin"], ["City", p.City, "pin"], ["Address", p.Address, "pin"],
+    ["FWC source feature ID", p.FID, "info"], ["County", p.County, "pin"], ["City", p.City, "pin"], ["Address", p.Address, "pin"],
     ["Water body", p.Water_Body, "waves"], ["Structure type", p.Pier_Jetty, "anchor"],
     ["Managing entity", p.Managing_E || p.Manage_Are, "shield"], ["Source-listed hours", p.Hours, "clock"],
     ["License provided by owner", p.License_Pr, "shield"], ["Park admission required", p.Park_Entra, "info"],
@@ -849,7 +849,7 @@ function fwcStructureHTML(p) {
 }
 function depAccessHTML(p) {
   const rows = [
-    ["County", p.COUNTY, "pin"], ["Beach / city", p.BEACH_OR_CITY_NAME, "pin"], ["Address / location", p.LOCATION_ADDRESS, "pin"],
+    ["DEP source feature ID", p.OBJECTID, "info"], ["County", p.COUNTY, "pin"], ["Beach / city", p.BEACH_OR_CITY_NAME, "pin"], ["Address / location", p.LOCATION_ADDRESS, "pin"],
     ["Public access status", p.ACCESS_STATUS, "info"], ["Fishing-pier amenity field", p.FISHING_PIER, "anchor"],
     ["Parking available", p.REGULAR_PARKING, "info"], ["Parking fee", p.PARKING_FEE_AMOUNT || p.PARKING_FEE, "info"],
     ["Lifeguard field", p.LIFEGUARD, "shield"], ["Restroom field", p.RESTROOM, "info"],
