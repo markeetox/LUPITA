@@ -2,7 +2,7 @@
 
 Added a research-only bounded source audit for the official Miami-Dade ParkFinder Parks layer. It queries `FISHING='Yes'` twice: native ArcGIS JSON at WKID 102658 to preserve source attributes and geometry, and GeoJSON transformed by the service to EPSG:4326. The audit requires unique and identical OBJECTID sets, validates both geometry representations, preserves metadata and writes SHA-256 hashes. Partial pagination fails closed.
 
-Added six focused tests and wired the audit into the manual Coastal access source workflow. Source extraction is pending manual dispatch; no record count or source result is claimed. No production inputs or `data` exports changed.
+Added six focused tests and wired the audit into the manual Coastal access source workflow. Push-triggered Coastal audit [#33](https://github.com/markeetox/LUPITA/actions/runs/48362417718) passed, including the Miami-Dade test step. The manual source extraction was skipped on push by design and remains pending dispatch; no record count or source result is claimed. No production inputs or `data` exports changed.
 
 See [source discovery report](SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md).
 
