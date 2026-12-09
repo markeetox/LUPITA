@@ -1771,3 +1771,12 @@ No coordinates or source attributes were changed, no records were merged or dele
 - Added docs/COASTAL_ACCESS_AUTHORITY_REVIEW_2026-12-09.md and data/spatial/research/coastal_fishing/coastal_access_authority_review_queue.json. Queue ordering is a research sequence, not a fishing-quality or catch ranking.
 - All proximity pairs remain candidate crosswalks, not formal same-site determinations. No source geometry or attributes changed; no records merged/deleted; no production access permissions, species-site links, scores, predictions or data exports created.
 
+
+
+## 2026-12-09 | Coastal access verification matrix successfully built (manual run #30)
+
+Manual workflow [#48343301463](https://github.com/markeetox/LUPITA/actions/runs/48343301463) completed successfully on `main` at `51b345d3fd6da100c211a932376276f825124e37`. All 17 substantive workflow steps passed, including source extraction, FWC/DEP crosswalk, matrix tests, matrix generation and artifact upload. Artifact `coastal-access-research` (ID `16305081169`) was downloaded and inspected. Matrix `coastal-access-verification-matrix.json` was generated at 2026-12-09T16:00:23.408744Z with 133 FWC fishing structures, 36 named destination candidates and 644 DEP public beach-access references. The artifact also contains 24 DEP inlet-management reference points and the source GeoJSON/summaries.
+
+Validation confirmed all 133 structures retain public access=unknown, fishing permission=unknown_pending_current_authority_check, operating status=unverified_current_conditions, restrictions=not_reviewed, species presence/catch evidence=not_assessed and production_eligible=false. All 36 named candidates retain public access=unknown, permission/operations=not_verified, restrictions=not_reviewed and production_eligible=false. No record is production-eligible. Proximity remains candidate-only; public access is not fishing permission; source listings are not current operational verification; habitat is not fish presence; missing values remain unknown. No score, probability, prediction, catch-rate or species-profile association was created.
+
+The matrix is accepted as a successful research-only deliverable. Keep it out of production and the `data` branch. Continue site-by-site authority verification. No source records were corrected, merged or deleted, and no production model, scoring, species profiles, API behavior or prediction output changed. Detailed inspection: [COASTAL_ACCESS_VERIFICATION_MATRIX_RUN_2026-12-09.md](COASTAL_ACCESS_VERIFICATION_MATRIX_RUN_2026-12-09.md).
