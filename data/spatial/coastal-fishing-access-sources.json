@@ -517,7 +517,7 @@
         "ADACOMPLY",
         "MunicipalCounty"
       ],
-      "coverage": "Miami-Dade County ParkFinder layer extent; actual returned feature coverage and FISHING=Yes count not yet extracted.",
+      "coverage": "Miami-Dade County ParkFinder layer queried on 2026-12-09; FISHING='Yes' query returned zero features. Total layer count and unfiltered FISHING value distribution not yet audited.",
       "geometry_status": "Point geometry; ArcGIS metadata may report legacy wkid 102658 with current latestWkid 2236. The audit accepts the equivalent identifier pair, queries native output using 2236, and preserves the full source spatial-reference metadata; GeoJSON is separately requested at EPSG:4326.",
       "access_evidence_status": "FISHING attribute is a source amenity indicator only; current site-level permission and restrictions require authority review.",
       "limitations": [
@@ -527,8 +527,8 @@
         "FISHING=Yes is not a substitute for current park rules, operating conditions or fishing-zone restrictions.",
         "Query/feature extraction and source licensing/redistribution terms must be confirmed before adapter implementation."
       ],
-      "next_action": "Rerun the Coastal access source audit on main after the WKID alias correction; inspect bounded FISHING='Yes' query counts, source IDs, native and WGS84 geometry agreement, metadata, hashes and artifact before deciding on a reusable source adapter.",
-      "source_notes": "Official ArcGIS REST layer metadata confirms a point Feature Layer, maxRecordCount 1,000, JSON/GeoJSON/PBF query formats, pagination support, and a FISHING Yes/No field. The schema includes park identity, address, city, managing agency, LAT/LON and amenity attributes. Miami-Dade's GIS data service states most publicly available production data can be downloaded free from its Open Data Hub and that maintenance is performed by the responsible department. Feature count and query result count have not been verified.",
+      "next_action": "Run a read-only unfiltered diagnostic for total feature count and distinct/count distribution of FISHING. Do not interpret the zero-result filtered query as evidence that no fishing parks exist.",
+      "source_notes": "Official ArcGIS REST layer metadata confirms a point Feature Layer, maxRecordCount 1,000, JSON/GeoJSON/PBF query formats, pagination support, and a FISHING Yes/No field. The schema includes park identity, address, city, managing agency, LAT/LON and amenity attributes. Miami-Dade's GIS data service states most publicly available production data can be downloaded free from its Open Data Hub and that maintenance is performed by the responsible department. Feature count and query result count have not been verified. Manual source audit #48371315428 completed successfully on 2026-12-09. The bounded native JSON and WGS84 GeoJSON queries for FISHING='Yes' both returned zero features; the empty OBJECTID sets matched and artifact metadata/hashes were recorded. This is a zero-match query result only, not proof that no parks support fishing. No unfiltered field distribution or total count was included. Keep unresolved pending a distinct/value-count diagnostic. The same run successfully extracted 133 FWC structures, 644 DEP beach-access references and 24 DEP inlet-management references; all remain research-only.",
       "references": [
         "https://gisweb.miamidade.gov/ArcGIS/rest/services/ParkFinder/MapServer/0",
         "https://www.miamidade.gov/global/service.page?Mduid_service=ser1468850841882434",
