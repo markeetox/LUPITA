@@ -518,7 +518,7 @@
         "MunicipalCounty"
       ],
       "coverage": "Miami-Dade County ParkFinder layer extent; actual returned feature coverage and FISHING=Yes count not yet extracted.",
-      "geometry_status": "Point geometry; source spatial reference WKID 102658 (2236); separate LAT/LON and POINT_X/POINT_Y attributes exist. Extraction must request EPSG:4326 and compare coordinate representations without overwriting.",
+      "geometry_status": "Point geometry; ArcGIS metadata may report legacy wkid 102658 with current latestWkid 2236. The audit accepts the equivalent identifier pair, queries native output using 2236, and preserves the full source spatial-reference metadata; GeoJSON is separately requested at EPSG:4326.",
       "access_evidence_status": "FISHING attribute is a source amenity indicator only; current site-level permission and restrictions require authority review.",
       "limitations": [
         "Layer metadata does not publish a layer-specific update cadence or last-modified date.",
@@ -527,7 +527,7 @@
         "FISHING=Yes is not a substitute for current park rules, operating conditions or fishing-zone restrictions.",
         "Query/feature extraction and source licensing/redistribution terms must be confirmed before adapter implementation."
       ],
-      "next_action": "Dispatch the Coastal access source audit on main; inspect bounded FISHING='Yes' query counts, source IDs, native and WGS84 geometry agreement, metadata, hashes and artifact before deciding on a reusable source adapter.",
+      "next_action": "Rerun the Coastal access source audit on main after the WKID alias correction; inspect bounded FISHING='Yes' query counts, source IDs, native and WGS84 geometry agreement, metadata, hashes and artifact before deciding on a reusable source adapter.",
       "source_notes": "Official ArcGIS REST layer metadata confirms a point Feature Layer, maxRecordCount 1,000, JSON/GeoJSON/PBF query formats, pagination support, and a FISHING Yes/No field. The schema includes park identity, address, city, managing agency, LAT/LON and amenity attributes. Miami-Dade's GIS data service states most publicly available production data can be downloaded free from its Open Data Hub and that maintenance is performed by the responsible department. Feature count and query result count have not been verified.",
       "references": [
         "https://gisweb.miamidade.gov/ArcGIS/rest/services/ParkFinder/MapServer/0",
@@ -827,6 +827,16 @@
         "conclusion": "failure",
         "failure": "Expected MUNICIPALCOUNTY but source field is MunicipalCounty; no records extracted and no artifact produced.",
         "fix_commit": "f645008670e414e43e590aca4d0469725c14b1bb"
+      },
+      "latest_manual_attempt": {
+        "workflow_run_id": 48366684578,
+        "conclusion": "failure",
+        "failure": "All focused tests passed, but live metadata validation stopped because latestWkid=2236 was not accepted; no feature records were extracted and no artifact was produced.",
+        "fix_commits": [
+          "b43e1cea508f06ac64bdf44f275fd8bfb75e06ec",
+          "18bb8ce210129eb1343bda9bb06d70c8a5cf5ec3"
+        ],
+        "correction": "Accept equivalent ArcGIS WKIDs 102658 and 2236; query native output using 2236; add three regression tests."
       }
     }
   }
