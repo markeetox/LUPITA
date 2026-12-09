@@ -1,3 +1,17 @@
+## Latest checkpoint: South Florida five-species data-access audit
+
+**Completed:** metadata/source-access review recorded in [South Florida Species Data-Access Audit](SOUTH_FLORIDA_SPECIES_DATA_ACCESS_AUDIT_2026-12-09.md). The five-species cohort remains Bonefish, Permit, Common Snook, Atlantic Tarpon, and Yellowtail Snapper. NOAA RVC metadata identifies public raw/analysis-ready access and a 2014 SEFCRI CSV with sample coordinates, depth, visibility, habitat, species, length, and count fields. Parent metadata says analysis-ready rows include zeros after SSU replicate averaging, but this encoding must be verified against the actual file. The 2014 archive is not the complete 2012–2016 series. The 2025 Everglades Snook/Tarpon telemetry study identifies a public EDI DOI for 92 fish and 326 seasonal movements, but the package metadata/entities and row-level data are not yet inspected.
+
+**Next implementation milestone:**
+1. Add a research-only downloader/validator for NOAA NCEI accession 0156445's `sefcri2014_dat2.csv` and required code dictionaries.
+2. Validate source headers, source version, row count, sample-unit identifiers, coordinate bounds, duplicate keys, species code, `NUM`/`LEN` semantics, and zero-row representation.
+3. Separate positive Yellowtail observations, valid surveyed non-detections, unknown fields, fields not taken, and missing/unobserved samples. Do not create zero rows from absent records.
+4. Inspect the EDI Snook/Tarpon package metadata and entity list, including license, data dictionary, spatial precision, fish identifiers, receiver effort and non-detection semantics.
+5. Search for and inventory the complete 2012–2016 SEFCRI/RVC annual raw archive sequence.
+6. Keep all observations research-only. Do not alter profiles, factors, weights, gates, scoring, predictions, APIs, or `data` exports.
+
+No raw records or model behavior changed in the data-access audit.
+
 ## Latest checkpoint: species-profile audit baseline
 
 **Completed:** manual workflow [#48388057651](https://github.com/markeetox/LUPITA/actions/runs/48388057651) passed JavaScript syntax validation and **509 Python tests, 0 failures, 115 warnings**. Artifact `lupita-species-audit` (ID `16326949329`) inspected: 130 profiles parsed and structurally valid, 0 compatibility issues, but all 130 need biological research or model rebuilding (127 rebuild, 3 research). There are 23 temperature-only site pilots and 68 elevated active-evidence profiles. Evidence quality is low for 124 profiles, moderate for 5 and source-documented for 1. Structural validity is not scientific validity; six biological dimensions are only a review proxy.
