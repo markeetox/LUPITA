@@ -146,4 +146,4 @@ Commits:
 - Focused tests: `46c57278e43f4cf02a1d64712ab288bb508ba373`
 - Newline correction: `268ddf2eab480bb60f9c738e3ee911a8af1956d6`
 
-Push validation is running in Coastal access source audit [#42](https://github.com/markeetox/LUPITA/actions/runs/48374740231) and Python tests [#774](https://github.com/markeetox/LUPITA/actions/runs/48374740051). The actual source query is intentionally skipped on push. No live distribution has been retrieved yet, and no production or `data` branch behavior has changed.
+Push validation passed: Coastal access source audit [#42](https://github.com/markeetox/LUPITA/actions/runs/48374740231) passed all focused audit tests, and Python tests [#774](https://github.com/markeetox/LUPITA/actions/runs/48374740051) passed **495 tests, 0 failures**. The actual source query is intentionally skipped on push. No live distribution has been retrieved yet, and no production or `data` branch behavior has changed.
