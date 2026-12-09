@@ -998,3 +998,10 @@ The corrected geometry is structurally valid, but a coordinate audit found three
 DEP outputs also completed: 24 coastal inlet-management points and 644 public beach-access points. The DEP beach-access query is a rectangular South Florida pilot envelope, not a strict four-county filter; it includes adjacent counties. These remain reference layers, not evidence of fishing permission, fish presence, or exact casting positions. FWC records remain research-only, and no data-branch export, production scoring, prediction, species-profile or NOAA/source-configuration change was made.
 
 Next: review the three FWC geometry-vs-coordinate-attribute discrepancies and the two co-located record pairs against the source service; then crosswalk the corrected FWC points with DEP beach-access points and the existing 36 FWC destination candidates. Preserve all original source fields and provenance. Do not promote any access point to production until access and fishing permission are independently verified.
+
+
+## 2026-12-09 | FWC/DEP spatial crosswalk complete; verification gate remains
+
+The corrected FWC extraction has been cross-checked spatially against the DEP Public Beach Access layer and the existing Monroe FWC destination locators. See `docs/FWC_DEP_COASTAL_ACCESS_CROSSWALK_2026-12-09.md` for thresholds, example pairs, coordinate discrepancies and limitations.
+
+**Next research gate:** resolve FWC FIDs 709, 714 and 715 against the live source; investigate co-located FID pairs 85/86 and 168/169; review Monroe locator mismatches; then verify current access and fishing permission with managing authorities. Do not merge records based on proximity, infer fishing permission from DEP access points, or promote research records into production until independently verified.
