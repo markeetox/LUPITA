@@ -108,7 +108,7 @@ def load_yellowtail_codes(dictionary_path: Path) -> dict:
 
 def _finite_float(value: str, field: str, row_number: int, allow_blank: bool = False):
     raw = (value or "").strip()
-    if not raw:
+    if not raw or raw.casefold() in {".", "na", "n/a", "null", "unknown"}:
         if allow_blank:
             return None
         raise ValueError(f"Blank {field} at CSV row {row_number}")
@@ -138,7 +138,6 @@ def audit_csv(csv_path: Path, dictionary: dict, output_dir: Path) -> dict:
     exact_rows = set()
     duplicate_exact_rows = 0
     region_counts = Counter()
-    year_counts = Counter()
     missing_count_rows = 0
     nonnumeric_count_rows = 0
     target_code_hits = 0
@@ -149,7 +148,7 @@ def audit_csv(csv_path: Path, dictionary: dict, output_dir: Path) -> dict:
         if not reader.fieldnames:
             raise ValueError("Source CSV has no header")
         columns = normalized_column_map(reader.fieldnames)
-        missing = REQUIRED_COLUMNS - set(columns)
+        missing = {name.casefold() for name in REQUIRED_COLUMNS} - set(columns)
         if missing:
             raise ValueError(f"Source CSV missing required columns: {sorted(missing)}")
         for row_number, row in enumerate(reader, start=2):
@@ -167,9 +166,7 @@ def audit_csv(csv_path: Path, dictionary: dict, output_dir: Path) -> dict:
             previous = sample_context.setdefault(key, context)
             if previous != context:
                 raise ValueError(f"Inconsistent sample context for sample unit {key}")
-            region_counts[key[-1]] += 0
             region_counts[row["REGION"].strip()] += 1
-            year_counts[str(year)] += 1
 
             frozen = tuple((name, row.get(name, "")) for name in reader.fieldnames)
             if frozen in exact_rows:
