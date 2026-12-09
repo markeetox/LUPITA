@@ -147,3 +147,16 @@ Commits:
 - Newline correction: `268ddf2eab480bb60f9c738e3ee911a8af1956d6`
 
 Push validation passed: Coastal access source audit [#42](https://github.com/markeetox/LUPITA/actions/runs/48374740231) passed all focused audit tests, and Python tests [#774](https://github.com/markeetox/LUPITA/actions/runs/48374740051) passed **495 tests, 0 failures**. The actual source query is intentionally skipped on push. No live distribution has been retrieved yet, and no production or `data` branch behavior has changed.
+
+
+## Miami-Dade ParkFinder unfiltered diagnostic result — 2026-12-09
+
+Manual workflow [#48376020066](https://github.com/markeetox/LUPITA/actions/runs/48376020066) completed successfully. Artifact ID `16322500554`; ZIP SHA-256 `fa369d0be06d98d1c859223fa55ceaf979a0971de5472590656f507109764db0`.
+
+The unfiltered query returned **762** features. All 762 records were extracted across two pages with 762 unique OBJECTIDs; extracted count exactly matched the count-only endpoint. The source-coded `FISHING` domain is Yes/No. Raw values: `No=762`; no Yes, null, blank or unexpected values. Normalized counts: Yes 0, No 762, unknown 0, other 0.
+
+Conclusion: the Miami-Dade ParkFinder `FISHING` attribute yields no fishing-positive candidate records in the audited layer snapshot. This is not evidence that Miami-Dade has no fishable parks or access locations; it is a limitation of this particular source field/layer. Retain the audit result as source research, do not reinterpret No as absence of fishing opportunity, and do not add any records to production from this layer.
+
+The separate unfiltered diagnostic artifact is `miami_dade_parkfinder_fishing_attribute_distribution.json`. The bounded `FISHING='Yes'` native/WGS84 extraction remains empty, correctly. No production inputs, model behavior, or `data` branch exports changed.
+
+Next source: assess West Palm Beach Water Resources FeatureServer layer 0. First establish public query accessibility and metadata/schema; do not ingest or normalize records until access and semantics are verified.
