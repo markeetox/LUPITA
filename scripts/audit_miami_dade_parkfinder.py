@@ -306,7 +306,7 @@ def run(output_dir: Path, session: requests.Session | None = None) -> dict[str, 
         ),
     }
     distribution_path.write_text(
-        json.dumps(distribution_document, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+        json.dumps(distribution_document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
     native_document = {
