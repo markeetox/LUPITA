@@ -2098,3 +2098,15 @@ This ParkFinder layer produces no fishing-positive candidates in the audited sna
 Next: verify whether the West Palm Beach Water Resources FeatureServer layer is publicly queryable and inspect its metadata/schema before considering extraction.
 
 ---
+
+## 2026-12-09 | West Palm Beach source feasibility diagnostic added
+
+Added a read-only GitHub Actions diagnostic for City of West Palm Beach Water Resources layer 0. It verifies layer metadata, point geometry, WKID 2881 and required fields, then queries the total feature count and at most five attribute-only sample records. It preserves facility categories and schema but does not perform full extraction, retain geometry, normalize or merge records, or export to production/data.
+
+Official indexed ArcGIS metadata describes Fishing Site, Boat Launch and Marina categories and a Fishing Allowed field. It also says the layer is not on an update workflow. Direct browser access previously redirected to login, so public query accessibility still requires confirmation from the GitHub Actions runner.
+
+Commits: diagnostic `a709c4fc699b89cbc3a60635fc072a330ebeb0a3`; tests `5bab9c01da8d1b2e442d6989c059e6cd372587b4`; workflow integration `8c9431f5e9ca04e52c5f833a0488fdd43371649f`; newline fix `e25814189516c816af6306e670e1078082032a1b`.
+
+Next: allow push CI to validate the diagnostic, then manually run Coastal access source audit. The live result will determine whether the City layer can be considered for a separately approved full source-preserving extraction.
+
+---
