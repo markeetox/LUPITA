@@ -942,3 +942,11 @@ Reviewed all 20 individual FWC Florida Keys fishing-structure detail pages and t
 - The manual FDEP Coastal Inlet Management extraction has not yet been dispatched. No extracted DEP GeoJSON or inlet feature count is claimed.
 - Current research inventory: 36 South Florida named destination candidates; 20 Monroe fishing structures have FWC Map It locator points, not surveyed footprints; 18 existing canonical species profiles are cross-linked by exact filename across 33 regional guidance occurrences.
 - No production model, scores, predictions, species profile content, API/map behavior, NOAA configuration or `data` branch exports changed.
+
+
+## 2026-12-09 | Coastal access extraction review and FWC source discovery
+
+- DEP Public Beach Access Sites extraction completed: 644 records; four core counties account for 515, and the spatial envelope also returned 129 neighboring-county records. `FISHING_PIER=Yes` is sparse and is not a complete pier inventory.
+- DEP Coastal Inlet Management extraction completed: 24 points. Both datasets remain research-only and do not establish fishing permission or fish presence.
+- FWC Florida Fishing Pier Finder ArcGIS Web AppBuilder item identified: `bd38784e43d74550b682e448ef1f7a71`. Underlying service URLs and schemas remain unresolved.
+- Next: recover the FWC map's operational layer endpoints and schema; verify source freshness; cross-check FWC structures against DEP access context; then verify current rules with managing authorities. Do not promote these records to production scoring or predictions.
