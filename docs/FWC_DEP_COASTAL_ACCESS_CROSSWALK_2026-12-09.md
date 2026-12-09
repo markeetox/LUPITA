@@ -1,0 +1,68 @@
+# FWC and DEP coastal access spatial crosswalk | 2026-12-09
+
+## Scope and inputs
+
+Reviewed the corrected research artifact from [Coastal access source audit workflow #48328657124](https://github.com/markeetox/LUPITA/actions/runs/48328657124), artifact ID `16295249026`:
+
+- FWC Florida Fishing Pier Finder South Florida subset: 133 point features.
+- DEP Public Beach Access Sites: 644 point features.
+- Existing FWC named-destination candidate inventory: 36 records, of which 20 Monroe County records have FWC Map It locator coordinates.
+
+All calculations below are spatial proximity checks on source points. They are candidate crosswalks, not proof that two records describe the same structure, access parcel, shoreline, or fishing location.
+
+## Geometry and identity validation
+
+- All 133 FWC features have GeoJSON `Point` geometry with two finite WGS84 coordinates in valid longitude/latitude bounds.
+- All 133 source FIDs are present and unique; all 133 names are populated.
+- County counts: Broward 19, Collier 6, Lee 23, Martin 12, Miami-Dade 10, Monroe 21, Palm Beach 27, source spelling `Palm beach` 1, St. Lucie 14.
+- Structure types: Fishing Pier 106, Fishing Bridge 16, Fishing Jetty 10, Fishing Fingers 1.
+- Two exact coordinate pairs are shared by separate records: FIDs 85/86 (Channel Five Fishing Pier - East/West) and 168/169 (Ft. Pierce Fishing Jetty Park/Ft. Pierce Jetty Park). Keep both records; exact co-location does not prove duplication.
+- Three records have geometry coordinates that differ from the separate `LonDD`/`LatDD` attributes:
+  - FID 709, C. B. Smith Park - West Pier: geometry (-80.318069947, 26.011353764); attributes (-80.315447, 26.010072).
+  - FID 714, John Prince Park, South - Square Lake: geometry (-80.081342002, 26.602677421); attributes (-80.0753443711, 26.6163046465).
+  - FID 715, John Prince Park, North - PAvillion 3: geometry (-80.080467745, 26.614462119); attributes (-80.0753443711, 26.6163046465).
+- Both representations are retained in the artifact. The discrepancy is unresolved; do not choose one representation without a source-level determination.
+
+## FWC points near DEP beach-access points
+
+Using haversine distance between FWC source geometry and the nearest DEP beach-access source geometry:
+
+| Distance threshold | FWC records with a DEP point inside threshold |
+|---|---:|
+| Under 25 m | 4 |
+| Under 50 m | 9 |
+| Under 100 m | 15 |
+| Under 250 m | 23 |
+| Under 500 m | 30 |
+| Under 1,000 m | 41 |
+
+Examples of close spatial pairs include Naples Pier / 12th Ave. South-Naples City Pier (about 2 m), South Beach / South Beach access (about 8 m), Deerfield Beach International Pier / International Fishing Pier access (about 8 m), and Anglins Fishing Pier / East Inlet Dr. Public Dock (about 32 m).
+
+These are proximity candidates only. DEP points represent public beach-access references, not surveyed pier footprints or fishing permission. A close pair may be related, nearby but distinct, or simply share a broad access area. Do not merge records or infer legal access from distance.
+
+## Crosswalk against the 20 Monroe FWC named-destination locators
+
+The existing Monroe destination inventory uses FWC detail-page Map It link coordinates, explicitly classified as locator points rather than surveyed structure positions. Comparing those 20 locators with the 21 Monroe County FWC Pier Finder records yielded:
+
+- 8 candidate pairs within 50 m.
+- 11 within 100 m.
+- 13 within 250 m.
+- 15 within 500 m.
+
+Close examples include Park Channel (about 12 m), Ohio-Bahia Honda Channel (about 12 m), Bow Channel (about 35 m), Little Duck-Missouri Channel (about 35 m), and Shark Key (about 47 m).
+
+Several candidate locators do not have a nearby FWC Pier Finder point: Niles Channel and Pine Channel locators are several kilometres from their nearest extracted Monroe record; Sombrero Beach is also several kilometres away. White Street and Spanish Harbor are hundreds of metres from the nearest point. These differences may reflect different feature definitions, source positioning, coverage, or stale locators. They are not grounds to alter either source.
+
+## Source attribute completeness and freshness
+
+Selected FWC fields are sparse: `Pier_Condi` is populated on 10/133 records, `Restrooms` on 34/133, `Fish_Table` on 33/133, and `Handicap_A` on 33/133. Blank values remain unknown, not No. The `Status` field says `Open` on all 133 records, but that does not verify current operating conditions or fishing permission. The source layer description refers to a 2020 dataset; update cadence remains unverified.
+
+## Decision and next gate
+
+1. Preserve the corrected FWC GeoJSON and all original source attributes as a research artifact; do not export it to the `data` branch or production.
+2. Resolve the three geometry/attribute discrepancies against the live source and, if possible, the managing authority.
+3. Investigate the two co-located record pairs and the Monroe candidate mismatches without deleting or moving records.
+4. Verify current public access, fishing permission, hours, fees, closures, accessibility and site-specific restrictions with the managing authority before promoting any record.
+5. Keep access evidence separate from species occurrence, habitat suitability, catch evidence and prediction logic.
+
+No species profiles, model weights, scoring gates, predictions, NOAA/source configuration, production APIs or `data` exports were changed.
