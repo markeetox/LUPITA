@@ -1,3 +1,13 @@
+## 2026-12-09 | Miami-Dade ParkFinder diagnostic result
+
+Manual source audit [#48376020066](https://github.com/markeetox/LUPITA/actions/runs/48376020066) succeeded. Artifact ID `16322500554`, ZIP SHA-256 `fa369d0be06d98d1c859223fa55ceaf979a0971de5472590656f507109764db0`.
+
+The unfiltered ParkFinder layer contains 762 records. All 762 were extracted across two pages with unique OBJECTIDs and exact agreement with the count endpoint. The coded Yes/No `FISHING` field contains `No=762`, `Yes=0`, null/blank=0, other=0. Therefore this layer contributes no fishing-positive candidates in this snapshot. This does not establish that Miami-Dade has no fishable parks; it establishes that this layer's attribute is not a useful positive-candidate source.
+
+The unfiltered distribution artifact is `miami_dade_parkfinder_fishing_attribute_distribution.json`. No production/model/data-branch changes. Next: test public query access and metadata/schema for West Palm Beach Water Resources FeatureServer layer 0.
+
+---
+
 ## 2026-12-09 | Miami-Dade ParkFinder unfiltered diagnostic implemented
 
 Added a read-only ParkFinder diagnostic that obtains the unfiltered layer count, pages through every `OBJECTID,FISHING` record, checks unique IDs and count completeness, and reports raw plus normalized Yes/No/unknown/other value counts. Null and blank values remain distinguishable. The source field's coded-value domain is preserved from layer metadata. The prior bounded `FISHING='Yes'` native/WGS84 extraction remains unchanged.
