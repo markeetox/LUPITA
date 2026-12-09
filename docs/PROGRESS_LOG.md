@@ -1,3 +1,19 @@
+## 2026-12-09 | South Florida coastal source discovery
+
+Reviewed four new official county/municipal sources and one lower-priority park inventory candidate. Full findings: [SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md](SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md).
+
+- Miami-Dade ParkFinder Parks layer: point geometry, WKID 102658, FISHING Yes/No, park identity/address/manager fields, JSON/GeoJSON/PBF query formats, pagination and maxRecordCount 1,000. No feature query or count claimed yet.
+- West Palm Beach Water Resources: point layer, WKID 2881, fishing-site/boat-launch/marina categories, metadata says no update workflow. Browser direct-open redirected to login; public query availability remains a gate.
+- Palm Beach County official Fishing page: named freshwater and saltwater shore/pier/jetty locations, with guarded-swimming-area fishing restriction.
+- Broward County official Parks Fishing section: updated August 12, 2026, named sites and site-specific shore/pier/dock/boat restrictions.
+- Broward QAlert merged parks layer: general park inventory, effective 2021-08-03 and updated as needed; no fishing-specific attribute verified.
+
+Registered four new sources in `data/spatial/coastal-fishing-access-sources.json`. No features ingested, no coordinates inferred, no production or `data` branch changes.
+
+Next: bounded Miami-Dade FISHING=Yes query; test West Palm Beach public query from Actions; build PBC/Broward named authority candidates while retaining environment and access mode.
+
+---
+
 ## 2026-12-09 | Coastal structure bulk inventory v1 validated
 
 Manual workflow [#32](https://github.com/markeetox/LUPITA/actions/runs/48358322238) passed all steps and uploaded artifact `coastal-access-research` (ID `16311417530`, SHA-256 `0d52872a566e05bb33e0d5ea9cc2783cc8d639d430affe29fc83df652290f061`). The bulk inventory contains 801 records: 133 FWC structures, 644 DEP public-access references and 24 DEP inlet-management references. All source IDs are unique and match their source GeoJSON sets; all 801 embedded source features match the original input features exactly. Input hashes and FWC audit metadata are retained. Two FWC co-location groups (85/86 and 168/169) are flagged without merging.
