@@ -6,6 +6,7 @@ import pytest
 from scripts.audit_sefcri_yellowtail_site_crosswalk import (
     build_session,
     boatlog_identity_diagnostics,
+    build_boatlog_source_diagnostics,
     candidate_crosswalk,
     compare_boatlog_versions,
     load_boatlog,
@@ -223,3 +224,37 @@ def test_intermediate_final_boatlog_comparison_falls_back_to_schema_inventory(tm
     assert result["fieldid_comparison"]["performed"] is False
     assert result["intermediate"]["rows"] == 1
     assert result["final"]["rows"] == 1
+
+
+
+def test_boatlog_source_diagnostics_do_not_require_species_audit_directory(tmp_path):
+    source_dir = tmp_path / "source"
+    source_dir.mkdir()
+    (source_dir / "boatlog.csv").write_text(
+        "fieldid,siteid,STATION_NR,Year,Month,Day,lat,lon,REPLICATE_CD\\n"
+        "30012A,3001,2,2014,6,12,26.1,-80.1,A\\n",
+        encoding="utf-8",
+    )
+    (source_dir / "intermediate_boatlog.csv").write_text(
+        "fieldid,date,lat,lon\\n30012A,2014-06-12,26.1,-80.1\\n",
+        encoding="utf-8",
+    )
+    result = build_boatlog_source_diagnostics(source_dir, {"boatlog": {"status": "downloaded"}})
+    assert result["boatlog"]["rows"] == 1
+    assert result["intermediate_vs_final_boatlog"]["fieldid_comparison"]["performed"] is True
+    assert result["guardrails"]["analysis_ready_species_csv_required"] is False
+    assert result["guardrails"]["candidate_crosswalk_performed"] is False
+
+
+def test_boatlog_source_diagnostics_remains_useful_when_final_source_missing(tmp_path):
+    source_dir = tmp_path / "source"
+    source_dir.mkdir()
+    (source_dir / "intermediate_boatlog.csv").write_text(
+        "fieldid,date,lat,lon\\n30012A,2014-06-12,26.1,-80.1\\n",
+        encoding="utf-8",
+    )
+    result = build_boatlog_source_diagnostics(source_dir, {"boatlog": {"status": "failed"}})
+    assert result["boatlog"] is None
+    assert result["intermediate_vs_final_boatlog"] is None
+    assert result["source_acquisition"]["boatlog"]["status"] == "failed"
+    assert result["guardrails"]["production_eligible"] is False
