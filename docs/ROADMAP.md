@@ -1262,3 +1262,12 @@ Next: validate the new mode in push CI, manually run the workflow, and inspect t
 
 
 **Code validation complete:** the focused audit workflow [#48598620671](https://github.com/markeetox/LUPITA/actions/runs/48598620671) passed 27 tests, and full Python CI [#48598382303](https://github.com/markeetox/LUPITA/actions/runs/48598382303) passed 546 tests (115 warnings). Manual NOAA acquisition remains pending; push runs skip network acquisition by design.
+
+
+## 2026-12-10 | NOAA acquisition resilience follow-up
+
+The first decoupled manual acquisition run [#48622781296](https://github.com/markeetox/LUPITA/actions/runs/48622781296) passed its focused tests but was cancelled at the workflow's 25-minute job timeout. It produced no artifact because source diagnostics were written only after the entire sequential acquisition loop.
+
+The acquisition now checkpoints atomically before network access and after each source attempt, records pending/downloaded/reused/failed states and progress counts, and uses a bounded retry/timeout policy for this standalone stage. The existing retry defaults used by the full crosswalk are preserved. The manual workflow timeout is now 40 minutes. This improves partial-result preservation without weakening any scientific guardrails.
+
+Next: confirm CI, then rerun manually and inspect which NOAA sources can be retrieved. No production data or exports are authorized by this milestone.
