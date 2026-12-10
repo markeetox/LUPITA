@@ -7,6 +7,7 @@ from scripts.audit_sefcri_yellowtail_site_crosswalk import (
     build_session,
     candidate_crosswalk,
     load_boatlog,
+    load_target_samples,
     parse_psu_stem,
     parse_sampling_points,
 )
@@ -85,3 +86,21 @@ def test_noaa_download_session_retries_transient_failures():
         assert 503 in retry.status_forcelist
     finally:
         session.close()
+
+
+def test_target_samples_accept_uppercase_status_csv_headers(tmp_path):
+    path = tmp_path / "sample_status.csv"
+    path.write_text(
+        "PRIMARY_SAMPLE_UNIT,YEAR,MONTH,DAY,STATION_NR,LAT_DEGREES,LON_DEGREES\\n"
+        "3001U,2014,6,12,2,26.1,-80.1\\n",
+        encoding="utf-8",
+    )
+    rows = load_target_samples(path)
+    assert rows == [{
+        "psu": "3001U",
+        "psu_stem_candidate": "3001",
+        "station_nr": "2",
+        "sample_date": "2014-06-12",
+        "lat": 26.1,
+        "lon": -80.1,
+    }]
