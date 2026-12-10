@@ -1,9 +1,11 @@
 import csv
+import json
 from pathlib import Path
 
 import pytest
 
 from scripts.audit_sefcri_yellowtail_site_crosswalk import (
+    acquire_boatlog_sources,
     build_session,
     boatlog_identity_diagnostics,
     build_boatlog_source_diagnostics,
@@ -257,3 +259,58 @@ def test_boatlog_source_diagnostics_remains_useful_when_final_source_missing(tmp
     assert result["intermediate_vs_final_boatlog"] is None
     assert result["source_acquisition"]["boatlog"]["status"] == "failed"
     assert result["guardrails"]["production_eligible"] is False
+
+
+
+def test_boatlog_acquisition_checkpoints_each_source_and_records_status(tmp_path, monkeypatch):
+    import scripts.audit_sefcri_yellowtail_site_crosswalk as audit_module
+
+    calls = []
+
+    def fake_download(url, path, session=None, timeout=(30, 240)):
+        if calls:
+            checkpoint = json.loads(
+                (tmp_path / "boatlog_source_acquisition.json").read_text(encoding="utf-8")
+            )
+            first_key = next(iter(audit_module.SOURCES))
+            assert checkpoint["source_acquisition"][first_key]["status"] == "downloaded"
+        calls.append((url, timeout))
+        return {"url": url, "bytes": 12, "sha256": f"hash-{len(calls)}", "content_type": "text/csv"}
+
+    monkeypatch.setattr(audit_module, "download", fake_download)
+    report = acquire_boatlog_sources(tmp_path)
+
+    assert len(calls) == len(audit_module.SOURCES)
+    assert all(timeout == (20, 90) for _, timeout in calls)
+    assert report["acquisition_complete"] is True
+    assert report["acquisition_progress"] == {
+        "sources_total": len(audit_module.SOURCES),
+        "sources_finished": len(audit_module.SOURCES),
+        "sources_succeeded": len(audit_module.SOURCES),
+    }
+    saved = json.loads((tmp_path / "boatlog_source_acquisition.json").read_text(encoding="utf-8"))
+    assert saved["source_acquisition"] == report["source_acquisition"]
+
+
+def test_boatlog_acquisition_preserves_partial_success_after_source_failure(tmp_path, monkeypatch):
+    import scripts.audit_sefcri_yellowtail_site_crosswalk as audit_module
+
+    calls = []
+
+    def fake_download(url, path, session=None, timeout=(30, 240)):
+        calls.append(url)
+        if len(calls) == 2:
+            raise TimeoutError("simulated NOAA timeout")
+        return {"url": url, "bytes": 8, "sha256": f"hash-{len(calls)}", "content_type": "text/csv"}
+
+    monkeypatch.setattr(audit_module, "download", fake_download)
+    report = acquire_boatlog_sources(tmp_path)
+
+    statuses = [item["status"] for item in report["source_acquisition"].values()]
+    assert statuses[0] == "downloaded"
+    assert statuses[1] == "failed"
+    assert statuses[2:] == ["downloaded"] * (len(statuses) - 2)
+    assert report["acquisition_complete"] is False
+    assert report["acquisition_progress"]["sources_finished"] == len(statuses)
+    assert report["acquisition_progress"]["sources_succeeded"] == len(statuses) - 1
+    assert (tmp_path / "boatlog_source_acquisition.json").is_file()
