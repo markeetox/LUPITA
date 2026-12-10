@@ -171,7 +171,8 @@ def load_boatlog(path: Path):
 def load_target_samples(path: Path):
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
-        required = {"PRIMARY_SAMPLE_UNIT", "YEAR", "MONTH", "DAY", "STATION_NR", "LAT_DEGREES", "LON_DEGREES"}
+        # normalized_columns() case-folds header names, so required keys must be lowercase too.
+        required = {"primary_sample_unit", "year", "month", "day", "station_nr", "lat_degrees", "lon_degrees"}
         columns = normalized_columns(reader.fieldnames)
         missing = required - set(columns)
         if missing:
