@@ -1,3 +1,11 @@
+## Current research gate: Yellowtail PSU/site reconciliation
+
+**Implemented:** the manual Yellowtail workflow now includes a research-only NOAA source-acquisition and candidate crosswalk diagnostic. It fetches the corrected SEFCRI 100 m boat log, accession sampling-point inventory, accession journal, STRAT dictionary and raw fish-sample dictionary. It tests a provisional candidate key (H/U numeric stem + four-digit siteid + station + date) without changing PSU identifiers. NOAA metadata defines siteid/station/fieldid, but does not yet define H/U suffixes.
+
+**Next:** manually run the [South Florida Yellowtail SEFCRI audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml). Inspect tests, source hashes, boatlog/sample key matches, coordinate deltas, point inventory and journal/dictionary contents. Do not accept the candidate key as authoritative until source-level cross-checks support it. Keep the 308/320/339 discrepancy and zero-only SSU interpretation open. No model/profile changes or `data` export.
+
+Detailed record: [Yellowtail SEFCRI 2014 reconciliation](YELLOWTAIL_SEFCRI_2014_RECONCILIATION_2026-12-10.md).
+
 ## 2026-12-10 | Yellowtail SSU/PSU metric clarification validated
 
 The research audit now reports primary sampling units (PSUs) and secondary sampling units (SSUs) separately, labels zero-filled analysis-ready values explicitly, and counts SSUs that contain both positive and zero rows. Added a regression test for mixed positive/zero rows within one SSU. Commits: [audit script](https://github.com/markeetox/LUPITA/commit/3e01d941e44976c7656231e160290c39ab341e88), [initial metric tests](https://github.com/markeetox/LUPITA/commit/b56389a668b3d720ad24b8f1c57802286a4e323a), [mixed-row regression test](https://github.com/markeetox/LUPITA/commit/b3018cb04aaac89e3964dd1ae31d2ee3d7e16b4d). Focused workflow [#25](https://github.com/markeetox/LUPITA/actions/runs/48440841235) passed **11/11** tests; full Python CI [#811](https://github.com/markeetox/LUPITA/actions/runs/48440841218) passed **530 tests, 0 failures, 115 warnings**. Push-triggered runs skipped NOAA acquisition. The earlier intermediate full-suite run #809 failed because the script's metric rename landed before the paired test update; the subsequent test commit and final validation are green.
