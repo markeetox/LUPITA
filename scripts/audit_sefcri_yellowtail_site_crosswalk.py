@@ -507,7 +507,7 @@ def _write_boatlog_acquisition_report(output_dir: Path, source_dir: Path, acquis
     }
     destination = output_dir / "boatlog_source_acquisition.json"
     temporary = destination.with_name(destination.name + ".tmp")
-    temporary.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    temporary.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     os.replace(temporary, destination)
     return report
 
