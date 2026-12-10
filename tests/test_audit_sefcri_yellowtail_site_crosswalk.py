@@ -1,0 +1,66 @@
+import csv
+from pathlib import Path
+
+import pytest
+
+from scripts.audit_sefcri_yellowtail_site_crosswalk import (
+    candidate_crosswalk,
+    load_boatlog,
+    parse_psu_stem,
+    parse_sampling_points,
+)
+
+
+def test_psu_stem_parser_is_explicitly_limited_to_h_u_suffixes():
+    assert parse_psu_stem("3001U") == "3001"
+    assert parse_psu_stem("3001H") == "3001"
+    assert parse_psu_stem("3001") is None
+    assert parse_psu_stem("AB3001U") is None
+
+
+def test_sampling_points_preserve_no_id_limitation(tmp_path):
+    path = tmp_path / "points.txt"
+    path.write_text("-80.1 26.1\n-80.1 26.1\n-70.0 30.0\nnot a point\n", encoding="utf-8")
+    result = parse_sampling_points(path)
+    assert result["nonblank_lines_parsed"] == 3
+    assert result["unique_coordinate_pairs"] == 2
+    assert result["duplicate_coordinate_rows"] == 1
+    assert result["south_florida_bounds_matches"] == 2
+    assert result["invalid_or_noncoordinate_line_count"] == 1
+    assert "No PSU/site ID" in result["note"]
+
+
+def test_candidate_crosswalk_requires_stem_station_and_date():
+    targets = [{
+        "psu": "3001U", "psu_stem_candidate": "3001", "station_nr": "2",
+        "sample_date": "2014-06-12", "lat": 26.1, "lon": -80.1,
+    }, {
+        "psu": "3002H", "psu_stem_candidate": "3002", "station_nr": "2",
+        "sample_date": "2014-06-12", "lat": 26.2, "lon": -80.2,
+    }]
+    boatlog = [{
+        "siteid": "3001", "station_nr": "2", "sample_date": "2014-06-12",
+        "lat": 26.10001, "lon": -80.10001,
+    }]
+    result = candidate_crosswalk(targets, boatlog)
+    assert result["target_rows_with_H_or_U_numeric_stem"] == 2
+    assert result["target_rows_matching_candidate_boatlog_key"] == 1
+    assert result["target_rows_not_matching_candidate_boatlog_key"] == 1
+    assert result["distinct_matched_literal_psus"] == 1
+    assert result["interpretation"].startswith("Exploratory key test only")
+
+
+def test_boatlog_schema_requires_site_station_and_fieldid(tmp_path):
+    path = tmp_path / "boatlog.csv"
+    path.write_text("fieldid,siteid,STATION_NR,Year,Month,Day,lat,lon\nA,3001,2,2014,6,12,26.1,-80.1\n", encoding="utf-8")
+    _, rows = load_boatlog(path)
+    assert rows[0]["siteid"] == "3001"
+    assert rows[0]["station_nr"] == "2"
+    assert rows[0]["sample_date"] == "2014-06-12"
+
+
+def test_boatlog_schema_mismatch_is_actionable(tmp_path):
+    path = tmp_path / "boatlog.csv"
+    path.write_text("siteid,lat,lon\n3001,26.1,-80.1\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="schema missing fields"):
+        load_boatlog(path)
