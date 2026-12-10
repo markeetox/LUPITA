@@ -2015,3 +2015,12 @@ Manual run [#48446802769](https://github.com/markeetox/LUPITA/actions/runs/48446
 ## 2026-12-10 | Crosswalk input schema bug fixed
 
 Manual run [#48571458936](https://github.com/markeetox/LUPITA/actions/runs/48571458936) passed 18 focused tests and completed the Yellowtail audit, but the crosswalk failed because its header validation compared uppercase required names with a case-folded lowercase header map. This was an internal script bug, not a NOAA source failure. Fixed the required field names and added a regression test for uppercase status CSV headers. Commits: [1963ae4](https://github.com/markeetox/LUPITA/commit/1963ae401d1628405a1ca910076f9e642f79fd80) and [711e1af](https://github.com/markeetox/LUPITA/commit/711e1afe4f840f73c59b09eb8b06d949480bf9ec). Artifact 16418401373 contains downloaded sources but no completed crosswalk diagnostic. Await push validation, then manually rerun the audit. No scientific interpretation or production behavior changed.
+
+
+## Yellowtail SEFCRI intermediate/final boatlog comparison (next validation)
+
+The next research-only audit acquisition includes NOAA InPort item 37108's intermediate SEFCRI boatlog alongside the final corrected 100 m boatlog. Both raw files are retained in the workflow artifact and recorded in the source manifest with byte counts and SHA-256 hashes.
+
+The comparison inventories each file's actual headers and row count. Where both files contain fieldid, it compares exact trimmed field IDs, reports IDs present only in either version, and compares common-column values only for unique shared field IDs. It does not derive siteid, station or replicate fields from fieldid, assume the InPort five-character description is correct, or choose either version as authoritative. It also does not accept or alter the provisional PSU/site crosswalk.
+
+**Validation pending:** focused tests and full Python CI must pass, followed by a manual workflow run and inspection of both source files' downloaded hashes and comparison output. No production/model/scoring changes, fish-location geometry, or data branch export.
