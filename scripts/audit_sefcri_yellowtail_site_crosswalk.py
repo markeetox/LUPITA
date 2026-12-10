@@ -197,21 +197,60 @@ def candidate_crosswalk(targets, boatlog):
     boat_by_key = defaultdict(list)
     for row in boatlog:
         boat_by_key[(row["siteid"], row["station_nr"], row["sample_date"])].append(row)
+
     matched = []
     unmatched = []
-    coordinate_deltas = []
+    candidate_counts = Counter()
+    nearest_coordinate_deltas = []
+    all_candidate_coordinate_deltas = []
+    replicate_codes = Counter()
+
     for target in targets:
         stem = target["psu_stem_candidate"]
         key = (stem, target["station_nr"], target["sample_date"]) if stem else None
         candidates = boat_by_key.get(key, []) if key else []
+        candidate_counts[len(candidates)] += 1
         if not candidates:
             unmatched.append(target["psu"])
             continue
+
         matched.append(target["psu"])
-        coordinate_deltas.append(min(
+        deltas = [
             math.hypot(target["lat"] - item["lat"], target["lon"] - item["lon"])
             for item in candidates
-        ))
+        ]
+        nearest_coordinate_deltas.append(min(deltas))
+        all_candidate_coordinate_deltas.extend(deltas)
+        replicate_codes.update(item.get("replicate_cd", "") or "(blank)" for item in candidates)
+
+    # Descriptive only: paired H/U suffixes are not assigned a biological or
+    # operational meaning by this pattern check.
+    suffix_groups = defaultdict(lambda: defaultdict(list))
+    for target in targets:
+        match = re.fullmatch(r"(\d+)([HU])", (target["psu"] or "").strip(), flags=re.IGNORECASE)
+        if match:
+            suffix_groups[match.group(1)][match.group(2).upper()].append(target)
+
+    paired_groups = [
+        (stem, variants["H"], variants["U"])
+        for stem, variants in suffix_groups.items()
+        if variants.get("H") and variants.get("U")
+    ]
+    same_date_pairs = 0
+    distinct_station_pairs = 0
+    station_pair_patterns = Counter()
+    one_record_each_pairs = 0
+    for _, h_rows, u_rows in paired_groups:
+        if len(h_rows) == 1 and len(u_rows) == 1:
+            one_record_each_pairs += 1
+            h_row, u_row = h_rows[0], u_rows[0]
+            if h_row["sample_date"] == u_row["sample_date"]:
+                same_date_pairs += 1
+            if h_row["station_nr"] != u_row["station_nr"]:
+                distinct_station_pairs += 1
+            station_pair_patterns[f"H={h_row['station_nr']},U={u_row['station_nr']}"] += 1
+
+    exact_coordinate_rows = sum(delta == 0 for delta in all_candidate_coordinate_deltas)
     return {
         "candidate_join_rule": "numeric stem of PRIMARY_SAMPLE_UNIT equals boatlog siteid, plus exact STATION_NR and calendar date",
         "target_ssu_rows": len(targets),
@@ -220,13 +259,61 @@ def candidate_crosswalk(targets, boatlog):
         "target_rows_not_matching_candidate_boatlog_key": len(unmatched),
         "distinct_matched_literal_psus": len(set(matched)),
         "distinct_unmatched_literal_psus": len(set(unmatched)),
-        "coordinate_delta_degrees_min": min(coordinate_deltas) if coordinate_deltas else None,
-        "coordinate_delta_degrees_median": sorted(coordinate_deltas)[len(coordinate_deltas)//2] if coordinate_deltas else None,
-        "coordinate_delta_degrees_max": max(coordinate_deltas) if coordinate_deltas else None,
+        "candidate_key_cardinality_by_target_rows": {
+            str(count): number_of_targets for count, number_of_targets in sorted(candidate_counts.items())
+        },
+        "candidate_boatlog_rows_examined": len(all_candidate_coordinate_deltas),
+        "candidate_replicate_code_counts": dict(sorted(replicate_codes.items())),
+        "target_rows_with_all_candidate_coordinates_exact": sum(
+            1 for target in targets
+            if (target["psu_stem_candidate"], target["station_nr"], target["sample_date"]) in boat_by_key
+            and all(
+                target["lat"] == item["lat"] and target["lon"] == item["lon"]
+                for item in boat_by_key[(target["psu_stem_candidate"], target["station_nr"], target["sample_date"])]
+            )
+        ),
+        "candidate_coordinate_delta_degrees": {
+            "min": min(all_candidate_coordinate_deltas) if all_candidate_coordinate_deltas else None,
+            "median": sorted(all_candidate_coordinate_deltas)[len(all_candidate_coordinate_deltas)//2] if all_candidate_coordinate_deltas else None,
+            "max": max(all_candidate_coordinate_deltas) if all_candidate_coordinate_deltas else None,
+            "exact_match_candidate_rows": exact_coordinate_rows,
+            "candidate_rows": len(all_candidate_coordinate_deltas),
+        },
+        "nearest_candidate_coordinate_delta_degrees": {
+            "min": min(nearest_coordinate_deltas) if nearest_coordinate_deltas else None,
+            "median": sorted(nearest_coordinate_deltas)[len(nearest_coordinate_deltas)//2] if nearest_coordinate_deltas else None,
+            "max": max(nearest_coordinate_deltas) if nearest_coordinate_deltas else None,
+        },
+        "psu_suffix_pattern": {
+            "distinct_numeric_stems": len(suffix_groups),
+            "stems_with_both_H_and_U": len(paired_groups),
+            "paired_stems_with_one_record_each": one_record_each_pairs,
+            "paired_stems_with_same_sample_date": same_date_pairs,
+            "paired_stems_with_distinct_station_numbers": distinct_station_pairs,
+            "station_number_pair_patterns": dict(sorted(station_pair_patterns.items())),
+            "interpretation": "Descriptive identifier pattern only; H/U suffix semantics are not established.",
+        },
         "unmatched_psu_examples": sorted(set(unmatched))[:30],
-        "interpretation": "Exploratory key test only. A match does not define H/U suffix semantics or prove PSU equivalence; review source rows, identifier definitions, replicate structure and coordinates before accepting any crosswalk.",
+        "interpretation": "Exploratory key test only. Matches do not define H/U suffix semantics or prove PSU equivalence. Candidate multiplicity, all replicate coordinates, identifier definitions and source-version scope must be reviewed before accepting any crosswalk.",
     }
 
+
+def boatlog_identity_diagnostics(boatlog):
+    """Describe actual fieldid composition without treating metadata length as authoritative."""
+    lengths = Counter(len(row["fieldid"]) for row in boatlog)
+    valid_components = sum(
+        row["fieldid"] == f'{row["siteid"]}{row["station_nr"]}{row.get("replicate_cd", "")}'
+        for row in boatlog
+    )
+    return {
+        "fieldid_length_distribution": {str(length): count for length, count in sorted(lengths.items())},
+        "fieldid_rows_matching_site_station_replicate_components": valid_components,
+        "fieldid_rows_checked": len(boatlog),
+        "replicate_code_counts": dict(sorted(Counter(
+            row.get("replicate_cd", "") or "(blank)" for row in boatlog
+        ).items())),
+        "note": "Compare observed fieldid structure with NOAA's InPort description; this diagnostic does not redefine the source field.",
+    }
 
 def audit(audit_dir: Path, output_dir: Path, session=None) -> dict:
     source_dir = output_dir / "source"
@@ -258,6 +345,7 @@ def audit(audit_dir: Path, output_dir: Path, session=None) -> dict:
             "distinct_station_site_date_keys": len({(r["siteid"], r["station_nr"], r["sample_date"]) for r in boatlog}),
             "distinct_fieldid": len({r["fieldid"] for r in boatlog}),
             "duplicate_fieldid_rows": len(boatlog) - len({r["fieldid"] for r in boatlog}),
+            "identity_diagnostics": boatlog_identity_diagnostics(boatlog),
             "date_min": min((r["sample_date"] for r in boatlog), default=None),
             "date_max": max((r["sample_date"] for r in boatlog), default=None),
         },
