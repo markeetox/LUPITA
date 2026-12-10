@@ -1,3 +1,23 @@
+## 2026-12-10 | NOAA crosswalk inspected: 605/605 candidate SSU keys matched
+
+Manual run [#48575334204](https://github.com/markeetox/LUPITA/actions/runs/48575334204) completed successfully. All 19 focused tests passed. Artifact 16418584015: 2,094,468 bytes, SHA-256 `c3de586282aac646031abb865210b9f059b67d79d072779d48763aa0628277dc`. It contains the Yellowtail audit, crosswalk JSON, and five acquired NOAA sources with hashes.
+
+Findings from the artifact:
+- Corrected boatlog: 1,213 rows; 308 distinct `siteid`; 614 unique site/station/date keys; 1,213 distinct `fieldid`; no duplicate field IDs; dates 2014-05-06 through 2014-10-31.
+- All 605 analysis-ready target SSUs match a candidate key using numeric H/U stem + exact station + date. No target SSUs are unmatched.
+- Candidate multiplicity matters: 590 target keys have two boatlog candidates (replicates A and B); 15 have one candidate (A only). Across the full boatlog, 599 keys have A/B and 15 have A only.
+- Coordinate check across all candidates: 604 target SSUs have exact coordinate agreement for every candidate; the remaining SSU, `3290U`, differs by 0.000003 degrees from both candidate replicates. This corrects the earlier nearest-candidate-only interpretation.
+- The boatlog has nine station/date keys without a target SSU: `3057/2/2014-08-11`, `3102/1/2014-08-15`, `3149/2/2014-10-20`, both stations for site IDs `3291`, `3313`, and `3900`. Three boatlog site IDs (`3291`, `3313`, `3900`) do not appear among the 305 target numeric stems. All 305 target stems are present in the boatlog.
+- The analysis-ready table has 339 literal PSU strings but 305 numeric stems. Thirty-four stems have both H and U identifiers. Each of these 34 pairs has one SSU record per suffix on the same date, with different station numbers: H=2/U=1 for 29 pairs and H=1/U=2 for five. This is descriptive only; suffix meanings remain unknown.
+- The boatlog metadata describes `fieldid` as five characters, but every downloaded field ID is six characters and all 1,213 values match the observed concatenation of four-digit site ID + station + replicate code. Preserve this as a source-metadata discrepancy, not a reason to rewrite IDs.
+- Accession journal states v3.3 replaced `sefcri2014_dat1.csv` with `sefcri2014_dat2.csv` because of a processing issue. Source-version lineage remains relevant.
+
+Count comparison: 308 boatlog site IDs match the 308 sampled PSUs in the SEFCRI five-year report. This is useful corroboration, but does not by itself reconcile 339 literal identifiers, 305 stems, three boatlog-only site IDs, or the broader 320-site count in the NOAA accession abstract. Do not force these into one denominator.
+
+Updated the diagnostic to retain all replicate candidates, report full candidate-coordinate distributions, count unmatched boatlog keys/site IDs, summarize H/U pair patterns without interpreting them, and compare actual fieldid composition. Commits: `7c8363f`, `9d8119c`, `1350fcc`. Focused tests were expanded; await push-triggered CI before manually rerunning the NOAA acquisition workflow.
+
+No H/U semantics established; no PSU IDs normalized or merged; zero-only SSUs not validated as absence; no production eligibility, model changes, spatial points, or `data` export.
+
 ## 2026-12-10 | Full Python CI and focused Yellowtail tests pass
 
 After correcting the malformed CSV fixture in [commit 7cecdb3](https://github.com/markeetox/LUPITA/commit/7cecdb39661afc7278a2962b94602cd5444a3db6), full Python CI [#48574458942](https://github.com/markeetox/LUPITA/actions/runs/48574458942) passed **538 tests, 0 failures, 115 warnings**. The species audit step inspected 130 profiles: all 130 structurally valid, zero model compatibility issues, and all 130 marked as needing research or model rebuilding. General profile-audit artifact 16419700363 is not evidence for the Yellowtail site crosswalk. Focused Yellowtail audit run [#48574458932](https://github.com/markeetox/LUPITA/actions/runs/48574458932) passed 19/19 tests. Verified workflow YAML: NOAA source acquisition, crosswalk diagnostics and artifact upload run only on `workflow_dispatch`; push validation intentionally skips them. Next: user manually dispatches the [South Florida Yellowtail SEFCRI audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml). No NOAA source rows or crosswalk output have yet been produced by these validation runs. No production/model changes or `data` export.
