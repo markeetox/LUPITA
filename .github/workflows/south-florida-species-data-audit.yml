@@ -45,6 +45,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: yellowtail-sefcri-2014-audit
-          path: artifacts/yellowtail-sefcri-2014/\n            artifacts/yellowtail-sefcri-crosswalk/
+          path: |
+            artifacts/yellowtail-sefcri-2014/
+            artifacts/yellowtail-sefcri-crosswalk/
           if-no-files-found: warn
           retention-days: 14
