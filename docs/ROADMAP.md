@@ -1243,3 +1243,7 @@ After full CI passes, manually rerun [South Florida Yellowtail SEFCRI data audit
 ## Validation checkpoint: Yellowtail adapter ready for next live run
 
 The corrected NOAA dictionary adapter passed 7/7 focused tests in [#48398633513](https://github.com/markeetox/LUPITA/actions/runs/48398633513). Full Python CI [#48398633320](https://github.com/markeetox/LUPITA/actions/runs/48398633320) passed 526 tests, 0 failures, 115 warnings. Push events skip the manual NOAA download. The manual workflow now preserves downloaded source files and a manifest on failure. Next: manually dispatch the [Yellowtail SEFCRI audit workflow](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml), then inspect either the completed audit or diagnostic artifact.
+
+## Yellowtail NOAA crosswalk: acquisition retry gate
+
+Run [#48446802769](https://github.com/markeetox/LUPITA/actions/runs/48446802769): 17 focused tests and the existing Yellowtail audit passed; NOAA crosswalk source acquisition failed with a remote connection close. The uploaded artifact contains no crosswalk files. Added bounded retries/backoff and a test for the request policy. Next: validate via push CI, then manually rerun the [South Florida Yellowtail audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml). Do not interpret site joins until source files and diagnostic JSON are present. No model changes or data export.
