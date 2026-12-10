@@ -18,6 +18,8 @@ from datetime import date
 from pathlib import Path
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 SOURCES = {
     "boatlog": "https://www.ncei.noaa.gov/archive/accession/0156445/3.3/data/1-data/RAW_Data/SEFCRI/SEFCRI_Boatlog_100m_2014-boatlog_sefcri2014_100m_correct.csv",
@@ -38,9 +40,32 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def build_session() -> requests.Session:
+    """Build a NOAA-friendly session that retries transient archive disconnects."""
+    retry = Retry(
+        total=6,
+        connect=6,
+        read=4,
+        status=5,
+        backoff_factor=2,
+        status_forcelist=(429, 500, 502, 503, 504),
+        allowed_methods=frozenset({"GET"}),
+        respect_retry_after_header=True,
+        raise_on_status=False,
+    )
+    adapter = HTTPAdapter(max_retries=retry, pool_connections=4, pool_maxsize=4)
+    client = requests.Session()
+    client.mount("https://", adapter)
+    client.mount("http://", adapter)
+    client.headers.update({
+        "User-Agent": "LUPITA-research-audit/1.0 (NOAA SEFCRI source verification)"
+    })
+    return client
+
+
 def download(url: str, path: Path, session=None) -> dict:
-    client = session or requests.Session()
-    response = client.get(url, stream=True, timeout=(20, 180))
+    client = session or build_session()
+    response = client.get(url, stream=True, timeout=(30, 240))
     response.raise_for_status()
     digest = hashlib.sha256()
     size = 0
@@ -206,10 +231,11 @@ def audit(audit_dir: Path, output_dir: Path, session=None) -> dict:
     source_dir = output_dir / "source"
     source_dir.mkdir(parents=True, exist_ok=True)
     downloads = {}
+    client = session or build_session()
     for key, url in SOURCES.items():
         suffix = ".txt" if key in {"sampling_points", "journal"} else ".csv"
         path = source_dir / f"{key}{suffix}"
-        downloads[key] = download(url, path, session=session)
+        downloads[key] = download(url, path, session=client)
     boat_headers, boatlog = load_boatlog(source_dir / "boatlog.csv")
     targets = load_target_samples(audit_dir / "yellowtail_2014_sefcri_sample_status.csv")
     point_inventory = parse_sampling_points(source_dir / "sampling_points.txt")
