@@ -1271,3 +1271,6 @@ The first decoupled manual acquisition run [#48622781296](https://github.com/mar
 The acquisition now checkpoints atomically before network access and after each source attempt, records pending/downloaded/reused/failed states and progress counts, and uses a bounded retry/timeout policy for this standalone stage. The existing retry defaults used by the full crosswalk are preserved. The manual workflow timeout is now 40 minutes. This improves partial-result preservation without weakening any scientific guardrails.
 
 Next: confirm CI, then rerun manually and inspect which NOAA sources can be retrieved. No production data or exports are authorized by this milestone.
+
+
+**Validation update:** the first checkpoint implementation produced invalid JSON because of an escaped-newline typo; push CI exposed it and it was corrected. Focused audit workflow [#48671246798](https://github.com/markeetox/LUPITA/actions/runs/48671246798) passed. Full Python CI [#48671246723](https://github.com/markeetox/LUPITA/actions/runs/48671246723) is pending completion.
