@@ -104,3 +104,43 @@ def test_target_samples_accept_uppercase_status_csv_headers(tmp_path):
         "lat": 26.1,
         "lon": -80.1,
     }]
+
+
+def test_candidate_crosswalk_reports_all_replicates_not_only_nearest():
+    targets = [{
+        "psu": "3001U", "psu_stem_candidate": "3001", "station_nr": "2",
+        "sample_date": "2014-06-12", "lat": 26.1, "lon": -80.1,
+    }]
+    boatlog = [{
+        "siteid": "3001", "station_nr": "2", "sample_date": "2014-06-12",
+        "lat": 26.1, "lon": -80.1, "replicate_cd": "A",
+    }, {
+        "siteid": "3001", "station_nr": "2", "sample_date": "2014-06-12",
+        "lat": 26.10001, "lon": -80.10001, "replicate_cd": "B",
+    }]
+    result = candidate_crosswalk(targets, boatlog)
+    assert result["candidate_key_cardinality_by_target_rows"] == {"2": 1}
+    assert result["candidate_boatlog_rows_examined"] == 2
+    assert result["candidate_replicate_code_counts"] == {"A": 1, "B": 1}
+    assert result["target_rows_with_all_candidate_coordinates_exact"] == 0
+    assert result["candidate_coordinate_delta_degrees"]["exact_match_candidate_rows"] == 1
+    assert result["candidate_coordinate_delta_degrees"]["candidate_rows"] == 2
+
+
+def test_candidate_crosswalk_reports_paired_h_u_pattern_without_assigning_meaning():
+    targets = [{
+        "psu": "3001H", "psu_stem_candidate": "3001", "station_nr": "2",
+        "sample_date": "2014-06-12", "lat": 26.1, "lon": -80.1,
+    }, {
+        "psu": "3001U", "psu_stem_candidate": "3001", "station_nr": "1",
+        "sample_date": "2014-06-12", "lat": 26.2, "lon": -80.2,
+    }]
+    result = candidate_crosswalk(targets, [])
+    pattern = result["psu_suffix_pattern"]
+    assert pattern["distinct_numeric_stems"] == 1
+    assert pattern["stems_with_both_H_and_U"] == 1
+    assert pattern["paired_stems_with_one_record_each"] == 1
+    assert pattern["paired_stems_with_same_sample_date"] == 1
+    assert pattern["paired_stems_with_distinct_station_numbers"] == 1
+    assert pattern["station_number_pair_patterns"] == {"H=2,U=1": 1}
+    assert "not established" in pattern["interpretation"]
