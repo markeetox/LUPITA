@@ -23,6 +23,7 @@ from urllib3.util.retry import Retry
 
 SOURCES = {
     "boatlog": "https://www.ncei.noaa.gov/archive/accession/0156445/3.3/data/1-data/RAW_Data/SEFCRI/SEFCRI_Boatlog_100m_2014-boatlog_sefcri2014_100m_correct.csv",
+    "intermediate_boatlog": "https://www.ncei.noaa.gov/archive/accession/0156445/3.3/data/1-data/RAW_Data/SEFCRI/SEFCRI_boat_logs-boatlog_corrected.csv",
     "sampling_points": "https://www.ncei.noaa.gov/archive/accession/0156445/3.3/about/0156445_lonlat.txt",
     "journal": "https://www.ncei.noaa.gov/archive/accession/0156445/3.3/about/journal.txt",
     "strat_dictionary": "https://www.ncei.noaa.gov/archive/accession/0156445/3.3/data/1-data/Data_Documentation/CodeDictionary_Sept2018_STRAT.csv",
@@ -335,6 +336,94 @@ def boatlog_identity_diagnostics(boatlog):
         "note": "Compare observed fieldid structure with NOAA's InPort description; this diagnostic does not redefine the source field.",
     }
 
+def compare_boatlog_versions(intermediate_path: Path, final_path: Path) -> dict:
+    """Compare intermediate/final NOAA boatlogs without inventing identifier mappings."""
+    intermediate_headers, intermediate_rows = read_dict_rows(intermediate_path)
+    final_headers, final_rows = read_dict_rows(final_path)
+    intermediate_columns = normalized_columns(intermediate_headers)
+    final_columns = normalized_columns(final_headers)
+    common_columns = sorted(set(intermediate_columns) & set(final_columns))
+    has_fieldid = "fieldid" in intermediate_columns and "fieldid" in final_columns
+
+    def value(row, columns, name):
+        source_name = columns.get(name)
+        return (row.get(source_name) or "").strip() if source_name else ""
+
+    def id_counts(rows, columns):
+        if "fieldid" not in columns:
+            return Counter()
+        return Counter(value(row, columns, "fieldid") for row in rows)
+
+    intermediate_ids = id_counts(intermediate_rows, intermediate_columns)
+    final_ids = id_counts(final_rows, final_columns)
+    shared_ids = set(intermediate_ids) & set(final_ids)
+    intermediate_only = sorted(set(intermediate_ids) - set(final_ids))
+    final_only = sorted(set(final_ids) - set(intermediate_ids))
+    field_differences = Counter()
+    changed_fieldid_count = 0
+    examples = []
+    if has_fieldid:
+        intermediate_by_id = defaultdict(list)
+        final_by_id = defaultdict(list)
+        for row in intermediate_rows:
+            intermediate_by_id[value(row, intermediate_columns, "fieldid")].append(row)
+        for row in final_rows:
+            final_by_id[value(row, final_columns, "fieldid")].append(row)
+        for field_id in sorted(shared_ids):
+            left_rows, right_rows = intermediate_by_id[field_id], final_by_id[field_id]
+            if len(left_rows) != 1 or len(right_rows) != 1:
+                continue
+            left, right = left_rows[0], right_rows[0]
+            changed = [
+                name for name in common_columns
+                if value(left, intermediate_columns, name) != value(right, final_columns, name)
+            ]
+            if changed:
+                changed_fieldid_count += 1
+                for name in changed:
+                    field_differences[name] += 1
+                if len(examples) < 25:
+                    examples.append({"fieldid": field_id, "changed_common_fields": changed})
+
+    return {
+        "comparison_method": (
+            "Exact fieldid comparison, then exact trimmed-value comparison for common "
+            "columns on unique shared fieldids. No IDs or records are reconstructed."
+            if has_fieldid
+            else "Schema and row inventory only; fieldid is not present in both versions."
+        ),
+        "intermediate": {
+            "rows": len(intermediate_rows),
+            "columns": intermediate_headers,
+            "fieldid_present": "fieldid" in intermediate_columns,
+            "duplicate_fieldid_values": sum(count > 1 for count in intermediate_ids.values()),
+        },
+        "final": {
+            "rows": len(final_rows),
+            "columns": final_headers,
+            "fieldid_present": "fieldid" in final_columns,
+            "duplicate_fieldid_values": sum(count > 1 for count in final_ids.values()),
+        },
+        "common_columns": common_columns,
+        "fieldid_comparison": {
+            "performed": has_fieldid,
+            "shared_distinct_fieldids": len(shared_ids) if has_fieldid else None,
+            "intermediate_only_distinct_fieldids": len(intermediate_only) if has_fieldid else None,
+            "final_only_distinct_fieldids": len(final_only) if has_fieldid else None,
+            "intermediate_only_examples": intermediate_only[:30],
+            "final_only_examples": final_only[:30],
+            "shared_unique_fieldids_with_any_common_field_difference": changed_fieldid_count,
+            "changed_common_field_counts": dict(sorted(field_differences.items())),
+            "changed_field_examples": examples,
+            "note": "A shared fieldid is a comparison key only; it is not proof that either file is authoritative for the analysis-ready table.",
+        },
+        "interpretation": (
+            "Source-version comparison only. No source version is designated authoritative, "
+            "and no candidate crosswalk or production data is changed."
+        ),
+    }
+
+
 def audit(audit_dir: Path, output_dir: Path, session=None) -> dict:
     source_dir = output_dir / "source"
     source_dir.mkdir(parents=True, exist_ok=True)
@@ -345,6 +434,9 @@ def audit(audit_dir: Path, output_dir: Path, session=None) -> dict:
         path = source_dir / f"{key}{suffix}"
         downloads[key] = download(url, path, session=client)
     boat_headers, boatlog = load_boatlog(source_dir / "boatlog.csv")
+    boatlog_version_comparison = compare_boatlog_versions(
+        source_dir / "intermediate_boatlog.csv", source_dir / "boatlog.csv"
+    )
     targets = load_target_samples(audit_dir / "yellowtail_2014_sefcri_sample_status.csv")
     point_inventory = parse_sampling_points(source_dir / "sampling_points.txt")
     _, strat_rows = read_dict_rows(source_dir / "strat_dictionary.csv")
@@ -356,6 +448,7 @@ def audit(audit_dir: Path, output_dir: Path, session=None) -> dict:
         "source_hashes": {
             "analysis_ready_csv": sha256_file(audit_dir / "source" / "sefcri2014_dat2.csv"),
             "boatlog_csv": sha256_file(source_dir / "boatlog.csv"),
+            "intermediate_boatlog_csv": sha256_file(source_dir / "intermediate_boatlog.csv"),
             "sampling_points": sha256_file(source_dir / "sampling_points.txt"),
         },
         "boatlog": {
@@ -369,6 +462,7 @@ def audit(audit_dir: Path, output_dir: Path, session=None) -> dict:
             "date_min": min((r["sample_date"] for r in boatlog), default=None),
             "date_max": max((r["sample_date"] for r in boatlog), default=None),
         },
+        "intermediate_vs_final_boatlog": boatlog_version_comparison,
         "sampling_points": point_inventory,
         "dictionaries": {
             "strat_rows": len(strat_rows),
