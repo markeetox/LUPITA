@@ -2300,3 +2300,14 @@ Extended the research-only Yellowtail site-crosswalk acquisition to download NOA
 Added a conservative version comparator: it inventories actual schemas and row counts; when both files expose fieldid, it compares exact trimmed IDs and common-column values for unique shared IDs, and lists IDs exclusive to either version. It does not reverse-engineer missing columns, infer identifier semantics, designate a canonical version, or change the existing candidate crosswalk. Added tests for changed shared records, version-exclusive IDs, and schema-only fallback.
 
 The workflow already uploads the complete crosswalk source directory and triggers on changes to this script/test, so no workflow YAML change is required. Next: pass focused and full CI, then manually run the workflow and inspect the artifact. No production/model/scoring changes or data export.
+
+
+## 2026-12-10 | Independent NOAA boatlog acquisition implemented
+
+Manual run [#48596980587](https://github.com/markeetox/LUPITA/actions/runs/48596980587) again passed 25 focused tests but failed at the primary NOAA analysis-ready CSV with HTTP 502 Proxy Error. The crosswalk was skipped and no artifact was uploaded because its full join depends on the primary audit output.
+
+Implemented a separate pre-audit acquisition stage in `south-florida-species-data-audit.yml`. The crosswalk script now supports `--boatlog-only`, which downloads the independent NOAA boatlog, intermediate boatlog, sampling-point inventory, journal and dictionaries; records individual acquisition outcomes and hashes; and writes a source-only diagnostic even when one or more downloads fail. It compares intermediate/final boatlogs only when both are present. The later full crosswalk still requires the primary sample-status CSV and cannot run on boatlog-only evidence. Existing complete files are reused, and downloads use atomic temporary-file replacement.
+
+Added tests confirming boatlog diagnostics do not require the species audit directory and remain explicitly incomplete when a required boatlog version is absent. Test fixtures were corrected before validation. No scientific interpretation, identifier mapping, model behavior, species profile or data export changed.
+
+**Next:** verify push CI for the new independent acquisition path, then manually dispatch the workflow. Inspect the partial source artifact even if the NOAA species CSV returns 502 again.
