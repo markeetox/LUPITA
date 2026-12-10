@@ -292,25 +292,46 @@ def audit_csv(csv_path: Path, dictionary: dict, output_dir: Path) -> dict:
         "species": dictionary,
         "counts": {
             "source_rows": all_rows,
-            "unique_sample_units": len(all_sample_keys),
+            "unique_primary_sampling_units": len({key[0] for key in all_sample_keys}),
+            "unique_secondary_sampling_units": len(all_sample_keys),
             "yellowtail_rows": len(target_rows),
             "yellowtail_positive_rows": state_counts.get("positive", 0),
             "yellowtail_explicit_zero_rows": state_counts.get("explicit_zero", 0),
             "yellowtail_unknown_count_rows": state_counts.get("unknown_count", 0),
-            "yellowtail_sample_units_positive": sum(1 for item in sample_status if item["yellowtail_sample_status"] == "positive_observation"),
-            "yellowtail_sample_units_explicit_zero": sum(1 for item in sample_status if item["yellowtail_sample_status"] == "explicit_zero_record"),
-            "sample_units_with_no_yellowtail_record": sum(1 for item in sample_status if item["yellowtail_sample_status"] == "no_yellowtail_record"),
-            "sample_units_with_unknown_yellowtail_count": sum(1 for item in sample_status if item["yellowtail_sample_status"] == "yellowtail_record_count_unknown"),
+            "yellowtail_secondary_sampling_units_positive": sum(1 for item in sample_status if item["yellowtail_sample_status"] == "positive_observation"),
+            "yellowtail_secondary_sampling_units_zero_only": sum(1 for item in sample_status if item["yellowtail_sample_status"] == "explicit_zero_record"),
+            "secondary_sampling_units_with_positive_and_zero_rows": sum(
+                1 for key, states in sample_target_rows.items()
+                if "positive" in states and "explicit_zero" in states
+            ),
+            "zero_rows_in_positive_secondary_sampling_units": sum(
+                1 for key, states in sample_target_rows.items()
+                if "positive" in states
+                for state in states if state == "explicit_zero"
+            ),
+            "secondary_sampling_units_with_no_yellowtail_record": sum(1 for item in sample_status if item["yellowtail_sample_status"] == "no_yellowtail_record"),
+            "secondary_sampling_units_with_unknown_yellowtail_count": sum(1 for item in sample_status if item["yellowtail_sample_status"] == "yellowtail_record_count_unknown"),
             "sum_of_source_NUM_values": fish_count_sum,
             "missing_NUM_rows_in_target_species": missing_count_rows,
             "duplicate_exact_source_rows": duplicate_exact_rows,
         },
         "interpretation": {
-            "explicit_zero_is_surveyed_non_detection": False,
+            "zero_rows_are_source_generated_analysis_ready_values": True,
+            "zero_rows_are_direct_field_observations": False,
+            "zero_only_secondary_sampling_units_are_validated_non_detections": False,
             "no_yellowtail_record_is_absence": False,
             "missing_rows_are_zero": False,
             "production_eligible": False,
-            "note": "The explicit zero encoding and sample denominator are diagnostic until validated against the source methods and full CSV structure. Sample units with no Yellowtail row remain unclassified, not non-detections.",
+            "note": (
+                "NOAA RVC parent InPort lineage states that analysis-ready files average "
+                "replicates at the Second Stage Unit (SSU) and add all zeros for calculations. "
+                "NUM=0 is therefore a source-encoded analysis-ready zero, not an independent "
+                "raw diver observation. A zero-only SSU is a candidate surveyed non-detection, "
+                "but remains unvalidated until sample completion/denominator and source-version "
+                "counts are reconciled. The 2014 SEFCRI report lists 308 sampled PSUs, while "
+                "this CSV contains 339 distinct PRIMARY_SAMPLE_UNIT identifiers. Missing rows "
+                "remain unknown and are never converted to zero."
+            ),
         },
         "outputs": {
             "yellowtail_rows": target_path.name,
