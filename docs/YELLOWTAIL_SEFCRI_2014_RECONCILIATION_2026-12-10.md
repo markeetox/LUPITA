@@ -298,3 +298,12 @@ Await push-triggered focused and full CI. Once green, manually rerun the [South 
 
 **Decision remains research-only:** no H/U suffix interpretation, no PSU normalization or merging, no zero-only SSU absence labels, no production model/scoring/prediction changes, no fish-location geometry, and no `data` branch export.
 
+
+
+## 13. Intermediate versus final corrected boatlog comparison (implemented; acquisition pending)
+
+NOAA InPort item 37108 describes the intermediate SEFCRI boatlog as a processing version of the final corrected 100 m boatlog. The audit now downloads both files independently and preserves them under distinct source filenames. The manifest records separate byte counts, content types and SHA-256 hashes.
+
+The new comparator inventories actual row counts and headers. If both versions expose fieldid, it reports exact shared/unique field-ID counts and compares common-column values for unique shared IDs. It reports changed fields and a bounded set of examples. If either schema lacks fieldid, it falls back to schema/row inventory rather than inventing a join. No field-ID parsing, site/station/replicate reconstruction, row-order matching, or authoritative-version selection is performed.
+
+**Pending:** CI validation and a fresh manual NOAA acquisition. The actual intermediate file contents have not yet been inspected in this session; no claims are made about whether the nine unmatched keys or three site IDs appear in that version. Existing crosswalk and all production/data-export guardrails remain unchanged.
