@@ -236,6 +236,15 @@ def candidate_crosswalk(targets, boatlog):
         for stem, variants in suffix_groups.items()
         if variants.get("H") and variants.get("U")
     ]
+    target_keys = {
+        (target["psu_stem_candidate"], target["station_nr"], target["sample_date"])
+        for target in targets if target["psu_stem_candidate"]
+    }
+    boatlog_keys = set(boat_by_key)
+    boatlog_siteids = {row["siteid"] for row in boatlog}
+    target_stems = {target["psu_stem_candidate"] for target in targets if target["psu_stem_candidate"]}
+    unmatched_boatlog_keys = sorted(boatlog_keys - target_keys)
+    boatlog_siteids_without_target_stem = sorted(boatlog_siteids - target_stems)
     same_date_pairs = 0
     distinct_station_pairs = 0
     station_pair_patterns = Counter()
@@ -292,6 +301,17 @@ def candidate_crosswalk(targets, boatlog):
             "paired_stems_with_distinct_station_numbers": distinct_station_pairs,
             "station_number_pair_patterns": dict(sorted(station_pair_patterns.items())),
             "interpretation": "Descriptive identifier pattern only; H/U suffix semantics are not established.",
+        },
+        "boatlog_keys_without_target_ssu": {
+            "count": len(unmatched_boatlog_keys),
+            "examples": [
+                {"siteid": key[0], "station_nr": key[1], "sample_date": key[2]}
+                for key in unmatched_boatlog_keys[:30]
+            ],
+        },
+        "boatlog_siteids_without_target_stem": {
+            "count": len(boatlog_siteids_without_target_stem),
+            "siteids": boatlog_siteids_without_target_stem,
         },
         "unmatched_psu_examples": sorted(set(unmatched))[:30],
         "interpretation": "Exploratory key test only. Matches do not define H/U suffix semantics or prove PSU equivalence. Candidate multiplicity, all replicate coordinates, identifier definitions and source-version scope must be reviewed before accepting any crosswalk.",
