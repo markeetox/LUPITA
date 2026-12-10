@@ -2036,3 +2036,12 @@ Changed the manual workflow to acquire the independent NOAA boatlog/crosswalk so
 
 
 **Validation:** focused audit run [#48598620671](https://github.com/markeetox/LUPITA/actions/runs/48598620671) passed all 27 tests on the final fixture correction. Full Python CI [#48598382303](https://github.com/markeetox/LUPITA/actions/runs/48598382303) passed 546 tests with 115 warnings. These were push-triggered validation runs, so the independent live NOAA acquisition was correctly skipped. The next operational check is a manual dispatch.
+
+
+## 2026-12-10 | Incremental NOAA acquisition checkpoints
+
+Manual run [#48622781296](https://github.com/markeetox/LUPITA/actions/runs/48622781296) passed all 27 focused tests, then the boatlog-only acquisition step was cancelled at the job's 25-minute timeout. Because the acquisition report was only written after all six source attempts, the cancelled run left no report or artifact. The species CSV and full crosswalk steps were skipped.
+
+Updated acquisition to write an atomic JSON checkpoint before downloads and after each source attempt. Each source now has an explicit `pending`, `downloaded`, `reused_existing_file`, or `failed` status; progress and successful-source counts are recorded. Corrected the completion check to recognize `downloaded` rather than the old `downloading` label. Standalone acquisition uses bounded retries and shorter connect/read timeouts, while the established default retry policy remains unchanged for the full crosswalk. Workflow timeout increased from 25 to 40 minutes so partial acquisition has a better chance to finish; incremental checkpoints protect progress if it still does not.
+
+**Validation pending:** push CI for the latest changes, followed by a manual dispatch. No fish interpretation, candidate identifier matching, production eligibility, species profiles, scoring or `data` export changed.
