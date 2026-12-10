@@ -2323,3 +2323,6 @@ Manual run [#48622781296](https://github.com/markeetox/LUPITA/actions/runs/48622
 Implemented atomic incremental checkpoints: an initial report is written before network requests, then rewritten after every source attempt. Each source status is explicit (`pending`, `downloaded`, `reused_existing_file`, `failed`), and the report records progress and successful-source counts. Fixed the acquisition-complete condition to accept `downloaded`, not the previous `downloading` label. Standalone source acquisition now uses bounded retries and shorter timeouts; the normal crosswalk's established retry defaults remain intact. Increased the manual workflow timeout to 40 minutes.
 
 **Next:** wait for push CI, then manually dispatch and inspect the incremental artifact. A source failure should now be recorded without discarding other successful sources. Continue to treat all output as research-only.
+
+
+**Validation update:** push CI caught a malformed JSON checkpoint caused by an over-escaped newline; corrected in commit `06112ad62c9e21ca15e27812f2e54c7809b96444`. The focused Yellowtail/crosswalk audit job [#48671246798](https://github.com/markeetox/LUPITA/actions/runs/48671246798) passed. Full Python CI [#48671246723](https://github.com/markeetox/LUPITA/actions/runs/48671246723) remains in progress.
