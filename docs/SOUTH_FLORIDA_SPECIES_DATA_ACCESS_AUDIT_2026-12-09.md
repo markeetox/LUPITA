@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-09  
 **Branch:** `main`  
-**Status:** Metadata and source-access review; row-level ingestion pending  
+**Status:** NOAA 2014 Yellowtail row-level research audit completed; source interpretation and denominator reconciliation pending  
 **Cohort:** Bonefish, Permit, Common Snook, Atlantic Tarpon, Yellowtail Snapper
 
 ## Decision
@@ -185,3 +185,55 @@ Next: confirm full CI, then manually rerun the workflow. If dictionary parsing f
 ### Adapter correction validation complete
 
 The delimiter-detection test fixture was corrected and the source adapter now passes all **7 focused tests** in [workflow #11](https://github.com/markeetox/LUPITA/actions/runs/48398633513). Full Python CI [#801](https://github.com/markeetox/LUPITA/actions/runs/48398633320) passed **526 tests, 0 failures, 115 warnings**. These were push-triggered validation runs; live NOAA acquisition remains manual-only and was skipped. The workflow now retains downloaded source files plus a manifest on failure, so the next manual run can provide the exact downloaded dictionary header and raw file if parsing still fails.
+
+
+## 5. 2026-12-10: NOAA Yellowtail 2014 source extraction completed
+
+### Run and provenance
+
+Manual workflow [#48439788370](https://github.com/markeetox/LUPITA/actions/runs/48439788370) succeeded on `main` at commit `0bff972bec5f2cf25fb4932503d680317cd8db90`. The workflow passed all 10 focused tests, downloaded the full CSV and species dictionary, and generated artifact `yellowtail-sefcri-2014-audit` (ID `16351511131`, SHA-256 `321ce19509d38feb2201ff36cac1607732571e4c6a2a2ed077acd7170448dadc`).
+
+- CSV: 28,394,284 bytes; SHA-256 `5eac7f2c9fd736b67cdd6946b4b26e95545a0dfc856cea91864f44e254256fb2`.
+- Species dictionary: 21,633 bytes; SHA-256 `b3fce94c142c1c907e5dde41b1e86e2ba9cdb56ab0f4d672457ac0021010c037`.
+- Source rows: 287,786, all tagged `SEFCRI`, year 2014.
+- Dictionary mapping: `SPECIES_NR=133`, `SPECIES_CD=OCY CHRY`, *Ocyurus chrysurus*.
+
+### Extracted Yellowtail record summary
+
+| Measure | Result |
+|---|---:|
+| Yellowtail rows | 1,062 |
+| Positive NUM rows | 509 |
+| NUM=0 rows | 553 |
+| Missing/unknown NUM rows | 0 |
+| Distinct SSU keys | 605 |
+| Distinct PSU identifiers | 339 |
+| SSUs with at least one positive Yellowtail row | 156 |
+| Zero-only SSUs | 449 |
+| Positive SSUs that also contain zero rows | 92 |
+| Exact duplicate source rows | 0 |
+| SSUs without a Yellowtail row | 0 |
+| Sum of NUM values | 481.0 |
+
+The 553 zero rows are row-level records, not 553 independent SSU non-detections: 92 SSUs with positive Yellowtail records also contain one or more zero rows. The 449 zero-only SSUs are the candidate non-detection group, subject to the validation below. The 481.0 NUM sum is not a raw total fish count or population estimate because the source's analysis-ready process averages replicate samples at the SSU.
+
+### Method and zero-fill interpretation
+
+The NOAA 2014 file's InPort metadata defines `STATION_NR` as the secondary sampling unit within a primary sampling unit; latitude, longitude, average depth, and underwater visibility are SSU-level fields. It defines `NUM` as the number of individuals of a given species and length observed in an SSU ([NOAA file metadata](https://www.fisheries.noaa.gov/inport/item/66420)).
+
+The parent NOAA RVC lineage states that analysis-ready files are long-format tables in which replicate samples are averaged at the Second Stage Unit and all zeros are added to support calculations ([NOAA RVC parent metadata](https://www.fisheries.noaa.gov/inport/item/8585)). Therefore, `NUM=0` in this analysis-ready file is a source-generated zero value, not an independent raw diver observation. A zero-only SSU is a candidate surveyed non-detection, but is not yet an approved absence label until survey completion, sample denominator, and source-version/site inclusion are reconciled.
+
+The official SEFCRI 2012–2016 report describes a 15 m diameter (177 m²) stationary point count. During the first five minutes, divers record species names, except target species such as snappers that are enumerated as soon as seen; during the second five minutes, counts and size ranges are recorded. The report says SSU density averages data collections at each secondary survey location, usually two and rarely one or three. It also reports 308 PSUs sampled in 2014 ([official report](https://floridadep.gov/sites/default/files/SEFCRI_FIA_5_Year_Summary_%20Report-FINAL_1.pdf), pp. 8–10).
+
+**Unresolved denominator discrepancy:** the extracted CSV contains 339 distinct `PRIMARY_SAMPLE_UNIT` identifiers, compared with 308 sampled PSUs in the report and 320 SEFCRI sites cited in the NCEI accession summary above. Do not assume these counts are interchangeable. The reason for the difference must be established from source version and inclusion rules before the 605 SSUs are used as a validated denominator.
+
+### Scope and exclusions
+
+This is fishery-independent reef/hardbottom RVC evidence from 2014, collected in May–October. It is not evidence for inshore flats, seagrass nursery areas, beach/shore access, recreational catch rates, current fish presence, or catch probability. Positive records are detections at survey SSUs and dates only. No site buffers, fish-location nodes, or movement edges were created. No records were promoted to production or exported to the `data` branch.
+
+### Next gate
+
+1. Reconcile 339 CSV PSU identifiers with the 308 PSUs in the SEFCRI report and the 320-site accession summary.
+2. Verify that the 605 SSUs represent completed, valid sample units and determine how zero-filled species/length rows were constructed for this file.
+3. Validate the replicate-average interpretation and preserve the distinction between SSU-level positive detections, zero-only candidate non-detections, and missing/unobserved samples.
+4. Only after those checks, prepare a research-only Yellowtail evidence summary. Keep it separate from the inshore Bonefish, Permit, Snook, and Tarpon evidence streams.
