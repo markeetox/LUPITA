@@ -231,12 +231,12 @@ def test_boatlog_source_diagnostics_do_not_require_species_audit_directory(tmp_p
     source_dir = tmp_path / "source"
     source_dir.mkdir()
     (source_dir / "boatlog.csv").write_text(
-        "fieldid,siteid,STATION_NR,Year,Month,Day,lat,lon,REPLICATE_CD\\n"
-        "30012A,3001,2,2014,6,12,26.1,-80.1,A\\n",
+        "fieldid,siteid,STATION_NR,Year,Month,Day,lat,lon,REPLICATE_CD\n"
+        "30012A,3001,2,2014,6,12,26.1,-80.1,A\n",
         encoding="utf-8",
     )
     (source_dir / "intermediate_boatlog.csv").write_text(
-        "fieldid,date,lat,lon\\n30012A,2014-06-12,26.1,-80.1\\n",
+        "fieldid,date,lat,lon\n30012A,2014-06-12,26.1,-80.1\n",
         encoding="utf-8",
     )
     result = build_boatlog_source_diagnostics(source_dir, {"boatlog": {"status": "downloaded"}})
@@ -250,7 +250,7 @@ def test_boatlog_source_diagnostics_remains_useful_when_final_source_missing(tmp
     source_dir = tmp_path / "source"
     source_dir.mkdir()
     (source_dir / "intermediate_boatlog.csv").write_text(
-        "fieldid,date,lat,lon\\n30012A,2014-06-12,26.1,-80.1\\n",
+        "fieldid,date,lat,lon\n30012A,2014-06-12,26.1,-80.1\n",
         encoding="utf-8",
     )
     result = build_boatlog_source_diagnostics(source_dir, {"boatlog": {"status": "failed"}})
