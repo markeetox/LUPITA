@@ -7,6 +7,7 @@ from scripts.audit_sefcri_yellowtail_site_crosswalk import (
     build_session,
     boatlog_identity_diagnostics,
     candidate_crosswalk,
+    compare_boatlog_versions,
     load_boatlog,
     load_target_samples,
     parse_psu_stem,
@@ -181,3 +182,44 @@ def test_boatlog_identity_diagnostics_checks_site_station_replicate_components()
     assert result["fieldid_rows_matching_site_station_replicate_components"] == 2
     assert result["fieldid_rows_checked"] == 2
     assert result["replicate_code_counts"] == {"A": 1, "B": 1}
+
+
+def test_intermediate_final_boatlog_comparison_reports_exact_fieldid_and_field_changes(tmp_path):
+    intermediate = tmp_path / "intermediate.csv"
+    final = tmp_path / "final.csv"
+    intermediate.write_text(
+        "fieldid,date,lat,lon,comments\\n"
+        "30012A,2014-06-12,26.1,-80.1,original\\n"
+        "30022A,2014-06-13,26.2,-80.2,kept\\n",
+        encoding="utf-8",
+    )
+    final.write_text(
+        "fieldid,date,lat,lon,comments,siteid,STATION_NR,REPLICATE_CD\\n"
+        "30012A,2014-06-12,26.1,-80.1,corrected,3001,2,A\\n"
+        "30032A,2014-06-14,26.3,-80.3,new,3003,2,A\\n",
+        encoding="utf-8",
+    )
+    result = compare_boatlog_versions(intermediate, final)
+    assert result["intermediate"]["rows"] == 2
+    assert result["final"]["rows"] == 2
+    assert result["common_columns"] == ["comments", "date", "fieldid", "lat", "lon"]
+    comparison = result["fieldid_comparison"]
+    assert comparison["shared_distinct_fieldids"] == 1
+    assert comparison["intermediate_only_distinct_fieldids"] == 1
+    assert comparison["final_only_distinct_fieldids"] == 1
+    assert comparison["changed_common_field_counts"] == {"comments": 1}
+    assert comparison["shared_unique_fieldids_with_any_common_field_difference"] == 1
+    assert comparison["changed_field_examples"] == [
+        {"fieldid": "30012A", "changed_common_fields": ["comments"]}
+    ]
+
+
+def test_intermediate_final_boatlog_comparison_falls_back_to_schema_inventory(tmp_path):
+    intermediate = tmp_path / "intermediate.csv"
+    final = tmp_path / "final.csv"
+    intermediate.write_text("date,lat,lon\\n2014-06-12,26.1,-80.1\\n", encoding="utf-8")
+    final.write_text("siteid,STATION_NR,date,lat,lon\\n3001,2,2014-06-12,26.1,-80.1\\n", encoding="utf-8")
+    result = compare_boatlog_versions(intermediate, final)
+    assert result["fieldid_comparison"]["performed"] is False
+    assert result["intermediate"]["rows"] == 1
+    assert result["final"]["rows"] == 1
