@@ -121,8 +121,15 @@ def load_boatlog(path: Path):
     for row_number, row in enumerate(rows, start=2):
         item = {name: (row.get(columns[name]) or "").strip() for name in columns}
         try:
-            site = str(int(float(item["siteid"])))
-            station = str(int(float(item["station_nr"])))
+            site_number = float(item["siteid"])
+            if not site_number.is_integer() or site_number < 0:
+                raise ValueError("siteid must be a nonnegative integer")
+            # NOAA defines siteid as a four-digit identifier; retain leading zeros.
+            site = str(int(site_number)).zfill(4)
+            station_number = float(item["station_nr"])
+            if not station_number.is_integer() or station_number < 0:
+                raise ValueError("STATION_NR must be a nonnegative integer")
+            station = str(int(station_number))
             year, month, day = int(float(item["year"])), int(float(item["month"])), int(float(item["day"]))
             sample_date = date(year, month, day).isoformat()
             lat, lon = float(item["lat"]), float(item["lon"])
