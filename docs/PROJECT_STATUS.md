@@ -2024,3 +2024,12 @@ The next research-only audit acquisition includes NOAA InPort item 37108's inter
 The comparison inventories each file's actual headers and row count. Where both files contain fieldid, it compares exact trimmed field IDs, reports IDs present only in either version, and compares common-column values only for unique shared field IDs. It does not derive siteid, station or replicate fields from fieldid, assume the InPort five-character description is correct, or choose either version as authoritative. It also does not accept or alter the provisional PSU/site crosswalk.
 
 **Validation pending:** focused tests and full Python CI must pass, followed by a manual workflow run and inspection of both source files' downloaded hashes and comparison output. No production/model/scoring changes, fish-location geometry, or data branch export.
+
+
+## 2026-12-10 | NOAA boatlog acquisition decoupled from species CSV
+
+Repeated manual run [#48596980587](https://github.com/markeetox/LUPITA/actions/runs/48596980587) passed all 25 focused Yellowtail/crosswalk tests, then failed when NCEI returned HTTP 502 Proxy Error for the primary `sefcri2014_dat2.csv`. The crosswalk stage was skipped because its candidate join requires the species audit's sample-status output; no artifact was produced.
+
+Changed the manual workflow to acquire the independent NOAA boatlog/crosswalk source set before attempting the species CSV. The new `--boatlog-only` mode writes `boatlog_source_acquisition.json`, records per-source success/failure and hashes, and compares intermediate/final boatlogs when both are available. It does not require the species CSV, perform the candidate PSU/site join, or set production eligibility. The full crosswalk reuses successfully acquired local files and still requires the validated species sample-status output. Downloads now write to a temporary file and replace the destination only after a complete nonempty response, preventing failed transfers from masquerading as complete source files.
+
+**Validation pending:** push-triggered focused/full CI for the decoupled acquisition path. Then manually dispatch the workflow and inspect whether the independent artifact survives a primary CSV outage. No species profiles, numeric ranges, model/scoring behavior, production inputs or `data` exports changed.
