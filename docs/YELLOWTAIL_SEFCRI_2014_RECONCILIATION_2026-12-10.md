@@ -160,3 +160,141 @@ The corrected fixture commit `7cecdb39661afc7278a2962b94602cd5444a3db6` passed b
 The full CI species-profile audit inspected 130 profiles: 130 structurally valid, 0 model compatibility issues, 130 needing research or model rebuilding. Artifact 16419700363 is a general species-profile audit and does not contain Yellowtail crosswalk results.
 
 Inspection of `.github/workflows/south-florida-species-data-audit.yml` confirms NOAA data acquisition, crosswalk diagnostics and the research artifact upload are conditional on `github.event_name == 'workflow_dispatch'`; they are intentionally skipped on push. The next required step is a manual dispatch of the [South Florida Yellowtail SEFCRI audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml). Then inspect the uploaded artifact and verify source inventory, candidate key matches and coordinate deltas. No new NOAA crosswalk data or diagnostic JSON exists from these push runs. No production/model behavior, PSU normalization or `data` export changed.
+
+## 12. Manual run #48575334204: source artifact inspected and candidate crosswalk quantified
+
+Manual workflow: [#48575334204](https://github.com/markeetox/LUPITA/actions/runs/48575334204)  
+Commit audited: `f7868807f82b7d977a5bcf29b98a1ae710acf74a`  
+Artifact: `yellowtail-sefcri-2014-audit`, ID `16418584015`, 2,094,468 bytes  
+Artifact SHA-256: `c3de586282aac646031abb865210b9f059b67d79d072779d48763aa0628277dc`
+
+All workflow steps completed successfully. The 19 focused tests passed. The artifact contains 12 files: the Yellowtail audit outputs, the five downloaded NOAA crosswalk sources, the crosswalk diagnostics JSON, and source manifest.
+
+### 12.1 Reproduced source inventory
+
+| Source | Rows / size | SHA-256 |
+|---|---:|---|
+| Analysis-ready SEFCRI CSV | 28,394,284 bytes | `5eac7f2c9fd736b67cdd6946b4b26e95545a0dfc856cea91864f44e254256fb2` |
+| Corrected 2014 SEFCRI boatlog | 1,213 rows / 104,188 bytes | `6f00c878b6ff606830a776fd8ff89a81faabdb224933cd73bf8df8ed19c63563` |
+| Accession sampling-point inventory | 287,870 coordinate lines / 5,955,077 bytes | `e545390c4c9c53f49c79aedc1e2e3af2e2c648ad2e4f879d57d944a96f5c0974` |
+| Accession journal | 8,886 bytes | `9dd5d2a51477da08a5c68879dba112989976120cf3ffb46fcbb4b5c85215b3db` |
+| Raw fish-sample dictionary | 1,695 bytes | `d9881ce2b36452907bda485444faf885d01f28ca800b79472d3019f0d4d8870d` |
+| STRAT dictionary | 1,484 bytes | `14ae02e085c740ffe3758e8fd8d999c935cd8855150ec7e0a6dad626dce6533b` |
+| Species dictionary | 21,633 bytes | `b3fce94c142c1c907e5dde41b1e86e2ba9cdb56ab0f4d672457ac0021010c037` |
+
+The sampling-point inventory contains 824 unique coordinate pairs and 287,046 duplicate coordinate rows. All 287,870 parsed points fall within the accession's South Florida bounds; no malformed coordinate lines were found. NOAA documents this file as a coordinate inventory, not an ID-bearing crosswalk, so line order remains unusable as a PSU key.
+
+The accession journal explicitly states that version 3.3 replaced `sefcri2014_dat1.csv` with `sefcri2014_dat2.csv` because the earlier file had a processing issue. The downloaded analysis-ready CSV is the revised v3.3 file. This version history must remain attached to interpretations of the analysis-ready data.
+
+### 12.2 Candidate join results
+
+The diagnostic tests this candidate key only:
+
+`numeric stem of PRIMARY_SAMPLE_UNIT = boatlog siteid` + exact `STATION_NR` + exact calendar date.
+
+| Measure | Result |
+|---|---:|
+| Analysis-ready target SSU rows | 605 |
+| Target rows with H/U numeric stem | 605 |
+| Target rows matching a candidate boatlog key | 605 |
+| Target rows unmatched | 0 |
+| Distinct literal PSU strings matched | 339 |
+| Distinct numeric stems | 305 |
+| Boatlog rows | 1,213 |
+| Distinct boatlog site IDs | 308 |
+| Unique boatlog site/station/date keys | 614 |
+| Unique boatlog field IDs | 1,213 |
+
+Every target SSU has a candidate key match. However, the boatlog key is not one-to-one at the row level because it contains diver replicates:
+
+- 590 of the 605 target keys have two boatlog candidates, replicates A and B.
+- 15 target keys have one candidate, replicate A.
+- Across the complete boatlog, 599 site/station/date keys have A/B and 15 have A only.
+- The 605 target keys therefore resolve to 1,195 candidate boatlog rows, not 605 unique boatlog rows.
+
+This matters because a key hit is not itself a unique sample-row linkage. The diagnostic was expanded to inspect every candidate replicate rather than comparing only the nearest coordinate.
+
+### 12.3 Coordinate agreement across all candidate replicates
+
+For 604 of 605 target SSUs, every candidate boatlog replicate has exactly the same latitude/longitude as the analysis-ready SSU. The only exception is `3290U`: both boatlog replicate candidates differ from the analysis-ready coordinate by 0.000003 degrees. This is a very small discrepancy, but it is retained rather than silently rounded away.
+
+The earlier nearest-candidate-only result reported a maximum of 0.000003 degrees. The replicate-aware check confirms that the discrepancy is not hidden by selecting one of two candidates: the same one SSU differs for both A and B.
+
+### 12.4 The 308 / 305 / 339 count relationship
+
+The boatlog contains **308 distinct four-digit site IDs**, which numerically matches the **308 sampled PSUs** reported for 2014 in the SEFCRI 2012–2016 partner-agency report. All 305 numeric stems found in the analysis-ready file appear in the boatlog. Three boatlog site IDs do not appear among the target numeric stems:
+
+- `3291`
+- `3313`
+- `3900`
+
+The boatlog contains nine site/station/date keys without a corresponding target SSU:
+
+| Site ID | Station | Date |
+|---|---:|---|
+| 3057 | 2 | 2014-08-11 |
+| 3102 | 1 | 2014-08-15 |
+| 3149 | 2 | 2014-10-20 |
+| 3291 | 1 | 2014-10-21 |
+| 3291 | 2 | 2014-10-21 |
+| 3313 | 1 | 2014-08-29 |
+| 3313 | 2 | 2014-08-29 |
+| 3900 | 1 | 2014-09-16 |
+| 3900 | 2 | 2014-09-16 |
+
+This narrows the count discrepancy but does not explain why the analysis-ready file omits these nine boatlog keys or why the accession abstract reports 320 SEFCRI sites. The 308 boatlog site IDs are consistent with the 308 sampled-PSU figure, but the 305 analysis-ready stems and 339 literal identifiers still need a source-backed explanation. Do not assume the three boatlog-only sites are failed surveys, excluded sites, or zero-detection sites.
+
+### 12.5 H/U suffix pattern
+
+The analysis-ready table has 339 literal PSU strings and 305 numeric stems. Thirty-four stems have both H and U forms. Each of these 34 paired stems has exactly one target SSU record per suffix, on the same date, with different station numbers:
+
+| H station | U station | Paired stems |
+|---:|---:|---:|
+| 2 | 1 | 29 |
+| 1 | 2 | 5 |
+
+This pattern is consistent across all 34 pairs, but it does not establish what H or U means. The strings must remain intact. Do not strip suffixes, merge PSU identifiers, or claim that the two literal identifiers are equivalent PSUs without an authoritative definition.
+
+### 12.6 Boatlog field-ID metadata discrepancy
+
+NOAA InPort item 37118 describes `fieldid` as a five-character identifier composed of site ID, station and replicate. In the downloaded corrected boatlog:
+
+- All 1,213 field IDs are six characters.
+- All 1,213 values match the observed concatenation of four-digit `siteid` + `STATION_NR` + `REPLICATE_CD`.
+- Replicate codes are A for 614 rows and B for 599 rows.
+
+This is a discrepancy between the published field description and the actual file structure. The downloaded values are preserved as supplied; the audit does not rewrite them.
+
+The 2009 multi-agency RVC protocol separately documents `PRIMARY_SAMPLE_UNIT` as a four-character field, with separate one-character `STATION_CD` and `REPLICATE_CD` fields. This is useful historical schema context, not proof of the 2014 H/U suffix semantics: https://repository.library.noaa.gov/view/noaa/546/noaa_546_DS1.pdf
+
+### 12.7 What is and is not resolved
+
+**Supported now:**
+- The 605 target SSU keys all have candidate boatlog key matches under the stated numeric-stem/station/date rule.
+- Candidate multiplicity is known and is dominated by A/B diver replicates.
+- Coordinate agreement is extremely close across all candidate replicates.
+- The boatlog has 308 distinct site IDs, matching the published 308 sampled-PSU figure.
+- The 34 paired H/U stems have a consistent same-date/different-station pattern.
+- The source journal documents the v3.3 analysis-ready file replacement.
+
+**Still unresolved:**
+- The authoritative meaning of H and U.
+- Why 339 literal identifiers reduce to 305 stems.
+- Why three boatlog site IDs and nine boatlog station/date keys have no analysis-ready target SSU.
+- How the 308 sampled-PSU count relates to the broader 320-site accession abstract.
+- Whether zero-only SSUs can be validated as completed surveyed non-detections.
+
+The accession's published child-item inventory lists the corrected SEFCRI boatlog and generic raw fish dictionaries, but does not list a separate SEFCRI 2014 raw sample/species/substrate table comparable to the raw DRTO sample tables. That limits the available direct raw-record route for resolving suffix semantics from this accession package.
+
+### 12.8 Code follow-up and decision
+
+Expanded `scripts/audit_sefcri_yellowtail_site_crosswalk.py` to report candidate key multiplicity, all replicate coordinate deltas, H/U pair patterns, boatlog keys/site IDs without target SSUs, and actual field-ID component structure. Added regression tests for each new diagnostic. Commits:
+
+- `7c8363fbf7e1e8d5ab542a632688102cf92c94b9`
+- `9d8119ccb8bd25064975b28135e6dddbbc2b76cb`
+- `1350fccf6a3e0647f9b5301cd0391a7c39a3e69e`
+
+Await push-triggered focused and full CI. Once green, manually rerun the [South Florida Yellowtail SEFCRI audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml) to generate the expanded diagnostics from a fresh NOAA acquisition.
+
+**Decision remains research-only:** no H/U suffix interpretation, no PSU normalization or merging, no zero-only SSU absence labels, no production model/scoring/prediction changes, no fish-location geometry, and no `data` branch export.
+
