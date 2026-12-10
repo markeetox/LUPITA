@@ -130,3 +130,16 @@ The failed request used NOAA's official InPort 37118 download URL for the correc
 Hardening committed after the failed run: the crosswalk downloader now uses a persistent session with bounded retries for connection/read failures and HTTP 429/5xx responses, exponential backoff, and a descriptive User-Agent. A regression test checks that retry policy. This is a transport resilience fix only; no source data, identifier semantics, model logic, or production eligibility changed.
 
 **Next validation:** let push-triggered focused/full Python CI complete, then manually rerun the South Florida Yellowtail SEFCRI audit. The retry policy must first pass CI; the next manual artifact must include source downloads and the JSON diagnostic before any crosswalk interpretation is attempted. Keep the 308/320/339 discrepancy and zero-only SSU validation unresolved until that artifact is inspected.
+
+
+## 9. Run #48571458936: crosswalk input schema check defect
+
+Manual run: https://github.com/markeetox/LUPITA/actions/runs/48571458936
+
+- Focused tests passed: 18/18.
+- The original Yellowtail audit completed and reproduced its previous counts.
+- The NOAA source downloads progressed far enough for the crosswalk script to begin loading the Yellowtail sample-status CSV. The crosswalk then failed before diagnostics because `load_target_samples()` compared uppercase required field names against a header map whose keys had already been case-folded to lowercase.
+- This was an internal schema-validation bug, not a NOAA transport failure and not evidence about the candidate crosswalk.
+- Artifact 16418401373 was uploaded (2,092,446 bytes; SHA-256 `077d9406c546633381e7a7776230ec3c75eb0bff4a7ab1a3aad3e5dcc5505c26`). It includes the audit output and acquired source files, but no completed crosswalk diagnostic JSON.
+
+Fix committed to `main`: `1963ae401d1628405a1ca910076f9e642f79fd80` changes the required header set to lowercase, matching `normalized_columns()`. Regression test commit: `711e1afe4f840f73c59b09eb8b06d949480bf9ec`, which exercises the uppercase NOAA-produced status CSV header. Await push-triggered validation before another manual acquisition run. No PSU normalization, crosswalk acceptance, model changes, or data export occurred.
