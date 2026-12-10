@@ -230,15 +230,14 @@ def test_intermediate_final_boatlog_comparison_falls_back_to_schema_inventory(tm
 def test_boatlog_source_diagnostics_do_not_require_species_audit_directory(tmp_path):
     source_dir = tmp_path / "source"
     source_dir.mkdir()
-    (source_dir / "boatlog.csv").write_text(
-        "fieldid,siteid,STATION_NR,Year,Month,Day,lat,lon,REPLICATE_CD\n"
-        "30012A,3001,2,2014,6,12,26.1,-80.1,A\n",
-        encoding="utf-8",
-    )
-    (source_dir / "intermediate_boatlog.csv").write_text(
-        "fieldid,date,lat,lon\n30012A,2014-06-12,26.1,-80.1\n",
-        encoding="utf-8",
-    )
+    with (source_dir / "boatlog.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["fieldid", "siteid", "STATION_NR", "Year", "Month", "Day", "lat", "lon", "REPLICATE_CD"])
+        writer.writerow(["30012A", "3001", "2", "2014", "6", "12", "26.1", "-80.1", "A"])
+    with (source_dir / "intermediate_boatlog.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["fieldid", "date", "lat", "lon"])
+        writer.writerow(["30012A", "2014-06-12", "26.1", "-80.1"])
     result = build_boatlog_source_diagnostics(source_dir, {"boatlog": {"status": "downloaded"}})
     assert result["boatlog"]["rows"] == 1
     assert result["intermediate_vs_final_boatlog"]["fieldid_comparison"]["performed"] is True
