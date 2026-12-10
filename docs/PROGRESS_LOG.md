@@ -1,3 +1,24 @@
+## 2026-12-10 | NOAA Yellowtail 2014 full-source audit completed
+
+Manual workflow [#48439788370](https://github.com/markeetox/LUPITA/actions/runs/48439788370) succeeded on `main` at commit `0bff972bec5f2cf25fb4932503d680317cd8db90`. The focused suite passed **10/10**; the workflow downloaded and audited the complete NOAA NCEI accession 0156445 2014 SEFCRI analysis-ready CSV and species dictionary. Artifact `yellowtail-sefcri-2014-audit` ID `16351511131`, size 1,969,633 bytes, SHA-256 `321ce19509d38feb2201ff36cac1607732571e4c6a2a2ed077acd7170448dadc`. The source CSV is 28,394,284 bytes with SHA-256 `5eac7f2c9fd736b67cdd6946b4b26e95545a0dfc856cea91864f44e254256fb2`; dictionary SHA-256 `b3fce94c142c1c907e5dde41b1e86e2ba9cdb56ab0f4d672457ac0021010c037`.
+
+Audit findings:
+- 287,786 source rows; one region value (`SEFCRI`); year 2014.
+- Dictionary mapping: Yellowtail Snapper, `Ocyurus chrysurus`, `OCY CHRY`, species number 133.
+- 1,062 target-species rows: 509 with positive NUM and 553 with NUM=0; no missing target NUM values; no exact duplicate source rows.
+- 605 distinct secondary sampling unit (SSU) keys across 339 distinct primary sampling unit (PSU) identifiers.
+- 156 SSUs have at least one positive Yellowtail row; 449 SSUs are zero-only. Ninety-two positive SSUs also contain zero rows. Therefore, the 553 zero rows cannot be interpreted as 553 independent negative samples.
+- All 605 SSU keys have a Yellowtail record; there are no missing-target-row SSUs in this particular file. This does not make missing rows zero in other sources or samples.
+- Sum of NUM values is 481.0. Do not call this raw total abundance: NOAA describes NUM as individuals by species and length at SSU, and parent RVC lineage says the analysis-ready data averages replicate samples at SSU.
+
+Method/source review: NOAA InPort defines `STATION_NR` as the secondary sampling unit within a PSU, and coordinates/depth as SSU-level attributes ([file metadata](https://www.fisheries.noaa.gov/inport/item/66420)). Parent RVC lineage explicitly says analysis-ready files average replicates at SSU and add all zeros for calculations ([parent metadata](https://www.fisheries.noaa.gov/inport/item/8585)). The SEFCRI 2012–2016 report describes 15 m diameter (177 m²) stationary point counts, a 10-minute observation period, target species including snappers enumerated as soon as seen, and averaging data collections at an SSU (usually two, rarely one or three). It reports 308 sampled PSUs for 2014 ([official report](https://floridadep.gov/sites/default/files/SEFCRI_FIA_5_Year_Summary_%20Report-FINAL_1.pdf), pp. 8–10). The CSV contains 339 distinct PSU identifiers. This mismatch must be reconciled against source-version/site inclusion rules before treating the 605 SSUs as a validated denominator.
+
+Zero interpretation remains conservative: NUM=0 rows are source-generated analysis-ready zero values, not independent raw diver observations. The 449 zero-only SSUs are candidate surveyed non-detections, not approved absence labels until sample completion and denominator reconciliation. The 92 mixed positive/zero SSUs reinforce why row-level zeros must not be counted as separate station-level non-detections. No production eligibility, profile changes, model/scoring/prediction/API changes, spatial point creation, or `data` branch export.
+
+Next: investigate the 339-versus-308 PSU discrepancy; verify all sample keys represent completed SSUs and understand the zero-fill construction; then write a bounded research-only Yellowtail evidence note. Keep this reef RVC evidence separate from inshore flats, seagrass, recreational catch, and current fish presence.
+
+---
+
 ## 2026-12-09 | Species-profile audit baseline generated and inspected
 
 Manual workflow [#48388057651](https://github.com/markeetox/LUPITA/actions/runs/48388057651) succeeded. JavaScript syntax validation passed and the Python suite reported **509 passed, 0 failed, 115 warnings**. Artifact `lupita-species-audit` ID `16326949329`, SHA-256 `0e31080a28f58ba0045089ee50bceede4ff4837a16801ddb4b9f25c88a15c796`; files: `species-audit.csv`, `species-audit.json`, `species-audit.md`.
