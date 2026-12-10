@@ -1247,3 +1247,8 @@ The corrected NOAA dictionary adapter passed 7/7 focused tests in [#48398633513]
 ## Yellowtail NOAA crosswalk: acquisition retry gate
 
 Run [#48446802769](https://github.com/markeetox/LUPITA/actions/runs/48446802769): 17 focused tests and the existing Yellowtail audit passed; NOAA crosswalk source acquisition failed with a remote connection close. The uploaded artifact contains no crosswalk files. Added bounded retries/backoff and a test for the request policy. Next: validate via push CI, then manually rerun the [South Florida Yellowtail audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml). Do not interpret site joins until source files and diagnostic JSON are present. No model changes or data export.
+
+
+## Yellowtail crosswalk: schema validation fix
+
+Run [#48571458936](https://github.com/markeetox/LUPITA/actions/runs/48571458936) passed 18 focused tests and completed the Yellowtail audit, but crosswalk diagnostics stopped at a case-folded header validation mismatch. Fixed the required field-name casing and added a regression test for the uppercase sample-status CSV headers. Commits: [1963ae4](https://github.com/markeetox/LUPITA/commit/1963ae401d1628405a1ca910076f9e642f79fd80) and [711e1af](https://github.com/markeetox/LUPITA/commit/711e1afe4f840f73c59b09eb8b06d949480bf9ec). Push-triggered validation is next; only after it passes should the workflow be manually rerun. No crosswalk interpretation, model change, or data export yet.
