@@ -1,3 +1,22 @@
+## Latest checkpoint: NOAA Yellowtail 2014 extraction completed; source interpretation under review
+
+Manual workflow [#48439788370](https://github.com/markeetox/LUPITA/actions/runs/48439788370) passed all 10 focused tests and processed all 287,786 rows from NOAA NCEI accession 0156445. The artifact and detailed counts are recorded in [Project Status](PROJECT_STATUS.md), [Progress Log](PROGRESS_LOG.md), and the [species data-access audit](SOUTH_FLORIDA_SPECIES_DATA_ACCESS_AUDIT_2026-12-09.md).
+
+The extraction contains 605 distinct SSU keys and 339 distinct PSU identifiers. Yellowtail appears in all 605 SSUs: 156 have at least one positive NUM record, and 449 are zero-only. There are 553 NUM=0 rows, but 92 positive SSUs also contain zero rows. NOAA parent RVC metadata says analysis-ready files average replicate samples at SSU and add zeros for calculations. These zeros are source-generated analysis-ready values; the zero-only SSUs remain candidate, not validated, non-detections. The sum of NUM values is not a raw fish total.
+
+**Unresolved source discrepancy:** the 2014 SEFCRI report states 308 sampled PSUs, while the extracted CSV has 339 distinct PSU identifiers. Do not use the 605 SSUs as an approved detection/non-detection denominator until this discrepancy and sample completion are reconciled.
+
+**Next research sequence:**
+1. Reconcile the 339 distinct PSU identifiers against the 308 sampled PSUs in the 2012–2016 report and the 320-site figure in the NCEI accession summary. Determine whether the difference reflects source version, inclusion rules, site identifiers, or another documented distinction; do not guess.
+2. Inspect the RVC parent lineage and the source's zero-fill construction at SSU and species/length level. Verify whether zero-only SSUs represent completed survey units for this specific extract and whether any exclusions or failed surveys are encoded elsewhere.
+3. Validate the analysis-ready NUM aggregation against the report's SSU replicate averaging. Keep positive observations, zero-filled rows, unknowns, and missing records separate. Do not turn row counts into sample counts.
+4. Prepare a research-only Yellowtail evidence note with the 2014 reef/hardbottom scope, dates, depth, habitat, method, size/length context, source provenance, and limitations. Do not spatially compare to inshore site buffers or treat this as recreational catch/current fish presence.
+5. Continue the Common Snook/Atlantic Tarpon EDI telemetry metadata/entity inspection as a separate evidence stream.
+
+No species profiles, factor values, weights, gates, scoring, predictions, APIs, production source configuration, or `data` exports changed.
+
+---
+
 ## Latest checkpoint: South Florida five-species data-access audit
 
 **Completed:** metadata/source-access review recorded in [South Florida Species Data-Access Audit](SOUTH_FLORIDA_SPECIES_DATA_ACCESS_AUDIT_2026-12-09.md). The five-species cohort remains Bonefish, Permit, Common Snook, Atlantic Tarpon, and Yellowtail Snapper. NOAA RVC metadata identifies public raw/analysis-ready access and a 2014 SEFCRI CSV with sample coordinates, depth, visibility, habitat, species, length, and count fields. Parent metadata says analysis-ready rows include zeros after SSU replicate averaging, but this encoding must be verified against the actual file. The 2014 archive is not the complete 2012–2016 series. The 2025 Everglades Snook/Tarpon telemetry study identifies a public EDI DOI for 92 fish and 326 seasonal movements, but the package metadata/entities and row-level data are not yet inspected.
