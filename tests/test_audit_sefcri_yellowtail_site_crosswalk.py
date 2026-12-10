@@ -5,6 +5,7 @@ import pytest
 
 from scripts.audit_sefcri_yellowtail_site_crosswalk import (
     build_session,
+    boatlog_identity_diagnostics,
     candidate_crosswalk,
     load_boatlog,
     load_target_samples,
@@ -144,3 +145,39 @@ def test_candidate_crosswalk_reports_paired_h_u_pattern_without_assigning_meanin
     assert pattern["paired_stems_with_distinct_station_numbers"] == 1
     assert pattern["station_number_pair_patterns"] == {"H=2,U=1": 1}
     assert "not established" in pattern["interpretation"]
+
+
+
+def test_candidate_crosswalk_reports_boatlog_keys_without_target_ssus():
+    targets = [{
+        "psu": "3001U", "psu_stem_candidate": "3001", "station_nr": "2",
+        "sample_date": "2014-06-12", "lat": 26.1, "lon": -80.1,
+    }]
+    boatlog = [{
+        "siteid": "3001", "station_nr": "2", "sample_date": "2014-06-12",
+        "lat": 26.1, "lon": -80.1, "replicate_cd": "A",
+    }, {
+        "siteid": "3002", "station_nr": "1", "sample_date": "2014-06-13",
+        "lat": 26.2, "lon": -80.2, "replicate_cd": "A",
+    }]
+    result = candidate_crosswalk(targets, boatlog)
+    assert result["boatlog_keys_without_target_ssu"]["count"] == 1
+    assert result["boatlog_keys_without_target_ssu"]["examples"] == [{
+        "siteid": "3002", "station_nr": "1", "sample_date": "2014-06-13",
+    }]
+    assert result["boatlog_siteids_without_target_stem"] == {
+        "count": 1, "siteids": ["3002"],
+    }
+
+
+def test_boatlog_identity_diagnostics_checks_site_station_replicate_components():
+    rows = [{
+        "fieldid": "30012A", "siteid": "3001", "station_nr": "2", "replicate_cd": "A",
+    }, {
+        "fieldid": "30012B", "siteid": "3001", "station_nr": "2", "replicate_cd": "B",
+    }]
+    result = boatlog_identity_diagnostics(rows)
+    assert result["fieldid_length_distribution"] == {"6": 2}
+    assert result["fieldid_rows_matching_site_station_replicate_components"] == 2
+    assert result["fieldid_rows_checked"] == 2
+    assert result["replicate_code_counts"] == {"A": 1, "B": 1}
