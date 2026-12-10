@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from scripts.audit_sefcri_yellowtail_site_crosswalk import (
+    build_session,
     candidate_crosswalk,
     load_boatlog,
     parse_psu_stem,
@@ -71,3 +72,16 @@ def test_boatlog_preserves_four_digit_siteid_leading_zero(tmp_path):
     path.write_text("fieldid,siteid,STATION_NR,Year,Month,Day,lat,lon\n00011,0011,2,2014,6,12,26.1,-80.1\n", encoding="utf-8")
     _, rows = load_boatlog(path)
     assert rows[0]["siteid"] == "0011"
+
+
+def test_noaa_download_session_retries_transient_failures():
+    session = build_session()
+    try:
+        retry = session.get_adapter("https://").max_retries
+        assert retry.total == 6
+        assert retry.connect == 6
+        assert retry.read == 4
+        assert retry.status == 5
+        assert 503 in retry.status_forcelist
+    finally:
+        session.close()
