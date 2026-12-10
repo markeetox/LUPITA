@@ -1259,3 +1259,6 @@ Run [#48571458936](https://github.com/markeetox/LUPITA/actions/runs/48571458936)
 The Yellowtail SEFCRI manual workflow now has a separate NOAA crosswalk-source acquisition stage that runs before the primary species CSV audit. Its boatlog-only mode can preserve boatlog version comparisons, sampling-point inventory and source hashes independently of the analysis-ready species CSV. The full candidate crosswalk remains gated on the primary audit's sample-status output. This separates recoverable research work from the source dependency without relaxing evidence requirements.
 
 Next: validate the new mode in push CI, manually run the workflow, and inspect the source artifact. If the primary CSV remains unavailable, continue with boatlog-version and metadata reconciliation only; do not infer fish presence, H/U suffix meaning, or PSU equivalence from that work.
+
+
+**Code validation complete:** the focused audit workflow [#48598620671](https://github.com/markeetox/LUPITA/actions/runs/48598620671) passed 27 tests, and full Python CI [#48598382303](https://github.com/markeetox/LUPITA/actions/runs/48598382303) passed 546 tests (115 warnings). Manual NOAA acquisition remains pending; push runs skip network acquisition by design.
