@@ -2291,3 +2291,12 @@ Manual run [#48446802769](https://github.com/markeetox/LUPITA/actions/runs/48446
 ## 2026-12-10 | Crosswalk input schema validation defect
 
 Manual run [#48571458936](https://github.com/markeetox/LUPITA/actions/runs/48571458936) passed 18 focused tests and reproduced the existing Yellowtail audit metrics. The crosswalk step then failed because the required header names were uppercase while the header map was case-folded to lowercase. This prevented diagnostic execution; it does not invalidate the Yellowtail audit or provide a crosswalk result. Fixed the mismatch and added a regression test using the actual uppercase status-file header convention. Commits: [1963ae4](https://github.com/markeetox/LUPITA/commit/1963ae401d1628405a1ca910076f9e642f79fd80), [711e1af](https://github.com/markeetox/LUPITA/commit/711e1afe4f840f73c59b09eb8b06d949480bf9ec). Artifact 16418401373 retained downloaded source files but no crosswalk JSON. Next: verify push-triggered focused/full CI, then manually rerun the workflow. The 308/320/339 discrepancy remains unresolved; no identifiers were normalized and no model/data export changed.
+
+
+## 2026-12-10 | Intermediate/final NOAA boatlog comparison added
+
+Extended the research-only Yellowtail site-crosswalk acquisition to download NOAA's intermediate SEFCRI boatlog (InPort item 37108) in addition to the final corrected 100 m boatlog. The intermediate source is retained separately in the artifact and its source manifest entry/hash is preserved.
+
+Added a conservative version comparator: it inventories actual schemas and row counts; when both files expose fieldid, it compares exact trimmed IDs and common-column values for unique shared IDs, and lists IDs exclusive to either version. It does not reverse-engineer missing columns, infer identifier semantics, designate a canonical version, or change the existing candidate crosswalk. Added tests for changed shared records, version-exclusive IDs, and schema-only fallback.
+
+The workflow already uploads the complete crosswalk source directory and triggers on changes to this script/test, so no workflow YAML change is required. Next: pass focused and full CI, then manually run the workflow and inspect the artifact. No production/model/scoring changes or data export.
