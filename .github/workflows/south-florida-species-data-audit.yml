@@ -8,6 +8,8 @@ on:
       - ".github/workflows/south-florida-species-data-audit.yml"
       - "scripts/audit_sefcri_yellowtail_2014.py"
       - "tests/test_audit_sefcri_yellowtail_2014.py"
+      - "scripts/audit_sefcri_yellowtail_site_crosswalk.py"
+      - "tests/test_audit_sefcri_yellowtail_site_crosswalk.py"
   workflow_dispatch: {}
 
 permissions:
@@ -30,8 +32,8 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: python -m pip install "requests>=2.31,<3" "pytest>=8,<9"
-      - name: Test research-only Yellowtail audit
-        run: python -m pytest -q tests/test_audit_sefcri_yellowtail_2014.py
+      - name: Test research-only Yellowtail and site crosswalk audits
+        run: python -m pytest -q tests/test_audit_sefcri_yellowtail_2014.py tests/test_audit_sefcri_yellowtail_site_crosswalk.py
       - name: Download and audit NOAA 2014 SEFCRI RVC data
         if: github.event_name == 'workflow_dispatch'
         run: python scripts/audit_sefcri_yellowtail_2014.py --output-dir artifacts/yellowtail-sefcri-2014
