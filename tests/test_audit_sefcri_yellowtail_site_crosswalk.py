@@ -188,15 +188,15 @@ def test_intermediate_final_boatlog_comparison_reports_exact_fieldid_and_field_c
     intermediate = tmp_path / "intermediate.csv"
     final = tmp_path / "final.csv"
     intermediate.write_text(
-        "fieldid,date,lat,lon,comments\\n"
-        "30012A,2014-06-12,26.1,-80.1,original\\n"
-        "30022A,2014-06-13,26.2,-80.2,kept\\n",
+        "fieldid,date,lat,lon,comments\n"
+        "30012A,2014-06-12,26.1,-80.1,original\n"
+        "30022A,2014-06-13,26.2,-80.2,kept\n",
         encoding="utf-8",
     )
     final.write_text(
-        "fieldid,date,lat,lon,comments,siteid,STATION_NR,REPLICATE_CD\\n"
-        "30012A,2014-06-12,26.1,-80.1,corrected,3001,2,A\\n"
-        "30032A,2014-06-14,26.3,-80.3,new,3003,2,A\\n",
+        "fieldid,date,lat,lon,comments,siteid,STATION_NR,REPLICATE_CD\n"
+        "30012A,2014-06-12,26.1,-80.1,corrected,3001,2,A\n"
+        "30032A,2014-06-14,26.3,-80.3,new,3003,2,A\n",
         encoding="utf-8",
     )
     result = compare_boatlog_versions(intermediate, final)
@@ -217,8 +217,8 @@ def test_intermediate_final_boatlog_comparison_reports_exact_fieldid_and_field_c
 def test_intermediate_final_boatlog_comparison_falls_back_to_schema_inventory(tmp_path):
     intermediate = tmp_path / "intermediate.csv"
     final = tmp_path / "final.csv"
-    intermediate.write_text("date,lat,lon\\n2014-06-12,26.1,-80.1\\n", encoding="utf-8")
-    final.write_text("siteid,STATION_NR,date,lat,lon\\n3001,2,2014-06-12,26.1,-80.1\\n", encoding="utf-8")
+    intermediate.write_text("date,lat,lon\n2014-06-12,26.1,-80.1\n", encoding="utf-8")
+    final.write_text("siteid,STATION_NR,date,lat,lon\n3001,2,2014-06-12,26.1,-80.1\n", encoding="utf-8")
     result = compare_boatlog_versions(intermediate, final)
     assert result["fieldid_comparison"]["performed"] is False
     assert result["intermediate"]["rows"] == 1
