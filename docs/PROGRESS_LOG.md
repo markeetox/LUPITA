@@ -2326,3 +2326,5 @@ Implemented atomic incremental checkpoints: an initial report is written before 
 
 
 **Validation update:** push CI caught a malformed JSON checkpoint caused by an over-escaped newline; corrected in commit `06112ad62c9e21ca15e27812f2e54c7809b96444`. The focused Yellowtail/crosswalk audit job [#48671246798](https://github.com/markeetox/LUPITA/actions/runs/48671246798) passed. Full Python CI [#48671246723](https://github.com/markeetox/LUPITA/actions/runs/48671246723) remains in progress.
+
+**Final validation:** full Python CI [#48671246723](https://github.com/markeetox/LUPITA/actions/runs/48671246723) completed successfully: **548 passed, 0 failed, 115 warnings**. The focused audit job [#48671246798](https://github.com/markeetox/LUPITA/actions/runs/48671246798) also passed **29/29 tests**. The warnings are existing image-size and Node.js deprecation notices; they did not fail CI. Next operational step: manually dispatch the South Florida Yellowtail SEFCRI audit and inspect the partial acquisition artifact, source hashes, and boatlog comparison. No production eligibility or data export is authorized by this validation.
