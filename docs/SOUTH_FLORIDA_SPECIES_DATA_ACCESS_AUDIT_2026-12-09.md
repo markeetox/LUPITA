@@ -237,3 +237,11 @@ This is fishery-independent reef/hardbottom RVC evidence from 2014, collected in
 2. Verify that the 605 SSUs represent completed, valid sample units and determine how zero-filled species/length rows were constructed for this file.
 3. Validate the replicate-average interpretation and preserve the distinction between SSU-level positive detections, zero-only candidate non-detections, and missing/unobserved samples.
 4. Only after those checks, prepare a research-only Yellowtail evidence summary. Keep it separate from the inshore Bonefish, Permit, Snook, and Tarpon evidence streams.
+
+
+### Follow-up implementation and validation: explicit PSU/SSU metrics
+
+After inspecting the artifact, the audit summary fields were clarified so that `PRIMARY_SAMPLE_UNIT` identifiers and composite SSU keys are reported separately. The summary now includes mixed positive/zero SSU counts and identifies the zeros as source-generated analysis-ready values, consistent with NOAA's parent lineage metadata. The zero-only SSUs remain candidate non-detections until the denominator discrepancy and sample completion are reconciled.
+
+Regression coverage includes a single SSU containing both positive and zero Yellowtail rows. Focused workflow [#25](https://github.com/markeetox/LUPITA/actions/runs/48440841235) passed **11/11** tests; full Python CI [#811](https://github.com/markeetox/LUPITA/actions/runs/48440841218) passed **530 tests, 0 failures, 115 warnings**. These push-triggered validations intentionally skipped live NOAA acquisition. The next manual audit run should regenerate the artifact with the clarified summary schema.
+
