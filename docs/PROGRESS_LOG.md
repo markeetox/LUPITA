@@ -2314,3 +2314,12 @@ Added tests confirming boatlog diagnostics do not require the species audit dire
 
 
 **Validation checkpoint:** focused audit run [#48598620671](https://github.com/markeetox/LUPITA/actions/runs/48598620671) passed **27/27 tests** after the CSV-writer fixture correction. Full Python CI [#48598382303](https://github.com/markeetox/LUPITA/actions/runs/48598382303) passed **546 tests, 0 failures, 115 warnings**. Both were push-triggered; live NOAA acquisition was skipped as intended. Next: manually dispatch the workflow and inspect the independent source artifact before evaluating the full candidate crosswalk.
+
+
+## 2026-12-10 | NOAA acquisition cancellation and checkpoint correction
+
+Manual run [#48622781296](https://github.com/markeetox/LUPITA/actions/runs/48622781296) passed 27/27 focused tests. The new independent NOAA source acquisition then ran until the workflow's configured 25-minute timeout cancelled it. Since the script wrote its report only after processing all six sources, no partial artifact survived. The primary species audit and full crosswalk did not run.
+
+Implemented atomic incremental checkpoints: an initial report is written before network requests, then rewritten after every source attempt. Each source status is explicit (`pending`, `downloaded`, `reused_existing_file`, `failed`), and the report records progress and successful-source counts. Fixed the acquisition-complete condition to accept `downloaded`, not the previous `downloading` label. Standalone source acquisition now uses bounded retries and shorter timeouts; the normal crosswalk's established retry defaults remain intact. Increased the manual workflow timeout to 40 minutes.
+
+**Next:** wait for push CI, then manually dispatch and inspect the incremental artifact. A source failure should now be recorded without discarding other successful sources. Continue to treat all output as research-only.
