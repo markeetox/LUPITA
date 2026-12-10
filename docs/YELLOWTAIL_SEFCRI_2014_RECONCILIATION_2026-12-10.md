@@ -114,3 +114,19 @@ Implemented a research-only acquisition and diagnostic script, `scripts/audit_se
 The candidate join is not an authoritative crosswalk. A successful match would still need review of NOAA source definitions, field IDs, replicate structure, and coordinate agreement. The H/U suffix meaning remains unknown. The sampling-points file is treated only as a coordinate inventory, not as an ID-bearing table.
 
 **Validation state:** source-acquisition/crosswalk workflow extension and tests have been committed; the next manual workflow run must produce the source hashes, actual row counts, candidate-match metrics and logs. No actual boat-log or sampling-point rows have yet been inspected in this session because direct downloads were inaccessible here. Until the artifact is reviewed, the 308/320/339 discrepancy and zero-only SSU validation remain unresolved. No production/model changes or `data` exports.
+
+
+## 8. Run #48446802769: source connection failure and retry hardening
+
+Manual run: https://github.com/markeetox/LUPITA/actions/runs/48446802769
+
+- Focused tests passed: 17/17.
+- Existing Yellowtail source audit completed successfully and reproduced the prior metrics: 287,786 source rows; 1,062 Yellowtail rows; 509 positive rows; 553 explicit-zero rows; 339 literal PSU IDs; 605 SSUs; 156 positive-observation SSUs; 449 zero-only SSUs; 92 SSUs containing both positive and zero rows.
+- The new site-crosswalk step failed on its first NOAA source request with a RemoteDisconnected / requests ConnectionError. The log shows the remote server closed the connection before a response; this is a transport failure, not a schema or crosswalk result.
+- GitHub uploaded artifact 16354652524, but it contains only the original six Yellowtail audit files. It contains no downloaded boat log, point inventory, dictionaries, journal, or crosswalk diagnostic. Its SHA-256 is c4490f5c806e619a87c5f96b8b9fd1652817a46237537a17c28b54a12aa0eeaa.
+
+The failed request used NOAA's official InPort 37118 download URL for the corrected 2014 SEFCRI 100 m boat log. NOAA's InPort record documents siteid as a four-digit randomly allocated grid ID, STATION_NR as the stage/station in a two-stage design, and fieldid as site + station + replicate. NOAA's metadata confirms the boat-log download URL and notes that a separate SEFCRI_boat_logs-boatlog_corrected.csv is an intermediate processing version. The sampling-point file's official record documents longitude-first coordinate pairs, one point per line. Journal and raw sample dictionary URLs are also listed in NOAA InPort metadata.
+
+Hardening committed after the failed run: the crosswalk downloader now uses a persistent session with bounded retries for connection/read failures and HTTP 429/5xx responses, exponential backoff, and a descriptive User-Agent. A regression test checks that retry policy. This is a transport resilience fix only; no source data, identifier semantics, model logic, or production eligibility changed.
+
+**Next validation:** let push-triggered focused/full Python CI complete, then manually rerun the South Florida Yellowtail SEFCRI audit. The retry policy must first pass CI; the next manual artifact must include source downloads and the JSON diagnostic before any crosswalk interpretation is attempted. Keep the 308/320/339 discrepancy and zero-only SSU validation unresolved until that artifact is inspected.
