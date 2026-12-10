@@ -35,11 +35,14 @@ jobs:
       - name: Download and audit NOAA 2014 SEFCRI RVC data
         if: github.event_name == 'workflow_dispatch'
         run: python scripts/audit_sefcri_yellowtail_2014.py --output-dir artifacts/yellowtail-sefcri-2014
+      - name: Download NOAA site crosswalk sources and run research-only diagnostics
+        if: github.event_name == 'workflow_dispatch'
+        run: python scripts/audit_sefcri_yellowtail_site_crosswalk.py --audit-dir artifacts/yellowtail-sefcri-2014 --output-dir artifacts/yellowtail-sefcri-crosswalk
       - name: Upload Yellowtail SEFCRI research audit and diagnostics
         if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: yellowtail-sefcri-2014-audit
-          path: artifacts/yellowtail-sefcri-2014/
+          path: artifacts/yellowtail-sefcri-2014/\n            artifacts/yellowtail-sefcri-crosswalk/
           if-no-files-found: warn
           retention-days: 14
