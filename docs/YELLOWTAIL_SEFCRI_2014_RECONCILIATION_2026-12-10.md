@@ -89,3 +89,28 @@ The NOAA accession also catalogs a separate sampling-points file, described as o
 5. Only after those gates, prepare the research-only Yellowtail evidence note. Keep it separate from Bonefish, Permit, Snook, and Tarpon evidence streams.
 
 **Interpretation status:** extraction reproducible; PSU/site denominator unresolved; zero-only SSU validation unresolved; production eligibility false.
+
+
+## 7. NOAA site-crosswalk sources located and diagnostic added
+
+A further metadata review located the official corrected 2014 SEFCRI 100 m boat-log table (InPort item 37118). NOAA describes it as containing divers, sampling locations, time and site IDs from Miami to North Martin County. Its documented fields include:
+
+- `siteid`: four-digit site ID referring to a randomly allocated grid.
+- `STATION_NR`: station number (stage) in the two-stage survey design.
+- `fieldid`: five-character field ID composed of site ID, station and replicate.
+- Latitude/longitude at the sampling location, date, replicate, diver and comments.
+
+NOAA's item notes that `SEFCRI_boat_logs-boatlog_corrected.csv` is an intermediate processing version of the corrected 100 m boat-log table. The crosswalk diagnostic therefore targets the corrected 100 m table first. Metadata: https://www.fisheries.noaa.gov/inport/item/37118
+
+Additional accession sources located:
+
+- Sampling-point inventory, InPort item 66421: https://www.fisheries.noaa.gov/inport/item/66421. NOAA describes one longitude/latitude pair per line, longitude first. The documented format does not provide a site ID, so line order will not be treated as a PSU crosswalk.
+- Accession journal, InPort item 66423: https://www.fisheries.noaa.gov/inport/item/66423. It records interactions with NCEI about the accession and may document version or processing history.
+- STRAT dictionary, InPort item 37076: https://www.fisheries.noaa.gov/inport/item/37076.
+- Raw fish-sample dictionary, InPort item 66382: https://www.fisheries.noaa.gov/inport/item/66382.
+
+Implemented a research-only acquisition and diagnostic script, `scripts/audit_sefcri_yellowtail_site_crosswalk.py`, with focused tests in `tests/test_audit_sefcri_yellowtail_site_crosswalk.py`. The manual workflow now downloads and preserves these source files, inventories the boat-log and sampling-point records, and tests one explicitly provisional candidate join: numeric H/U PSU stem = NOAA four-digit `siteid`, plus exact station and date. It reports coordinate differences for candidate matches. The diagnostic preserves four-digit site IDs (including leading zeros) and does not rewrite, merge, or canonicalize any PSU identifiers.
+
+The candidate join is not an authoritative crosswalk. A successful match would still need review of NOAA source definitions, field IDs, replicate structure, and coordinate agreement. The H/U suffix meaning remains unknown. The sampling-points file is treated only as a coordinate inventory, not as an ID-bearing table.
+
+**Validation state:** source-acquisition/crosswalk workflow extension and tests have been committed; the next manual workflow run must produce the source hashes, actual row counts, candidate-match metrics and logs. No actual boat-log or sampling-point rows have yet been inspected in this session because direct downloads were inaccessible here. Until the artifact is reviewed, the 308/320/339 discrepancy and zero-only SSU validation remain unresolved. No production/model changes or `data` exports.
