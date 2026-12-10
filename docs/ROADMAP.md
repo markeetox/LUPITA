@@ -1252,3 +1252,10 @@ Run [#48446802769](https://github.com/markeetox/LUPITA/actions/runs/48446802769)
 ## Yellowtail crosswalk: schema validation fix
 
 Run [#48571458936](https://github.com/markeetox/LUPITA/actions/runs/48571458936) passed 18 focused tests and completed the Yellowtail audit, but crosswalk diagnostics stopped at a case-folded header validation mismatch. Fixed the required field-name casing and added a regression test for the uppercase sample-status CSV headers. Commits: [1963ae4](https://github.com/markeetox/LUPITA/commit/1963ae401d1628405a1ca910076f9e642f79fd80) and [711e1af](https://github.com/markeetox/LUPITA/commit/711e1afe4f840f73c59b09eb8b06d949480bf9ec). Push-triggered validation is next; only after it passes should the workflow be manually rerun. No crosswalk interpretation, model change, or data export yet.
+
+
+## 2026-12-10 | NOAA SEFCRI workflow resilience
+
+The Yellowtail SEFCRI manual workflow now has a separate NOAA crosswalk-source acquisition stage that runs before the primary species CSV audit. Its boatlog-only mode can preserve boatlog version comparisons, sampling-point inventory and source hashes independently of the analysis-ready species CSV. The full candidate crosswalk remains gated on the primary audit's sample-status output. This separates recoverable research work from the source dependency without relaxing evidence requirements.
+
+Next: validate the new mode in push CI, manually run the workflow, and inspect the source artifact. If the primary CSV remains unavailable, continue with boatlog-version and metadata reconciliation only; do not infer fish presence, H/U suffix meaning, or PSU equivalence from that work.
