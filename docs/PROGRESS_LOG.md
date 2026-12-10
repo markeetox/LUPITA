@@ -2311,3 +2311,6 @@ Implemented a separate pre-audit acquisition stage in `south-florida-species-dat
 Added tests confirming boatlog diagnostics do not require the species audit directory and remain explicitly incomplete when a required boatlog version is absent. Test fixtures were corrected before validation. No scientific interpretation, identifier mapping, model behavior, species profile or data export changed.
 
 **Next:** verify push CI for the new independent acquisition path, then manually dispatch the workflow. Inspect the partial source artifact even if the NOAA species CSV returns 502 again.
+
+
+**Validation checkpoint:** focused audit run [#48598620671](https://github.com/markeetox/LUPITA/actions/runs/48598620671) passed **27/27 tests** after the CSV-writer fixture correction. Full Python CI [#48598382303](https://github.com/markeetox/LUPITA/actions/runs/48598382303) passed **546 tests, 0 failures, 115 warnings**. Both were push-triggered; live NOAA acquisition was skipped as intended. Next: manually dispatch the workflow and inspect the independent source artifact before evaluating the full candidate crosswalk.
