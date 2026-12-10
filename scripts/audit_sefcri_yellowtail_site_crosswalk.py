@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""Research-only NOAA SEFCRI site crosswalk diagnostics.
+
+Downloads the official 2014 100m boat log, accession sampling-point inventory,
+journal and relevant dictionaries. Tests candidate joins against the already
+audited analysis-ready SEFCRI table, but never normalizes or merges PSU IDs.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import math
+import re
+from collections import Counter, defaultdict
+from datetime import date
+from pathlib import Path
+
+import requests
+
+SOURCES = {
+    "boatlog": "https://www.ncei.noaa.gov/archive/accession/0156445/3.3/data/1-data/RAW_Data/SEFCRI/SEFCRI_Boatlog_100m_2014-boatlog_sefcri2014_100m_correct.csv",
+    "sampling_points": "https://www.ncei.noaa.gov/archive/accession/0156445/3.3/about/0156445_lonlat.txt",
+    "journal": "https://www.ncei.noaa.gov/archive/accession/0156445/3.3/about/journal.txt",
+    "strat_dictionary": "https://www.ncei.noaa.gov/archive/accession/0156445/3.3/data/1-data/Data_Documentation/CodeDictionary_Sept2018_STRAT.csv",
+    "raw_sample_dictionary": "https://www.ncei.noaa.gov/archive/accession/0156445/3.3/data/1-data/Data_Documentation/RawDataDictionary_Fish-Sample.csv",
+}
+SOUTH_FLORIDA_BOUNDS = {"west": -83.1036, "east": -79.9938, "south": 24.4318, "north": 27.18972}
+REQUIRED_BOATLOG = {"fieldid", "year", "month", "day", "siteid", "station_nr", "lat", "lon"}
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def download(url: str, path: Path, session=None) -> dict:
+    client = session or requests.Session()
+    response = client.get(url, stream=True, timeout=(20, 180))
+    response.raise_for_status()
+    digest = hashlib.sha256()
+    size = 0
+    with path.open("wb") as handle:
+        for chunk in response.iter_content(1024 * 1024):
+            if chunk:
+                handle.write(chunk)
+                digest.update(chunk)
+                size += len(chunk)
+    if not size:
+        raise RuntimeError(f"Empty NOAA source download: {url}")
+    return {"url": url, "bytes": size, "sha256": digest.hexdigest(),
+            "content_type": response.headers.get("Content-Type", "")}
+
+
+def normalized_columns(headers):
+    return {str(h).strip().casefold(): h for h in (headers or []) if h is not None}
+
+
+def parse_psu_stem(value: str):
+    """Return a candidate numeric stem for diagnostics only; never a canonical ID."""
+    match = re.fullmatch(r"(\d+)[HU]", (value or "").strip(), flags=re.IGNORECASE)
+    return match.group(1) if match else None
+
+
+def parse_sampling_points(path: Path) -> dict:
+    points = []
+    invalid = []
+    with path.open("r", encoding="utf-8-sig", errors="replace") as handle:
+        for line_number, line in enumerate(handle, start=1):
+            raw = line.strip()
+            if not raw:
+                continue
+            parts = re.split(r"[\s,]+", raw)
+            if len(parts) != 2:
+                invalid.append(line_number)
+                continue
+            try:
+                lon, lat = float(parts[0]), float(parts[1])
+            except ValueError:
+                invalid.append(line_number)
+                continue
+            if not (math.isfinite(lon) and math.isfinite(lat)):
+                invalid.append(line_number)
+                continue
+            points.append((lon, lat))
+    unique = set(points)
+    south_fl = [
+        (lon, lat) for lon, lat in points
+        if SOUTH_FLORIDA_BOUNDS["west"] <= lon <= SOUTH_FLORIDA_BOUNDS["east"]
+        and SOUTH_FLORIDA_BOUNDS["south"] <= lat <= SOUTH_FLORIDA_BOUNDS["north"]
+    ]
+    return {
+        "nonblank_lines_parsed": len(points),
+        "unique_coordinate_pairs": len(unique),
+        "duplicate_coordinate_rows": len(points) - len(unique),
+        "invalid_or_noncoordinate_lines": invalid[:100],
+        "invalid_or_noncoordinate_line_count": len(invalid),
+        "south_florida_bounds_matches": len(south_fl),
+        "coordinate_order": "longitude, latitude (per NOAA InPort description)",
+        "note": "This file is an accession sampling-point inventory. No PSU/site ID is supplied in its documented line format; point order is not treated as an identifier crosswalk.",
+    }
+
+
+def read_dict_rows(path: Path):
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        return reader.fieldnames or [], list(reader)
+
+
+def load_boatlog(path: Path):
+    headers, rows = read_dict_rows(path)
+    columns = normalized_columns(headers)
+    missing = REQUIRED_BOATLOG - set(columns)
+    if missing:
+        raise ValueError(f"NOAA boatlog schema missing fields {sorted(missing)}; headers={headers!r}")
+    normalized = []
+    for row_number, row in enumerate(rows, start=2):
+        item = {name: (row.get(columns[name]) or "").strip() for name in columns}
+        try:
+            site = str(int(float(item["siteid"])))
+            station = str(int(float(item["station_nr"])))
+            year, month, day = int(float(item["year"])), int(float(item["month"])), int(float(item["day"]))
+            sample_date = date(year, month, day).isoformat()
+            lat, lon = float(item["lat"]), float(item["lon"])
+        except (ValueError, TypeError) as exc:
+            raise ValueError(f"Invalid boatlog identity/coordinate at row {row_number}: {exc}") from exc
+        normalized.append({
+            "fieldid": item["fieldid"], "siteid": site, "station_nr": station,
+            "sample_date": sample_date, "lat": lat, "lon": lon,
+            "replicate_cd": item.get("replicate_cd", ""),
+        })
+    return headers, normalized
+
+
+def load_target_samples(path: Path):
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        required = {"PRIMARY_SAMPLE_UNIT", "YEAR", "MONTH", "DAY", "STATION_NR", "LAT_DEGREES", "LON_DEGREES"}
+        columns = normalized_columns(reader.fieldnames)
+        missing = required - set(columns)
+        if missing:
+            raise ValueError(f"Yellowtail SSU status file missing fields {sorted(missing)}")
+        output = []
+        for row in reader:
+            get = lambda name: (row.get(columns[name]) or "").strip()
+            sample_date = date(int(get("year")), int(get("month")), int(get("day"))).isoformat()
+            output.append({
+                "psu": get("primary_sample_unit"),
+                "psu_stem_candidate": parse_psu_stem(get("primary_sample_unit")),
+                "station_nr": str(int(float(get("station_nr")))),
+                "sample_date": sample_date,
+                "lat": float(get("lat_degrees")), "lon": float(get("lon_degrees")),
+            })
+    return output
+
+
+def candidate_crosswalk(targets, boatlog):
+    # Candidate only: NOAA defines siteid as a 4-digit grid ID and PSU as a
+    # separate analysis-ready field. Equality of numeric stems is tested, not assumed.
+    boat_by_key = defaultdict(list)
+    for row in boatlog:
+        boat_by_key[(row["siteid"], row["station_nr"], row["sample_date"])].append(row)
+    matched = []
+    unmatched = []
+    coordinate_deltas = []
+    for target in targets:
+        stem = target["psu_stem_candidate"]
+        key = (stem, target["station_nr"], target["sample_date"]) if stem else None
+        candidates = boat_by_key.get(key, []) if key else []
+        if not candidates:
+            unmatched.append(target["psu"])
+            continue
+        matched.append(target["psu"])
+        coordinate_deltas.append(min(
+            math.hypot(target["lat"] - item["lat"], target["lon"] - item["lon"])
+            for item in candidates
+        ))
+    return {
+        "candidate_join_rule": "numeric stem of PRIMARY_SAMPLE_UNIT equals boatlog siteid, plus exact STATION_NR and calendar date",
+        "target_ssu_rows": len(targets),
+        "target_rows_with_H_or_U_numeric_stem": sum(1 for x in targets if x["psu_stem_candidate"]),
+        "target_rows_matching_candidate_boatlog_key": len(matched),
+        "target_rows_not_matching_candidate_boatlog_key": len(unmatched),
+        "distinct_matched_literal_psus": len(set(matched)),
+        "distinct_unmatched_literal_psus": len(set(unmatched)),
+        "coordinate_delta_degrees_min": min(coordinate_deltas) if coordinate_deltas else None,
+        "coordinate_delta_degrees_median": sorted(coordinate_deltas)[len(coordinate_deltas)//2] if coordinate_deltas else None,
+        "coordinate_delta_degrees_max": max(coordinate_deltas) if coordinate_deltas else None,
+        "unmatched_psu_examples": sorted(set(unmatched))[:30],
+        "interpretation": "Exploratory key test only. A match does not define H/U suffix semantics or prove PSU equivalence; review source rows, identifier definitions, replicate structure and coordinates before accepting any crosswalk.",
+    }
+
+
+def audit(audit_dir: Path, output_dir: Path, session=None) -> dict:
+    source_dir = output_dir / "source"
+    source_dir.mkdir(parents=True, exist_ok=True)
+    downloads = {}
+    for key, url in SOURCES.items():
+        suffix = ".txt" if key in {"sampling_points", "journal"} else ".csv"
+        path = source_dir / f"{key}{suffix}"
+        downloads[key] = download(url, path, session=session)
+    boat_headers, boatlog = load_boatlog(source_dir / "boatlog.csv")
+    targets = load_target_samples(audit_dir / "yellowtail_2014_sefcri_sample_status.csv")
+    point_inventory = parse_sampling_points(source_dir / "sampling_points.txt")
+    _, strat_rows = read_dict_rows(source_dir / "strat_dictionary.csv")
+    _, sample_dict_rows = read_dict_rows(source_dir / "raw_sample_dictionary.csv")
+    journal_text = (source_dir / "journal.txt").read_text(encoding="utf-8-sig", errors="replace")
+    report = {
+        "purpose": "Research-only source inventory and candidate PSU/site crosswalk diagnostics",
+        "source_downloads": downloads,
+        "source_hashes": {
+            "analysis_ready_csv": sha256_file(audit_dir / "source" / "sefcri2014_dat2.csv"),
+            "boatlog_csv": sha256_file(source_dir / "boatlog.csv"),
+            "sampling_points": sha256_file(source_dir / "sampling_points.txt"),
+        },
+        "boatlog": {
+            "rows": len(boatlog),
+            "columns": boat_headers,
+            "distinct_siteid": len({r["siteid"] for r in boatlog}),
+            "distinct_station_site_date_keys": len({(r["siteid"], r["station_nr"], r["sample_date"]) for r in boatlog}),
+            "distinct_fieldid": len({r["fieldid"] for r in boatlog}),
+            "duplicate_fieldid_rows": len(boatlog) - len({r["fieldid"] for r in boatlog}),
+            "date_min": min((r["sample_date"] for r in boatlog), default=None),
+            "date_max": max((r["sample_date"] for r in boatlog), default=None),
+        },
+        "sampling_points": point_inventory,
+        "dictionaries": {
+            "strat_rows": len(strat_rows),
+            "strat_columns": list(strat_rows[0].keys()) if strat_rows else [],
+            "raw_sample_dictionary_rows": len(sample_dict_rows),
+            "raw_sample_dictionary_columns": list(sample_dict_rows[0].keys()) if sample_dict_rows else [],
+        },
+        "journal": {
+            "bytes": len(journal_text.encode("utf-8")),
+            "contains_terms": {
+                term: term.casefold() in journal_text.casefold()
+                for term in ["SEFCRI", "boatlog", "sampling", "site", "revision", "2014"]
+            },
+        },
+        "candidate_crosswalk": candidate_crosswalk(targets, boatlog),
+        "guardrails": {
+            "H_U_suffix_semantics_established": False,
+            "PSU_identifiers_normalized_or_merged": False,
+            "zero_only_ssus_validated_as_absence": False,
+            "production_eligible": False,
+            "data_branch_export": False,
+        },
+    }
+    (output_dir / "sefcri_yellowtail_site_crosswalk_diagnostics.json").write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--audit-dir", type=Path, required=True,
+                        help="Directory produced by audit_sefcri_yellowtail_2014.py")
+    parser.add_argument("--output-dir", type=Path, required=True)
+    args = parser.parse_args()
+    result = audit(args.audit_dir, args.output_dir)
+    print(json.dumps({
+        "boatlog_rows": result["boatlog"]["rows"],
+        "boatlog_distinct_siteid": result["boatlog"]["distinct_siteid"],
+        "sampling_points": result["sampling_points"]["nonblank_lines_parsed"],
+        "candidate_crosswalk": result["candidate_crosswalk"],
+        "guardrails": result["guardrails"],
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
