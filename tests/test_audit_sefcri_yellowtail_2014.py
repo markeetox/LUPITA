@@ -135,6 +135,29 @@ def test_audit_separates_positive_zero_and_missing_species_rows(tmp_path):
     }
 
 
+def test_audit_counts_primary_secondary_and_mixed_zero_positive_units(tmp_path):
+    source = tmp_path / "source.csv"
+    write_csv(source, [
+        row(1, 1, 123, "OCY_CHR", 1),
+        row(1, 1, 123, "OCY_CHR", 0),
+        row(1, 2, 123, "OCY_CHR", 0),
+        row(2, 1, 123, "OCY_CHR", 2),
+    ])
+    dictionary = {
+        "species_code": "OCY_CHR", "species_nr": "123",
+        "scientific_name": "Ocyurus chrysurus",
+        "common_name": "Yellowtail Snapper", "dictionary_matches": [],
+    }
+    summary = audit_csv(source, dictionary, tmp_path / "out")
+    counts = summary["counts"]
+    assert counts["unique_primary_sampling_units"] == 2
+    assert counts["unique_secondary_sampling_units"] == 3
+    assert counts["yellowtail_secondary_sampling_units_positive"] == 2
+    assert counts["yellowtail_secondary_sampling_units_zero_only"] == 1
+    assert counts["secondary_sampling_units_with_positive_and_zero_rows"] == 1
+    assert counts["zero_rows_in_positive_secondary_sampling_units"] == 1
+
+
 def test_audit_accepts_observed_northern_sefcri_coordinate(tmp_path):
     source = tmp_path / "source.csv"
     write_csv(source, [row(1, 1, 123, "OCY_CHR", 1, lat=27.18972, lon=-80.04268)])
