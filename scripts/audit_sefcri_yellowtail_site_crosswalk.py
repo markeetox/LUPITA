@@ -42,13 +42,13 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def build_session(retry_total: int = 6, backoff_factor: float = 2) -> requests.Session:
-    """Build a NOAA-friendly session with configurable, bounded retries."""
+def build_session(retry_total: int | None = None, backoff_factor: float = 2) -> requests.Session:
+    """Build a NOAA-friendly session with default or explicitly bounded retries."""
     retry = Retry(
-        total=retry_total,
-        connect=retry_total,
-        read=retry_total,
-        status=retry_total,
+        total=6 if retry_total is None else retry_total,
+        connect=6 if retry_total is None else retry_total,
+        read=4 if retry_total is None else retry_total,
+        status=5 if retry_total is None else retry_total,
         backoff_factor=backoff_factor,
         status_forcelist=(429, 500, 502, 503, 504),
         allowed_methods=frozenset({"GET"}),
