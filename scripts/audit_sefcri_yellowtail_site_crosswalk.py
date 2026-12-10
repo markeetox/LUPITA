@@ -12,6 +12,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import re
 from collections import Counter, defaultdict
 from datetime import date
@@ -70,14 +71,20 @@ def download(url: str, path: Path, session=None) -> dict:
     response.raise_for_status()
     digest = hashlib.sha256()
     size = 0
-    with path.open("wb") as handle:
-        for chunk in response.iter_content(1024 * 1024):
-            if chunk:
-                handle.write(chunk)
-                digest.update(chunk)
-                size += len(chunk)
-    if not size:
-        raise RuntimeError(f"Empty NOAA source download: {url}")
+    temporary_path = path.with_name(path.name + ".part")
+    try:
+        with temporary_path.open("wb") as handle:
+            for chunk in response.iter_content(1024 * 1024):
+                if chunk:
+                    handle.write(chunk)
+                    digest.update(chunk)
+                    size += len(chunk)
+        if not size:
+            raise RuntimeError(f"Empty NOAA source download: {url}")
+        os.replace(temporary_path, path)
+    except Exception:
+        temporary_path.unlink(missing_ok=True)
+        raise
     return {"url": url, "bytes": size, "sha256": digest.hexdigest(),
             "content_type": response.headers.get("Content-Type", "")}
 
@@ -424,6 +431,95 @@ def compare_boatlog_versions(intermediate_path: Path, final_path: Path) -> dict:
     }
 
 
+
+def build_boatlog_source_diagnostics(source_dir: Path, acquisition: dict) -> dict:
+    """Build source-only diagnostics without requiring the analysis-ready fish CSV."""
+    boat_path = source_dir / "boatlog.csv"
+    intermediate_path = source_dir / "intermediate_boatlog.csv"
+    report = {
+        "purpose": "Research-only NOAA boatlog source acquisition and version comparison; no fish observations or PSU/site crosswalk.",
+        "source_acquisition": acquisition,
+        "boatlog": None,
+        "intermediate_vs_final_boatlog": None,
+        "sampling_points": None,
+        "guardrails": {
+            "analysis_ready_species_csv_required": False,
+            "candidate_crosswalk_performed": False,
+            "H_U_suffix_semantics_established": False,
+            "PSU_identifiers_normalized_or_merged": False,
+            "production_eligible": False,
+            "data_branch_export": False,
+        },
+    }
+    if boat_path.is_file():
+        headers, rows = load_boatlog(boat_path)
+        report["boatlog"] = {
+            "rows": len(rows),
+            "columns": headers,
+            "distinct_siteid": len({row["siteid"] for row in rows}),
+            "distinct_station_site_date_keys": len({
+                (row["siteid"], row["station_nr"], row["sample_date"]) for row in rows
+            }),
+            "distinct_fieldid": len({row["fieldid"] for row in rows}),
+            "duplicate_fieldid_rows": len(rows) - len({row["fieldid"] for row in rows}),
+            "identity_diagnostics": boatlog_identity_diagnostics(rows),
+            "date_min": min((row["sample_date"] for row in rows), default=None),
+            "date_max": max((row["sample_date"] for row in rows), default=None),
+            "sha256": sha256_file(boat_path),
+        }
+    if boat_path.is_file() and intermediate_path.is_file():
+        report["intermediate_vs_final_boatlog"] = compare_boatlog_versions(
+            intermediate_path, boat_path
+        )
+        report["intermediate_vs_final_boatlog"]["source_sha256"] = {
+            "intermediate": sha256_file(intermediate_path),
+            "final": sha256_file(boat_path),
+        }
+    points_path = source_dir / "sampling_points.txt"
+    if points_path.is_file():
+        report["sampling_points"] = {
+            **parse_sampling_points(points_path),
+            "sha256": sha256_file(points_path),
+        }
+    return report
+
+
+def acquire_boatlog_sources(output_dir: Path, session=None) -> dict:
+    """Acquire crosswalk source material independently of the Yellowtail species CSV."""
+    source_dir = output_dir / "source"
+    source_dir.mkdir(parents=True, exist_ok=True)
+    client = session or build_session()
+    acquisition = {}
+    for key, url in SOURCES.items():
+        suffix = ".txt" if key in {"sampling_points", "journal"} else ".csv"
+        path = source_dir / f"{key}{suffix}"
+        try:
+            if path.is_file() and path.stat().st_size:
+                acquisition[key] = {
+                    "url": url, "status": "reused_existing_file",
+                    "bytes": path.stat().st_size, "sha256": sha256_file(path),
+                }
+            else:
+                acquisition[key] = {"status": "downloading", **download(url, path, session=client)}
+        except Exception as exc:
+            acquisition[key] = {
+                "url": url, "status": "failed",
+                "error_type": type(exc).__name__, "error": str(exc)[:1000],
+            }
+    report = build_boatlog_source_diagnostics(source_dir, acquisition)
+    report["source_hashes"] = {
+        key: value.get("sha256")
+        for key, value in acquisition.items() if value.get("sha256")
+    }
+    report["acquisition_complete"] = all(
+        value.get("status") in {"downloading", "reused_existing_file"}
+        for value in acquisition.values()
+    )
+    (output_dir / "boatlog_source_acquisition.json").write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+    )
+    return report
+
 def audit(audit_dir: Path, output_dir: Path, session=None) -> dict:
     source_dir = output_dir / "source"
     source_dir.mkdir(parents=True, exist_ok=True)
@@ -432,7 +528,13 @@ def audit(audit_dir: Path, output_dir: Path, session=None) -> dict:
     for key, url in SOURCES.items():
         suffix = ".txt" if key in {"sampling_points", "journal"} else ".csv"
         path = source_dir / f"{key}{suffix}"
-        downloads[key] = download(url, path, session=client)
+        if path.is_file() and path.stat().st_size:
+            downloads[key] = {
+                "url": url, "bytes": path.stat().st_size,
+                "sha256": sha256_file(path), "reused": True,
+            }
+        else:
+            downloads[key] = download(url, path, session=client)
     boat_headers, boatlog = load_boatlog(source_dir / "boatlog.csv")
     boatlog_version_comparison = compare_boatlog_versions(
         source_dir / "intermediate_boatlog.csv", source_dir / "boatlog.csv"
@@ -494,10 +596,24 @@ def audit(audit_dir: Path, output_dir: Path, session=None) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--audit-dir", type=Path, required=True,
+    parser.add_argument("--audit-dir", type=Path,
                         help="Directory produced by audit_sefcri_yellowtail_2014.py")
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--boatlog-only", action="store_true",
+                        help="Acquire and compare NOAA crosswalk sources without the species CSV")
     args = parser.parse_args()
+    if args.boatlog_only:
+        result = acquire_boatlog_sources(args.output_dir)
+        print(json.dumps({
+            "acquisition_complete": result["acquisition_complete"],
+            "source_acquisition": result["source_acquisition"],
+            "boatlog": result["boatlog"],
+            "intermediate_vs_final_boatlog": result["intermediate_vs_final_boatlog"],
+            "guardrails": result["guardrails"],
+        }, indent=2))
+        return
+    if args.audit_dir is None:
+        parser.error("--audit-dir is required unless --boatlog-only is used")
     result = audit(args.audit_dir, args.output_dir)
     print(json.dumps({
         "boatlog_rows": result["boatlog"]["rows"],
