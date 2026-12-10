@@ -64,3 +64,10 @@ def test_boatlog_schema_mismatch_is_actionable(tmp_path):
     path.write_text("siteid,lat,lon\n3001,26.1,-80.1\n", encoding="utf-8")
     with pytest.raises(ValueError, match="schema missing fields"):
         load_boatlog(path)
+
+
+def test_boatlog_preserves_four_digit_siteid_leading_zero(tmp_path):
+    path = tmp_path / "boatlog.csv"
+    path.write_text("fieldid,siteid,STATION_NR,Year,Month,Day,lat,lon\\n00011,0011,2,2014,6,12,26.1,-80.1\\n", encoding="utf-8")
+    _, rows = load_boatlog(path)
+    assert rows[0]["siteid"] == "0011"
