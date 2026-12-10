@@ -42,17 +42,17 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def build_session() -> requests.Session:
-    """Build a NOAA-friendly session that retries transient archive disconnects."""
+def build_session(retry_total: int = 6, backoff_factor: float = 2) -> requests.Session:
+    """Build a NOAA-friendly session with configurable, bounded retries."""
     retry = Retry(
-        total=6,
-        connect=6,
-        read=4,
-        status=5,
-        backoff_factor=2,
+        total=retry_total,
+        connect=retry_total,
+        read=retry_total,
+        status=retry_total,
+        backoff_factor=backoff_factor,
         status_forcelist=(429, 500, 502, 503, 504),
         allowed_methods=frozenset({"GET"}),
-        respect_retry_after_header=True,
+        respect_retry_after_header=False,
         raise_on_status=False,
     )
     adapter = HTTPAdapter(max_retries=retry, pool_connections=4, pool_maxsize=4)
@@ -65,9 +65,9 @@ def build_session() -> requests.Session:
     return client
 
 
-def download(url: str, path: Path, session=None) -> dict:
+def download(url: str, path: Path, session=None, timeout=(30, 240)) -> dict:
     client = session or build_session()
-    response = client.get(url, stream=True, timeout=(30, 240))
+    response = client.get(url, stream=True, timeout=timeout)
     response.raise_for_status()
     digest = hashlib.sha256()
     size = 0
@@ -484,12 +484,44 @@ def build_boatlog_source_diagnostics(source_dir: Path, acquisition: dict) -> dic
     return report
 
 
+def _write_boatlog_acquisition_report(output_dir: Path, source_dir: Path, acquisition: dict) -> dict:
+    report = build_boatlog_source_diagnostics(source_dir, acquisition)
+    report["source_hashes"] = {
+        key: value.get("sha256")
+        for key, value in acquisition.items() if value.get("sha256")
+    }
+    report["acquisition_complete"] = all(
+        value.get("status") in {"downloaded", "reused_existing_file"}
+        for value in acquisition.values()
+    )
+    report["acquisition_progress"] = {
+        "sources_total": len(SOURCES),
+        "sources_finished": sum(
+            value.get("status") in {"downloaded", "reused_existing_file", "failed"}
+            for value in acquisition.values()
+        ),
+        "sources_succeeded": sum(
+            value.get("status") in {"downloaded", "reused_existing_file"}
+            for value in acquisition.values()
+        ),
+    }
+    destination = output_dir / "boatlog_source_acquisition.json"
+    temporary = destination.with_name(destination.name + ".tmp")
+    temporary.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    os.replace(temporary, destination)
+    return report
+
+
 def acquire_boatlog_sources(output_dir: Path, session=None) -> dict:
-    """Acquire crosswalk source material independently of the Yellowtail species CSV."""
+    """Acquire crosswalk sources independently and checkpoint after every source."""
     source_dir = output_dir / "source"
     source_dir.mkdir(parents=True, exist_ok=True)
-    client = session or build_session()
-    acquisition = {}
+    client = session or build_session(retry_total=1, backoff_factor=0.5)
+    acquisition = {
+        key: {"url": url, "status": "pending"}
+        for key, url in SOURCES.items()
+    }
+    report = _write_boatlog_acquisition_report(output_dir, source_dir, acquisition)
     for key, url in SOURCES.items():
         suffix = ".txt" if key in {"sampling_points", "journal"} else ".csv"
         path = source_dir / f"{key}{suffix}"
@@ -500,24 +532,14 @@ def acquire_boatlog_sources(output_dir: Path, session=None) -> dict:
                     "bytes": path.stat().st_size, "sha256": sha256_file(path),
                 }
             else:
-                acquisition[key] = {"status": "downloading", **download(url, path, session=client)}
+                result = download(url, path, session=client, timeout=(20, 90))
+                acquisition[key] = {"status": "downloaded", **result}
         except Exception as exc:
             acquisition[key] = {
                 "url": url, "status": "failed",
                 "error_type": type(exc).__name__, "error": str(exc)[:1000],
             }
-    report = build_boatlog_source_diagnostics(source_dir, acquisition)
-    report["source_hashes"] = {
-        key: value.get("sha256")
-        for key, value in acquisition.items() if value.get("sha256")
-    }
-    report["acquisition_complete"] = all(
-        value.get("status") in {"downloading", "reused_existing_file"}
-        for value in acquisition.values()
-    )
-    (output_dir / "boatlog_source_acquisition.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
-    )
+        report = _write_boatlog_acquisition_report(output_dir, source_dir, acquisition)
     return report
 
 def audit(audit_dir: Path, output_dir: Path, session=None) -> dict:
