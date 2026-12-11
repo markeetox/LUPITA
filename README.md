@@ -379,3 +379,9 @@ Manual workflow [#48319311904](https://github.com/markeetox/LUPITA/actions/runs/
 
 
 The service-discovery artifact was reviewed in workflow [#48319311904](https://github.com/markeetox/LUPITA/actions/runs/48319311904). The FWC layer is now resolved and a bounded South Florida extractor is integrated into the manual workflow. Focused extraction tests passed in [#48319680823](https://github.com/markeetox/LUPITA/actions/runs/48319680823); full Python CI [#754](https://github.com/markeetox/LUPITA/actions/runs/48319664634) passed 468 tests. Feature extraction is the next manual run; no FWC feature records have yet been downloaded or promoted.
+
+## NOAA Yellowtail SEFCRI 2014 identifier reconciliation | 2026-12-11
+
+The recovered research artifact now has a documented source-level identifier review. NOAA defines PSU, SSU/station, and diver replicate roles, but does not define the H/U suffixes found in the 2014 analysis-ready PSU values. The final boatlog has 308 site IDs, matching the 2014 SEFCRI report's 308 sampled sites, while three boatlog IDs (3291, 3313, 3900) have no matching numeric stem in the analysis-ready table. All 1,213 final boatlog `fieldid` values are six characters despite NOAA's five-character metadata description. These discrepancies remain open; no identifiers were normalized and no fish-presence or production conclusions were drawn.
+
+See [the detailed Yellowtail SEFCRI reconciliation note](docs/YELLOWTAIL_SEFCRI_2014_RECONCILIATION_2026-12-10.md). The audit remains research-only with no `data` branch export.
