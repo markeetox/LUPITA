@@ -350,8 +350,25 @@ def run(output_dir: Path, session=None) -> dict:
     source_dir.mkdir(parents=True, exist_ok=True)
     csv_path = source_dir / "sefcri2014_dat2.csv"
     dictionary_path = source_dir / "CodeDictionary_Sept2018_SPECIES.csv"
-    csv_download = download_file(CSV_URL, csv_path, session=session)
-    dictionary_download = download_file(SPECIES_DICTIONARY_URL, dictionary_path, session=session)
+    def source_record(url: str, path: Path) -> dict:
+        if path.is_file() and path.stat().st_size:
+            with path.open("rb") as handle:
+                preview = handle.read(2048).decode("utf-8-sig", errors="replace")
+            return {
+                "url": url,
+                "bytes": path.stat().st_size,
+                "sha256": sha256_file(path),
+                "content_type": "",
+                "content_disposition": "",
+                "first_2kb_preview": preview,
+                "status": "reused_existing_file",
+            }
+        record = download_file(url, path, session=session)
+        record["status"] = "downloaded"
+        return record
+
+    csv_download = source_record(CSV_URL, csv_path)
+    dictionary_download = source_record(SPECIES_DICTIONARY_URL, dictionary_path)
     download_manifest = {
         "ncei_accession": NCEI_ACCESSION,
         "csv_download": csv_download,
