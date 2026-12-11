@@ -1,3 +1,7 @@
+## 2026-12-11 | Preserve NOAA raw-archive acquisition failures
+
+Run [#48781221905](https://github.com/markeetox/LUPITA/actions/runs/48781221905) confirmed the raw archive workflow's four tests pass but NOAA NCEI returned HTTP 502 during the full archive request. No archive or artifact was produced. Added a failure manifest (`raw_archive_acquisition_failure.json`) that records the failed acquisition, endpoint, exception/HTTP diagnostics when available, retry policy and research-only guardrails, while preserving the failed process exit status. Added a regression test. This lets the existing always-run artifact upload retain diagnostic evidence on future failed attempts. Validation is pending. No scientific interpretation or production data changed.
+
 ## 2026-12-10 | NOAA crosswalk inspected: 605/605 candidate SSU keys matched
 
 Manual run [#48575334204](https://github.com/markeetox/LUPITA/actions/runs/48575334204) completed successfully. All 19 focused tests passed. Artifact 16418584015: 2,094,468 bytes, SHA-256 `c3de586282aac646031abb865210b9f059b67d79d072779d48763aa0628277dc`. It contains the Yellowtail audit, crosswalk JSON, and five acquired NOAA sources with hashes.
