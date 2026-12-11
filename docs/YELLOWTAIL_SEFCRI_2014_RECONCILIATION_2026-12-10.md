@@ -307,3 +307,94 @@ NOAA InPort item 37108 describes the intermediate SEFCRI boatlog as a processing
 The new comparator inventories actual row counts and headers. If both versions expose fieldid, it reports exact shared/unique field-ID counts and compares common-column values for unique shared IDs. It reports changed fields and a bounded set of examples. If either schema lacks fieldid, it falls back to schema/row inventory rather than inventing a join. No field-ID parsing, site/station/replicate reconstruction, row-order matching, or authoritative-version selection is performed.
 
 **Pending:** CI validation and a fresh manual NOAA acquisition. The actual intermediate file contents have not yet been inspected in this session; no claims are made about whether the nine unmatched keys or three site IDs appear in that version. Existing crosswalk and all production/data-export guardrails remain unchanged.
+
+## 13. 2026-12-11 | NOAA identifier reconciliation: authoritative definitions and remaining gaps
+
+Research was expanded using the uploaded artifact from manual workflow [#48687723902](https://github.com/markeetox/LUPITA/actions/runs/48687723902), artifact ID `16476815390`, plus NOAA InPort metadata and the SEFCRI 2012–2016 methods report.
+
+### 13.1 What NOAA actually defines
+
+The NOAA InPort record for the 2014 analysis-ready table (item 66420) defines:
+- `PRIMARY_SAMPLE_UNIT`: primary sampling unit.
+- `STATION_NR`: secondary sampling unit within a primary sampling unit.
+- `LAT_DEGREES`, `LON_DEGREES`, and `DEPTH`: SSU-level attributes.
+- `NUM`: number of individuals of a given species and length observed in an SSU.
+
+Source: https://www.fisheries.noaa.gov/inport/item/66420
+
+The corrected 2014 boatlog (item 37118) defines:
+- `siteid`: four-digit site ID referring to a randomly allocated grid.
+- `STATION_NR`: station/stage number in a two-stage survey design.
+- `REPLICATE_CD`: diver number for one of two divers in a buddy pair; allowed values include A, B, and rarely C.
+- `fieldid`: described as a five-character concatenation of site ID, station and replicate.
+
+Source: https://www.fisheries.noaa.gov/inport/item/37118
+
+The intermediate boatlog (item 37108) repeats the five-character `fieldid` description and says it is an intermediate processing version of the corrected 100 m boatlog. Its download was unavailable in the latest cached run, so no intermediate/final file comparison is available.
+
+Source: https://www.fisheries.noaa.gov/inport/item/37108
+
+The 2018 SEFCRI analysis-ready table metadata (item 66509) describes `PRIMARY_SAMPLE_UNIT` as **Character**, while the 2014 table metadata (item 66420) calls it **Numeric**. This is a schema-description contrast only. The 2018 metadata still does not define the 2014 H/U suffixes.
+
+Source: https://www.fisheries.noaa.gov/inport/item/66509
+
+### 13.2 The six-character fieldid discrepancy is confirmed
+
+In the supplied final corrected 2014 boatlog:
+- 1,213 rows were examined.
+- All 1,213 `fieldid` values have six characters.
+- All 1,213 equal the concatenation of the four-character `siteid`, one-character `STATION_NR`, and one-character `REPLICATE_CD`.
+- There are 614 unique site/station/date keys, with 599 keys having A/B diver records and 15 keys having only A.
+- No duplicate `fieldid` values were found.
+
+The NOAA metadata description says five characters, but the observed six-character structure is internally consistent with the actual columns. Do not truncate, rewrite, or use a five-character assumption in a join. Preserve the raw field and its components separately.
+
+### 13.3 H/U suffix: still unresolved
+
+The artifact's analysis-ready data contains:
+- 339 distinct literal `PRIMARY_SAMPLE_UNIT` strings: 304 ending in U and 35 ending in H.
+- 305 distinct numeric stems after removing the final letter.
+- 34 stems with both H and U forms; each pair occurs on the same date and has different station numbers.
+- 29 paired stems have H at station 2 and U at station 1; five have H at station 1 and U at station 2.
+- One H-suffixed stem has no U counterpart.
+
+The SEFCRI methods report explains the two-stage sampling structure: 100 m grid cells are PSUs/sites; each PSU is divided into four 50 × 50 m cells; two SSUs are selected; the SSU is the diver sampling location. This explains why station number is meaningful within a PSU, but it does **not** define H or U.
+
+Source: https://floridadep.gov/sites/default/files/SEFCRI_FIA_5_Year_Summary_%20Report-FINAL_1.pdf
+
+No authoritative source located in this review defines H/U. The suffixes must remain literal parts of the identifiers. Do not strip them, merge H/U pairs, infer habitat classes from them, or promote the 305 numeric stems as a corrected PSU denominator.
+
+### 13.4 Three boatlog site IDs absent from the analysis-ready table
+
+The final boatlog has 308 distinct four-digit `siteid` values. The 2012–2016 SEFCRI report also states that 308 PSUs/sites were sampled in 2014. The analysis-ready table contains only 305 distinct numeric stems, leaving three boatlog site IDs with no corresponding PSU stem in the analysis-ready table:
+
+| siteid | Date | Stations | Boatlog map habitat | Notes |
+|---|---|---|---|---|
+| 3291 | 2014-10-21 | 1, 2 | SAND | Both stations have boatlog records; mapped habitat is unconsolidated sediment. |
+| 3313 | 2014-08-29 | 1, 2 | DPRC | Both stations have boatlog records; no corresponding analysis-ready PSU stem. |
+| 3900 | 2014-09-16 | 1, 2 | DPRC | Station 1 has the comment “REPEAT WITH FWC”; station 2 comment is blank. |
+
+These observations do not explain why the sites are absent from the analysis-ready data. In particular, the comment on site 3900 is not enough to conclude that the site was a duplicate, excluded, or otherwise invalid. Site 3291's SAND map-habitat code is not proof of why it was omitted. The two DPRC sites are also unexplained.
+
+The 308 boatlog site IDs and 308 report-level sampled sites agree as counts, but this does not reconcile the three site IDs absent from the analysis-ready table. Keep the 320-site figure from the broader NOAA accession abstract as a separate scope/count until NOAA clarifies its denominator.
+
+### 13.5 A source-availability limitation
+
+The InPort hierarchy for the 2014 accession lists the SEFCRI analysis-ready table and SEFCRI boatlogs, along with raw sample/species tables for Dry Tortugas and Florida Keys. It does not list a corresponding SEFCRI raw fish sample/species table that would let us independently trace the three sites or decode the PSU suffixes from raw sample records.
+
+Hierarchy: https://www.fisheries.noaa.gov/inport/hierarchy/1631/details?select=1631
+
+This is the main evidence gap. The published analysis-ready file, boatlog, metadata, sampling-point inventory, and methods report support the diagnostics above, but not the missing identifier semantics or the reasons for the three site omissions.
+
+### 13.6 Current reconciliation decision and next action
+
+- The candidate crosswalk remains exploratory: 605/605 SSU keys match by numeric stem + station + date, but this is not approval to merge PSU identifiers.
+- H/U meanings remain unknown; identifiers stay literal.
+- The six-character `fieldid` observation is recorded without rewriting NOAA's source.
+- The three missing site IDs remain unresolved, not assumed to be invalid or unsampled.
+- Zero-only SSUs remain unvalidated non-detections, not confirmed absences.
+- No species profiles, production model inputs, factors, weights, scoring, predictions, APIs, or `data` branch exports changed.
+
+Next evidence step: request clarification from the NOAA/NCEI data steward or original data provider on (1) the H/U suffix definitions, (2) why 3291, 3313, and 3900 are absent from `sefcri2014_dat2.csv`, and (3) the six-character `fieldid` versus five-character metadata description. Ask for the original SEFCRI sample/verification table or an authoritative crosswalk if it exists. Until then, the crosswalk stays research-only.
+
+**Interpretation status:** candidate join reproducible; site count partially reconciled; H/U semantics unresolved; three site omissions unresolved; zero-only SSU validation unresolved; production eligibility false.
