@@ -219,7 +219,7 @@ def run(output_dir: Path, url: str = ARCHIVE_URL) -> dict:
             },
         }
         (output_dir / "raw_archive_acquisition_failure.json").write_text(
-            json.dumps(failure, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+            json.dumps(failure, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
         raise
     try:
@@ -239,7 +239,7 @@ def run(output_dir: Path, url: str = ARCHIVE_URL) -> dict:
         },
     }
     (output_dir / "raw_archive_inventory.json").write_text(
-        json.dumps(manifest, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     return manifest
 
