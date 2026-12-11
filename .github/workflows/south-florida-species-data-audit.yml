@@ -10,10 +10,16 @@ on:
       - "tests/test_audit_sefcri_yellowtail_2014.py"
       - "scripts/audit_sefcri_yellowtail_site_crosswalk.py"
       - "tests/test_audit_sefcri_yellowtail_site_crosswalk.py"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      source_artifact_run_id:
+        description: "Prior successful audit run containing verified source files"
+        required: false
+        default: "48575334204"
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: south-florida-yellowtail-sefcri-audit
@@ -34,6 +40,20 @@ jobs:
         run: python -m pip install "requests>=2.31,<3" "pytest>=8,<9"
       - name: Test research-only Yellowtail and site crosswalk audits
         run: python -m pytest -q tests/test_audit_sefcri_yellowtail_2014.py tests/test_audit_sefcri_yellowtail_site_crosswalk.py
+      - name: Restore previously verified NOAA source snapshot
+        if: github.event_name == 'workflow_dispatch' && inputs.source_artifact_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: yellowtail-sefcri-2014-audit
+          run-id: ${{ inputs.source_artifact_run_id }}
+          github-token: ${{ github.token }}
+          path: artifacts/prior-source-snapshot
+      - name: Seed local source cache from prior audit artifact
+        if: github.event_name == 'workflow_dispatch' && inputs.source_artifact_run_id != ''
+        run: |
+          mkdir -p artifacts/yellowtail-sefcri-2014/source artifacts/yellowtail-sefcri-crosswalk/source
+          cp -n artifacts/prior-source-snapshot/yellowtail-sefcri-2014/source/* artifacts/yellowtail-sefcri-2014/source/
+          cp -n artifacts/prior-source-snapshot/yellowtail-sefcri-crosswalk/source/* artifacts/yellowtail-sefcri-crosswalk/source/
       - name: Acquire NOAA boatlog sources independently of species CSV
         if: github.event_name == 'workflow_dispatch'
         run: python scripts/audit_sefcri_yellowtail_site_crosswalk.py --boatlog-only --output-dir artifacts/yellowtail-sefcri-crosswalk
