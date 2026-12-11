@@ -375,7 +375,7 @@ def run(output_dir: Path, session=None) -> dict:
         "species_dictionary_download": dictionary_download,
     }
     (output_dir / "source-download-manifest.json").write_text(
-        json.dumps(download_manifest, indent=2, sort_keys=True) + "\\n",
+        json.dumps(download_manifest, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
     dictionary = load_yellowtail_codes(dictionary_path)
