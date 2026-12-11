@@ -378,13 +378,27 @@ These observations do not explain why the sites are absent from the analysis-rea
 
 The 308 boatlog site IDs and 308 report-level sampled sites agree as counts, but this does not reconcile the three site IDs absent from the analysis-ready table. Keep the 320-site figure from the broader NOAA accession abstract as a separate scope/count until NOAA clarifies its denominator.
 
-### 13.5 A source-availability limitation
+### 13.5 Raw SEFCRI files are referenced inside the archive, despite missing child records
 
-The InPort hierarchy for the 2014 accession lists the SEFCRI analysis-ready table and SEFCRI boatlogs, along with raw sample/species tables for Dry Tortugas and Florida Keys. It does not list a corresponding SEFCRI raw fish sample/species table that would let us independently trace the three sites or decode the PSU suffixes from raw sample records.
+The 2014 InPort hierarchy does not list individual SEFCRI raw fish sample/species/substrate tables as child records. However, the accession's own `journal.txt` (included in the recovered source artifact) explicitly describes:
 
-Hierarchy: https://www.fisheries.noaa.gov/inport/hierarchy/1631/details?select=1631
+`DataArchivePackage/DataArchivePackage/RAW_Data/SEFCRI/`
 
-This is the main evidence gap. The published analysis-ready file, boatlog, metadata, sampling-point inventory, and methods report support the diagnostics above, but not the missing identifier semantics or the reasons for the three site omissions.
+as the directory containing raw data collected in the Southeast Florida Coral Reef Initiative region. The journal says those files were preserved in their original format in the earlier archive description and converted to archival file format in the later package description. Therefore, the earlier conclusion that the 2014 accession has no SEFCRI raw tables was too strong: the files may be present inside the complete 115.736 MB version 3.3 archive even though they are not separately represented as InPort child records.
+
+The recovered workflow artifact contains the journal and selected dictionaries, not the complete archive or the contents of this raw directory. We have not yet confirmed the exact filenames, schemas, row counts, or whether the raw tables contain the records needed to resolve H/U and the three unmatched sites.
+
+Sources:
+- 2014 accession InPort record and archive package: https://www.fisheries.noaa.gov/inport/item/35417
+- Accession journal, archive version 3.3: included in the recovered run #48687723902 artifact.
+- InPort hierarchy: https://www.fisheries.noaa.gov/inport/hierarchy/1631/details?select=1631
+
+A related but separate lead exists in the 2016 fish accession 0169400. Its published raw SEFCRI directory lists sample, species, substrate, boatlog, and three `verify_4_psu` files. The 2016 metadata says raw and verification datasets were used to create the analysis-ready datasets and recommends that users interested in raw data contact the submitter before using them. This is a different survey year and cannot define 2014 identifiers by itself, but it may help us understand the provider's verification workflow. The 2014 accession identifies Jeremiah Blondeau as data steward and point of contact.
+
+Sources:
+- 2016 fish accession: https://www.fisheries.noaa.gov/inport/item/66424
+- 2016 raw SEFCRI directory inventory: https://www.fisheries.noaa.gov/inport/item/66445
+- 2014 data steward/contact: https://www.fisheries.noaa.gov/inport/item/35417
 
 ### 13.6 Current reconciliation decision and next action
 
@@ -395,6 +409,6 @@ This is the main evidence gap. The published analysis-ready file, boatlog, metad
 - Zero-only SSUs remain unvalidated non-detections, not confirmed absences.
 - No species profiles, production model inputs, factors, weights, scoring, predictions, APIs, or `data` branch exports changed.
 
-Next evidence step: request clarification from the NOAA/NCEI data steward or original data provider on (1) the H/U suffix definitions, (2) why 3291, 3313, and 3900 are absent from `sefcri2014_dat2.csv`, and (3) the six-character `fieldid` versus five-character metadata description. Ask for the original SEFCRI sample/verification table or an authoritative crosswalk if it exists. Until then, the crosswalk stays research-only.
+**Next step:** manually dispatch the new [NOAA SEFCRI 2014 raw archive inventory workflow](https://github.com/markeetox/LUPITA/actions/workflows/noaa-sefcri-2014-raw-archive.yml). It downloads the published 0156445 version 3.3 archive, inventories its members, and selectively extracts the SEFCRI raw directory plus fish data dictionaries and relevant original source files. It records archive and extracted-file hashes and does not modify the analysis-ready CSV, production inputs, or the `data` branch. After inspecting the artifact, determine whether raw sample/species/substrate/verification rows provide an authoritative link for H/U or the three unmatched sites. If the archive still lacks the needed evidence, ask the NOAA data steward for the original verification/crosswalk documentation.
 
-**Interpretation status:** candidate join reproducible; site count partially reconciled; H/U semantics unresolved; three site omissions unresolved; zero-only SSU validation unresolved; production eligibility false.
+**Interpretation status:** candidate join reproducible; site count partially reconciled; archive raw-data availability newly identified but not yet inspected; H/U semantics unresolved; three site omissions unresolved; zero-only SSU validation unresolved; production eligibility false.
