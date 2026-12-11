@@ -553,13 +553,38 @@ def audit(audit_dir: Path, output_dir: Path, session=None) -> dict:
         if path.is_file() and path.stat().st_size:
             downloads[key] = {
                 "url": url, "bytes": path.stat().st_size,
-                "sha256": sha256_file(path), "reused": True,
+                "sha256": sha256_file(path), "status": "reused_existing_file",
             }
         else:
-            downloads[key] = download(url, path, session=client)
+            try:
+                downloads[key] = {"status": "downloaded", **download(url, path, session=client)}
+            except Exception as exc:
+                downloads[key] = {
+                    "url": url, "status": "failed",
+                    "error_type": type(exc).__name__, "error": str(exc)[:1000],
+                }
+
+    required_sources = {
+        "boatlog", "sampling_points", "journal",
+        "strat_dictionary", "raw_sample_dictionary",
+    }
+    missing_required = sorted(
+        key for key in required_sources
+        if downloads.get(key, {}).get("status") == "failed"
+        or not (source_dir / (f"{key}.txt" if key in {"sampling_points", "journal"} else f"{key}.csv")).is_file()
+    )
+    if missing_required:
+        raise RuntimeError(
+            "Required NOAA crosswalk sources are unavailable: "
+            + ", ".join(missing_required)
+        )
+
     boat_headers, boatlog = load_boatlog(source_dir / "boatlog.csv")
-    boatlog_version_comparison = compare_boatlog_versions(
-        source_dir / "intermediate_boatlog.csv", source_dir / "boatlog.csv"
+    intermediate_path = source_dir / "intermediate_boatlog.csv"
+    boatlog_version_comparison = (
+        compare_boatlog_versions(intermediate_path, source_dir / "boatlog.csv")
+        if intermediate_path.is_file() and intermediate_path.stat().st_size
+        else None
     )
     targets = load_target_samples(audit_dir / "yellowtail_2014_sefcri_sample_status.csv")
     point_inventory = parse_sampling_points(source_dir / "sampling_points.txt")
@@ -572,7 +597,9 @@ def audit(audit_dir: Path, output_dir: Path, session=None) -> dict:
         "source_hashes": {
             "analysis_ready_csv": sha256_file(audit_dir / "source" / "sefcri2014_dat2.csv"),
             "boatlog_csv": sha256_file(source_dir / "boatlog.csv"),
-            "intermediate_boatlog_csv": sha256_file(source_dir / "intermediate_boatlog.csv"),
+            **({
+                "intermediate_boatlog_csv": sha256_file(intermediate_path)
+            } if intermediate_path.is_file() and intermediate_path.stat().st_size else {}),
             "sampling_points": sha256_file(source_dir / "sampling_points.txt"),
         },
         "boatlog": {
