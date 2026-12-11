@@ -1282,3 +1282,11 @@ Next: confirm CI, then rerun manually and inspect which NOAA sources can be retr
 - Added a workflow input to restore that prior artifact as a local source cache. The species audit now reuses existing files, and the crosswalk audit can complete without the optional intermediate-version comparison file while recording its absence. No source data was committed to the repository.
 - Validation push run [#48686557623](https://github.com/markeetox/LUPITA/actions/runs/48686557623) passed 30 focused tests. The full Python CI check is still to be confirmed separately.
 - Next: manually dispatch the audit using the default source artifact run ID `48575334204`. Inspect the resulting artifact and confirm cached hashes, the primary audit, and candidate crosswalk. The intermediate/final boatlog comparison remains pending until that source is available. No production eligibility or `data` export is authorized.
+
+## 2026-12-11 | Yellowtail SEFCRI identifier reconciliation gate
+
+The recovered Yellowtail artifact is reproducible and its candidate key test still matches 605/605 SSU rows, but identifier semantics are not fully established. NOAA metadata confirms the PSU/SSU/station roles and the diver meaning of `REPLICATE_CD`. The final boatlog's six-character `fieldid` structure is consistent across all 1,213 rows, despite NOAA's five-character description. The 2014 PSU metadata type (Numeric) conflicts with the alphanumeric H/U values; a later 2018 SEFCRI metadata record describes PSU as Character but does not decode H/U.
+
+The 308 final-boatlog site IDs match the 308 sites reported sampled in 2014. Three site IDs (3291, 3313, 3900) are absent from the analysis-ready file's 305 numeric stems. The 2014 accession does not publish a SEFCRI raw fish sample/species table to resolve those omissions or suffix meanings.
+
+**Next gate:** seek an authoritative NOAA/provider definition or crosswalk for H/U, the three omitted site IDs, and the fieldid length discrepancy. Keep literal PSU identifiers intact, keep zero-only SSUs unvalidated, and do not promote this source to production or the `data` branch. Full details: [Yellowtail SEFCRI reconciliation note](YELLOWTAIL_SEFCRI_2014_RECONCILIATION_2026-12-10.md).
