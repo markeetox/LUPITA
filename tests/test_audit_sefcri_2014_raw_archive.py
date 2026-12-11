@@ -1,11 +1,12 @@
 import io
+import json
 import tarfile
 from pathlib import Path
 
 import pytest
 
 from scripts.audit_sefcri_2014_raw_archive import (
-    classify_member, inventory_and_extract, safe_relative_path,
+    classify_member, inventory_and_extract, run, safe_relative_path,
 )
 
 
@@ -59,3 +60,27 @@ def test_inventory_does_not_extract_symlinks(tmp_path):
     result = inventory_and_extract(archive_path, tmp_path / "out")
     assert result["extracted_file_count"] == 0
     assert result["unsafe_members_skipped"] == ["pkg/RAW_Data/SEFCRI/link.csv"]
+
+
+
+def test_run_writes_failure_manifest_and_reraises_download_error(tmp_path, monkeypatch):
+    import scripts.audit_sefcri_2014_raw_archive as audit
+
+    def fail_download(url, destination):
+        raise RuntimeError("simulated NOAA HTTP 502 proxy failure")
+
+    monkeypatch.setattr(audit, "download_archive", fail_download)
+    with pytest.raises(RuntimeError, match="HTTP 502"):
+        run(tmp_path / "failed-run", "https://example.invalid/archive")
+
+    manifest_path = tmp_path / "failed-run/raw_archive_acquisition_failure.json"
+    assert manifest_path.exists()
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["status"] == "download_failed"
+    assert manifest["source_url"] == "https://example.invalid/archive"
+    assert manifest["failure"]["exception_type"] == "RuntimeError"
+    assert "HTTP 502" in manifest["failure"]["message"]
+    assert manifest["archive_downloaded"] is False
+    assert manifest["scientific_results_available"] is False
+    assert manifest["guardrails"]["production_eligible"] is False
+    assert not (tmp_path / "failed-run/raw_archive_inventory.json").exists()
