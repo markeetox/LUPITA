@@ -2340,8 +2340,18 @@ Findings:
 - The 1,213 final boatlog `fieldid` values are all six characters and exactly concatenate `siteid` + `STATION_NR` + `REPLICATE_CD`, contradicting the five-character InPort description. No values were truncated or rewritten.
 - The 2014 analysis-ready metadata says `PRIMARY_SAMPLE_UNIT` is Numeric, but the actual values contain H/U suffixes. A later 2018 SEFCRI metadata record says Character; neither record defines H/U.
 - The final boatlog has 308 site IDs, matching the 308 sites/PSUs reported sampled in 2014. Three IDs (3291, 3313, 3900) are absent from the analysis-ready file's 305 numeric stems. Their boatlog habitat/comments are documented, but the reason for omission is unknown.
-- The 2014 accession hierarchy does not list a SEFCRI raw fish sample/species table, blocking a raw-record explanation for the missing IDs and H/U suffixes.
+- The 2014 InPort child list does not separately catalog SEFCRI raw fish sample/species/substrate tables, but journal.txt inside the accession explicitly documents a DataArchivePackage/DataArchivePackage/RAW_Data/SEFCRI/ directory in the full version 3.3 archive. Raw-row reconciliation may therefore be possible after inspecting the complete archive; the prior conclusion that the files were unavailable was premature.
 
 The detailed source evidence and exact site/station details are in [the Yellowtail SEFCRI reconciliation note](YELLOWTAIL_SEFCRI_2014_RECONCILIATION_2026-12-10.md#13-2026-12-11--noaa-identifier-reconciliation-authoritative-definitions-and-remaining-gaps).
 
 No source data was altered, no identifier normalized, no H/U meaning inferred, and no production/model/scoring/API or `data` export changed. Next: request authoritative clarification or a provider-held crosswalk from NOAA/NCEI and the original data provider. The 605/605 candidate join remains exploratory.
+
+## 2026-12-11 | 2014 SEFCRI raw archive investigation opened
+
+The recovered 0156445 journal documents a DataArchivePackage/DataArchivePackage/RAW_Data/SEFCRI/ raw-data directory, even though the individual SEFCRI raw fish tables are not listed as InPort child records. This materially changes the next research step: inspect the complete 115.736 MB version 3.3 archive before asking the data steward for files that may already be publicly archived.
+
+Added scripts/audit_sefcri_2014_raw_archive.py, tests/test_audit_sefcri_2014_raw_archive.py, and manual-only workflow [NOAA SEFCRI 2014 raw archive inventory](https://github.com/markeetox/LUPITA/actions/workflows/noaa-sefcri-2014-raw-archive.yml). The script inventories the full tarball, extracts only SEFCRI raw files and relevant fish dictionaries/original source files, records archive/member hashes, enforces size/path safety limits, and never edits the analysis-ready source or production data. The workflow has not been manually dispatched; push-triggered tests are pending at the time of this entry.
+
+Also identified 2016 accession 0169400 raw SEFCRI sample/species/substrate files and verify_4_psu files. NOAA metadata says those raw and verification files were used to create the analysis-ready datasets and recommends contacting the submitter before using raw files. Treat this as a separate-year process lead only. The 2014 accession names Jeremiah Blondeau as data steward/contact.
+
+No source identifiers were normalized, no H/U meaning inferred, and no production/model/scoring/API or data export changed. Next: manually dispatch the new archive inventory workflow, inspect the extracted 2014 raw tables, and test whether they provide a source-backed explanation for the H/U suffixes and unmatched site IDs.
