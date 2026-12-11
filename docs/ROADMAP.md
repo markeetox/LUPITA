@@ -1274,3 +1274,11 @@ Next: confirm CI, then rerun manually and inspect which NOAA sources can be retr
 
 
 **Validation update:** the first checkpoint implementation produced invalid JSON because of an escaped-newline typo; push CI exposed it and it was corrected. Focused audit workflow [#48671246798](https://github.com/markeetox/LUPITA/actions/runs/48671246798) passed. Full Python CI [#48671246723](https://github.com/markeetox/LUPITA/actions/runs/48671246723) is pending completion.
+
+## NOAA source availability and cache recovery (2026-12-11)
+- Manual audit run [#48683535016](https://github.com/markeetox/LUPITA/actions/runs/48683535016) passed its 29 focused tests, but all six live NOAA crosswalk-source requests failed (five read timeouts and one HTTP 503); the primary analysis-ready CSV returned HTTP 502.
+- The checkpoint artifact was preserved and confirms 0/6 fresh crosswalk-source downloads. This is an upstream NCEI availability failure, not a test failure or evidence about fish distribution.
+- Recovered the prior successful audit artifact from run #48575334204. It contains the 28.4 MB analysis-ready CSV, species dictionary, final boatlog, sampling-point inventory, journal, and both dictionaries, with recorded SHA-256 hashes. It does not contain the intermediate boatlog.
+- Added a workflow input to restore that prior artifact as a local source cache. The species audit now reuses existing files, and the crosswalk audit can complete without the optional intermediate-version comparison file while recording its absence. No source data was committed to the repository.
+- Validation push run [#48686557623](https://github.com/markeetox/LUPITA/actions/runs/48686557623) passed 30 focused tests. The full Python CI check is still to be confirmed separately.
+- Next: manually dispatch the audit using the default source artifact run ID `48575334204`. Inspect the resulting artifact and confirm cached hashes, the primary audit, and candidate crosswalk. The intermediate/final boatlog comparison remains pending until that source is available. No production eligibility or `data` export is authorized.
