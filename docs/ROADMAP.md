@@ -1,3 +1,7 @@
+## NOAA SEFCRI raw archive acquisition reliability | 2026-12-11
+
+The manual accession 0156445 archive workflow encountered HTTP 502 at the NCEI bulk-download endpoint after passing its focused tests. Before another full download attempt, validate the new failure-manifest path in push CI. Once green, retry only when the upstream endpoint is responsive or after a verified alternative NCEI directory/file route is identified. A failed attempt must still upload `raw_archive_acquisition_failure.json`. Do not change the scientific crosswalk, interpret H/U suffixes, merge PSU identifiers, or promote zero-only SSUs while raw evidence remains unavailable.
+
 ## Current research gate: Yellowtail PSU/site reconciliation
 
 **Implemented:** the manual Yellowtail workflow now includes a research-only NOAA source-acquisition and candidate crosswalk diagnostic. It fetches the corrected SEFCRI 100 m boat log, accession sampling-point inventory, accession journal, STRAT dictionary and raw fish-sample dictionary. It tests a provisional candidate key (H/U numeric stem + four-digit siteid + station + date) without changing PSU identifiers. NOAA metadata defines siteid/station/fieldid, but does not yet define H/U suffixes.
