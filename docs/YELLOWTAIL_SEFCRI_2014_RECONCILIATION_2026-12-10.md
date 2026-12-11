@@ -412,3 +412,19 @@ Sources:
 **Next step:** manually dispatch the new [NOAA SEFCRI 2014 raw archive inventory workflow](https://github.com/markeetox/LUPITA/actions/workflows/noaa-sefcri-2014-raw-archive.yml). It downloads the published 0156445 version 3.3 archive, inventories its members, and selectively extracts the SEFCRI raw directory plus fish data dictionaries and relevant original source files. It records archive and extracted-file hashes and does not modify the analysis-ready CSV, production inputs, or the `data` branch. After inspecting the artifact, determine whether raw sample/species/substrate/verification rows provide an authoritative link for H/U or the three unmatched sites. If the archive still lacks the needed evidence, ask the NOAA data steward for the original verification/crosswalk documentation.
 
 **Interpretation status:** candidate join reproducible; site count partially reconciled; archive raw-data availability newly identified but not yet inspected; H/U semantics unresolved; three site omissions unresolved; zero-only SSU validation unresolved; production eligibility false.
+
+## 14. 2026-12-11 | Raw archive inventory workflow implemented and validated
+
+Added a dedicated manual-only acquisition path for the complete 2014 NCEI accession archive:
+- Script: `scripts/audit_sefcri_2014_raw_archive.py`
+- Tests: `tests/test_audit_sefcri_2014_raw_archive.py`
+- Workflow: `.github/workflows/noaa-sefcri-2014-raw-archive.yml`
+
+The workflow downloads the published accession 0156445 version 3.3 archive (115.736 MB), inventories archive members, and selectively extracts the SEFCRI raw-data directory plus relevant fish dictionaries and original source files. It records the archive SHA-256 and per-file hashes, applies download/extraction size limits, rejects unsafe paths, skips links, and does not modify the analysis-ready CSV, production model inputs, or `data` branch. The full archive itself is not retained in the artifact; extracted source files and the inventory manifest are.
+
+Validation:
+- Focused workflow push run [#48695897598](https://github.com/markeetox/LUPITA/actions/runs/48695897598): **4 tests passed**. The archive-download step was correctly skipped because this was a push event.
+- Full Python CI [#48695890950](https://github.com/markeetox/LUPITA/actions/runs/48695890950): **553 passed, 0 failed, 115 warnings**.
+- Earlier script-only push CI [#48695887071](https://github.com/markeetox/LUPITA/actions/runs/48695887071): 549 passed, 0 failed, 115 warnings.
+
+The manual archive acquisition has **not** been dispatched. The next step is to open the workflow and manually run it once, then inspect the uploaded archive inventory and extracted SEFCRI raw files. No new 2014 raw sample/species records have been inspected yet; H/U semantics and the three unmatched site IDs remain unresolved.
