@@ -7,6 +7,7 @@ import pytest
 from scripts.audit_sefcri_yellowtail_2014 import (
     audit_csv,
     load_yellowtail_codes,
+    run,
 )
 
 
@@ -231,3 +232,26 @@ def test_species_dictionary_reports_actual_headers_when_schema_differs(tmp_path)
     )
     result = load_yellowtail_codes(path)
     assert result["species_code"] == "OCY_CHR"
+
+
+
+def test_run_reuses_existing_verified_source_files(tmp_path, monkeypatch):
+    output = tmp_path / "audit"
+    source = output / "source"
+    source.mkdir(parents=True)
+    write_csv(source / "sefcri2014_dat2.csv", [
+        row(1, 1, 123, "OCY_CHR", 2),
+    ])
+    write_dictionary(source / "CodeDictionary_Sept2018_SPECIES.csv")
+
+    def fail_download(*args, **kwargs):
+        raise AssertionError("Existing source files should be reused without network access")
+
+    monkeypatch.setattr("scripts.audit_sefcri_yellowtail_2014.download_file", fail_download)
+    summary = run(output)
+
+    assert summary["counts"]["yellowtail_positive_rows"] == 1
+    assert summary["source"]["csv_download"]["status"] == "reused_existing_file"
+    assert summary["source"]["species_dictionary_download"]["status"] == "reused_existing_file"
+    manifest = json.loads((output / "source-download-manifest.json").read_text())
+    assert manifest["csv_download"]["sha256"] == summary["source"]["source_csv_sha256"]
