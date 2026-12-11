@@ -184,7 +184,44 @@ def inventory_and_extract(archive_path: Path, output_dir: Path,
 def run(output_dir: Path, url: str = ARCHIVE_URL) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
     archive_path = output_dir / "156445.3.3.tar.gz"
-    download_info = download_archive(url, archive_path)
+    try:
+        download_info = download_archive(url, archive_path)
+    except Exception as exc:
+        response = getattr(exc, "response", None)
+        failure = {
+            "audit": "NOAA NCEI accession 0156445 version 3.3 SEFCRI raw archive inventory",
+            "status": "download_failed",
+            "failed_at_utc": datetime.now(timezone.utc).isoformat(),
+            "source_url": url,
+            "failure": {
+                "exception_type": type(exc).__name__,
+                "message": str(exc),
+                "http_status": getattr(response, "status_code", None),
+                "response_url": getattr(response, "url", None),
+            },
+            "request_policy": {
+                "streaming": True,
+                "connect_timeout_seconds": 30,
+                "read_timeout_seconds": 300,
+                "retry_total": 5,
+                "retry_connect": 5,
+                "retry_read": 3,
+                "retry_status": 4,
+                "backoff_factor_seconds": 2,
+                "retryable_status_codes": [429, 500, 502, 503, 504],
+            },
+            "archive_downloaded": False,
+            "scientific_results_available": False,
+            "guardrails": {
+                "research_only": True, "analysis_ready_data_modified": False,
+                "production_eligible": False, "data_branch_export": False,
+                "identifier_normalization": False,
+            },
+        }
+        (output_dir / "raw_archive_acquisition_failure.json").write_text(
+            json.dumps(failure, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        )
+        raise
     try:
         extraction = inventory_and_extract(archive_path, output_dir)
     finally:
@@ -202,7 +239,7 @@ def run(output_dir: Path, url: str = ARCHIVE_URL) -> dict:
         },
     }
     (output_dir / "raw_archive_inventory.json").write_text(
-        json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        json.dumps(manifest, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
     )
     return manifest
 
