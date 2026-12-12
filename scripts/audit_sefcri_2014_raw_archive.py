@@ -14,6 +14,8 @@ import hashlib
 import json
 import os
 import tarfile
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlparse
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
@@ -25,6 +27,53 @@ ARCHIVE_URL = "https://www.ncei.noaa.gov/archive/archive-management-system/OAS/b
 MAX_ARCHIVE_BYTES = 200 * 1024 * 1024
 MAX_EXTRACTED_BYTES = 200 * 1024 * 1024
 MAX_RELEVANT_FILES = 500
+
+
+def extract_html_link_diagnostics(body: bytes, response_url: str) -> dict:
+    """Extract bounded page title and anchor links without following them."""
+    text = body.decode("utf-8", errors="replace")
+
+    class PageParser(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.title_parts = []
+            self.links = []
+            self._in_title = False
+            self._anchor = None
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if tag.casefold() == "title":
+                self._in_title = True
+            elif tag.casefold() == "a" and attrs.get("href") and len(self.links) < 50:
+                href = attrs["href"].strip()
+                if href:
+                    self._anchor = {"href": href[:2048], "text_parts": []}
+
+        def handle_data(self, data):
+            if self._in_title:
+                self.title_parts.append(data)
+            if self._anchor is not None:
+                self._anchor["text_parts"].append(data)
+
+        def handle_endtag(self, tag):
+            if tag.casefold() == "title":
+                self._in_title = False
+            elif tag.casefold() == "a" and self._anchor is not None:
+                label = " ".join(" ".join(self._anchor.pop("text_parts")).split())[:160]
+                href = self._anchor["href"]
+                resolved = urljoin(response_url, href)
+                parsed = urlparse(resolved)
+                link = {"href": href, "text": label}
+                if parsed.scheme in {"http", "https"} and parsed.netloc:
+                    link["resolved_url"] = resolved[:2048]
+                self.links.append(link)
+                self._anchor = None
+
+    parser = PageParser()
+    parser.feed(text)
+    title = " ".join(" ".join(parser.title_parts).split())[:200]
+    return {"page_title": title or None, "html_links": parser.links}
 
 
 class ArchiveResponseError(ValueError):
@@ -82,16 +131,20 @@ def download_archive(url: str, destination: Path, session=None,
     finally:
         response.close()
     if not tarfile.is_tarfile(destination):
-        preview = destination.read_bytes()[:1024].decode("utf-8", errors="replace")
-        destination.unlink(missing_ok=True)
+        response_body = destination.read_bytes()[:65536]
+        preview = response_body[:1024].decode("utf-8", errors="replace")
+        content_type = response.headers.get("Content-Type", "")
         diagnostics = {
             "http_status": response.status_code,
             "response_url": response.url,
-            "content_type": response.headers.get("Content-Type", ""),
+            "content_type": content_type,
             "declared_content_length": int(declared) if declared and declared.isdigit() else None,
             "downloaded_bytes": total,
             "body_preview": " ".join(preview.split())[:500],
         }
+        if "html" in content_type.casefold() or response_body.lstrip().lower().startswith((b"<!doctype html", b"<html")):
+            diagnostics.update(extract_html_link_diagnostics(response_body, response.url))
+        destination.unlink(missing_ok=True)
         raise ArchiveResponseError(
             "Downloaded NCEI response is not a readable tar archive "
             f"(HTTP {response.status_code}; content-type={diagnostics['content_type']!r})",
