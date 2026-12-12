@@ -27,6 +27,14 @@ MAX_EXTRACTED_BYTES = 200 * 1024 * 1024
 MAX_RELEVANT_FILES = 500
 
 
+class ArchiveResponseError(ValueError):
+    """A successful HTTP response that did not contain the expected archive."""
+
+    def __init__(self, message: str, diagnostics: dict):
+        super().__init__(message)
+        self.diagnostics = diagnostics
+
+
 def build_session() -> requests.Session:
     retry = Retry(
         total=5, connect=5, read=3, status=4, backoff_factor=2,
@@ -74,8 +82,21 @@ def download_archive(url: str, destination: Path, session=None,
     finally:
         response.close()
     if not tarfile.is_tarfile(destination):
+        preview = destination.read_bytes()[:1024].decode("utf-8", errors="replace")
         destination.unlink(missing_ok=True)
-        raise ValueError("Downloaded NCEI response is not a readable tar archive")
+        diagnostics = {
+            "http_status": response.status_code,
+            "response_url": response.url,
+            "content_type": response.headers.get("Content-Type", ""),
+            "declared_content_length": int(declared) if declared and declared.isdigit() else None,
+            "downloaded_bytes": total,
+            "body_preview": " ".join(preview.split())[:500],
+        }
+        raise ArchiveResponseError(
+            "Downloaded NCEI response is not a readable tar archive "
+            f"(HTTP {response.status_code}; content-type={diagnostics['content_type']!r})",
+            diagnostics,
+        )
     return {
         "url": url, "bytes": total, "sha256": digest.hexdigest(),
         "content_type": response.headers.get("Content-Type", ""),
@@ -199,6 +220,7 @@ def run(output_dir: Path, url: str = ARCHIVE_URL) -> dict:
                 "http_status": getattr(response, "status_code", None),
                 "response_url": getattr(response, "url", None),
             },
+            "response_diagnostics": getattr(exc, "diagnostics", None),
             "request_policy": {
                 "streaming": True,
                 "connect_timeout_seconds": 30,
