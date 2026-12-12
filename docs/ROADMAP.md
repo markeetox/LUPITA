@@ -1,3 +1,9 @@
+## NOAA SEFCRI raw archive acquisition | 2026-12-12
+
+The latest manual attempt [#48984451295](https://github.com/markeetox/LUPITA/actions/runs/48984451295) passed 5 focused tests but the NCEI endpoint returned a non-TAR response. Failure artifact [16621106552](https://github.com/markeetox/LUPITA/actions/runs/48984451295/artifacts/16621106552) confirms no archive/scientific output. The response type remains unknown because the prior downloader did not preserve headers or body preview. NCEI currently reports cloud-migration-related access delays and unavailable folders, but that notice does not prove the cause of this particular response.
+
+**Next:** validate the new bounded non-TAR response diagnostics in push CI. If the next manual attempt returns HTML or a maintenance message, use the verified OAS individual-file directory route or wait for NCEI recovery; do not retry blindly. Keep archive contents research-only and preserve source hashes/provenance. No H/U interpretation, PSU merging, zero-to-absence promotion, production changes or `data` export.
+
 ## NOAA SEFCRI raw archive acquisition reliability | 2026-12-11
 
 The manual accession 0156445 archive workflow encountered HTTP 502 at the NCEI bulk-download endpoint after passing its focused tests. Before another full download attempt, validate the new failure-manifest path in push CI. Once green, retry only when the upstream endpoint is responsive or after a verified alternative NCEI directory/file route is identified. A failed attempt must still upload `raw_archive_acquisition_failure.json`. Do not change the scientific crosswalk, interpret H/U suffixes, merge PSU identifiers, or promote zero-only SSUs while raw evidence remains unavailable.
