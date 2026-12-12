@@ -1,4 +1,8 @@
 ## NOAA SEFCRI raw archive acquisition | 2026-12-12
+## NOAA OAS directory-view diagnostic | 2026-12-12
+
+Run [#48986447851](https://github.com/markeetox/LUPITA/actions/runs/48986447851) showed the bulk endpoint returning the OAS download-accessions HTML page with HTTP 200, not a TAR. Add bounded HTML title/link extraction to the failure diagnostics and test it. After CI passes, manually dispatch once and inspect the actual directory-view href before implementing individual-file downloads. Do not guess URL patterns or automatically follow unverified links. All acquisition remains research-only; preserve source paths and hashes. No identifier interpretation, production change or `data` export.
+
 
 The latest manual attempt [#48984451295](https://github.com/markeetox/LUPITA/actions/runs/48984451295) passed 5 focused tests but the NCEI endpoint returned a non-TAR response. Failure artifact [16621106552](https://github.com/markeetox/LUPITA/actions/runs/48984451295/artifacts/16621106552) confirms no archive/scientific output. The response type remains unknown because the prior downloader did not preserve headers or body preview. NCEI currently reports cloud-migration-related access delays and unavailable folders, but that notice does not prove the cause of this particular response.
 
