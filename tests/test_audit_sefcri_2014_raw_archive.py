@@ -96,7 +96,7 @@ def test_download_rejects_html_and_preserves_bounded_response_diagnostics(tmp_pa
             return None
 
         def iter_content(self, chunk_size):
-            yield b"<html><title>Maintenance</title>folder unavailable</html>"
+            yield b'<html><head><title>OAS: Download accessions</title></head><body><a href="/archive/accession/0156445/">directory view</a></body></html>'
 
         def close(self):
             return None
@@ -116,7 +116,13 @@ def test_download_rejects_html_and_preserves_bounded_response_diagnostics(tmp_pa
     assert details["response_url"].endswith("/0156445/")
     assert details["content_type"].startswith("text/html")
     assert details["downloaded_bytes"] > 0
-    assert "Maintenance" in details["body_preview"]
+    assert "OAS: Download accessions" in details["body_preview"]
+    assert details["page_title"] == "OAS: Download accessions"
+    assert details["html_links"] == [{
+        "href": "/archive/accession/0156445/",
+        "text": "directory view",
+        "resolved_url": "https://www.ncei.noaa.gov/archive/accession/0156445/",
+    }]
     assert len(details["body_preview"]) <= 500
     assert not (tmp_path / "response.tar.gz").exists()
 
