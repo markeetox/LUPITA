@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from scripts.audit_sefcri_2014_raw_archive import (
-    classify_member, inventory_and_extract, run, safe_relative_path,
+    classify_member, download_archive, inventory_and_extract, run, safe_relative_path,
 )
 
 
@@ -84,3 +84,39 @@ def test_run_writes_failure_manifest_and_reraises_download_error(tmp_path, monke
     assert manifest["scientific_results_available"] is False
     assert manifest["guardrails"]["production_eligible"] is False
     assert not (tmp_path / "failed-run/raw_archive_inventory.json").exists()
+
+
+def test_download_rejects_html_and_preserves_bounded_response_diagnostics(tmp_path):
+    class FakeResponse:
+        status_code = 200
+        url = "https://www.ncei.noaa.gov/archive/accession/0156445/"
+        headers = {"Content-Type": "text/html; charset=utf-8", "Content-Length": "48"}
+
+        def raise_for_status(self):
+            return None
+
+        def iter_content(self, chunk_size):
+            yield b"<html><title>Maintenance</title>folder unavailable</html>"
+
+        def close(self):
+            return None
+
+    class FakeSession:
+        def get(self, url, stream, timeout):
+            return FakeResponse()
+
+    from scripts.audit_sefcri_2014_raw_archive import ArchiveResponseError
+
+    with pytest.raises(ArchiveResponseError, match="not a readable tar archive") as caught:
+        download_archive("https://example.invalid/archive", tmp_path / "response.tar.gz",
+                         session=FakeSession())
+
+    details = caught.value.diagnostics
+    assert details["http_status"] == 200
+    assert details["response_url"].endswith("/0156445/")
+    assert details["content_type"].startswith("text/html")
+    assert details["downloaded_bytes"] > 0
+    assert "Maintenance" in details["body_preview"]
+    assert len(details["body_preview"]) <= 500
+    assert not (tmp_path / "response.tar.gz").exists()
+
