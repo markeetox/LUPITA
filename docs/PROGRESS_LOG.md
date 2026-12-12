@@ -1,4 +1,8 @@
 ## 2026-12-12 | NOAA archive endpoint returned non-TAR response
+## 2026-12-12 | Capture NOAA OAS directory-view links
+
+Run [#48986447851](https://github.com/markeetox/LUPITA/actions/runs/48986447851) passed 6/6 focused tests but the accession download endpoint returned HTTP 200 `text/html` (21,247 bytes), specifically the OAS download-accessions page, not a TAR. The artifact contains no archive or scientific results. Added bounded HTML diagnostics to preserve the page title and up to 50 anchor hrefs/labels, with resolved URLs for HTTP(S) links. The parser does not follow links. Added a directory-view-link regression fixture. Next: validate with push CI, inspect the exact captured directory-view href, then implement a narrowly scoped individual-file acquisition only after the route is confirmed. No science, production, model or `data` export changes.
+
 
 Manual run [#48984451295](https://github.com/markeetox/LUPITA/actions/runs/48984451295) passed 5/5 focused tests. The acquisition step received a response that passed HTTP status handling but failed `tarfile.is_tarfile`; the always-run upload succeeded and preserved failure artifact [16621106552](https://github.com/markeetox/LUPITA/actions/runs/48984451295/artifacts/16621106552). Manifest: `download_failed`, no archive downloaded, no scientific results. It did not record response headers/body, so the precise response type is unknown.
 
