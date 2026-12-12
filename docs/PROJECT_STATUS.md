@@ -1,4 +1,10 @@
 ## 2026-12-12 | NOAA raw archive response diagnostics expanded
+## 2026-12-12 | NOAA OAS HTML link diagnostics
+
+Manual raw-archive run [#48986447851](https://github.com/markeetox/LUPITA/actions/runs/48986447851) passed 6/6 focused tests but received HTTP 200 with `text/html` (21,247 bytes) instead of the expected TAR archive. The failure artifact confirms the response is the OAS download-accessions page; it contains no archive or scientific results. The OAS page documents an individual-file directory-view alternative, but the artifact did not preserve its links.
+
+Extended the non-TAR diagnostic to parse a bounded 64 KiB HTML prefix and record the page title plus at most 50 anchor links (bounded href/label lengths and resolved against the final response URL). This is diagnostic only: links are recorded, never followed automatically. Added a regression fixture for the directory-view anchor. No NOAA files are acquired by this change; no scientific interpretation, production data, scoring, identifier normalization or `data` export changed. Push-triggered validation is pending.
+
 
 Manual raw-archive run [#48984451295](https://github.com/markeetox/LUPITA/actions/runs/48984451295) passed all five focused tests but failed the archive validation: the HTTP response was not a readable TAR archive. The workflow uploaded failure artifact [16621106552](https://github.com/markeetox/LUPITA/actions/runs/48984451295/artifacts/16621106552). Its manifest confirms no archive or scientific results were acquired; the previous downloader discarded the response metadata and body, so the exact returned content could not be identified. NOAA's current NCEI access notice reports temporary access delays and unavailable data folders during its cloud migration. This is plausible context, not proof of the response body for this request.
 
