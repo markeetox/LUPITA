@@ -1,0 +1,18 @@
+{
+  "api_version": 1,
+  "generated_utc": "2026-12-12T07:38:29.503821+00:00",
+  "status": "degraded",
+  "prediction_refreshed": true,
+  "prediction_snapshot": {
+    "status": "refreshed",
+    "generated_utc": "2026-12-12T07:38:29.503821+00:00",
+    "source": "current_refresh"
+  },
+  "critical_issues": [],
+  "optional_layer_issues": [],
+  "freshness_issues": [
+    "sst: delayed (46.6 hours old)",
+    "chlorophyll: stale (427.6 hours old)"
+  ],
+  "errors": []
+}
