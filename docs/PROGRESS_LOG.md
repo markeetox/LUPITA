@@ -1,3 +1,9 @@
+## 2026-12-13 | Added intermediate boatlog archive fallback
+
+The intermediate corrected boatlog was recovered from the previously acquired 0156445 v3.3 archive artifact and compared with the final corrected 100 m file. To prevent repeat timeouts, the crosswalk acquisition script now attempts the individual intermediate CSV first, then falls back to the versioned archive if that request fails. The fallback uses the existing bounded archive downloader, selects exactly one expected SEFCRI member, enforces a 10 MiB limit, verifies the extracted size, records archive/member SHA-256 values, and removes the temporary archive. The manifest explicitly records `recovered_from_archive` as a successful acquisition status.
+
+Added a regression test for timeout-to-archive recovery. The first push failed only because the new test fixture wrote literal backslash-n text and accidentally created an invalid final-boatlog fixture; the fixture was corrected. Focused research audit workflow [#49137619954](https://github.com/markeetox/LUPITA/actions/runs/49137619954) passed **37/37 tests**. Full Python CI [#49137619953](https://github.com/markeetox/LUPITA/actions/runs/49137619953) remains in progress. Push-triggered validation did not run live NOAA acquisition. No production/model/scoring/species-profile changes or `data` export.
+
 ## 2026-12-13 | Recovered and compared intermediate 2014 boatlog
 
 The intermediate corrected boatlog timed out in manual workflow [#49133861399](https://github.com/markeetox/LUPITA/actions/runs/49133861399), so I recovered it from the already acquired NOAA 0156445 v3.3 archive artifact [16681695612](https://github.com/markeetox/LUPITA/actions/runs/49126022719/artifacts/16681695612). No fresh NOAA request was needed.
