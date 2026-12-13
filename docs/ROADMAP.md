@@ -1,3 +1,7 @@
+## Published 2014 site-count discrepancy | 2026-12-13
+
+Two SEFCRI baseline reports (2015 and 2018) give 308 sampled sites in 2014. The final corrected boatlog also has 308 site IDs. Separate 2015 CIMAS/NCRMP mission reporting and NOAA NCEI metadata state 320 SEFCRI sites. No public source inspected so far lists the 12-site difference or explicitly reconciles the two scopes. Continue only if another public source provides a site-level explanation; otherwise preserve the discrepancy as unresolved. Do not infer exclusions or promote the numeric-stem crosswalk.
+
 ## 2026-12-13 | Denominator audit implementation validated
 
 Validation: the manual-only research workflow's push check [#49149685954](https://github.com/markeetox/LUPITA/actions/runs/49149685954) passed all **40 focused tests**. Full Python CI [#49149666058](https://github.com/markeetox/LUPITA/actions/runs/49149666058) passed **573 tests, 0 failures, 115 warnings**. The push check intentionally skipped NOAA acquisition and denominator artifact generation; manually dispatch the workflow to produce the live denominator JSON/CSV using verified source artifact run ID 49140610865.
