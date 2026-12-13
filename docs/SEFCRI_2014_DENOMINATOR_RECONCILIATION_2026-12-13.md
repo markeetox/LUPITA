@@ -10,10 +10,12 @@
 The published records use three different site counts:
 
 - NOAA NCEI accession 0156445 describes **320 SEFCRI sites** in its 2014 mission abstract: https://www.ncei.noaa.gov/metadata/granule/geoportal/rest/metadata/item/NCRMP-Fish-Florida.0156445/html
-- The SEFCRI 2012–2016 partner-agency baseline report records **308 PSUs/sites sampled in 2014**. Table 3 breaks the 308 down by agency: NSUOC 202, FWC Tequesta 50, FDEP-CRCP 23, Miami-Dade County 24, Broward County 9, and zero for NOAA-SEFSC and FDEP-West Palm. https://floridadep.gov/sites/default/files/SEFCRI_FIA_5_Year_Summary_%20Report-FINAL_1.pdf
+- The SEFCRI 2012–2014 baseline report (August 2015) records **308 PSUs/sites sampled in 2014**, 35 divers, and 1,213 individual dives. Its agency table totals 308: NSUOC 202, FWC Tequesta 50, FDEP-CRCP 23, Miami-Dade County 24, Broward County 9, and zero for NOAA-SEFSC and FDEP-ERP. https://repository.library.noaa.gov/view/noaa/974/noaa_974_DS1.pdf
+- The later SEFCRI 2012–2016 baseline report (January 2018) independently repeats **308 PSUs/sites in 2014** and provides a similar agency breakdown. https://floridadep.gov/sites/default/files/SEFCRI_FIA_5_Year_Summary_%20Report-FINAL_1.pdf
+- A separate University of Miami CIMAS Fifth Annual Report (reporting period July 2014–June 2015) states **320 sites were completed** between Miami-Dade and Martin County; NOAA NCEI accession 0156445 repeats 320 for the SEFCRI region. https://cimas.earth.miami.edu/_assets/pdf/annual-reports/cimas_yr5_annual_report_final_with-appendices_29jul2015.pdf
 - The analysis-ready CSV contains **339 literal PRIMARY_SAMPLE_UNIT strings**, which form **305 distinct four-digit numeric stems** when the final H/U character is used only as a pattern for this diagnostic.
 
-The 320 and 308 published counts are not reconciled by the available documents. The report describes a five-year partner-agency baseline and says 2014 SEFCRI RVC data were included in NCRMP datasets in 2014 and 2016. The NOAA accession describes the 2014 Florida NCRMP mission and separately states 320 SEFCRI sites. The reviewed source material does not explain the 12-site difference. Do not assume the 320 is a planned count, an earlier count, or a superset until a source defines it.
+The 308 count is stable across two SEFCRI partner-agency baseline reports (2015 and 2018). The 320 count appears in a separate 2015 CIMAS annual report and the NOAA NCEI accession description. These reports describe related 2014 monitoring activity, but the reviewed documents do not define why their site totals differ by 12 or provide a site-level list of the 12 records. The baseline reports describe the partner-agency SEFCRI assessment; the CIMAS/NCEI sources describe the 2014 NCRMP mission. This is a source-scope distinction, not yet a demonstrated explanation. Do not assume that 320 is planned, that 12 sites were excluded, or that either number is erroneous.
 
 ## 2. Reproducible source-level accounting
 
@@ -66,7 +68,7 @@ The arithmetic between the two source files is complete at the candidate-key lev
 
 This explains how the observed 308 boatlog site IDs, 305 analysis-ready numeric stems, 339 literal PSU strings, and 605 analysis-ready SSUs relate arithmetically. It does **not** explain why the three site IDs or the nine station keys are absent from the analysis-ready file, why three of the five single-station sites have an extra boatlog station, or why the other two sites have only one station in the boatlog.
 
-The 2012–2016 report's 308-site total agrees with the 308 distinct boatlog site IDs. This is independent count-level corroboration, not proof that every boatlog site is represented in the analysis-ready data. The NCEI accession's 320-site statement remains a separate unresolved published count, 12 higher than the partner-agency report/boatlog count.
+The 308-site total agrees across the 2015 and 2018 SEFCRI baseline reports and the 308 distinct boatlog site IDs. The 2015 baseline report's 1,213 individual-dive count also equals the boatlog row count of 1,213; this is a count-level consistency check, not proof of a one-row-per-dive mapping. The NCEI/CIMAS 320-site statement remains a separate unresolved mission-level figure, 12 higher than the baseline-report/boatlog count.
 
 ## 5. Interpretation limits
 
