@@ -304,6 +304,10 @@ def test_boatlog_acquisition_preserves_partial_success_after_source_failure(tmp_
         return {"url": url, "bytes": 8, "sha256": f"hash-{len(calls)}", "content_type": "text/csv"}
 
     monkeypatch.setattr(audit_module, "download", fake_download)
+    monkeypatch.setattr(
+        audit_module, "recover_intermediate_boatlog_from_archive",
+        lambda path: (_ for _ in ()).throw(RuntimeError("simulated archive fallback failure")),
+    )
     report = acquire_boatlog_sources(tmp_path)
 
     statuses = [item["status"] for item in report["source_acquisition"].values()]
@@ -314,3 +318,42 @@ def test_boatlog_acquisition_preserves_partial_success_after_source_failure(tmp_
     assert report["acquisition_progress"]["sources_finished"] == len(statuses)
     assert report["acquisition_progress"]["sources_succeeded"] == len(statuses) - 1
     assert (tmp_path / "boatlog_source_acquisition.json").is_file()
+
+
+def test_intermediate_boatlog_uses_archive_fallback_after_direct_timeout(tmp_path, monkeypatch):
+    import scripts.audit_sefcri_yellowtail_site_crosswalk as audit_module
+
+    calls = []
+
+    def fake_download(url, path, session=None, timeout=(30, 240)):
+        calls.append(url)
+        if "boatlog_corrected.csv" in url:
+            raise TimeoutError("simulated slow NOAA individual-file endpoint")
+        path.write_text("fieldid,date\\n30012A,2014-06-12\\n", encoding="utf-8")
+        return {"url": url, "bytes": 8, "sha256": f"hash-{len(calls)}", "content_type": "text/csv"}
+
+    def fake_archive_recovery(path):
+        path.write_text(
+            "fieldid,date\\n30012A,2014-06-12\\n", encoding="utf-8"
+        )
+        return {
+            "bytes": path.stat().st_size,
+            "sha256": "archive-member-hash",
+            "archive_url": "https://example.test/archive.tar.gz",
+            "archive_bytes": 1234,
+            "archive_sha256": "archive-hash",
+            "archive_member": "RAW_Data/SEFCRI/SEFCRI_boat_logs-boatlog_corrected.csv",
+            "content_type": "extracted NOAA archive member",
+        }
+
+    monkeypatch.setattr(audit_module, "download", fake_download)
+    monkeypatch.setattr(audit_module, "recover_intermediate_boatlog_from_archive", fake_archive_recovery)
+    report = acquire_boatlog_sources(tmp_path)
+
+    intermediate = report["source_acquisition"]["intermediate_boatlog"]
+    assert intermediate["status"] == "recovered_from_archive"
+    assert intermediate["archive_sha256"] == "archive-hash"
+    assert intermediate["sha256"] == "archive-member-hash"
+    assert (tmp_path / "source" / "intermediate_boatlog.csv").is_file()
+    assert report["acquisition_complete"] is True
+    assert report["acquisition_progress"]["sources_succeeded"] == len(audit_module.SOURCES)
