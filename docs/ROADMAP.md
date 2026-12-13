@@ -1317,3 +1317,14 @@ The 2016 fish accession's raw and verify_4_psu files are a secondary process-ref
 Manual archive run [#49027803548](https://github.com/markeetox/LUPITA/actions/runs/49027803548) passed all 6 focused tests but again received HTTP 200 HTML from the accession-management endpoint. The uploaded diagnostic artifact (ID 16640096006) contains the actual OAS page links. Its page title is `prd OAS: Download accessions`, and it explicitly links to the versioned archive `/archive/archive-management-system/OAS/bin/prd/jquery/download/156445.3.3.tar.gz` and individual-file directory `/data/oceans/archive/arc0101/0156445/`. These URLs were extracted from the returned NOAA HTML; the direct TAR response has not yet been validated.
 
 Updated the archive audit's default URL to the exact versioned TAR link published on that page and added a regression test for the default route. Next: validate focused tests and full Python CI, then manually dispatch the archive workflow. If the TAR is valid, inventory/extract only the bounded SEFCRI raw and dictionary files. If it is not, retain response diagnostics and inspect the individual-file directory route. No archive data, production data, scoring, or `data` export has been changed.
+
+
+## 2026-12-13 | SEFCRI archive inspection complete; provider clarification next
+
+The full NOAA 0156445 version 3.3 archive was successfully downloaded and inventoried in [run #49126022719](https://github.com/markeetox/LUPITA/actions/runs/49126022719); all 7 focused tests passed. The complete 63-member inventory shows the SEFCRI raw directory has boatlog workbooks/corrected CSVs, but no separate raw sample/species/substrate or verification tables. The analysis-ready species CSV and dictionaries are present. Raw fish tables for DRTO and Florida Keys are separate survey areas and must not be used as SEFCRI substitutes.
+
+The corrected 100 m boatlog workbook and CSV match on all 1,213 unique six-character `fieldid` records. This does not define H/U or explain the unmatched site IDs.
+
+**Next evidence gate:** request from the 2014 NOAA data steward (1) raw SEFCRI sample/species/substrate tables and any verification/crosswalk files, (2) authoritative meaning of H/U in `PRIMARY_SAMPLE_UNIT`, (3) disposition of site IDs 3291, 3313 and 3900, and (4) clarification of the five-character `fieldid` dictionary description versus the six-character source values. Until then, retain literal identifiers, do not validate zero-only SSUs as absence, and do not promote the candidate join or publish to `data`.
+
+See [SEFCRI 2014 archive inventory review](SEFCRI_2014_RAW_ARCHIVE_INVENTORY_2026-12-13.md) for source hashes and exact findings.
