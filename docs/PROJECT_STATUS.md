@@ -2,7 +2,7 @@
 
 Added a research-only diagnostic for all 34 paired 2014 H/U numeric stems using the analysis-ready CSV and corrected 100 m boatlog. It collapses repeated species rows only when station-level attributes agree and flags conflicting station signatures. The local source replay found 34 paired stems, 68/68 paired station keys matched to boatlog candidates, and A/B replicates at both stations for every pair. H=station 2/U=station 1 occurs in 29 pairs; H=station 1/U=station 2 occurs in five. H/U habitat codes match in 29 pairs, stratum codes in 4, rugosity codes in 6. H is deeper in 19 pairs, shallower in 12, equal in 3; visibility is higher for H in 6, lower in 12, equal in 16. The observed attributes do not establish a suffix assignment rule. Added script, four regression tests, and a manual-workflow artifact step. Full findings: [2014 H/U station-attribute audit](SEFCRI_2014_HU_STATION_ATTRIBUTE_AUDIT_2026-12-13.md).
 
-The output remains research-only. Preserve literal H/U labels; do not infer their meanings, transfer the 2016 rule to 2014, or promote the fields into production/model inputs. No source rows, species profiles, scoring, production data, or data-branch exports changed. Local focused tests: 4 passed. Push-triggered validation is pending; no workflow was manually dispatched.
+The output remains research-only. Preserve literal H/U labels; do not infer their meanings, transfer the 2016 rule to 2014, or promote the fields into production/model inputs. No source rows, species profiles, scoring, production data, or data-branch exports changed. Local focused tests: 4 passed. Push-triggered workflow [#49133122381](https://github.com/markeetox/LUPITA/actions/runs/49133122381) passed **35/35 tests**. The manual source/artifact workflow was not dispatched.
 
 ## 2026-12-13 | Five 2014 H/U reverse-pattern sites identified
 
@@ -98,7 +98,6 @@ Push-triggered audit run [#48574026402](https://github.com/markeetox/LUPITA/acti
 Located NOAA InPort metadata for the corrected 2014 SEFCRI 100 m boat log (item 37118). NOAA defines `siteid` as a four-digit randomly allocated grid ID, `STATION_NR` as the station in the two-stage design, and `fieldid` as site + station + replicate. NOAA notes that the separate `SEFCRI_boat_logs-boatlog_corrected.csv` is an intermediate processing version. Also located the accession sampling-point inventory (item 66421; longitude then latitude, one point per line), journal (item 66423), STRAT dictionary (item 37076), and raw fish-sample dictionary (item 66382).
 
 Added `scripts/audit_sefcri_yellowtail_site_crosswalk.py` and focused tests. The manual Yellowtail audit workflow now acquires these NOAA sources, preserves them in the artifact, inventories source records and runs an explicitly provisional candidate join using H/U numeric stem + exact boatlog site, station and date. It preserves four-digit site IDs and does not normalize or merge PSU IDs. The sampling-points file is not treated as an ID crosswalk because its documented format contains coordinates only. The H/U suffix meaning remains unknown.
-
 **Next:** manually run the updated [South Florida Yellowtail SEFCRI audit](https://github.com/markeetox/LUPITA/actions/workflows/south-florida-species-data-audit.yml), inspect the focused-test result and download the new artifact. Review boatlog row counts, site/station/date key matches, coordinate deltas, sampling-point inventory and journal/dictionary contents before drawing conclusions. No actual source rows have been inspected yet in this session; no production/model changes or `data` exports.
 
 See [Yellowtail SEFCRI 2014 reconciliation](YELLOWTAIL_SEFCRI_2014_RECONCILIATION_2026-12-10.md).
@@ -197,107 +196,3 @@ Manual source audit [#48366684578](https://github.com/markeetox/LUPITA/actions/r
 **Current state:** code/tests updated; live extraction still pending. Run #48366684578 produced no source records or artifact. No production, model, or `data` branch changes. Next: manually rerun the Coastal access source audit on `main`; inspect returned feature counts, source IDs, county classes, native/WGS84 geometry identity, hashes and artifact before deciding on adapter implementation.
 
 ---
-
-## 2026-12-09 | Miami-Dade ParkFinder audit implemented
-
-Added `scripts/audit_miami_dade_parkfinder.py`, focused tests, and manual workflow integration. The research audit queries source records marked `FISHING='Yes'` in both native ArcGIS JSON (WKID 102658) and service-transformed WGS84 GeoJSON. It preserves complete native source features, compares unique OBJECTID sets between representations, validates point coordinates, records metadata and SHA-256 hashes, and refuses partial pagination.
-
-Focused tests passed in Coastal access source audit [#33](https://github.com/markeetox/LUPITA/actions/runs/48362417718), including the Miami-Dade audit test step. First manual run [#48362805608](https://github.com/markeetox/LUPITA/actions/runs/48362805608) reached the live ParkFinder layer but failed schema validation on a field-name casing mismatch (`MUNICIPALCOUNTY` expected versus source `MunicipalCounty`). No records were extracted. Corrected the exact field casing in commit `f645008670e414e43e590aca4d0469725c14b1bb`; Coastal source audit push run [#35](https://github.com/markeetox/LUPITA/actions/runs/48363922919) passed all focused steps. The actual source query was skipped on push by design; a manual rerun is still required. No production or `data` branch changes.
-Next: wait for push-triggered tests, then manually dispatch the Coastal access source audit and inspect the Miami-Dade artifact before designing a reusable adapter.
-
----
-## 2026-12-09 | South Florida coastal source discovery
-
-Created [South Florida Coastal Source Discovery](SOUTH_FLORIDA_COASTAL_SOURCE_DISCOVERY_2026-12-09.md) and registered four new authoritative sources in `data/spatial/coastal-fishing-access-sources.json`:
-
-- Miami-Dade ParkFinder Parks point layer: a `FISHING` Yes/No attribute, park identity/address/manager fields, source WKID 102658, and a 1,000-record service page limit. Query results, feature count, layer freshness and reuse terms remain unverified.
-- West Palm Beach Water Resources point layer: purpose explicitly covers City parks with fishing access or boat launches; categories include Fishing Site, Boat Launch and Marina. Source WKID 2881. Metadata says it is not on an update workflow; public query access remains unverified.
-- Palm Beach County Parks and Recreation Fishing page: official named lists distinguish freshwater shore/pier and saltwater shore/pier/jetty fishing, including a guarded-swimming-area restriction.
-- Broward County Parks Fishing page: official narrative guidance updated August 12, 2026, with named locations and site-specific distinctions among shore, pier, dock and boat fishing.
-
-Also recorded Broward's general QAlert County/City/State parks layer as a lower-priority context source (effective date 2021-08-03; update cycle as needed; no fishing-specific field confirmed).
-
-No new feature records were extracted or added to the 801-record inventory. No coordinates were invented, no sources were merged, and no production eligibility, scoring, prediction, API or `data` branch changes were made.
-
-Next gate: execute a bounded Miami-Dade `FISHING='Yes'` source audit, test West Palm Beach query accessibility from GitHub Actions, and structure PBC/Broward authority lists as named research candidates without geocoding them into false precision.
-
----
-
-## 2026-12-09 | Coastal structure bulk inventory v1 validated
-
-Manual Coastal access source audit [#32](https://github.com/markeetox/LUPITA/actions/runs/48358322238) completed successfully on `main` at `2a67be3935c7986416de5b2e6984fea211ce1029`. Artifact `coastal-access-research` (ID `16311417530`, SHA-256 `0d52872a566e05bb33e0d5ea9cc2783cc8d639d430affe29fc83df652290f061`) generated the research-only bulk inventory at `2026-12-09T17:11:16.457531+00:00`.
-
-Validated 801 source records: 133 FWC fishing structures, 644 DEP public-access references, and 24 DEP inlet-management references. All 801 namespaced IDs are unique and match their source GeoJSON ID sets. Every embedded original source feature was compared with its input GeoJSON feature and matched exactly, including geometry and all source attributes. Three source hashes and FWC audit metadata are retained in the manifest. Two exact FWC coordinate co-location groups (FID 85/86 and 168/169) are flagged and remain separate.
-
-The accompanying verification matrix contains 133 structures, 36 named destination candidates and 644 DEP access references. All 801 bulk records and all 133 structures/36 named candidates remain `production_eligible:false`. Access, fishing permission, operating status and ecological evidence remain distinct. No species-site claims, scoring, predictions, production source changes or `data` branch exports were made.
-
-Validation details: [Coastal Structure Bulk Ingestion Run 2026-12-09](COASTAL_STRUCTURE_BULK_INGESTION_RUN_2026-12-09.md). The next milestone is expanding source adapters, not promoting this research inventory to production.
-
----
-
-## 2026-12-09 | Source-preserving coastal bulk ingestion v1 implemented
-
-Added `scripts/build_coastal_structure_bulk_inventory.py` and `tests/test_coastal_structure_bulk_inventory.py`. The builder ingests the audited FWC fishing-structure, DEP public beach-access, and DEP inlet-management GeoJSON artifacts; preserves each complete source feature and source attributes; records input SHA-256 hashes and source identity; normalizes a limited display view; and keeps the three record roles distinct. Exact same-source coordinate co-location is flagged for review without merging records. Blank source values remain intact in the raw feature and normalize to unknown in derived fields. All records remain research-only and `production_eligible:false`.
-
-Integrated the focused tests and manual-dispatch inventory build into `.github/workflows/coastal-inlet-audit.yml`. Push-triggered Coastal audit run [#31](https://github.com/markeetox/LUPITA/actions/runs/48357640804) completed successfully; all focused steps passed, including the new bulk-inventory tests. Full Python CI [#766](https://github.com/markeetox/LUPITA/actions/runs/48357612534) also passed: 484 tests, 0 failures, 115 warnings. Earlier Python CI #765 failed only because the first test assertion expected a blank county string after normalization; the corrected test now confirms the raw source feature retains the blank string while the normalized value is `null`. Run #766 supersedes #765. The push event intentionally skipped manual extraction/build/upload steps, so the bulk inventory artifact has not yet been generated. Expected inputs are the already audited 133 FWC structure points, 644 DEP public-access points, and 24 DEP inlet-management points; verify actual artifact counts and preservation after manual dispatch. No production model, species profile, scoring, API, source configuration, or `data` branch export changed.
-
-Design: [Coastal Structure Bulk Ingestion v1](COASTAL_STRUCTURE_BULK_INGESTION_2026-12-09.md).
-
-## 2026-12-08 | Full CI revalidated after coastal candidate test correction
-
-The earlier Python CI run [#746](https://github.com/markeetox/LUPITA/actions/runs/48161597355) failed during test collection because of a malformed newline in a newly edited test. The follow-up correction was validated by Python CI [#747](https://github.com/markeetox/LUPITA/actions/runs/48161757169) and [#748](https://github.com/markeetox/LUPITA/actions/runs/48161922966). Latest full CI #748 passed: **442 tests passed, 0 failed, 115 warnings**; JavaScript syntax checks, species profile audit and artifact upload also completed. The #746 failure is superseded; current test file on `main` is syntactically valid.
-
-## 2026-12-08 | FDEP coastal inlet extraction reviewed
-
-Manually dispatched [Coastal inlet source audit run #13](https://github.com/markeetox/LUPITA/actions/runs/48162602147) on `main` at `ff9dc407c88b7d19196c28aceba2b417f5777dbb`. The workflow completed successfully; all 15 focused tests passed, the extraction completed, and artifact `coastal-inlet-research` (ID `16220305187`) was uploaded.
-
-The artifact contains 24 DEP Coastal Inlet Management reference points in one page. Source metadata and all source OBJECTIDs were retained; all 24 features passed Point-geometry, source-ID and WGS84 coordinate checks. County counts: Collier 8, Lee 5, Dade 4, Palm Beach 4, Broward 2 and Martin 1. Management attributes: 18 `Yes`, 6 `No`.
-
-The requested county list in the report is descriptive metadata; the actual extraction is an envelope query, not a county-filtered query. The envelope therefore returns Collier, Lee and Martin records as well. No Monroe County feature was returned. Miami-Dade is labelled `Dade` in the DEP source. The four Dade points are Bakers Haulover Inlet, Government Cut, Norris Cut and Bear Cut; Broward points are Hillsboro Inlet and Port Everglades Entrance.
-
-These are DEP inlet-management reference points only. They do not establish public access, fishing permission, safe access, navigation boundaries, habitat suitability, fish presence or connectivity. Keep the artifact research-only and do not feed it to production scoring or predictions.
-
-Next: inspect the FWC Florida Fishing Pier Finder's ArcGIS item and operational service/layer schema, then extract South Florida fishing structures with original IDs and attributes. Separately identify the DEP Coastal Access Guide's raw data endpoint. Cross-check candidates with current managing-authority rules before any access record is promoted.
-
-
-## 2026-12-08 | Bounded USGS ZIP member inventory added
-
-Added `scripts/inventory_usgs_frt_zip_members.py` and extended the existing manual Biscayne GIS audit workflow to inventory the central directories of the USGS HabitatClips, 2016/2019 LidarFiles, and ProcessedTINs ZIP archives using HTTP byte ranges. The tool performs HEAD validation, requires explicit 206 responses and exact Content-Range headers, and records member paths, compressed/uncompressed sizes, CRC32, and local-header offsets. It does not download or extract member contents.
-
-Safety limits: maximum 64 MiB per individual range and 128 MiB cumulative transfer per archive by default. Per-archive failures are recorded and do not block the GIS candidate audit. The artifact now includes `artifacts/usgs-frt-zip-inventory/zip-member-inventory.json` and a readable text inventory. The existing workflow timeout was increased from 25 to 35 minutes to allow the bounded directory requests.
-
-Commits: inventory script `86bdfd52a9693c6c1e6b8bc2cfec73bccf9a861f`; focused tests `c5a55504d85210713d4a3a07387af0d1005e821a`; workflow integration `0d0b3862fe347f228fccd3aa34ebbc38c00de93d`; workflow test wiring `0292c5da94f08daf0c70188efad194a55cac1e43`.
-
-**Verification pending:** the updated workflow has not yet been dispatched. Once run, inspect the three inventories, identify candidate lidar/TIN tile members, and only then fetch small header/metadata ranges or selected tiles. No raster values, Permit habitat-use claims, aggregation nodes, network edges, production inputs, scores, weights, profiles, or predictions have been changed.
-
-## 2026-12-08 | Permit FWC geometry and USGS archive audit reviewed
-
-Manually dispatched the existing Biscayne Bay GIS geometry audit: [run 47946717081](https://github.com/markeetox/LUPITA/actions/runs/47946717081). The workflow completed successfully and uploaded artifact [biscayne-bay-gis-review](https://github.com/markeetox/LUPITA/actions/runs/47946717081/artifacts/16117126408) (284 MB). All extraction, candidate-builder, validation, and persistence steps completed.
-
-The FWC Permit inventory covers the published USGS lidar envelope and returned 37,673 Unified Reef Map v2.2 Level 1 polygons across 38 pages, 16 reef-zone polygons, and 10 source-map footprints. All returned polygon rings were closed and coordinates passed EPSG:4326 bounds checks. Level 1 class counts include 16,270 Coral Reef and Hardbottom, 11,419 Seagrass, 5,771 Unconsolidated Sediment, 1,921 Mangrove, and 143 Tidal Flats (Level 2 class). The overlapping reef-habitat detail view repeats the same 37,673 features and must not be added to Level 1 totals. The 10 footprints preserve contributing source provenance; they are not habitat observations. These are mapped habitat classes, not Permit use or aggregation evidence.
-
-USGS metadata confirms historical collection windows of July 21, 2016–February 20, 2017 and November 20, 2018–March 23, 2019, 939.4 km2 reported study coverage, 1 m binning, NAD83/UTM Zone 17N source transformed to NAD83 NSRS2011, and NAVD88/GEOID12B vertical reference. HTTP HEAD checks succeeded with byte-range support for the 3.45 GB lidar ZIP, 5.29 GB processed-TIN ZIP, and 22.8 MB habitat-clips ZIP. No archive was downloaded or raster inspected. This remains historical partial coverage, not current bathymetry.
-
-The workflow also persisted the Biscayne candidate outputs to `main` in commit `014bdd7cf854c30bada3c5bace05e2738b627698`, including 219 source-preserving FWC tidal-flat polygons in `data/spatial/biscayne-tidal-flat-patches.geojson`. Their status explicitly says mapped tidal-flat source polygon, not a named flat or current habitat. No aggregation nodes, network edges, fish-use claims, production inputs, scores, weights, or predictions were created or changed.
-
-**Next gate:** inspect ZIP central-directory member lists using bounded range requests, starting with the small habitat-clips archive and then the large lidar/TIN archives. Select candidate raster tiles only after member inventory; inspect actual CRS, vertical datum, pixel size, nodata, acquisition epoch, tile bounds, and vertical uncertainty before extracting any depth values. Keep FWC reef polygons as a habitat sampling frame only. Permit aggregation locations and movement edges still require independent study/receiver evidence.
-
-## 2026-12-04 | White Grunt RVC API audit expanded to 2014–2024
-
-Expanded the research-only migrated NOAA API probe to all years 2014–2024. Per-year diagnostics now inventory the full sample SSU universe, White Grunt SSU coverage, positive SSUs, explicit zero-only SSUs, missing target rows, and invalid NUM values. Invalid values remain unknown rather than being treated as zeros. The probe also reports optional sample_year values, missing/zero rows, and mismatches against NOAA's documented calendar YEAR; sample_year is not used in SSU keys. Focused tests cover coverage, explicit-zero classification, and fail-closed invalid values. Python tests workflow #675 ([run 47398118441](https://github.com/markeetox/LUPITA/actions/runs/47398118441)) passed: 376 tests, 0 failures, 115 existing warnings; JavaScript syntax checks and the species profile audit also completed successfully. The expanded 2014–2024 NOAA download itself has not yet been dispatched. Follow-up Python tests workflow #678 ([run 47398503352](https://github.com/markeetox/LUPITA/actions/runs/47398503352)) passed with 377 tests, 0 failures, and 115 warnings.
-
-Official NOAA metadata confirms that RVC analysis-ready files are QA/QC-completed, replicate observations are averaged at the SSU, and zero rows are added for unobserved species. NUM is abundance at a species/length/SSU level, and fractional values can result from diver-pair length-frequency processing. This establishes the general meaning of the fields but does not resolve the 2021 source-content disagreement.
-
-Run #19 log correction: the ERDDAP extraction step's raw log shows HTTP 404 and exit code 1; the Actions job summary labels the step conclusion=success because continue-on-error is set. The artifact has no ERDDAP CSV. The legacy parent validator did not run. The migrated API probe and its tests did pass.
-
-**Blocker:** 94 2021 SSUs are positive in the migrated API but zero-only in the prior ERDDAP extract. Their keys and dates match. The exact source-version/QA-QC difference is not established. Keep these SSUs unresolved and do not use them as validated absences. sample_year also disagrees with YEAR on some 2021 rows; use NOAA's documented calendar YEAR plus MONTH/DAY for keys, not sample_year.
-
-Next: run the expanded 2014–2024 probe through the existing manual White Grunt RVC audit workflow; inspect year coverage and failures; retrieve the exact archived 2021 NCEI file or obtain NOAA confirmation of the migrated API revision; then adapt the research-only validator. No production source, species profile, scoring, model, factor, endpoint, or prediction output changed.
-
-Code commits: probe 72569c85552620e57ca61e8eeca6148c8f1c751e; tests 4961e621d044363acd55d158cfd34c5c5af19011.
-
-## 2026-12-01 | White Grunt parent retrieval run #15: diagnostic fixed; NOAA archive still times out
-
-The fixed source diagnostic ran successfully in [White Grunt RVC audit run #15](https://github.com/markeetox/LUPITA/actions/runs/46749959377) on commit `1b8b530c5ff9ccc59e65216aebcfb126cffb94c4`. The job completed and uploaded artifact [15542428616](https://github.com/markeetox/LUPITA/actions/runs/46749959377/artifacts/15542428616), but parent validation itself failed: all HEAD/ranged-GET probes against the 2014, 2016, and 2021 NCEI CSVs and the catalogued 2016 TAR timed out at approximately 20 seconds; all three full CSV downloads also failed after three attempts. ERDDAP extraction reproduced 5,250 rows, 2,066 SSUs, 944 positive SSUs, and 1,122 zero-only candidates. The import-path issue is closed; retrieval is the remaining blocker.
-
-Fresh source research reconfirmed NOAA InPort RVC item 8585 (updated 2026-03-04) as the official SEFSC RVC dataset record. It identifies the RVC analysis portal `https://grunt.sefsc.noaa.gov/rvc_analysis20/` as the data-download landing page and lists Jeremiah Blondeau (`jeremiah.blondeau@noaa.gov`) as data steward/point of contact. NOAA's broader RVC project record item 3803 also identifies NCEI accessions, ERDDAP, OBIS USA, and ScienceBase as possible distribution channels. These are documented routes, but no exact alternate SEFCRI parent-file endpoint or matching schema has yet been verified.
