@@ -329,7 +329,6 @@ def test_intermediate_boatlog_uses_archive_fallback_after_direct_timeout(tmp_pat
         calls.append(url)
         if "boatlog_corrected.csv" in url:
             raise TimeoutError("simulated slow NOAA individual-file endpoint")
-        path.write_text("fieldid,date\\n30012A,2014-06-12\\n", encoding="utf-8")
         return {"url": url, "bytes": 8, "sha256": f"hash-{len(calls)}", "content_type": "text/csv"}
 
     def fake_archive_recovery(path):
