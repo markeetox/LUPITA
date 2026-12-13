@@ -52,6 +52,10 @@ The corrected sheet `boatlog_sefcri2014_100m_correct` in `SEFCRI_Boatlog_100m_20
 
 Every corrected CSV `fieldid` occurs in the workbook, and the workbook has no duplicate `fieldid` values. All 1,213 IDs are six characters. The workbook therefore corroborates the previously observed six-character construction; it does not resolve NOAA's conflicting five-character dictionary description.
 
+A value-level comparison was also performed after sorting both sources by `fieldid` and normalizing parsed numeric/null representations: **all 19 columns match across all 1,213 rows**, not merely the identifier set. This establishes that the corrected workbook sheet and corrected CSV are value-equivalent for the published fields.
+
+The earlier candidate join was independently checked against the archive's corrected workbook: all **605/605** distinct analysis-ready PSU/station/date keys match a boatlog site/station/date key. There are 590 keys with two A/B replicate rows and 15 with only A. For the one coordinate non-exact match (`3290U`, station 1, 2014-05-28), the analysis-ready latitude is 26.995333 and the boatlog latitude is 26.995330; the difference is 0.000003 degrees (about 0.33 m north-south), not a multi-degree discrepancy. This improves confidence in the candidate key match but still does not define H/U or prove PSU equivalence.
+
 The boatlog fields explicitly identify `siteid`, `STATION_NR`, and `REPLICATE_CD`. The dictionary describes `REPLICATE_CD` as one of two divers in a buddy pair. None of these fields defines the H/U suffix observed in analysis-ready `PRIMARY_SAMPLE_UNIT` values.
 
 ## 4. What this resolves, and what it does not
