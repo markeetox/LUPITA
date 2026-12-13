@@ -96,3 +96,15 @@ Do not repeat the archive download: accession 0156445 v3.3 has already been full
 
 Validation: the manual-only research workflow's push check [#49149685954](https://github.com/markeetox/LUPITA/actions/runs/49149685954) passed all **40 focused tests**. Full Python CI [#49149666058](https://github.com/markeetox/LUPITA/actions/runs/49149666058) passed **573 tests, 0 failures, 115 warnings**. The push check intentionally skipped NOAA acquisition and denominator artifact generation; manually dispatch the workflow to produce the live denominator JSON/CSV using verified source artifact run ID 49140610865.
 
+
+## 9. Manual workflow result and artifact
+
+Manual run [#49152683608](https://github.com/markeetox/LUPITA/actions/runs/49152683608) completed successfully. Artifact [16693736998](https://github.com/markeetox/LUPITA/actions/runs/49152683608/artifacts/16693736998) contains:
+
+- yellowtail-sefcri-denominator/sefcri_2014_denominator_reconciliation.json
+- yellowtail-sefcri-denominator/sefcri_2014_site_denominator_reconciliation.csv
+
+The focused audit tests passed **40/40**. The artifact confirms 339 literal PSU identifiers, 305 numeric stems, 605 analysis-ready station/date keys, 308 final-boatlog site IDs and 614 boatlog keys. All 605 analysis-ready keys have a provisional boatlog match; nine boatlog keys have no analysis-ready counterpart. The three site IDs with no analysis-ready stem are 3291, 3313 and 3900. Five represented stems have one analysis-ready station: 3057, 3102, 3149, 3256 and 3348. The artifact lists every unmatched key and replicate-row count.
+
+**Acquisition is incomplete despite the successful workflow conclusion.** The intermediate boatlog request timed out; its archive fallback returned HTTP 502. The manifest records 5/6 sources succeeded and acquisition_complete=false. The analysis-ready CSV, final corrected boatlog and other required inputs were reused from previously verified snapshots. The denominator analysis and outputs are valid for those identified source snapshots, but this run is not a complete fresh acquisition. The intermediate-versus-final boatlog comparison remains unavailable from this run. No H/U interpretation, missing-record explanation, absence validation, production eligibility, model/scoring changes, or Data export follows from this result.
+
