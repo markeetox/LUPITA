@@ -10,15 +10,18 @@
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <style>
   :root {
-    --bg: #090a0c; --card: #111318; --line: #422d1d; --text: #f3f4f6; --muted: #a3a3a3;
-    --accent: #ff6600; --accent-glow: rgba(255, 102, 0, 0.25);
+    --bg: #071a20; --card: #10262d; --line: #28515a; --text: #f2f7f4; --muted: #a5bec0;
+    --accent: #20b8aa; --accent-glow: rgba(32, 184, 170, 0.22);
     --font: "Genos", sans-serif;
   }
   * { box-sizing: border-box; font-family: var(--font); font-weight: 500; font-synthesis: none; }
   html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); }
   #map { position: absolute; inset: 0; }
   .maplibregl-map, .maplibregl-ctrl, .maplibregl-ctrl-attrib { font-family: var(--font); }
-  .maplibregl-ctrl-attrib { font-size: 13px; color: var(--muted); }
+  .maplibregl-ctrl-attrib { font-size: 11px; color: #33464b; }
+  .maplibregl-ctrl-attrib.maplibregl-compact { min-height: 28px; }
+  .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button { width: 28px; height: 28px; border-radius: 50%; background: rgba(248,250,247,.94); }
+  .maplibregl-ctrl-attrib.maplibregl-compact-show-text .maplibregl-ctrl-attrib-inner { max-width: min(260px, calc(100vw - 56px)); padding: 6px 9px; border-radius: 8px; background: rgba(248,250,247,.96); color: #33464b; font-size: 10px; line-height: 1.25; }
 
   /* Evangelion NERV HUD Top Panel */
   .topsheet { position: fixed; top: 0; left: 0; right: 0; width: 100%; max-width: 100%; z-index: 15;
@@ -372,7 +375,7 @@ const DATA_BASE = (new URLSearchParams(location.search).get("data") || DATA_BASE
 
 const STYLES = { dark: "https://tiles.openfreemap.org/styles/dark", fiord: "https://tiles.openfreemap.org/styles/fiord",
   liberty: "https://tiles.openfreemap.org/styles/liberty", positron: "https://tiles.openfreemap.org/styles/positron" };
-const BASE_STYLE = STYLES[new URLSearchParams(location.search).get("map")] || STYLES.dark;
+const BASE_STYLE = STYLES[new URLSearchParams(location.search).get("map")] || STYLES.positron;
 const EMPTY = { type: "FeatureCollection", features: [] };
 const FALLBACK_STYLE = {
   version: 8,
@@ -1128,18 +1131,7 @@ async function ensureHeatScores(selectedIds) {
     }
   }
 }
-async function renderHeat() {
-  if (!HEAT) return;
-  await ensureHeatScores(SELECTED_SPECIES);
-  const [w, s, e, n] = HEAT.bounds, coordinates = [[w, n], [e, n], [e, s], [w, s]];
-  map.setMaxBounds([[-142.0, 10.0], [-45.0, 62.0]]);
-  const url = heatURL(heatPixels(HEAT, SELECTED_SPECIES, SPECIES), HEAT.width, HEAT.height, 6);
-  if (map.getSource("heat")) { map.getSource("heat").updateImage({ url, coordinates }); return; }
-  map.addSource("heat", { type: "image", url, coordinates });
-  const before = ["closures-fill", "zones-fill", "spots-halo"].find(id => map.getLayer(id));
-  map.addLayer({ id: "heat", type: "raster", source: "heat",
-    paint: { "raster-opacity": 1, "raster-resampling": "linear", "raster-fade-duration": 0 } }, before);
-}
+function renderHeat() { return; }
 function setSelected(spotId) {
   const src = map.getSource("selected");
   if (!src) return;
@@ -1175,7 +1167,7 @@ function spotFeatures() {
   const color = s => (SPECIES[s.species] || {}).color || "#ffffff";
   return {
     points: { type: "FeatureCollection", features: spots.map(s => ({ type: "Feature",
-      properties: { spotId: s.id, species: s.species, color: color(s), score: s.score },
+      properties: { spotId: s.id, species: s.species, speciesName: (SPECIES[s.species] || {}).name || s.species, color: color(s), score: s.score },
       geometry: { type: "Point", coordinates: s.coords } })) },
     zones: { type: "FeatureCollection", features: spots.filter(s => spotZone(s)).map(s => ({ type: "Feature",
       properties: { spotId: s.id, species: s.species, color: color(s), outline: !s.rings },
@@ -1196,11 +1188,10 @@ function addData() {
   map.addLayer({ id: "zones-fill", type: "fill", source: "zones", paint: { "fill-color": col, "fill-opacity": 0.01 } });
   map.addLayer({ id: "selected-fill", type: "fill", source: "selected", paint: { "fill-color": col, "fill-opacity": 0.16 } });
   map.addLayer({ id: "selected-line", type: "line", source: "selected", paint: { "line-color": "#ffffff", "line-width": 2.5, "line-opacity": 0.95 } });
-  map.addLayer({ id: "spots-halo", type: "circle", source: "spots",
-    paint: { "circle-radius": 24, "circle-color": col, "circle-opacity": 0.38, "circle-blur": 0.9 } });
-  map.addLayer({ id: "spots", type: "circle", source: "spots",
-    paint: { "circle-radius": ["interpolate", ["linear"], ["coalesce", ["get", "score"], 0.6], 0.4, 6, 1, 11],
-             "circle-color": col, "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 } });
+  map.addLayer({ id: "spots-contour-outer", type: "circle", source: "spots", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 11, 8, 18, 13, 23], "circle-color": "#f7f5ee", "circle-opacity": .98, "circle-stroke-color": col, "circle-stroke-width": 2.2 } });
+  map.addLayer({ id: "spots-contour-mid", type: "circle", source: "spots", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 7, 8, 12, 13, 16], "circle-color": col, "circle-opacity": .78, "circle-stroke-color": "#dce8e2", "circle-stroke-width": 1.2 } });
+  map.addLayer({ id: "spots-contour-core", type: "circle", source: "spots", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 3.2, 8, 6, 13, 8], "circle-color": "#18343a", "circle-opacity": .96, "circle-stroke-color": "#f7f5ee", "circle-stroke-width": 1 } });
+  map.addLayer({ id: "spots-label", type: "symbol", source: "spots", layout: { "text-field": ["get", "speciesName"], "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"], "text-size": 12, "text-offset": [0, 1.75], "text-anchor": "top", "text-max-width": 12 }, paint: { "text-color": "#17363b", "text-halo-color": "#f7f5ee", "text-halo-width": 2.2 } });
   addBuoys();
   addAccessLayers();
   addFwcFishEvidenceLayer();
