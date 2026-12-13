@@ -1268,12 +1268,37 @@ function visibleSpots() {
 function spotFeatures() {
   const spots = visibleSpots();
   const color = s => (SPECIES[s.species] || {}).color || "#ffffff";
+
+  // Opacity tiers are a visual ranking of existing habitat-match scores,
+  // calculated independently for each species. They are not catch probabilities.
+  const scoreRanks = new Map();
+  const bySpecies = new Map();
+  spots.forEach(s => {
+    const score = s.score === null || s.score === undefined || s.score === "" ? null : Number(s.score);
+    if (!Number.isFinite(score)) return;
+    if (!bySpecies.has(s.species)) bySpecies.set(s.species, []);
+    bySpecies.get(s.species).push(score);
+  });
+  bySpecies.forEach((values, species) => {
+    const unique = [...new Set(values)].sort((a, b) => a - b);
+    scoreRanks.set(species, unique);
+  });
+  const fillOpacity = s => {
+    const score = s.score === null || s.score === undefined || s.score === "" ? null : Number(s.score);
+    if (!Number.isFinite(score)) return 0;
+    const unique = scoreRanks.get(s.species) || [];
+    if (unique.length <= 1) return 0.23;
+    const rank = unique.indexOf(score) / (unique.length - 1);
+    if (rank <= 1 / 3) return 0.12;
+    if (rank <= 2 / 3) return 0.23;
+    return 0.38;
+  };
   return {
     points: { type: "FeatureCollection", features: spots.map(s => ({ type: "Feature",
       properties: { spotId: s.id, species: s.species, speciesName: (SPECIES[s.species] || {}).name || s.species, color: color(s), score: s.score },
       geometry: { type: "Point", coordinates: s.coords } })) },
     zones: { type: "FeatureCollection", features: spots.filter(s => spotZone(s)).map(s => ({ type: "Feature",
-      properties: { spotId: s.id, species: s.species, color: color(s), outline: !s.rings },
+      properties: { spotId: s.id, species: s.species, color: color(s), score: s.score, fillOpacity: fillOpacity(s), outline: !s.rings },
       geometry: spotZone(s) })) }
   };
 }
@@ -1288,7 +1313,7 @@ function addData() {
   map.addSource("spots", { type: "geojson", data: f.points });
   map.addSource("selected", { type: "geojson", data: EMPTY });
   const col = ["get", "color"];
-  map.addLayer({ id: "zones-fill", type: "fill", source: "zones", paint: { "fill-color": col, "fill-opacity": 0.10 } });
+  map.addLayer({ id: "zones-fill", type: "fill", source: "zones", paint: { "fill-color": col, "fill-opacity": ["coalesce", ["get", "fillOpacity"], 0] } });
   map.addLayer({ id: "zones-outline", type: "line", source: "zones", paint: { "line-color": col, "line-width": ["interpolate", ["linear"], ["zoom"], 3, 1.2, 9, 2.2, 13, 3], "line-opacity": 0.82 } });
   map.addLayer({ id: "selected-fill", type: "fill", source: "selected", paint: { "fill-color": col, "fill-opacity": 0.16 } });
   map.addLayer({ id: "selected-line", type: "line", source: "selected", paint: { "line-color": "#ffffff", "line-width": 2.5, "line-opacity": 0.95 } });
