@@ -54,6 +54,14 @@ def numeric_summary(values: list[float]) -> dict:
         "mean": sum(values) / len(values) if values else None,
     }
 
+def optional_float(value: str) -> float | None:
+    if value is None or not value.strip():
+        return None
+    try:
+        return float(value)
+    except ValueError:
+        return None
+
 
 def build_diagnostic(analysis_ready_csv: Path, boatlog_csv: Path) -> tuple[list[dict], dict]:
     ar_rows, boat_rows = read_csv(analysis_ready_csv), read_csv(boatlog_csv)
@@ -131,16 +139,18 @@ def build_diagnostic(analysis_ready_csv: Path, boatlog_csv: Path) -> tuple[list[
 
         for field in ("HABITAT_CD", "STRAT", "RUGOSITY_CD"):
             same[field] += h[field] == u[field]
-        hd, ud = float(h["DEPTH"]), float(u["DEPTH"])
-        hv, uv = float(h["UNDERWATER_VISIBILITY"]), float(u["UNDERWATER_VISIBILITY"])
-        depth_delta.append(hd - ud)
-        visibility_delta.append(hv - uv)
-        direction["H_deeper"] += hd > ud
-        direction["depth_equal"] += hd == ud
-        direction["H_shallower"] += hd < ud
-        direction["H_higher_visibility"] += hv > uv
-        direction["visibility_equal"] += hv == uv
-        direction["H_lower_visibility"] += hv < uv
+        hd, ud = optional_float(h.get("DEPTH", "")), optional_float(u.get("DEPTH", ""))
+        hv, uv = optional_float(h.get("UNDERWATER_VISIBILITY", "")), optional_float(u.get("UNDERWATER_VISIBILITY", ""))
+        if hd is not None and ud is not None:
+            depth_delta.append(hd - ud)
+            direction["H_deeper"] += hd > ud
+            direction["depth_equal"] += hd == ud
+            direction["H_shallower"] += hd < ud
+        if hv is not None and uv is not None:
+            visibility_delta.append(hv - uv)
+            direction["H_higher_visibility"] += hv > uv
+            direction["visibility_equal"] += hv == uv
+            direction["H_lower_visibility"] += hv < uv
 
     pair_n = len(output)
     summary = {
