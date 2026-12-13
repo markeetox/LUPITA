@@ -1,3 +1,11 @@
+## 2026-12-13 | Current map-area species finder
+
+Added a **What is in here?** action to the top sliding panel. At zoom level 7 or closer, it checks the visible map bounds against published modeled habitat-area coordinates across species (using the API v1 detail index and cached species details where the v1 API is active). Results list species and counts of modeled areas; selecting a species loads its modeled areas into the existing map. Available FWC/FWRI positive-catch survey records are shown separately as historical evidence, never presented as current predictions. The search is limited to area-center points inside the viewport; it does not claim every species present in the water or detect fish. Partial API failures are disclosed in the results. No model, scoring, source data, or export behavior changed. Browser validation is pending.
+
+## 2026-12-13 | Orange UI highlight
+
+Changed the frontend accent/highlight treatment from teal to orange (`#ff6600`, with darker and hover variants) across primary UI accents, scrollbar, legend, and selected-panel borders. Background palette and map/species colors remain unchanged. Presentation-only; no model, source data, or exports changed.
+
 ## 2026-12-13 | Three-level habitat match overlay
 
 Restored a score-driven color fill for mapped habitat polygons using three opacity tiers: 0.12 (lower relative match), 0.23 (middle), and 0.38 (strongest relative match). Tiers are assigned by the rank of distinct existing habitat-match scores within each selected species, so multiple selected species are not ranked against one another. Areas without a numeric score receive no fill. This is a visual presentation of existing model scores, not a new scoring system or catch-probability estimate. No model weights, thresholds, source data, or exports changed. Browser validation is pending.
