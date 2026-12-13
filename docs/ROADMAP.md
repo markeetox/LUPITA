@@ -1,3 +1,9 @@
+## 2014 SEFCRI denominator accounting | 2026-12-13
+
+The 308 boatlog site IDs match the 308 PSUs/sites in the SEFCRI partner-agency baseline report. The analysis-ready table has 305 numeric stems and 605 station/date keys; all 605 match provisional boatlog keys. Three boatlog sites have no analysis-ready stem, and five represented sites have only one analysis-ready station. The exact nine unmatched boatlog station keys are now enumerated by site. The separate NOAA accession abstract says 320 SEFCRI sites; the 12-site difference from the report/boatlog count remains unresolved.
+
+A research-only script, tests, report and manual workflow output now preserve this accounting. Next: inspect public source/version history or other public NOAA/FDEP documentation for the 320-versus-308 difference and the disposition of the three fully absent sites and three partial second-station records. Do not infer exclusions from comments/habitat, interpret H/U, validate zero-only SSUs as absences, or change production/model/scoring/data exports.
+
 ## NOAA SEFCRI raw archive acquisition | 2026-12-12
 ## NOAA OAS directory-view diagnostic | 2026-12-12
 
