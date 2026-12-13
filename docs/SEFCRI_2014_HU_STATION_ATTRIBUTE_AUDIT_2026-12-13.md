@@ -90,3 +90,12 @@ The manual workflow [#49133861399](https://github.com/markeetox/LUPITA/actions/r
 
 The acquisition manifest also records a 90-second timeout while requesting the intermediate boatlog CSV. The job reused the previously verified source snapshot, so the final corrected boatlog and other cached inputs were available and the comparison completed. The manifest accurately reports 5 of 6 source acquisitions successful and acquisition_complete=false. The intermediate boatlog was not refreshed in this run. This is not evidence of a diagnostic failure, but it means this run must not be described as a complete fresh acquisition. No suffix semantics or production eligibility were established.
 
+
+## 9. Intermediate vs final corrected boatlog comparison
+
+The intermediate corrected boatlog was recovered from the previously acquired 0156445 v3.3 archive artifact [16681695612](https://github.com/markeetox/LUPITA/actions/runs/49126022719/artifacts/16681695612) and compared with the final corrected 100 m boatlog. Both CSVs contain 1,213 unique `fieldid` values and all 1,213 IDs and dates match. However, they are not interchangeable: the intermediate file lacks explicit `siteid`, `STATION_NR`, `REPLICATE_CD`, and mapped station attributes; numeric coordinates differ on 26 replicate rows across 13 site/station keys, and four comment rows are shortened in the final file. Diver numbers are numerically identical despite zero-padding differences.
+
+The source files do not explain the coordinate or comment changes. Retain both versions and use the final corrected 100 m boatlog for the provisional candidate join. Do not infer why each coordinate changed or treat the intermediate file as a substitute. Full source hashes and comparison details are recorded in [the intermediate boatlog comparison](SEFCRI_2014_INTERMEDIATE_BOATLOG_COMPARISON_2026-12-13.md).
+
+This does not establish H/U suffix semantics or promote the candidate crosswalk to an authoritative identifier mapping. No production/model/scoring or data export changes.
+
