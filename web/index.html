@@ -1783,8 +1783,8 @@ function renderAreaSearchResults(modelGroups, surveyGroups, bounds, failures) {
   areaSearchResults.querySelectorAll("[data-area-species]").forEach(button => {
     button.addEventListener("click", () => {
       const id = button.dataset.areaSpecies;
-      SELECTED_SPECIES = [id];
       if (NOLA_MODE) setNolaMode(false);
+      SELECTED_SPECIES = [id];
       updateChecklistState();
       renderNote();
       renderLegend();
