@@ -10,6 +10,8 @@ on:
       - "tests/test_audit_sefcri_yellowtail_2014.py"
       - "scripts/audit_sefcri_yellowtail_site_crosswalk.py"
       - "tests/test_audit_sefcri_yellowtail_site_crosswalk.py"
+      - "scripts/audit_sefcri_2014_hu_station_attributes.py"
+      - "tests/test_audit_sefcri_2014_hu_station_attributes.py"
   workflow_dispatch:
     inputs:
       source_artifact_run_id:
@@ -39,7 +41,7 @@ jobs:
       - name: Install dependencies
         run: python -m pip install "requests>=2.31,<3" "pytest>=8,<9"
       - name: Test research-only Yellowtail and site crosswalk audits
-        run: python -m pytest -q tests/test_audit_sefcri_yellowtail_2014.py tests/test_audit_sefcri_yellowtail_site_crosswalk.py
+        run: python -m pytest -q tests/test_audit_sefcri_yellowtail_2014.py tests/test_audit_sefcri_yellowtail_site_crosswalk.py tests/test_audit_sefcri_2014_hu_station_attributes.py
       - name: Restore previously verified NOAA source snapshot
         if: github.event_name == 'workflow_dispatch' && inputs.source_artifact_run_id != ''
         uses: actions/download-artifact@v4
@@ -63,6 +65,13 @@ jobs:
       - name: Download NOAA site crosswalk sources and run research-only diagnostics
         if: github.event_name == 'workflow_dispatch'
         run: python scripts/audit_sefcri_yellowtail_site_crosswalk.py --audit-dir artifacts/yellowtail-sefcri-2014 --output-dir artifacts/yellowtail-sefcri-crosswalk
+      - name: Compare paired 2014 H/U station attributes (research only)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python scripts/audit_sefcri_2014_hu_station_attributes.py \
+            --analysis-ready artifacts/yellowtail-sefcri-2014/source/sefcri2014_dat2.csv \
+            --boatlog artifacts/yellowtail-sefcri-crosswalk/source/boatlog.csv \
+            --output-dir artifacts/yellowtail-sefcri-hu-station-attributes
       - name: Upload Yellowtail SEFCRI research audit and diagnostics
         if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
@@ -71,5 +80,6 @@ jobs:
           path: |
             artifacts/yellowtail-sefcri-2014/
             artifacts/yellowtail-sefcri-crosswalk/
+            artifacts/yellowtail-sefcri-hu-station-attributes/
           if-no-files-found: warn
           retention-days: 14
