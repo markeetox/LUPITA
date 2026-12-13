@@ -75,3 +75,12 @@ The output is a research artifact only. It does not modify NOAA source files, sp
 - Continue looking for the missing 2014 verification/correction layer in public source/version records. The current public archive inventory does not contain it.
 
 No email or external request is part of this work.
+
+
+## 7. Public InPort metadata cross-check and excluded lookalike
+
+NOAA InPort item [66420](https://www.fisheries.noaa.gov/inport/item/66420) defines PRIMARY_SAMPLE_UNIT as the primary sample unit and STATION_NR as the secondary sampling unit within it. It describes DEPTH as average SSU depth in meters, UNDERWATER_VISIBILITY in meters, and RUGOSITY_CD as a SEFCRI stratification field. The published field descriptions do not define H/U suffixes. The catalog's generic data type label for PRIMARY_SAMPLE_UNIT is Numeric, which does not explain the literal H/U strings in the delivered CSV.
+
+A similarly named 2014 SEFCRI boatlog appears in NOAA InPort item [66528](https://www.fisheries.noaa.gov/inport/item/66528), but its download belongs to accession 0156879 under the separate Benthic Data / coral-community assessment package, not the fish assessment accession 0156445. It is therefore not the missing fish PSU verification table and was not joined or used in this audit. Its similar title and five-character fieldid description are not evidence about the fish dataset's H/U suffixes.
+
+The current fish-package catalog inventory and the inspected 0156445 v3.3 archive remain the relevant source boundary. The separate benthic package is recorded here as an excluded lookalike so it is not mistaken for missing fish source material in later reviews.
