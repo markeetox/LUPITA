@@ -1,3 +1,7 @@
+## 2026-12-13 | Responsive detail drawer and map controls
+
+Expanded the fish-detail side drawer to about half the desktop viewport width, with vertical margins so it does not cover the full map height. On smaller screens it remains a wider, inset side drawer for readable content. The top controls now span the full viewport width. Added teal/navy themed scrollbars, suppressed horizontal overflow across the interface, and changed modeled habitat-zone outlines from dashed to solid. Presentation-only CSS/map-layer styling; no model, scoring, source data, species profiles, or exports changed. Desktop/mobile browser validation is pending via the manual [frontend live smoke workflow](../.github/workflows/frontend-live-smoke.yml).
+
 ## 2026-12-13 | 2014 SEFCRI denominator reconciliation
 
 Added a research-only site/SSU accounting audit. It reconciles 308 boatlog site IDs to 305 analysis-ready numeric PSU stems and 605 analysis-ready station/date keys, identifies the nine boatlog keys without analysis-ready counterparts, and preserves the unresolved NOAA 320-versus-308 published count difference. Details: docs/SEFCRI_2014_DENOMINATOR_RECONCILIATION_2026-12-13.md. No H/U normalization, absence labels, production/model changes, or data export.
