@@ -2,7 +2,7 @@
 """Inventory and selectively extract the official 2016 SEFCRI fish archive.
 
 Research-only. The NCEI journal describes a RAW_Data/SEFCRI directory inside
-accession 0169400.3.3, although those raw SEFCRI tables are not separately
+accession 0169400 version 2.2, although those raw SEFCRI tables are not separately
 listed as child records in the InPort hierarchy. This script inventories the
 published archive and extracts only SEFCRI raw files and fish data dictionaries.
 It does not modify the analysis-ready dataset or production LUPITA data.
