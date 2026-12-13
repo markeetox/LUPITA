@@ -12,6 +12,8 @@ on:
       - "tests/test_audit_sefcri_yellowtail_site_crosswalk.py"
       - "scripts/audit_sefcri_2014_hu_station_attributes.py"
       - "tests/test_audit_sefcri_2014_hu_station_attributes.py"
+      - "scripts/audit_sefcri_2014_denominator.py"
+      - "tests/test_audit_sefcri_2014_denominator.py"
   workflow_dispatch:
     inputs:
       source_artifact_run_id:
@@ -41,7 +43,7 @@ jobs:
       - name: Install dependencies
         run: python -m pip install "requests>=2.31,<3" "pytest>=8,<9"
       - name: Test research-only Yellowtail and site crosswalk audits
-        run: python -m pytest -q tests/test_audit_sefcri_yellowtail_2014.py tests/test_audit_sefcri_yellowtail_site_crosswalk.py tests/test_audit_sefcri_2014_hu_station_attributes.py
+        run: python -m pytest -q tests/test_audit_sefcri_yellowtail_2014.py tests/test_audit_sefcri_yellowtail_site_crosswalk.py tests/test_audit_sefcri_2014_hu_station_attributes.py tests/test_audit_sefcri_2014_denominator.py
       - name: Restore previously verified NOAA source snapshot
         if: github.event_name == 'workflow_dispatch' && inputs.source_artifact_run_id != ''
         uses: actions/download-artifact@v4
@@ -72,6 +74,13 @@ jobs:
             --analysis-ready artifacts/yellowtail-sefcri-2014/source/sefcri2014_dat2.csv \
             --boatlog artifacts/yellowtail-sefcri-crosswalk/source/boatlog.csv \
             --output-dir artifacts/yellowtail-sefcri-hu-station-attributes
+      - name: Reconcile 2014 site and SSU denominators (research only)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python scripts/audit_sefcri_2014_denominator.py \
+            --analysis-ready artifacts/yellowtail-sefcri-2014/source/sefcri2014_dat2.csv \
+            --boatlog artifacts/yellowtail-sefcri-crosswalk/source/boatlog.csv \
+            --output-dir artifacts/yellowtail-sefcri-denominator
       - name: Upload Yellowtail SEFCRI research audit and diagnostics
         if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
@@ -81,5 +90,6 @@ jobs:
             artifacts/yellowtail-sefcri-2014/
             artifacts/yellowtail-sefcri-crosswalk/
             artifacts/yellowtail-sefcri-hu-station-attributes/
+            artifacts/yellowtail-sefcri-denominator/
           if-no-files-found: warn
           retention-days: 14
