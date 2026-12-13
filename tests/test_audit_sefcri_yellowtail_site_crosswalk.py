@@ -356,3 +356,54 @@ def test_intermediate_boatlog_uses_archive_fallback_after_direct_timeout(tmp_pat
     assert (tmp_path / "source" / "intermediate_boatlog.csv").is_file()
     assert report["acquisition_complete"] is True
     assert report["acquisition_progress"]["sources_succeeded"] == len(audit_module.SOURCES)
+
+
+def test_archive_recovery_extracts_only_expected_intermediate_member(tmp_path, monkeypatch):
+    import hashlib
+    import io
+    import tarfile
+    import scripts.audit_sefcri_yellowtail_site_crosswalk as audit_module
+
+    csv_bytes = b"fieldid,date\\n30012A,2014-06-12\\n"
+    archive_buffer = io.BytesIO()
+    with tarfile.open(fileobj=archive_buffer, mode="w:gz") as archive:
+        member = tarfile.TarInfo(
+            "0156445.3.3/RAW_Data/SEFCRI/SEFCRI_boat_logs-boatlog_corrected.csv"
+        )
+        member.size = len(csv_bytes)
+        archive.addfile(member, io.BytesIO(csv_bytes))
+    archive_bytes = archive_buffer.getvalue()
+
+    class FakeResponse:
+        headers = {"Content-Length": str(len(archive_bytes))}
+
+        def raise_for_status(self):
+            return None
+
+        def iter_content(self, chunk_size):
+            yield archive_bytes
+
+        def close(self):
+            return None
+
+    class FakeSession:
+        def get(self, *args, **kwargs):
+            assert kwargs["timeout"] == (30, 300)
+            assert kwargs["stream"] is True
+            return FakeResponse()
+
+        def close(self):
+            return None
+
+    monkeypatch.setattr(audit_module, "build_session", lambda: FakeSession())
+    destination = tmp_path / "intermediate_boatlog.csv"
+    result = audit_module.recover_intermediate_boatlog_from_archive(destination)
+
+    assert destination.read_bytes() == csv_bytes
+    assert result["sha256"] == hashlib.sha256(csv_bytes).hexdigest()
+    assert result["archive_sha256"] == hashlib.sha256(archive_bytes).hexdigest()
+    assert result["archive_bytes"] == len(archive_bytes)
+    assert result["archive_member"].endswith(
+        "RAW_Data/SEFCRI/SEFCRI_boat_logs-boatlog_corrected.csv"
+    )
+    assert not (tmp_path / "0156445.3.3-intermediate-fallback.tar.gz").exists()
