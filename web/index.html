@@ -1123,7 +1123,7 @@ function showFishPreview(id, coords) {
   img.src = image; img.alt = species.name || spot.species;
   img.onerror = () => { img.onerror = null; img.src = "fish/placeholder.png"; };
   document.getElementById("fishPreviewName").textContent = species.name || spot.species;
-  document.getElementById("fishPreviewHint").textContent = spot.title || "Tap to explore this habitat match";
+  document.getElementById("fishPreviewHint").textContent = spot.title ? "AREA · " + spot.title : "Tap to explore this habitat match";
   fishPreview.classList.add("visible");
 }
 function hideFishPreview() { fishPreview.classList.remove("visible"); previewSpotId = null; previewCoords = null; }
@@ -1279,7 +1279,8 @@ function addData() {
   map.addSource("spots", { type: "geojson", data: f.points });
   map.addSource("selected", { type: "geojson", data: EMPTY });
   const col = ["get", "color"];
-  map.addLayer({ id: "zones-fill", type: "fill", source: "zones", paint: { "fill-color": col, "fill-opacity": 0.01 } });
+  map.addLayer({ id: "zones-fill", type: "fill", source: "zones", paint: { "fill-color": col, "fill-opacity": 0.10 } });
+  map.addLayer({ id: "zones-outline", type: "line", source: "zones", paint: { "line-color": col, "line-width": ["interpolate", ["linear"], ["zoom"], 3, 1.2, 9, 2.2, 13, 3], "line-opacity": 0.82, "line-dasharray": [2, 1.4] } });
   map.addLayer({ id: "selected-fill", type: "fill", source: "selected", paint: { "fill-color": col, "fill-opacity": 0.16 } });
   map.addLayer({ id: "selected-line", type: "line", source: "selected", paint: { "line-color": "#ffffff", "line-width": 2.5, "line-opacity": 0.95 } });
   map.addLayer({ id: "spots-contour-outer", type: "circle", source: "spots", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 11, 8, 18, 13, 23], "circle-color": "#f7f5ee", "circle-opacity": .98, "circle-stroke-color": col, "circle-stroke-width": 2.2 } });
