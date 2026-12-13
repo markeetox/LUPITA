@@ -91,13 +91,52 @@ def download(url: str, path: Path, session=None, timeout=(30, 240)) -> dict:
 
 
 def recover_intermediate_boatlog_from_archive(path: Path) -> dict:
-    """Recover the intermediate CSV from the versioned NOAA archive after a direct-fetch failure."""
-    from scripts.audit_sefcri_2014_raw_archive import ARCHIVE_URL, download_archive
+    """Recover the intermediate CSV from the versioned NOAA archive after a direct-fetch failure.
 
+    Kept self-contained because this file is also executed directly by workflow
+    steps; importing another script through the 'scripts' namespace is not
+    reliable in that execution mode.
+    """
+    archive_url = (
+        "https://www.ncei.noaa.gov/archive/archive-management-system/"
+        "OAS/bin/prd/jquery/download/156445.3.3.tar.gz"
+    )
+    max_archive_bytes = 200 * 1024 * 1024
     archive_path = path.with_name("0156445.3.3-intermediate-fallback.tar.gz")
-    archive_info = download_archive(ARCHIVE_URL, archive_path, timeout=(30, 300))
-    expected_name = "SEFCRI_boat_logs-boatlog_corrected.csv"
+    archive_partial = archive_path.with_name(archive_path.name + ".part")
+    archive_digest = hashlib.sha256()
+    archive_size = 0
+    client = build_session()
     try:
+        response = client.get(archive_url, stream=True, timeout=(30, 300))
+        response.raise_for_status()
+        declared = response.headers.get("Content-Length")
+        if declared and int(declared) > max_archive_bytes:
+            raise ValueError(
+                f"NOAA archive Content-Length {declared} exceeds {max_archive_bytes} byte limit"
+            )
+        try:
+            with archive_partial.open("wb") as target:
+                for chunk in response.iter_content(1024 * 1024):
+                    if not chunk:
+                        continue
+                    archive_size += len(chunk)
+                    if archive_size > max_archive_bytes:
+                        raise ValueError(
+                            f"NOAA archive exceeded {max_archive_bytes} byte download limit"
+                        )
+                    target.write(chunk)
+                    archive_digest.update(chunk)
+            if archive_size <= 0:
+                raise RuntimeError("NOAA archive download was empty")
+            os.replace(archive_partial, archive_path)
+        except Exception:
+            archive_partial.unlink(missing_ok=True)
+            raise
+        finally:
+            response.close()
+
+        expected_name = "SEFCRI_boat_logs-boatlog_corrected.csv"
         with tarfile.open(archive_path, mode="r:gz") as archive:
             matches = [
                 member for member in archive.getmembers()
@@ -132,7 +171,9 @@ def recover_intermediate_boatlog_from_archive(path: Path) -> dict:
                             break
                         written += len(chunk)
                         if written > member.size or written > 10 * 1024 * 1024:
-                            raise ValueError("Intermediate boatlog exceeded its declared size limit")
+                            raise ValueError(
+                                "Intermediate boatlog exceeded its declared size limit"
+                            )
                         target.write(chunk)
                         digest.update(chunk)
                 if written != member.size:
@@ -146,13 +187,15 @@ def recover_intermediate_boatlog_from_archive(path: Path) -> dict:
             return {
                 "bytes": written,
                 "sha256": digest.hexdigest(),
-                "archive_url": ARCHIVE_URL,
-                "archive_bytes": archive_info["bytes"],
-                "archive_sha256": archive_info["sha256"],
+                "archive_url": archive_url,
+                "archive_bytes": archive_size,
+                "archive_sha256": archive_digest.hexdigest(),
                 "archive_member": member.name,
                 "content_type": "extracted NOAA archive member",
             }
     finally:
+        client.close()
+        archive_partial.unlink(missing_ok=True)
         archive_path.unlink(missing_ok=True)
 
 
