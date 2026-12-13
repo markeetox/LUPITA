@@ -1,3 +1,11 @@
+## 2026-12-13 | Live NOAA archive fallback verified
+
+Manual workflow [#49140610865](https://github.com/markeetox/LUPITA/actions/runs/49140610865) completed successfully and, importantly, this time the acquisition manifest reported `acquisition_complete=true`. The direct NOAA intermediate-boatlog CSV request returned HTTP 503 Service Unavailable; the self-contained archive fallback then recovered the exact expected member from accession 0156445 v3.3. Manifest status: `recovered_from_archive`; extracted CSV size: 94,684 bytes; SHA-256: `ecb295fab37e74a2bf1eb05977782a3fce212873d32614963638bc9714ba9dce`, matching the previously inspected intermediate corrected CSV. The archive download was 19,174,705 bytes. The final corrected boatlog was reused from the previously verified source snapshot (104,188 bytes; SHA-256 `6f00c878b6ff606830a776fd8ff89a81faabdb224933cd73bf8df8ed19c63563`).
+
+The research audit then completed: 287,786 source rows; 1,062 Yellowtail rows (509 positive, 553 explicit-zero); 605 SSUs; 339 literal PSUs; 34 paired H/U numeric stems. All 605 candidate SSU keys matched the provisional site/station/date join, with 604 exact coordinate matches and a maximum coordinate difference of 0.000003 degrees. H/U suffix meanings remain unestablished; no PSU normalization, absence validation, production eligibility, or Data-branch export was performed. The paired station-attribute audit again found 29 H=2/U=1 pairs and five H=1/U=2 pairs, with 68 candidate boatlog matches. Artifact: [16686909052](https://github.com/markeetox/LUPITA/actions/runs/49140610865/artifacts/16686909052).
+
+This run verifies the live archive fallback path. It is a Yellowtail research audit, not the frontend browser smoke test; frontend desktop/mobile validation remains pending.
+
 # NOAA SEFCRI 2014 intermediate vs final boatlog comparison
 
 **Review date:** 2026-12-13  
