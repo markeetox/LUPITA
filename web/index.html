@@ -274,6 +274,51 @@
   .ic { width: 20px; height: 20px; flex: none; color: var(--accent); vertical-align: -3px; margin-right: 6px; }
   dt { display: flex; align-items: flex-start; }
   dt .ic { margin-top: 2px; }
+
+  /* 2026-12-13 requested map-first layout: compact controls and responsive detail drawer */
+  #map { background: #e8eff0; }
+  .maplibregl-canvas { background: #e8eff0; }
+  .topsheet {
+    left: 50%; right: auto; width: min(1120px, calc(100vw - 32px)); max-width: 1120px;
+    top: 12px; border: 1px solid rgba(32,184,170,.38); border-radius: 16px;
+    box-shadow: 0 12px 34px rgba(7,26,32,.22); padding: 12px 18px 14px;
+    max-height: min(68vh, 620px);
+  }
+  .topsheet.closed { transform: translate(-50%, calc(-100% - 24px)); }
+  .topsheet:not(.closed) { transform: translate(-50%, 0); }
+  .topsheet .top-header { margin-bottom: 8px; padding-bottom: 6px; }
+  .topsheet h1 { font-size: 27px; letter-spacing: 1.5px; }
+  .top-subtitle { font-size: 12px; letter-spacing: 1.2px; }
+  .panel-grid { gap: 10px 16px; }
+  .tab { top: 14px; right: 14px; }
+  .sheet {
+    left: auto; right: 16px; top: 16px; bottom: 16px; width: min(460px, calc(100vw - 32px));
+    max-width: 460px; max-height: none; border: 1px solid rgba(32,184,170,.5); border-radius: 18px;
+    transform: translateX(calc(100% + 24px)); box-shadow: 0 18px 48px rgba(7,26,32,.28);
+  }
+  .sheet.open { transform: translateX(0); }
+  .grab { height: 18px; cursor: default; }
+  .grab::before { width: 42px; height: 3px; opacity: .55; }
+  .sheet-close { left: auto; right: 14px; top: 10px; }
+  .hero { min-height: 180px; }
+  .fish-preview { bottom: 20px; }
+  @media (max-width: 760px) {
+    .topsheet { width: calc(100vw - 20px); top: 8px; padding: 10px 12px 12px; max-height: 62vh; }
+    .topsheet.closed { transform: translate(-50%, calc(-100% - 18px)); }
+    .topsheet h1 { font-size: 23px; }
+    .top-subtitle { font-size: 10px; }
+    .sheet {
+      left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-width: none;
+      height: min(58vh, 520px); max-height: 64vh; border-radius: 18px 18px 14px 14px;
+      transform: translateY(calc(100% + 18px));
+    }
+    .sheet.open { transform: translateY(0); }
+    .grab { height: 22px; cursor: grab; }
+    .sheet-close { top: 10px; right: 12px; }
+    .hero { min-height: 150px; }
+    .fish-preview { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  }
+
 </style>
 </head>
 <body>
@@ -1094,8 +1139,14 @@ function openSheet(html, lngLat) {
   sheet.classList.add("open");
   sheet.setAttribute("aria-hidden", "false");
   requestAnimationFrame(() => {
-    const h = Math.min(sheet.offsetHeight, window.innerHeight * 0.75);
-    map.easeTo({ center: lngLat, padding: { bottom: h }, duration: 450 });
+    const desktop = window.matchMedia("(min-width: 761px)").matches;
+    if (desktop) {
+      const w = Math.ceil(sheet.getBoundingClientRect().width + 32);
+      map.easeTo({ center: lngLat, padding: { top: 12, right: w, bottom: 12, left: 12 }, duration: 450 });
+    } else {
+      const h = Math.min(sheet.offsetHeight, window.innerHeight * 0.64);
+      map.easeTo({ center: lngLat, padding: { top: 8, right: 8, bottom: h + 16, left: 8 }, duration: 450 });
+    }
   });
   closeBtn.focus({ preventScroll: true });
 }
@@ -1104,7 +1155,7 @@ function closeSheet() {
   sheet.classList.remove("open");
   sheet.setAttribute("aria-hidden", "true");
   setSelected(null);
-  map.easeTo({ padding: { bottom: 0 }, duration: 350 });
+  map.easeTo({ padding: { top: 0, right: 0, bottom: 0, left: 0 }, duration: 350 });
 }
 closeBtn.addEventListener("click", closeSheet);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
@@ -1180,9 +1231,20 @@ map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom
 map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), "bottom-right");
 
 let usedFallback = false, handlersBound = false;
-map.on("error", () => {
-  if (!map.isStyleLoaded() && !usedFallback) { usedFallback = true; map.setStyle(FALLBACK_STYLE); }
+function activateFallbackMap(reason) {
+  if (usedFallback) return;
+  usedFallback = true;
+  console.warn("[LUPITA] Switching to the OpenStreetMap fallback basemap:", reason || "base style did not load");
+  map.setStyle(FALLBACK_STYLE);
+}
+map.on("error", event => {
+  if (!map.isStyleLoaded() && !usedFallback) activateFallbackMap(event && event.error && event.error.message);
 });
+// A style endpoint can stall without emitting a fatal style error. Never leave users with a blank map.
+const baseStyleFallbackTimer = window.setTimeout(() => {
+  if (!map.isStyleLoaded()) activateFallbackMap("Positron style load timed out after 12 seconds");
+}, 12000);
+map.on("style.load", () => window.clearTimeout(baseStyleFallbackTimer));
 
 function spotZone(s) {
   if (s.rings && s.rings.length) return { type: "MultiPolygon", coordinates: s.rings.map(r => [r]) };
