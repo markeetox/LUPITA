@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from scripts.audit_sefcri_2014_raw_archive import (
-    classify_member, download_archive, inventory_and_extract, run, safe_relative_path,
+    ARCHIVE_URL, classify_member, download_archive, inventory_and_extract, run, safe_relative_path,
 )
 
 
@@ -16,6 +16,10 @@ def _add_file(tar, name, content):
     info.size = len(data)
     tar.addfile(info, io.BytesIO(data))
 
+
+def test_default_archive_url_targets_the_versioned_tarball():
+    assert ARCHIVE_URL.endswith("/download/156445.3.3.tar.gz")
+    assert "/accession/download/" not in ARCHIVE_URL
 
 def test_classify_member_selects_sefcri_raw_and_fish_dictionary_sources():
     assert classify_member("DataArchivePackage/DataArchivePackage/RAW_Data/SEFCRI/sample.csv") == "sefcri_raw_data"
