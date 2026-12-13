@@ -152,3 +152,12 @@ The 2014 crosswalk artifact was reopened after the 2016 comparison. The five ste
 These habitat/comment differences are descriptive only. None establishes why H was assigned to station 1 for these sites. The 2016 process comparison has H at station 2 in all 19 H-coded sites, so it does not resolve the five 2014 exceptions. Preserve all literal PSU identifiers and keep the candidate crosswalk exploratory.
 
 See [the 2016 process audit](SEFCRI_2016_PROCESS_AUDIT_2026-12-13.md#41-exact-2014-reverse-pattern-sites).
+
+
+## 11. Public catalog cross-check: fish metadata and separate benthic lookalike
+
+NOAA InPort [item 66420](https://www.fisheries.noaa.gov/inport/item/66420) describes PRIMARY_SAMPLE_UNIT as the primary sample unit and STATION_NR as the secondary sampling unit within it. It describes DEPTH as average SSU depth in meters, UNDERWATER_VISIBILITY in meters, and RUGOSITY_CD as a SEFCRI field used for better stratification. The public metadata does not define the H/U suffixes. Its generic PRIMARY_SAMPLE_UNIT data-type label is Numeric, which does not explain the literal H/U values in the delivered analysis-ready CSV.
+
+A similarly named SEFCRI 2014 boatlog is listed as InPort [item 66528](https://www.fisheries.noaa.gov/inport/item/66528). Its distribution URL points to accession 0156879, which the NOAA hierarchy identifies as the separate Benthic Data / coral-community assessment package. It is not part of fish accession 0156445 and is not the missing fish PSU verification/correction table. It was excluded from the H/U comparison; its similar title and five-character fieldid description must not be used to infer fish identifiers.
+
+The research-only station comparison is documented in [the paired H/U station-attribute audit](SEFCRI_2014_HU_STATION_ATTRIBUTE_AUDIT_2026-12-13.md). No additional 2014 fish verification layer was located in this catalog check.
