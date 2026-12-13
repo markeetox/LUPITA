@@ -14,6 +14,7 @@ import json
 import math
 import os
 import re
+import tarfile
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -87,6 +88,72 @@ def download(url: str, path: Path, session=None, timeout=(30, 240)) -> dict:
         raise
     return {"url": url, "bytes": size, "sha256": digest.hexdigest(),
             "content_type": response.headers.get("Content-Type", "")}
+
+
+def recover_intermediate_boatlog_from_archive(path: Path) -> dict:
+    """Recover the intermediate CSV from the versioned NOAA archive after a direct-fetch failure."""
+    from scripts.audit_sefcri_2014_raw_archive import ARCHIVE_URL, download_archive
+
+    archive_path = path.with_name("0156445.3.3-intermediate-fallback.tar.gz")
+    archive_info = download_archive(ARCHIVE_URL, archive_path, timeout=(30, 300))
+    expected_name = "SEFCRI_boat_logs-boatlog_corrected.csv"
+    try:
+        with tarfile.open(archive_path, mode="r:gz") as archive:
+            matches = [
+                member for member in archive.getmembers()
+                if member.isfile()
+                and not member.issym()
+                and not member.islnk()
+                and member.name.replace("\\\\", "/").endswith(
+                    f"RAW_Data/SEFCRI/{expected_name}"
+                )
+            ]
+            if len(matches) != 1:
+                raise ValueError(
+                    "Expected exactly one intermediate SEFCRI boatlog archive member; "
+                    f"found {len(matches)}"
+                )
+            member = matches[0]
+            if member.size <= 0 or member.size > 10 * 1024 * 1024:
+                raise ValueError(
+                    f"Intermediate boatlog member has unexpected size: {member.size}"
+                )
+            source = archive.extractfile(member)
+            if source is None:
+                raise RuntimeError("Could not read intermediate boatlog archive member")
+            partial = path.with_name(path.name + ".part")
+            digest = hashlib.sha256()
+            written = 0
+            try:
+                with source, partial.open("wb") as target:
+                    while True:
+                        chunk = source.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        written += len(chunk)
+                        if written > member.size or written > 10 * 1024 * 1024:
+                            raise ValueError("Intermediate boatlog exceeded its declared size limit")
+                        target.write(chunk)
+                        digest.update(chunk)
+                if written != member.size:
+                    raise ValueError(
+                        f"Intermediate boatlog size mismatch: {written} != {member.size}"
+                    )
+                os.replace(partial, path)
+            except Exception:
+                partial.unlink(missing_ok=True)
+                raise
+            return {
+                "bytes": written,
+                "sha256": digest.hexdigest(),
+                "archive_url": ARCHIVE_URL,
+                "archive_bytes": archive_info["bytes"],
+                "archive_sha256": archive_info["sha256"],
+                "archive_member": member.name,
+                "content_type": "extracted NOAA archive member",
+            }
+    finally:
+        archive_path.unlink(missing_ok=True)
 
 
 def normalized_columns(headers):
@@ -491,17 +558,17 @@ def _write_boatlog_acquisition_report(output_dir: Path, source_dir: Path, acquis
         for key, value in acquisition.items() if value.get("sha256")
     }
     report["acquisition_complete"] = all(
-        value.get("status") in {"downloaded", "reused_existing_file"}
+        value.get("status") in {"downloaded", "reused_existing_file", "recovered_from_archive"}
         for value in acquisition.values()
     )
     report["acquisition_progress"] = {
         "sources_total": len(SOURCES),
         "sources_finished": sum(
-            value.get("status") in {"downloaded", "reused_existing_file", "failed"}
+            value.get("status") in {"downloaded", "reused_existing_file", "recovered_from_archive", "failed"}
             for value in acquisition.values()
         ),
         "sources_succeeded": sum(
-            value.get("status") in {"downloaded", "reused_existing_file"}
+            value.get("status") in {"downloaded", "reused_existing_file", "recovered_from_archive"}
             for value in acquisition.values()
         ),
     }
@@ -535,10 +602,27 @@ def acquire_boatlog_sources(output_dir: Path, session=None) -> dict:
                 result = download(url, path, session=client, timeout=(20, 90))
                 acquisition[key] = {"status": "downloaded", **result}
         except Exception as exc:
-            acquisition[key] = {
-                "url": url, "status": "failed",
-                "error_type": type(exc).__name__, "error": str(exc)[:1000],
-            }
+            if key == "intermediate_boatlog":
+                try:
+                    recovered = recover_intermediate_boatlog_from_archive(path)
+                    acquisition[key] = {
+                        "url": url, "status": "recovered_from_archive",
+                        "direct_download_error_type": type(exc).__name__,
+                        "direct_download_error": str(exc)[:1000],
+                        **recovered,
+                    }
+                except Exception as fallback_exc:
+                    acquisition[key] = {
+                        "url": url, "status": "failed",
+                        "error_type": type(exc).__name__, "error": str(exc)[:1000],
+                        "archive_fallback_error_type": type(fallback_exc).__name__,
+                        "archive_fallback_error": str(fallback_exc)[:1000],
+                    }
+            else:
+                acquisition[key] = {
+                    "url": url, "status": "failed",
+                    "error_type": type(exc).__name__, "error": str(exc)[:1000],
+                }
         report = _write_boatlog_acquisition_report(output_dir, source_dir, acquisition)
     return report
 
