@@ -1223,7 +1223,7 @@ function addData() {
   map.addLayer({ id: "spots-contour-outer", type: "circle", source: "spots", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 11, 8, 18, 13, 23], "circle-color": "#f7f5ee", "circle-opacity": .98, "circle-stroke-color": col, "circle-stroke-width": 2.2 } });
   map.addLayer({ id: "spots-contour-mid", type: "circle", source: "spots", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 7, 8, 12, 13, 16], "circle-color": col, "circle-opacity": .78, "circle-stroke-color": "#dce8e2", "circle-stroke-width": 1.2 } });
   map.addLayer({ id: "spots-contour-core", type: "circle", source: "spots", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 3.2, 8, 6, 13, 8], "circle-color": "#18343a", "circle-opacity": .96, "circle-stroke-color": "#f7f5ee", "circle-stroke-width": 1 } });
-  map.addLayer({ id: "spots-label", type: "symbol", source: "spots", layout: { "text-field": ["get", "speciesName"], "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"], "text-size": 12, "text-offset": [0, 1.75], "text-anchor": "top", "text-max-width": 12 }, paint: { "text-color": "#17363b", "text-halo-color": "#f7f5ee", "text-halo-width": 2.2 } });
+  map.addLayer({ id: "spots-label", type: "symbol", source: "spots", minzoom: 5.5, layout: { "text-field": ["get", "speciesName"], "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"], "text-size": 12, "text-offset": [0, 1.75], "text-anchor": "top", "text-max-width": 12 }, paint: { "text-color": "#17363b", "text-halo-color": "#f7f5ee", "text-halo-width": 2.2 } });
   addBuoys();
   addAccessLayers();
   addFwcFishEvidenceLayer();
@@ -1740,8 +1740,7 @@ async function load() {
 
   renderPanel();
   refreshSpots();
-  try { HEAT = await getJSON("heat.json"); } catch (err) { console.warn("heat.json failed:", err); HEAT = null; }
-  if (HEAT && map.getSource("spots")) renderHeat();
+  /* Heat raster intentionally not fetched by the marker-first frontend. */
 
   try { CLOSURES = await getJSON("closures.json"); } catch (err) { console.warn("closures.json failed:", err); CLOSURES = null; }
   renderClosuresChip();
