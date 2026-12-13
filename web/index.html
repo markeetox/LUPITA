@@ -147,7 +147,16 @@
     .health-metrics { grid-template-columns: 1fr 1fr; }
   }
   .legend { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--muted); min-width: 220px; text-transform: uppercase; letter-spacing: 1px; }
-  .legend i { flex: 1; height: 8px; border-radius: 2px; border: 1px solid var(--line); background: linear-gradient(90deg, rgba(163,163,163,.14), var(--accent), #ffffff); }
+  .legend i { flex: 1; height: 8px; border-radius: 8px; border: 1px solid var(--line); background: linear-gradient(90deg, rgba(32,184,170,.14), var(--accent), #ffffff); }
+  .fish-preview { position: fixed; z-index: 18; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 18px); width: min(340px, calc(100vw - 28px)); display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid rgba(32,184,170,.58); border-radius: 16px; background: rgba(8,31,38,.94); color: var(--text); box-shadow: 0 12px 36px rgba(7,26,32,.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity .2s ease, transform .2s ease, visibility .2s; cursor: pointer; text-align: left; }
+  .fish-preview.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .fish-preview img { width: 62px; height: 48px; flex: none; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(0,0,0,.3)); }
+  .fish-preview-copy { min-width: 0; flex: 1; display: grid; gap: 2px; }
+  .fish-preview-copy strong { font-size: 19px; line-height: 1.1; font-weight: 800; }
+  .fish-preview-copy small { color: #a9c3c2; font-size: 12px; }
+  .fish-preview-arrow { color: var(--accent); font-size: 24px; line-height: 1; }
+  .fish-preview-close { align-self: flex-start; color: #a9c3c2; font-size: 20px; padding: 0 2px; }
+  @media (max-width: 600px) { .fish-preview { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); } .fish-preview img { width: 54px; height: 44px; } }
 
   .tab { position: fixed; top: 14px; right: 16px; width: 44px; height: 44px; padding: 0; z-index: 30;
     display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--accent);
@@ -269,6 +278,7 @@
 </head>
 <body>
 <div id="map"></div>
+<button id="fishPreview" class="fish-preview" type="button" aria-label="Open fish details"><img id="fishPreviewImage" alt="" src="fish/placeholder.png"><span class="fish-preview-copy"><strong id="fishPreviewName">Fish</strong><small id="fishPreviewHint">Tap to explore this habitat match</small></span><span class="fish-preview-arrow" aria-hidden="true">›</span><span class="fish-preview-close" aria-hidden="true">×</span></button>
 
 <section id="topsheet" class="topsheet" aria-label="Lupita habitat controls">
   <div id="topBody">
@@ -604,7 +614,7 @@ function renderOpportunityPanel() {
       if (!button) return;
       const spot = SPOTS[button.dataset.opportunityId];
       if (!spot) return;
-      openSheet(spotHTML(spot.id), spot.coords);
+      showFishPreview(spot.id, spot.coords);
       setSelected(spot.id);
     });
     root.dataset.bound = "true";
@@ -1056,7 +1066,29 @@ const sheetBody = document.getElementById("sheetBody");
 const closeBtn = document.getElementById("sheetClose");
 const grab = document.getElementById("grab");
 
+let previewSpotId = null, previewCoords = null;
+const fishPreview = document.getElementById("fishPreview");
+function showFishPreview(id, coords) {
+  const spot = SPOTS[id];
+  if (!spot) return;
+  const species = SPECIES[spot.species] || {};
+  previewSpotId = id; previewCoords = coords || spot.coords;
+  const image = species.image && safeImageUrl(species.image.url) || "fish/" + encodeURIComponent(spot.species) + ".png";
+  const img = document.getElementById("fishPreviewImage");
+  img.src = image; img.alt = species.name || spot.species;
+  img.onerror = () => { img.onerror = null; img.src = "fish/placeholder.png"; };
+  document.getElementById("fishPreviewName").textContent = species.name || spot.species;
+  document.getElementById("fishPreviewHint").textContent = spot.title || "Tap to explore this habitat match";
+  fishPreview.classList.add("visible");
+}
+function hideFishPreview() { fishPreview.classList.remove("visible"); previewSpotId = null; previewCoords = null; }
+fishPreview.addEventListener("click", event => {
+  if (event.target.closest(".fish-preview-close")) { hideFishPreview(); return; }
+  if (!previewSpotId || !SPOTS[previewSpotId]) return;
+  openSheet(spotHTML(previewSpotId), previewCoords || SPOTS[previewSpotId].coords);
+});
 function openSheet(html, lngLat) {
+  hideFishPreview();
   sheetBody.innerHTML = html;
   sheetBody.scrollTop = 0;
   sheet.classList.add("open");
@@ -1284,13 +1316,13 @@ function bindLayerCursor(layer) {
 function bindHandlers() {
   if (handlersBound) return;
   handlersBound = true;
-  const tappable = ["spots", "buoys", "zones-fill", "closures-fill", "stream-line", "fwc-structures", "dep-access", "fwc-fish-evidence-points", "fwc-fish-evidence-clusters"];
+  const tappable = ["spots-contour-outer", "spots-contour-mid", "spots-contour-core", "spots-label", "buoys", "zones-fill", "closures-fill", "stream-line", "fwc-structures", "dep-access", "fwc-fish-evidence-points", "fwc-fish-evidence-clusters"];
   tappable.forEach(bindLayerCursor);
   map.on("click", e => {
     const layers = tappable.filter(l => map.getLayer(l));
     const box = [[e.point.x - 12, e.point.y - 12], [e.point.x + 12, e.point.y + 12]];
     const hits = map.queryRenderedFeatures(box, { layers });
-    if (!hits.length) { closeSheet(); return; }
+    if (!hits.length) { closeSheet(); hideFishPreview(); return; }
     const f = hits[0];
     if (f.layer.id === "fwc-fish-evidence-clusters") {
       const source = map.getSource("fwc-fish-evidence");
@@ -1304,8 +1336,8 @@ function bindHandlers() {
     else if (f.layer.id === "buoys") { openSheet(buoyHTML(BUOYS[f.properties.idx]), f.geometry.coordinates); setSelected(null); }
     else if (f.layer.id === "stream-line") { openSheet(streamHTML(f.properties), e.lngLat); setSelected(null); }
     else if (f.layer.id === "closures-fill") { openSheet(closureHTML(f.properties), e.lngLat); setSelected(null); }
-    else if (f.layer.id === "spots") { openSheet(spotHTML(f.properties.spotId), f.geometry.coordinates); setSelected(f.properties.spotId); }
-    else { openSheet(spotHTML(f.properties.spotId), e.lngLat); setSelected(f.properties.spotId); }
+    else if (f.layer.id.startsWith("spots-")) { showFishPreview(f.properties.spotId, f.geometry.coordinates); setSelected(f.properties.spotId); }
+    else { showFishPreview(f.properties.spotId, e.lngLat); setSelected(f.properties.spotId); }
   });
 }
 map.on("style.load", addData);
