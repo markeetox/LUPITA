@@ -89,3 +89,8 @@ The manual research workflow writes sefcri_2014_denominator_reconciliation.json 
 ## 7. Next evidence gate
 
 Do not repeat the archive download: accession 0156445 v3.3 has already been fully inventoried and contains no separate SEFCRI raw sample/species/substrate observation tables or 2014 PSU-verification table. Continue only with public source/version metadata that can clarify the published 320 count and the disposition of the named site/station records. If no public record exists, record the limits rather than inventing a reconciliation. No external email is planned.
+
+## 8. Validation
+
+Validation: the manual-only research workflow's push check [#49149685954](https://github.com/markeetox/LUPITA/actions/runs/49149685954) passed all **40 focused tests**. Full Python CI [#49149666058](https://github.com/markeetox/LUPITA/actions/runs/49149666058) passed **573 tests, 0 failures, 115 warnings**. The push check intentionally skipped NOAA acquisition and denominator artifact generation; manually dispatch the workflow to produce the live denominator JSON/CSV using verified source artifact run ID 49140610865.
+
