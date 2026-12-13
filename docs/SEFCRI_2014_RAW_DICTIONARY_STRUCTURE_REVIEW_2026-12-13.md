@@ -1,0 +1,126 @@
+# NOAA SEFCRI 2014 raw dictionary structure review
+
+**Review date:** 2026-12-13  
+**Source package:** NOAA NCEI accession 0156445, version 3.3  
+**Survey region/year:** SEFCRI, 2014  
+**Status:** research-only; schema review, not observation-data ingestion
+
+## 1. Files inspected
+
+The following files were read from the successfully acquired and selectively extracted 0156445 v3.3 archive (workflow [#49126022719](https://github.com/markeetox/LUPITA/actions/runs/49126022719), artifact [16681695612](https://github.com/markeetox/LUPITA/actions/runs/49126022719/artifacts/16681695612)):
+
+- `Data_Documentation/RawDataDictionary_Fish-Sample.csv`
+- `Data_Documentation/RawDataDictionary_Fish-Species.csv`
+- `Data_Documentation/RawDataDictionary_Fish-Substrate.csv`
+- `Data_Documentation/RawDataDictionary_Fish-Boatlog.csv`
+- `Data_Documentation/AR_DataDictionary.csv`
+
+These are schema dictionaries. They do not contain raw sample, species-observation, or substrate observation rows.
+
+## 2. Sample table dictionary
+
+The sample dictionary lists:
+
+| Field | Dictionary description |
+|---|---|
+| `MASTER_SAMPLE_CD` | Unique primary key |
+| `DIVER_NR` | Diver number of sample taker |
+| `BUDDY_NR` | Diver number of dive buddy |
+| `SAMPLE_TYPE_NR` | Sample type; all samples are Bohnsack-Bannerot samples |
+| `divhab`, `habname` | Habitat code/name from diver perspective |
+| `YEAR`, `MONTH`, `DAY` | Sample date components |
+| Dive/sample start/end hour/minute fields | Dive and sample timing |
+| `divdepth`, `SAMPLE_DEPTH` | Deepest dive depth and sample depth |
+| `FISHING_GEAR` | Fishing gear or debris |
+| `fieldid` | “5 character field ID, consisting of site ID, station and replicate” |
+| `UNDERWATER_VISIBILITY` | Visibility in meters |
+| `WATER_TEMP` | Water temperature in Fahrenheit |
+| `CURRENT` | Low, medium, or high current |
+| `SAMPLE_DESCR` | Diver descriptive notes |
+
+The dictionary establishes that the sample table was designed to hold environmental/context fields in addition to the sample identifier. It does not provide their actual 2014 SEFCRI values.
+
+## 3. Species table dictionary
+
+The species dictionary lists:
+
+- `MASTER_SAMPLE_CD` (described as “Unique primary key”)
+- `SPECIES_CD`
+- `NUMBER_OF_INDIVIDUALS`
+- `AVERAGE_LENGTH`
+- `MIN_LENGTH`
+- `MAX_LENGTH`
+- `TIME_SEEN`
+- `instance_field` and `instance_key`, both marked unused
+
+## 4. Substrate table dictionary
+
+The substrate dictionary also lists `MASTER_SAMPLE_CD` (described as “Unique primary key”) and includes:
+
+- Maximum/minimum substrate depth
+- Hard and soft vertical relief
+- Hardbottom and soft-bottom relief categories
+- Sand, hardbottom, and rubble percentages
+- Biotic cover categories for sand and hardbottom, including bare sand, macroalgae, seagrass, sponge, turf algae, live coral, octocoral, and other-cover labels/percentages
+
+The same `MASTER_SAMPLE_CD` field appears in all three dictionaries. This suggests a sample-level linkage design, but its actual uniqueness and join cardinality cannot be established without the corresponding raw SEFCRI rows. No join was attempted.
+
+## 5. Boatlog identifier definition and internal inconsistency
+
+The boatlog dictionary defines:
+
+| Field | Dictionary description |
+|---|---|
+| `fieldid` | “5 character field ID, consisting of site ID, station and replicate” |
+| `siteid` | Four-digit site ID referring to a randomly allocated grid |
+| `STATION_NR` | Station/stage number in a two-stage survey design |
+| `REPLICATE_CD` | One of two divers in a buddy pair |
+
+The sample dictionary independently repeats the five-character `fieldid` description. This is now a confirmed dictionary-level discrepancy, not just a mismatch between a single InPort summary and the downloaded CSV.
+
+The corrected 2014 boatlog has 1,213 unique `fieldid` values. All are six characters and all match the actual concatenation of `siteid`, `STATION_NR`, and `REPLICATE_CD`. The documented four-digit site ID plus station and replicate components is itself inconsistent with the five-character statement. The observed identifiers were not truncated, normalized, or rewritten.
+
+## 6. Analysis-ready dictionary
+
+The analysis-ready dictionary describes:
+
+- `PRIMARY_SAMPLE_UNIT`: primary sample unit
+- `STATION_NR`: secondary sampling unit within the primary sample unit
+- Coordinates, depth, visibility, habitat, rugosity, stratum, region, species, length, number, and time-seen fields
+
+It does not define the observed H/U suffixes in `PRIMARY_SAMPLE_UNIT`.
+
+## 7. Separate-year 2016 process lead
+
+NOAA InPort [item 66445](https://www.fisheries.noaa.gov/inport/item/66445) lists these 2016 SEFCRI files:
+
+- `SEFCRI_2016_Samples-sample_sefcri2016_corrected.csv`
+- `SEFCRI_2016_Samples-species_sefcri2016_corrected.csv`
+- `SEFCRI_2016_Samples-substrate_sefcri2016_corrected.csv`
+- `SEFCRI_Boatlog_2016_100m.csv`
+- `verify_4_psu_sefcri2016-verify_4_psu.csv`
+- `verify_4_psu_sefcri2016-verify_4_psu_corrected.csv`
+- `verify_4_psu_sefcri2016-verify_psu_import.csv`
+
+These are separate-year records. They may help explain a later raw-data and PSU-verification workflow, but they cannot define 2014 H/U semantics or replace missing 2014 observation records.
+
+## 8. Conclusions and guardrails
+
+**Established**
+- The 2014 archive contains raw fish table dictionaries even though it does not contain the corresponding SEFCRI raw observation tables.
+- The sample/species/substrate dictionaries share the `MASTER_SAMPLE_CD` field.
+- Both sample and boatlog dictionaries state a five-character `fieldid`.
+- The boatlog dictionary separately defines four-digit `siteid`, `STATION_NR`, and `REPLICATE_CD`.
+- All 1,213 observed corrected 2014 boatlog `fieldid` values are six characters and match the component concatenation.
+
+**Not established**
+- The actual raw 2014 SEFCRI sample/species/substrate rows or their key cardinality.
+- Whether `MASTER_SAMPLE_CD` can be used to reconstruct the 2014 analysis-ready aggregation.
+- Why the dictionary says five characters.
+- The meaning of H/U.
+- The disposition of site IDs 3291, 3313, and 3900.
+- Whether 2016 correction/verification semantics carry over to the 2014 processing.
+
+**Next:** inspect the 2016 SEFCRI raw and verification files and their contemporaneous dictionaries strictly as a process comparison. No email or external request is planned.
+
+No source observations, analysis-ready CSV, species profiles, model, scoring, thresholds, weights, production behavior, or `data` branch exports were changed.
