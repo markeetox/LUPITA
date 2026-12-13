@@ -1,3 +1,13 @@
+## 2026-12-13 | Recovered and compared intermediate 2014 boatlog
+
+The intermediate corrected boatlog timed out in manual workflow [#49133861399](https://github.com/markeetox/LUPITA/actions/runs/49133861399), so I recovered it from the already acquired NOAA 0156445 v3.3 archive artifact [16681695612](https://github.com/markeetox/LUPITA/actions/runs/49126022719/artifacts/16681695612). No fresh NOAA request was needed.
+
+The intermediate and final corrected 100 m CSVs each contain 1,213 unique `fieldid` values; all 1,213 IDs and dates match. Diver numbers are numerically identical after accounting for zero-padding. The intermediate file has 12 columns and diver names; the final file has 19 columns, explicit site/station/replicate fields, and mapped station attributes. Numeric coordinates differ on 26 replicate rows across 13 site/station keys (22 latitude rows, four longitude rows), including large latitude corrections. Four comment rows are truncated in the final file. The source files do not explain the reasons for these changes.
+
+Decision: keep both files separate by processing stage; continue using the final corrected 100 m boatlog for the exploratory candidate crosswalk. Do not overwrite coordinates, infer correction causes, normalize H/U, or treat the candidate join as authoritative. Full details and hashes: [2014 intermediate vs final boatlog comparison](SEFCRI_2014_INTERMEDIATE_BOATLOG_COMPARISON_2026-12-13.md).
+
+No production/model/scoring/species-profile changes or `data` branch export. The immediate timeout recovery is complete; the next improvement is to make the workflow seed the intermediate source from the verified archive artifact or acquire it with a separately bounded longer timeout, without rerunning unrelated analysis.
+
 ## 2026-12-13 | 2014 paired H/U station-attribute comparison implemented
 
 Reopened the uploaded 2016 process archive and the previously retained 2014 crosswalk/species audit sources. Compared all 34 numeric stems represented by both literal H and U PSUs. The analysis-ready table repeats station-level fields across species rows, so the new script collapses them only when every station-level field agrees; conflicts are retained as diagnostics. The corrected boatlog is joined provisionally by numeric site stem + station + date, with A/B replicate rows and comments retained.
