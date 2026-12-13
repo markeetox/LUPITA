@@ -1,3 +1,9 @@
+## 2026-12-13 | Manual denominator audit run #49152683608
+
+Reviewed successful workflow [#49152683608](https://github.com/markeetox/LUPITA/actions/runs/49152683608) and downloaded artifact [16693736998](https://github.com/markeetox/LUPITA/actions/runs/49152683608/artifacts/16693736998). All 40 focused tests passed. The denominator JSON/CSV were generated. The audit reports 339 literal PSU strings, 305 numeric stems, 605 analysis-ready station/date keys, 308 boatlog site IDs and 614 boatlog keys. All 605 analysis-ready keys have provisional candidate matches; nine boatlog keys have no analysis-ready counterpart. The three entirely absent site stems are 3291, 3313 and 3900. The five one-station analysis-ready stems are 3057, 3102, 3149, 3256 and 3348. Exact nine unmatched keys and replicate counts are in the artifact JSON and detailed report.
+
+Acquisition was not complete: the intermediate boatlog request timed out and the archive fallback returned HTTP 502. Manifest: 5/6 sources succeeded, acquisition_complete=false. The audit used previously verified cached analysis-ready and final corrected boatlog snapshots; this successful run proves the denominator step and output generation, not fresh acquisition of all sources. No production/model/scoring/species-profile changes or Data export.
+
 ## 2026-12-13 | 2014 SEFCRI site and SSU denominator accounting
 
 A research-only replay compared the full 2014 SEFCRI analysis-ready CSV with the final corrected 100 m boatlog. The 2012–2016 partner-agency baseline report records 308 PSUs sampled in 2014, and its agency table sums to 308 (NSUOC 202, FWC Tequesta 50, FDEP-CRCP 23, Miami-Dade 24, Broward 9; NOAA-SEFSC and FDEP-West Palm 0). NOAA NCEI accession 0156445 separately describes 320 SEFCRI sites. The 12-site difference between those published counts remains unexplained.
