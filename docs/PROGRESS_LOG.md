@@ -1,3 +1,11 @@
+## 2026-12-13 | Current map-area species finder
+
+Implemented in [commit c5bf40e](https://github.com/markeetox/LUPITA/commit/c5bf40e75e90da1218aebb58f685c033e67df54e), with a follow-up selection-state fix in [commit 3a8b907](https://github.com/markeetox/LUPITA/commit/3a8b9072767a93d03a2180b0626d43da28093192). Added the **What is in here?** button to the top sliding panel. At zoom 7+, the action searches current viewport bounds across all published species with modeled areas. API v1 details are requested in batches of eight and cached. Results list modeled area counts by species and allow the user to select a species to load its modeled areas. When available, FWC/FWRI positive-catch records inside the viewport are reported in a separate historical-evidence section. The search tests area-center points, not polygon/viewport intersection; survey records are historical positive catches, not current predictions. Partial detail-fetch failures are disclosed. No model/scoring/source/export behavior changed. Browser validation pending.
+
+## 2026-12-13 | Orange UI highlight
+
+Committed [12ff7fb](https://github.com/markeetox/LUPITA/commit/12ff7fb63634d1fd809f504a325b2cd4cad68792). Updated the main UI accent and related glow, scrollbar, legend, fish-preview, and panel borders to orange. No map species colors, data, prediction logic, or exports changed.
+
 ## 2026-12-13 | Three-level habitat match overlay
 
 Committed [7c93d71](https://github.com/markeetox/LUPITA/commit/7c93d71a6b7ecb1444a60938d146a622377a576b). Reintroduced visible color fill on modeled habitat polygons with three opacity tiers: 0.12, 0.23, and 0.38. The tier is assigned by relative rank among distinct existing habitat-match scores within each selected species, not across species. Equal scores share a tier; a single distinct score uses the middle tier; missing/non-numeric scores get no fill. The strongest relative score tier is darkest. No scoring, weights, thresholds, species data, source data, or exports changed. This is a visual expression of model habitat match, not catch probability. Manual desktop/mobile browser validation is pending.
