@@ -2088,3 +2088,10 @@ Added scripts/audit_sefcri_2014_raw_archive.py, focused tests, and manual workfl
 A separate 2016 fish accession (0169400) lists raw SEFCRI sample/species/substrate tables and three verify_4_psu files. Its metadata says raw/verification datasets feed the analysis-ready products and recommends contacting the submitter before using raw data. This is a research lead only, not evidence that 2016 identifiers define the 2014 H/U suffixes. The 2014 accession identifies Jeremiah Blondeau as data steward and point of contact.
 
 Next: inspect the 2014 v3.3 archive artifact, then determine whether raw sample/species/substrate/verification records resolve H/U and the three unmatched site IDs. All findings remain research-only; no production or data export.
+
+
+## 2026-12-13 | NOAA archive route identified
+
+Manual archive run [#49027803548](https://github.com/markeetox/LUPITA/actions/runs/49027803548) passed all 6 focused tests but again received HTTP 200 HTML from the accession-management endpoint. The uploaded diagnostic artifact (ID 16640096006) contains the actual OAS page links. Its page title is `prd OAS: Download accessions`, and it explicitly links to the versioned archive `/archive/archive-management-system/OAS/bin/prd/jquery/download/156445.3.3.tar.gz` and individual-file directory `/data/oceans/archive/arc0101/0156445/`. These URLs were extracted from the returned NOAA HTML; the direct TAR response has not yet been validated.
+
+Updated the archive audit's default URL to the exact versioned TAR link published on that page and added a regression test for the default route. Next: validate focused tests and full Python CI, then manually dispatch the archive workflow. If the TAR is valid, inventory/extract only the bounded SEFCRI raw and dictionary files. If it is not, retain response diagnostics and inspect the individual-file directory route. No archive data, production data, scoring, or `data` export has been changed.
