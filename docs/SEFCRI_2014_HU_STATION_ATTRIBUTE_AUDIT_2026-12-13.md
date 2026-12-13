@@ -1,0 +1,77 @@
+# NOAA SEFCRI 2014 paired H/U station-attribute audit
+
+**Review date:** 2026-12-13  
+**Source package:** NOAA NCEI accession 0156445, version 3.3  
+**Scope:** 34 numeric stems represented by both literal PRIMARY_SAMPLE_UNIT suffixes H and U  
+**Status:** research-only diagnostic; no H/U semantics or production eligibility established
+
+## 1. Inputs and method
+
+The diagnostic uses the 2014 analysis-ready sefcri2014_dat2.csv and the final corrected 2014 100 m boatlog CSV preserved in the successful crosswalk artifact [16418584015](https://github.com/markeetox/LUPITA/actions/runs/48575334204/artifacts/16418584015).
+
+The analysis-ready CSV repeats station-level fields across species rows. The script collapses those rows only when the complete station-level attribute signature agrees for a literal PSU/date/station key. Conflicting signatures are flagged rather than silently reduced. It retains literal H/U PSU values and uses the numeric four-digit stem only as an explicitly provisional boatlog siteid candidate.
+
+For each paired stem, the comparison records:
+- Literal H and U PSU values, date, station number, coordinates, depth, visibility, map-grid number, habitat code, rugosity code, subregion, and stratum.
+- Matching boatlog station records, mapped habitat/depth/rugosity, ground-truth flag, comments, and available A/B replicate codes.
+- Pair-level equality/difference counts and H-minus-U depth and visibility summaries.
+
+Boatlog candidates are matched by candidate site ID + station + date. This is a continuation of the exploratory crosswalk, not an authoritative 2014 identifier definition.
+
+## 2. Coverage and station mapping
+
+- Analysis-ready source rows read: **287,786**.
+- Corrected boatlog rows read: **1,213**.
+- Paired numeric stems: **34**.
+- Station rows in paired stems: **68**.
+- H station 2 / U station 1: **29 pairs**.
+- H station 1 / U station 2: **5 pairs**.
+- Boatlog candidate keys matched: **68/68 paired station rows**.
+- Every paired site has both A and B boatlog replicate records at both stations.
+
+The five reverse-pattern stems remain 3048, 3052, 3115, 3266, and 3277. Their reverse pattern is not caused by missing candidate boatlog keys or absent replicate rows.
+
+## 3. Station-attribute comparisons
+
+| Attribute comparison | Same between H and U | Different / direction |
+|---|---:|---:|
+| Analysis-ready habitat code | 29 pairs | 5 pairs |
+| Analysis-ready stratum code | 4 pairs | 30 pairs |
+| Analysis-ready rugosity code | 6 pairs | 28 pairs |
+| Depth | 3 equal | H deeper in 19; H shallower in 12 |
+| Underwater visibility | 16 equal | H higher in 6; H lower in 12 |
+
+For depth, H minus U has a mean of **+0.015 m**, median **+0.2 m**, minimum **−4.1 m**, and maximum **+3.3 m**. For underwater visibility, H minus U has a mean of **−0.503 m**, median **0 m**, minimum **−3.8 m**, and maximum **+4.6 m**.
+
+The five pairs with different habitat codes are 3052, 3192, 3221, 3223, and 3257. Only 3052 is one of the five reverse station-pattern cases. The remaining habitat differences occur among the 29 H=station 2 / U=station 1 pairs.
+
+Stratum and rugosity values vary substantially within pairs. Depth and visibility differences point in both directions. These comparisons do not produce a single observed station attribute that explains the H/U suffix assignment. They are descriptive counts, not a fitted or validated classification rule.
+
+## 4. Interpretation and limits
+
+The 2016 verification/import archive shows a later-year process in which correction tables assign H to station 2 at 19 sites before PRIMARY_SAMPLE_UNIT is formed. The 2014 paired records mostly show the same station-number pattern, but five fully matched sites reverse it. The 2016 process is a process analogue only; it does not establish the 2014 rule.
+
+The 2014 station attributes inspected here do not explain the five reverse cases or establish what H and U mean. The corrected boatlog provides station-level mapped attributes and comments, but it is not the missing 2014 PSU verification/correction table. No attribute correlation should be promoted into a semantic definition without the contemporaneous processing record.
+
+## 5. Reproducibility
+
+Script: scripts/audit_sefcri_2014_hu_station_attributes.py  
+Tests: tests/test_audit_sefcri_2014_hu_station_attributes.py  
+Workflow: .github/workflows/south-florida-species-data-audit.yml
+
+The manual workflow writes:
+- sefcri_2014_hu_station_attribute_comparison.csv
+- sefcri_2014_hu_station_attribute_summary.json
+
+The output is a research artifact only. It does not modify NOAA source files, species profiles, production logic, scoring, thresholds, model weights, or the data branch.
+
+## 6. Guardrails and next step
+
+- Preserve all literal H/U PSU identifiers.
+- Do not infer or expand H/U meanings.
+- Do not transfer the 2016 correction rule to 2014.
+- Do not validate zero-only SSUs as biological absences from this audit.
+- Do not promote these comparisons into model features or production geometry.
+- Continue looking for the missing 2014 verification/correction layer in public source/version records. The current public archive inventory does not contain it.
+
+No email or external request is part of this work.
