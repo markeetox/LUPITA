@@ -2095,3 +2095,16 @@ Next: inspect the 2014 v3.3 archive artifact, then determine whether raw sample/
 Manual archive run [#49027803548](https://github.com/markeetox/LUPITA/actions/runs/49027803548) passed all 6 focused tests but again received HTTP 200 HTML from the accession-management endpoint. The uploaded diagnostic artifact (ID 16640096006) contains the actual OAS page links. Its page title is `prd OAS: Download accessions`, and it explicitly links to the versioned archive `/archive/archive-management-system/OAS/bin/prd/jquery/download/156445.3.3.tar.gz` and individual-file directory `/data/oceans/archive/arc0101/0156445/`. These URLs were extracted from the returned NOAA HTML; the direct TAR response has not yet been validated.
 
 Updated the archive audit's default URL to the exact versioned TAR link published on that page and added a regression test for the default route. Next: validate focused tests and full Python CI, then manually dispatch the archive workflow. If the TAR is valid, inventory/extract only the bounded SEFCRI raw and dictionary files. If it is not, retain response diagnostics and inspect the individual-file directory route. No archive data, production data, scoring, or `data` export has been changed.
+
+
+## 2026-12-13 | NOAA SEFCRI 2014 archive acquired and inventoried
+
+Manual run [#49126022719](https://github.com/markeetox/LUPITA/actions/runs/49126022719) successfully downloaded NOAA accession 0156445 version 3.3 using the verified versioned TAR route. All seven focused tests passed; the archive was inventoried and the selective-extraction artifact uploaded ([artifact 16681695612](https://github.com/markeetox/LUPITA/actions/runs/49126022719/artifacts/16681695612)). The prior attempt [#49027803548](https://github.com/markeetox/LUPITA/actions/runs/49027803548) still received HTTP 200 HTML from the old endpoint.
+
+The complete package has 63 members. The SEFCRI raw directory contains two boatlog workbooks and two corrected boatlog CSVs; the analysis-ready `sefcri2014_dat2.csv` and dictionaries are also present. **No separate SEFCRI raw sample/species/substrate workbook or CSV appears anywhere in the complete version 3.3 member inventory.** Raw sample/species/substrate files exist for other survey areas (DRTO/Florida Keys), but those are not substitutes for SEFCRI records.
+
+The corrected 100 m boatlog workbook and corrected CSV each contain 1,213 records, share the same 19-column schema, and match on every unique `fieldid`. All field IDs are six characters. This corroborates the boatlog structure but does not define H/U in `PRIMARY_SAMPLE_UNIT` or explain the three unmatched site IDs.
+
+Detailed inventory, source hashes, limitations and next steps: [SEFCRI 2014 raw archive inventory review](SEFCRI_2014_RAW_ARCHIVE_INVENTORY_2026-12-13.md).
+
+**Next:** request the missing 2014 SEFCRI raw sample/species/substrate and verification/crosswalk records, plus authoritative explanations for H/U and site IDs 3291, 3313 and 3900, from the NOAA data steward. Keep the 605/605 candidate join exploratory; no identifier normalization, absence labels, production eligibility, model changes or `data` export.
