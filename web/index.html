@@ -47,6 +47,18 @@
     text-shadow: 0 0 12px rgba(255, 102, 0, 0.4); display: flex; align-items: center; gap: 12px; }
   .topsheet h1::before { content: ""; display: inline-block; width: 10px; height: 26px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%); }
   .top-subtitle { font-size: 16px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; }
+  .area-search { display: grid; grid-template-columns: minmax(180px, 260px) minmax(0, 1fr); gap: 12px; align-items: start; margin: 0 0 14px; }
+  .area-search-btn { min-height: 42px; padding: 9px 16px; border: 1px solid var(--accent); border-left: 4px solid var(--accent); border-radius: 2px; background: rgba(255,102,0,.13); color: var(--text); font-size: 19px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; box-shadow: 0 0 12px rgba(255,102,0,.12); transition: background .2s, box-shadow .2s, opacity .2s; }
+  .area-search-btn:hover:not(:disabled) { background: var(--accent); color: #090a0c; box-shadow: 0 0 18px rgba(255,102,0,.35); }
+  .area-search-btn:disabled { opacity: .55; cursor: wait; }
+  .area-search-results { min-width: 0; max-height: 190px; overflow-y: auto; padding: 9px 12px; border: 1px solid var(--line); background: rgba(7,26,32,.72); font-size: 15px; line-height: 1.35; }
+  .area-search-results[hidden] { display: none; }
+  .area-search-results h3 { margin: 0 0 5px; color: var(--accent); font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+  .area-search-results p { margin: 3px 0 8px; color: var(--muted); }
+  .area-search-results .area-search-row { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 5px 0; border: 0; border-top: 1px solid rgba(40,81,90,.55); background: transparent; color: var(--text); text-align: left; font-size: 16px; cursor: pointer; }
+  .area-search-results .area-search-row:hover { color: var(--accent); }
+  .area-search-results .area-search-count { color: var(--muted); white-space: nowrap; }
+  @media (max-width: 600px) { .area-search { grid-template-columns: 1fr; gap: 7px; margin-bottom: 10px; } .area-search-btn { min-height: 38px; font-size: 17px; } .area-search-results { max-height: 160px; } }
 
   /* Tactical Grid layout */
   .panel-grid { display: grid; grid-template-columns: 1fr; gap: 14px 24px; align-items: start; }
@@ -343,6 +355,11 @@
       </div>
     </div>
 
+    <div class="area-search">
+      <button id="areaSearchBtn" class="area-search-btn" type="button">What is in here?</button>
+      <div id="areaSearchResults" class="area-search-results" hidden aria-live="polite"></div>
+    </div>
+
     <div class="panel-grid">
       <div class="ctrl-group">
         <label for="regionSelect" class="lbl">Region</label>
@@ -469,6 +486,7 @@ let FISH = null, CATALOG = null, BUOYS = null, CLOSURES = null, LATEST = null, D
 let NOLA_MODE = false;
 let V1_MODE = false, V1_INDEX = null, V1_LOADING = false, V1_ERROR = "", V1_LOAD_SEQUENCE = 0;
 const V1_DETAIL_CACHE = new Map();
+let AREA_SEARCH_SEQUENCE = 0;
 const SPECIES = {}, SPOTS = {};
 
 function setCatalog(data) {
@@ -1727,6 +1745,135 @@ function renderPanel() {
   renderNote();
   renderLegend();
 }
+
+
+/* ---------------- current map area species finder ---------------- */
+const areaSearchBtn = document.getElementById("areaSearchBtn");
+const areaSearchResults = document.getElementById("areaSearchResults");
+
+function renderAreaSearchMessage(message) {
+  areaSearchResults.hidden = false;
+  areaSearchResults.innerHTML = "<p>" + esc(message) + "</p>";
+}
+
+function renderAreaSearchResults(modelGroups, surveyGroups, bounds, failures) {
+  const modelRows = modelGroups.map(group =>
+    '<button type="button" class="area-search-row" data-area-species="' + esc(group.id) + '">' +
+      '<span>' + esc(group.name) + '</span><span class="area-search-count">' + group.count + ' modeled area' + (group.count === 1 ? '' : 's') + '</span></button>'
+  ).join("");
+  const surveyRows = surveyGroups.map(group =>
+    '<div class="area-search-row"><span>' + esc(group.name) + '</span><span class="area-search-count">' + group.count + ' historical record' + (group.count === 1 ? '' : 's') + '</span></div>'
+  ).join("");
+  const totalModeled = modelGroups.reduce((sum, group) => sum + group.count, 0);
+  const totalSurvey = surveyGroups.reduce((sum, group) => sum + group.count, 0);
+  let html = '<h3>In this map area</h3>';
+  html += '<p>' + modelGroups.length + ' species · ' + totalModeled + ' modeled habitat areas found in the visible map bounds.</p>';
+  html += modelRows || '<p>No modeled habitat areas found for this viewport in the published snapshot.</p>';
+  if (FWC_FISH_EVIDENCE) {
+    html += '<h3 style="margin-top:10px">Historical FWC positive-catch records</h3>';
+    html += '<p>' + totalSurvey + ' records across ' + surveyGroups.length + ' identified species. These are survey records, not current predictions.</p>';
+    html += surveyRows || '<p>No matched FWC records in this viewport.</p>';
+  } else {
+    html += '<p>Historical FWC survey layer is unavailable in this session.</p>';
+  }
+  if (failures > 0) html += '<p>' + failures + ' species detail file(s) could not be checked. Results may be incomplete.</p>';
+  html += '<p>Area test uses prediction-point coordinates inside the visible map bounds. Pan or zoom, then run again to refresh.</p>';
+  areaSearchResults.hidden = false;
+  areaSearchResults.innerHTML = html;
+  areaSearchResults.querySelectorAll("[data-area-species]").forEach(button => {
+    button.addEventListener("click", () => {
+      const id = button.dataset.areaSpecies;
+      SELECTED_SPECIES = [id];
+      if (NOLA_MODE) setNolaMode(false);
+      updateChecklistState();
+      renderNote();
+      renderLegend();
+      closeSheet();
+      if (V1_MODE) loadSelectedV1Species();
+      else refreshSpots();
+      dropdownMenu.setAttribute("hidden", "");
+    });
+  });
+}
+
+async function findSpeciesInCurrentArea() {
+  if (!map || !map.isStyleLoaded()) {
+    renderAreaSearchMessage("The map is still loading. Try again in a moment.");
+    return;
+  }
+  const zoom = map.getZoom();
+  if (zoom < 7) {
+    renderAreaSearchMessage("Zoom in closer to a local fishing area (zoom level 7 or higher), then search again.");
+    return;
+  }
+  const bounds = map.getBounds();
+  const sequence = ++AREA_SEARCH_SEQUENCE;
+  areaSearchBtn.disabled = true;
+  areaSearchBtn.textContent = "Scanning this area…";
+  renderAreaSearchMessage("Checking published habitat areas and available survey evidence in the visible map bounds.");
+
+  try {
+    let candidateSpots = [];
+    let failures = 0;
+    if (V1_MODE && V1_INDEX && Array.isArray(V1_INDEX.species)) {
+      const candidates = V1_INDEX.species.filter(item => Number(item.area_count) > 0 && item.details);
+      for (let offset = 0; offset < candidates.length; offset += 8) {
+        const batch = await Promise.all(candidates.slice(offset, offset + 8).map(async item => {
+          try {
+            if (!V1_DETAIL_CACHE.has(item.id)) {
+              const detail = await getJSON("api/v1/" + item.details);
+              V1_DETAIL_CACHE.set(item.id, window.LupitaDataAdapter.normalizeSpeciesDetail(detail));
+            }
+            return V1_DETAIL_CACHE.get(item.id);
+          } catch (error) {
+            return { id: item.id, error: true, areas: [] };
+          }
+        }));
+        if (sequence !== AREA_SEARCH_SEQUENCE) return;
+        batch.forEach(detail => {
+          if (detail.error) failures++;
+          else candidateSpots.push(...detail.areas);
+        });
+        renderAreaSearchMessage("Scanning species " + Math.min(offset + 8, candidates.length) + " of " + candidates.length + "…");
+      }
+    } else {
+      candidateSpots = Object.values(SPOTS);
+    }
+
+    if (sequence !== AREA_SEARCH_SEQUENCE) return;
+    const counts = new Map();
+    candidateSpots.forEach(spot => {
+      if (!spot || !Array.isArray(spot.coords) || !bounds.contains(spot.coords)) return;
+      counts.set(spot.species, (counts.get(spot.species) || 0) + 1);
+    });
+    const modelGroups = [...counts.entries()].map(([id, count]) => ({
+      id, count, name: (SPECIES[id] || {}).name || id
+    })).sort((a, b) => a.name.localeCompare(b.name));
+
+    const surveyCounts = new Map();
+    if (FWC_FISH_EVIDENCE && Array.isArray(FWC_FISH_EVIDENCE.features)) {
+      FWC_FISH_EVIDENCE.features.forEach(feature => {
+        const props = feature.properties || {};
+        const coords = feature.geometry && feature.geometry.coordinates;
+        if (!props.lupita_species_id || !Array.isArray(coords) || !bounds.contains(coords)) return;
+        surveyCounts.set(props.lupita_species_id, (surveyCounts.get(props.lupita_species_id) || 0) + 1);
+      });
+    }
+    const surveyGroups = [...surveyCounts.entries()].map(([id, count]) => ({
+      id, count, name: (SPECIES[id] || {}).name || id
+    })).sort((a, b) => a.name.localeCompare(b.name));
+    renderAreaSearchResults(modelGroups, surveyGroups, bounds, failures);
+  } catch (error) {
+    console.error("[LUPITA] Current-area species search failed:", error);
+    renderAreaSearchMessage("The area search could not finish. Check the connection and try again.");
+  } finally {
+    if (sequence === AREA_SEARCH_SEQUENCE) {
+      areaSearchBtn.disabled = false;
+      areaSearchBtn.textContent = "What is in here?";
+    }
+  }
+}
+areaSearchBtn.addEventListener("click", findSpeciesInCurrentArea);
 
 /* ---------------- load data ---------------- */
 async function getJSON(name) {
