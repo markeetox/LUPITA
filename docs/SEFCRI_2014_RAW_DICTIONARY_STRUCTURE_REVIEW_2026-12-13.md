@@ -124,3 +124,16 @@ These are separate-year records. They may help explain a later raw-data and PSU-
 **Next:** inspect the 2016 SEFCRI raw and verification files and their contemporaneous dictionaries strictly as a process comparison. No email or external request is planned.
 
 No source observations, analysis-ready CSV, species profiles, model, scoring, thresholds, weights, production behavior, or `data` branch exports were changed.
+
+
+## 9. Results of the 2016 process comparison
+
+The separate-year 2016 SEFCRI archive has now been acquired and inspected (workflow [#49129316822](https://github.com/markeetox/LUPITA/actions/runs/49129316822), artifact [16682202647](https://github.com/markeetox/LUPITA/actions/runs/49129316822/artifacts/16682202647)). Its three verification stages are named `verify_4_psu`, `verify_4_psu_corrected`, and `verify_psu_import`.
+
+In the 2016 initial verification table, `mod` is U for all 1,140 rows. The corrected table changes 38 rows to H: two replicate rows at station 2 for each of 19 site IDs. The import table forms `PRIMARY_SAMPLE_UNIT` by appending `mod` to `siteid`. Nineteen sites therefore have both U and H PSUs, with H at station 2; 266 sites have U only. The metadata does not define the literal meanings of H and U.
+
+This is strong evidence that H/U suffixes in the 2016 analysis-ready PSU identifiers originate in a correction/verification/import workflow. It is not evidence that the 2014 suffixes were assigned by the same exact rules. In particular, the 2014 candidate data still contain five paired stems where H is station 1 and U is station 2, unlike the 2016 pattern. Keep those cases unresolved and preserve literal PSU identifiers.
+
+The 2016 raw sample/species/substrate tables also confirm a working table structure: 1,140 unique sample keys, 1,140 matching substrate keys, and 22,425 species rows referencing those sample keys. This demonstrates the 2016 linkage, not the contents/cardinality of the missing 2014 SEFCRI tables.
+
+See [the full 2016 process audit](SEFCRI_2016_PROCESS_AUDIT_2026-12-13.md) for the exact row counts, verification transformations, zero-layer comparison, metadata QA description, and limits.
