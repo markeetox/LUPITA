@@ -23,7 +23,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-ARCHIVE_URL = "https://www.ncei.noaa.gov/archive/archive-management-system/OAS/bin/prd/jquery/accession/download/156445"
+ARCHIVE_URL = "https://www.ncei.noaa.gov/archive/archive-management-system/OAS/bin/prd/jquery/download/156445.3.3.tar.gz"
 MAX_ARCHIVE_BYTES = 200 * 1024 * 1024
 MAX_EXTRACTED_BYTES = 200 * 1024 * 1024
 MAX_RELEVANT_FILES = 500
