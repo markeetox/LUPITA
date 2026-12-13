@@ -1,3 +1,7 @@
+## 2026-12-13 | 2014 SEFCRI denominator reconciliation
+
+Added a research-only site/SSU accounting audit. It reconciles 308 boatlog site IDs to 305 analysis-ready numeric PSU stems and 605 analysis-ready station/date keys, identifies the nine boatlog keys without analysis-ready counterparts, and preserves the unresolved NOAA 320-versus-308 published count difference. Details: docs/SEFCRI_2014_DENOMINATOR_RECONCILIATION_2026-12-13.md. No H/U normalization, absence labels, production/model changes, or data export.
+
 ## 2026-12-13 | Map-first frontend refresh
 
 The LUPITA map client now defaults to the lighter OpenFreeMap Positron basemap, with a calmer teal/navy interface palette. Replaced the glowing prediction circles and raster heat overlay with layered, contour-inspired habitat markers and species labels. The map no longer fetches or displays the legacy heat raster; its underlying published data and prediction scores remain unchanged. Selecting a habitat marker now shows a compact fish-image/name preview; tapping that preview opens the existing detailed habitat sheet. The compact map-attribution control remains visible as an information icon, with a smaller, bounded popup. Existing buoy, closure, Gulf Stream, public-access, and FWC evidence layers are retained. This is presentation-only: no prediction logic, species profiles, scoring, source data, or exports changed. Browser validation is pending via the manual [frontend live smoke workflow](../.github/workflows/frontend-live-smoke.yml).
@@ -98,6 +102,6 @@ Keep production changes separate from research-only work. Do not promote candida
 - `data/spatial/research/`: source-preserving NOAA/FWC/FDEP/county research datasets, derived comparison layers, and audit outputs.
 - `scripts/`: repeatable GIS extraction, curation, topology/audit tools, and read-only NOAA HF Radar product comparisons.\n- `pipeline/site_sampling.py`: non-scoring South Florida site-by-layer diagnostics, including FWC benthic habitat coverage; unknown inputs remain unknown and are never converted into suitability scores.
 - `tests/`: prediction, data-contract, extraction, and spatial QA tests.
-- `web/`: MapLibre fishing map client with live species areas, heat overlays, buoy observations, closures, Gulf Stream context, source-freshness diagnostics, and factor-level explanations.
+- `web/`: MapLibre fishing map client with live species areas, contour-style habitat markers, buoy observations, closures, Gulf Stream context, source-freshness diagnostics, and factor-level explanations.
 - `.github/workflows/`: scheduled production refresh/export, lightweight PR validation, and manual-only source-acquisition workflows.
 - `requirements-research.txt`: optional GIS/research QA dependencies for tests and source analysis; not required by the production runtime.
