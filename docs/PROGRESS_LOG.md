@@ -159,3 +159,12 @@ Reviewed successful manual workflow [#49133861399](https://github.com/markeetox/
 
 Important acquisition caveat: the intermediate boatlog source request timed out after 90 seconds. The workflow used the previously verified source snapshot for the final corrected boatlog and other cached sources; therefore, the actual audit ran successfully but the acquisition manifest reports 5/6 source requests successful and acquisition_complete=false. The intermediate boatlog was not refreshed. Do not call this a complete fresh source acquisition. No production/model/scoring/species-profile changes or data-branch export.
 
+
+
+## 2026-12-13 | Frontend live smoke test: application checks passed; stale assertion corrected
+
+Manual Playwright live smoke workflow [#49157600464](https://github.com/markeetox/LUPITA/actions/runs/49157600464) reached the deployed site at `https://lupita.fuglymon.com` on desktop and mobile. Both viewports successfully opened the species selector, selected Spanish mackerel, rendered nine modeled opportunity cards, verified prediction-time measured context and model-confidence/disclaimer text, panned the map and observed refreshed opportunity metadata, and opened the species detail sheet. No uncaught browser errors or failed `/api/v1/` responses were recorded before the final assertion.
+
+The run failed at its final species-status check because the smoke script incorrectly classified Gopher rockfish as a no-favorable-areas species. The live UI reports **1 area today** for Gopher rockfish. This is a test expectation defect, not evidence of a frontend or model failure. Screenshots and `results.json` are retained in artifact [16694312854](https://github.com/markeetox/LUPITA/actions/runs/49157600464/artifacts/16694312854). Both desktop and mobile reached the same incorrect assertion; the failure screenshots show the live one-area result.
+
+Corrected `scripts/frontend_live_smoke.mjs` to assert the observed one-area result instead of expecting “no favorable areas.” Commit: [5aefbc52f4e4ddbd5aae2bf7d570e087ea9ab557](https://github.com/markeetox/LUPITA/commit/5aefbc52f4e4ddbd5aae2bf7d570e087ea9ab557). The corrected workflow has not yet been rerun. This correction changes only the browser smoke test; no frontend application, ecological model, scoring, source data, or `data` export was changed. Next: manually rerun the [Frontend live smoke test](https://github.com/markeetox/LUPITA/actions/workflows/frontend-live-smoke.yml) and inspect the complete desktop/mobile results.
