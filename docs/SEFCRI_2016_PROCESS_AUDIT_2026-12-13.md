@@ -72,6 +72,23 @@ It does **not** authorize copying 2016 H/U assignments into 2014. In the 2014 ca
 
 The 2014 candidate join remains exploratory. Keep the 2014 suffixes literal, preserve the separate PSU identifiers, and do not normalize, merge, or relabel them.
 
+### 4.1 Exact 2014 reverse-pattern sites
+
+Reopened the original 2014 Yellowtail/crosswalk artifact [16418584015](https://github.com/markeetox/LUPITA/actions/runs/48575334204/artifacts/16418584015) and resolved the five reverse-pattern numeric stems:
+
+| 2014 site ID | Date | H station | U station | Boatlog habitat at H / U | Boatlog comment |
+|---|---|---:|---:|---|---|
+| `3048` | 2014-08-07 | 1 | 2 | RGSH / RGSH | blank |
+| `3052` | 2014-06-10 | 1 | 2 | CPSH / RGSH | blank |
+| `3115` | 2014-05-07 | 1 | 2 | LIRI / LIRI | “Patranella and Knowles training divers” on both stations |
+| `3266` | 2014-06-12 | 1 | 2 | APRD / APRD | blank |
+| `3277` | 2014-07-11 | 1 | 2 | RGDP / RGDP | “High Current, Low Vis.” on both stations |
+
+All five have both A/B boatlog replicate rows for each station and match the analysis-ready site/station/date keys. These are not missing joins. Four have the same mapped habitat at both stations; site 3052 has CPSH at station 1 and RGSH at station 2. The comments at 3115 and 3277 are recorded context, not explanations for the PSU suffix assignment.
+
+The 2016 comparison still does not explain these five 2014 cases. Preserve them as five explicit exceptions; do not swap H/U, infer meanings from habitat, or rewrite PSU identifiers.
+
+
 ## 5. Raw species records versus analysis-ready zeros
 
 The 2016 corrected raw species table has 22,425 rows and no rows with `NUMBER_OF_INDIVIDUALS=0`. The 2016 analysis-ready CSV has 190,423 rows, including 138,608 rows where `NUM=0`. These are different data layers. The raw species table records observed species rows; the analysis-ready table contains zero-valued species records as well.
@@ -109,6 +126,6 @@ The same metadata describes the package as containing an analysis-ready dataset,
 
 ## 8. Next research step
 
-Compare the 2014 34 H/U paired stems against the exact 2016 verification pattern, explicitly isolate the five reverse cases, and test whether the 2014 candidate matches can be expressed as a site/station/replicate crosswalk without merging PSU labels. Continue searching public 2014 source/version records for the missing verification layer. Keep all outputs research-only.
+The five reverse cases have now been isolated as site IDs 3048, 3052, 3115, 3266, and 3277 (details in §4.1). Next, test whether the 2014 candidate matches can be expressed as a site/station/replicate crosswalk without merging PSU labels, and continue searching public 2014 source/version records for the missing verification layer. Continue searching public 2014 source/version records for the missing verification layer. Keep all outputs research-only.
 
 No 2014 source rows, analysis-ready CSVs, species profiles, model, scoring, thresholds, production behavior, or `data` branch exports were changed.

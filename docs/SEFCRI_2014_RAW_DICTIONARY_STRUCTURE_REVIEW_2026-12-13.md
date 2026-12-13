@@ -137,3 +137,18 @@ This is strong evidence that H/U suffixes in the 2016 analysis-ready PSU identif
 The 2016 raw sample/species/substrate tables also confirm a working table structure: 1,140 unique sample keys, 1,140 matching substrate keys, and 22,425 species rows referencing those sample keys. This demonstrates the 2016 linkage, not the contents/cardinality of the missing 2014 SEFCRI tables.
 
 See [the full 2016 process audit](SEFCRI_2016_PROCESS_AUDIT_2026-12-13.md) for the exact row counts, verification transformations, zero-layer comparison, metadata QA description, and limits.
+
+
+## 10. Five 2014 H/U reverse-pattern sites isolated
+
+The 2014 crosswalk artifact was reopened after the 2016 comparison. The five stems where H is station 1 and U is station 2 are `3048`, `3052`, `3115`, `3266`, and `3277`. All five have both A/B boatlog replicate rows for both stations and exact analysis-ready site/station/date matches. They are not unmatched or incomplete candidate joins.
+
+- `3048`, 2014-08-07: H station 1 and U station 2; both mapped RGSH.
+- `3052`, 2014-06-10: H station 1 mapped CPSH; U station 2 mapped RGSH.
+- `3115`, 2014-05-07: both stations mapped LIRI; boatlog comments identify training divers (Patranella and Knowles) on both stations.
+- `3266`, 2014-06-12: both stations mapped APRD.
+- `3277`, 2014-07-11: both stations mapped RGDP; boatlog comments say “High Current, Low Vis.” on both stations.
+
+These habitat/comment differences are descriptive only. None establishes why H was assigned to station 1 for these sites. The 2016 process comparison has H at station 2 in all 19 H-coded sites, so it does not resolve the five 2014 exceptions. Preserve all literal PSU identifiers and keep the candidate crosswalk exploratory.
+
+See [the 2016 process audit](SEFCRI_2016_PROCESS_AUDIT_2026-12-13.md#41-exact-2014-reverse-pattern-sites).
