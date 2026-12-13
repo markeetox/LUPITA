@@ -11,7 +11,7 @@
 <style>
   :root {
     --bg: #071a20; --card: #10262d; --line: #28515a; --text: #f2f7f4; --muted: #a5bec0;
-    --accent: #20b8aa; --accent-glow: rgba(32, 184, 170, 0.22);
+    --accent: #ff6600; --accent-glow: rgba(255, 102, 0, 0.22);
     --font: "Genos", sans-serif;
   }
   * { box-sizing: border-box; font-family: var(--font); font-weight: 500; font-synthesis: none; }
@@ -22,8 +22,8 @@
   *::-webkit-scrollbar { width: 9px; height: 0; }
   *::-webkit-scrollbar:horizontal { display: none; }
   *::-webkit-scrollbar-track { background: rgba(7,26,32,.88); border-radius: 10px; }
-  *::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #20b8aa, #147d78); border: 2px solid rgba(7,26,32,.88); border-radius: 10px; }
-  *::-webkit-scrollbar-thumb:hover { background: #35d2c2; }
+  *::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #ff6600, #cc5200); border: 2px solid rgba(7,26,32,.88); border-radius: 10px; }
+  *::-webkit-scrollbar-thumb:hover { background: #ff8533; }
   #map, .topsheet, .sheet, .scroll, .checklist { overflow-x: hidden; }
   #map { position: absolute; inset: 0; }
   .maplibregl-map, .maplibregl-ctrl, .maplibregl-ctrl-attrib { font-family: var(--font); }
@@ -156,8 +156,8 @@
     .health-metrics { grid-template-columns: 1fr 1fr; }
   }
   .legend { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--muted); min-width: 220px; text-transform: uppercase; letter-spacing: 1px; }
-  .legend i { flex: 1; height: 8px; border-radius: 8px; border: 1px solid var(--line); background: linear-gradient(90deg, rgba(32,184,170,.14), var(--accent), #ffffff); }
-  .fish-preview { position: fixed; z-index: 18; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 18px); width: min(340px, calc(100vw - 28px)); display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid rgba(32,184,170,.58); border-radius: 16px; background: rgba(8,31,38,.94); color: var(--text); box-shadow: 0 12px 36px rgba(7,26,32,.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity .2s ease, transform .2s ease, visibility .2s; cursor: pointer; text-align: left; }
+  .legend i { flex: 1; height: 8px; border-radius: 8px; border: 1px solid var(--line); background: linear-gradient(90deg, rgba(255,102,0,.14), var(--accent), #ffffff); }
+  .fish-preview { position: fixed; z-index: 18; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 18px); width: min(340px, calc(100vw - 28px)); display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid rgba(255,102,0,.58); border-radius: 16px; background: rgba(8,31,38,.94); color: var(--text); box-shadow: 0 12px 36px rgba(7,26,32,.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity .2s ease, transform .2s ease, visibility .2s; cursor: pointer; text-align: left; }
   .fish-preview.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
   .fish-preview img { width: 62px; height: 48px; flex: none; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(0,0,0,.3)); }
   .fish-preview-copy { min-width: 0; flex: 1; display: grid; gap: 2px; }
@@ -289,7 +289,7 @@
   .maplibregl-canvas { background: #e8eff0; }
   .topsheet {
     left: 0; right: 0; width: 100vw; max-width: none;
-    top: 0; border: 0; border-bottom: 1px solid rgba(32,184,170,.38); border-radius: 0 0 16px 16px;
+    top: 0; border: 0; border-bottom: 1px solid rgba(255,102,0,.38); border-radius: 0 0 16px 16px;
     box-shadow: 0 12px 34px rgba(7,26,32,.22); padding: calc(env(safe-area-inset-top, 0px) + 12px) 24px 14px;
     max-height: min(68vh, 620px);
   }
@@ -302,7 +302,7 @@
   .tab { top: 14px; right: 14px; }
   .sheet {
     left: auto; right: 16px; top: 7vh; bottom: 7vh; width: min(50vw, 720px);
-    max-width: 720px; max-height: 86vh; border: 1px solid rgba(32,184,170,.5); border-radius: 18px;
+    max-width: 720px; max-height: 86vh; border: 1px solid rgba(255,102,0,.5); border-radius: 18px;
     transform: translateX(calc(100% + 24px)); box-shadow: 0 18px 48px rgba(7,26,32,.28);
   }
   .sheet.open { transform: translateX(0); }
