@@ -115,3 +115,20 @@ def test_writes_csv_and_json_outputs(tmp_path):
     assert (tmp_path / "out/sefcri_2014_hu_station_attribute_comparison.csv").is_file()
     saved = json.loads((tmp_path / "out/sefcri_2014_hu_station_attribute_summary.json").read_text())
     assert saved["paired_numeric_stems"] == 1
+
+
+def test_missing_depth_and_visibility_remain_unknown_in_pair_summaries(tmp_path):
+    ar = tmp_path / "ar.csv"
+    bl = tmp_path / "boat.csv"
+    h, u = sample("3001H", 2, 8), sample("3001U", 1, 7)
+    h["DEPTH"] = ""
+    u["UNDERWATER_VISIBILITY"] = ""
+    write_csv(ar, AR_HEADERS, [h, u])
+    write_csv(bl, BOAT_HEADERS, [boat(1, "A"), boat(2, "A")])
+
+    rows, summary = build_diagnostic(ar, bl)
+
+    assert len(rows) == 1
+    assert summary["attribute_comparisons"]["H_minus_U_depth"]["n"] == 0
+    assert summary["attribute_comparisons"]["H_minus_U_underwater_visibility"]["n"] == 0
+    assert "H_deeper" not in summary["attribute_comparisons"]
