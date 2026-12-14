@@ -433,6 +433,50 @@
     .chip { font-size:8px; letter-spacing:0; }
   }
 
+  /* Persistent map filters stay pinned independently of the sliding controls. */
+  .floating-pickers {
+    position: fixed;
+    z-index: 10001;
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+    left: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    pointer-events: none;
+  }
+  .floating-pickers .header-picker { position: static; pointer-events: auto; }
+  .floating-pickers .icon-picker {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,102,0,.75);
+    color: var(--accent);
+    background: rgba(8,15,19,.96);
+    box-shadow: 0 5px 18px rgba(0,0,0,.4);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  .floating-pickers .icon-dropdown {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 58px);
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: 440px;
+    max-height: none;
+    height: auto;
+  }
+  .floating-pickers .species-dropdown { left: 10px; right: 10px; max-width: 440px; }
+  .floating-pickers .region-options { flex: 1 1 auto; min-height: 0; max-height: none; }
+  .floating-pickers .species-dropdown .checklist {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  @media (min-width: 761px) {
+    .floating-pickers .icon-dropdown { width: min(440px, calc(100vw - 20px)); }
+  }
+
   /* Mobile panels: keep every expanded surface reachable by touch scrolling. */
   @media (max-width:760px) {
     .topsheet {
@@ -445,23 +489,29 @@
     }
     .topsheet.closed { overflow: hidden; }
     .tab { position: fixed; z-index: 10000; }
-    .icon-dropdown { max-height: min(62dvh, 520px); }
-    .species-dropdown {
-      height: min(62dvh, 520px);
-      max-height: min(62dvh, 520px);
+    .floating-pickers .icon-dropdown {
+      top: calc(env(safe-area-inset-top, 0px) + 56px);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+      left: 10px;
+      right: 10px;
+      width: auto;
+      max-width: none;
+      max-height: none;
+      height: auto;
       overflow: hidden;
     }
-    .species-dropdown .checklist {
+    .floating-pickers .species-dropdown { height: auto; }
+    .floating-pickers .region-options {
       flex: 1 1 auto;
       min-height: 0;
       max-height: none;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
-    .location-dropdown { max-height: min(62dvh, 520px); }
-    .region-options {
+    .floating-pickers .species-dropdown .checklist {
+      flex: 1 1 auto;
       min-height: 0;
-      max-height: calc(min(62dvh, 520px) - 90px);
+      max-height: none;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
@@ -477,6 +527,33 @@
 <div id="map"></div>
 <button id="fishPreview" class="fish-preview" type="button" aria-label="Open fish details"><img id="fishPreviewImage" alt="" src="fish/placeholder.png"><span class="fish-preview-copy"><strong id="fishPreviewName">Fish</strong><small id="fishPreviewHint">Tap to explore this habitat match</small></span><span class="fish-preview-arrow" aria-hidden="true">›</span><span class="fish-preview-close" aria-hidden="true">×</span></button>
 
+<div id="floatingPickers" class="floating-pickers" aria-label="Map filters">
+  <div class="header-picker" id="locationPicker">
+    <button id="locationToggle" class="icon-picker" type="button" aria-label="Choose location" aria-expanded="false" title="Choose location">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    </button>
+    <div id="locationDropdown" class="icon-dropdown location-dropdown" hidden>
+      <label class="dropdown-search-label" for="regionSearch">Choose a region</label>
+      <input id="regionSearch" class="dropdown-search" type="search" placeholder="Search locations..." autocomplete="off">
+      <div id="regionOptions" class="region-options"></div>
+    </div>
+  </div>
+  <div class="header-picker" id="fishMultiSelect">
+    <button id="selectBtn" class="icon-picker" type="button" aria-expanded="false" aria-label="Choose fish species" title="Choose fish species">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 8-6 12-3l5-3v12l-5-3c-4 3-9 2-12-3Z"/><circle cx="8.5" cy="11" r=".8"/></svg>
+      <span id="speciesPickerCount" class="picker-count" hidden></span>
+    </button>
+    <div id="dropdownMenu" class="dropdown-menu species-dropdown" hidden>
+      <div class="dropdown-header">
+        <span id="selectedCount">0 of 5 selected</span>
+        <button id="clearBtn" type="button" class="clear-btn">Clear all</button>
+      </div>
+      <input id="speciesSearch" class="dropdown-search" type="search" placeholder="Search fish species..." autocomplete="off">
+      <div id="checklist" class="checklist"></div>
+    </div>
+  </div>
+</div>
+
 <section id="topsheet" class="topsheet" aria-label="Lupita map controls">
   <div id="topBody">
     <div class="top-header compact-header">
@@ -485,30 +562,6 @@
         <div class="top-subtitle">Oceanographic & Biological Fish Habitat Model</div>
       </div>
       <div class="header-controls">
-        <div class="header-picker" id="locationPicker">
-          <button id="locationToggle" class="icon-picker" type="button" aria-label="Choose location" aria-expanded="false" title="Choose location">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          </button>
-          <div id="locationDropdown" class="icon-dropdown location-dropdown" hidden>
-            <label class="dropdown-search-label" for="regionSearch">Choose a region</label>
-            <input id="regionSearch" class="dropdown-search" type="search" placeholder="Search locations..." autocomplete="off">
-            <div id="regionOptions" class="region-options"></div>
-          </div>
-        </div>
-        <div class="header-picker" id="fishMultiSelect">
-          <button id="selectBtn" class="icon-picker" type="button" aria-expanded="false" aria-label="Choose fish species" title="Choose fish species">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 8-6 12-3l5-3v12l-5-3c-4 3-9 2-12-3Z"/><circle cx="8.5" cy="11" r=".8"/></svg>
-            <span id="speciesPickerCount" class="picker-count" hidden></span>
-          </button>
-          <div id="dropdownMenu" class="dropdown-menu species-dropdown" hidden>
-            <div class="dropdown-header">
-              <span id="selectedCount">0 of 5 selected</span>
-              <button id="clearBtn" type="button" class="clear-btn">Clear all</button>
-            </div>
-            <input id="speciesSearch" class="dropdown-search" type="search" placeholder="Search fish species..." autocomplete="off">
-            <div id="checklist" class="checklist"></div>
-          </div>
-        </div>
         <button id="areaSearchBtn" class="header-action" type="button" title="Find species in the visible map area">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/></svg>
           <span>What is in here?</span>
