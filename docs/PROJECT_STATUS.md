@@ -298,3 +298,6 @@ Replaced the expanded top control panel with a compact map-first header. Locatio
 Moved local warnings outside the header into dismissible floating alerts. Alerts currently cover degraded/failed pipeline health, unavailable closure information, and active Nola Mode. Dismissal is presentation-only for the current page session; it does not alter data or model state.
 
 Application commit: [da4ec9d](https://github.com/markeetox/LUPITA/commit/da4ec9d94d38f2d6e6d61d54a25675d447b71fca). Expanded browser smoke checks: [72a9c62](https://github.com/markeetox/LUPITA/commit/72a9c62ff2e259fdfd20f62ced212b8a0959f462). The smoke test now exercises the searchable location and species controls and checks that the floating-alert container is outside the header and that the header remains compact. Live browser validation is pending. No prediction logic, species data, scoring, source configuration, or `data` exports changed.
+
+
+Responsive polish follow-up: [8d53304](https://github.com/markeetox/LUPITA/commit/8d533040ab61f79e41fa0d080cd6d12fa3411a21) anchors the location menu to the viewport on small screens, right-aligns the fish menu, reserves space for the panel toggle, constrains long selected labels, and adds the initial collapsed accessibility state to the fish picker.
