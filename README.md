@@ -125,3 +125,12 @@ Keep production changes separate from research-only work. Do not promote candida
 ## Frontend live validation
 
 The manual [Frontend live smoke test](.github/workflows/frontend-live-smoke.yml) checks desktop and mobile behavior against the deployed public site. It covers species selection, opportunity cards, prediction-time context, map-pan refresh, detail-drawer sizing, the local-zoom gate and completion state of **What is in here?**, full-width top controls, and horizontal-overflow prevention. The workflow is manually dispatched so a deployment can be checked deliberately. Screenshot artifacts are required for visual acceptance; a successful automated run does not replace review of the rendered map and overlays.
+
+
+## Compact searchable map header
+
+The map header now uses icon-only location and fish controls. Each opens a searchable dropdown; location selection continues to use the existing region filter, and species selection retains the existing five-species limit and Nola Mode behavior. The header keeps the selected location/species and compact model, buoy, closure, access, fish-evidence, and data-health status summaries visible. The detailed prediction/conditions and map-layer controls are grouped under a collapsed “Conditions, predictions & map layers” disclosure so the map remains the primary surface. The map-area finder remains in the top control row.
+
+Local warnings are rendered in dismissible floating alerts outside the header. Current alert conditions include degraded/failed pipeline health, unavailable closure data, and active Nola Mode. Dismissal affects only the current page session and does not change source data, map layers, predictions, or warning state.
+
+Application commit: [da4ec9d](https://github.com/markeetox/LUPITA/commit/da4ec9d94d38f2d6e6d61d54a25675d447b71fca). Smoke coverage commit: [72a9c62](https://github.com/markeetox/LUPITA/commit/72a9c62ff2e259fdfd20f62ced212b8a0959f462). Browser validation is pending. No ecological model, scoring, source data, or export behavior changed.
