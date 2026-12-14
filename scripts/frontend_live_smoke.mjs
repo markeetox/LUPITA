@@ -63,6 +63,33 @@ async function runViewport(name, viewport, mobile = false) {
     await page.locator("#speciesSearch").fill("");
     await page.locator("#selectBtn").click(); // Close the species menu before testing panel scrolling.
 
+    // Location and species controls remain fixed in the top-left map corner,
+    // and their menus use the available screen height down to the bottom edge.
+    for (const [button, menu] of [["#locationToggle", "#locationDropdown"], ["#selectBtn", "#dropdownMenu"]]) {
+      await page.locator(button).click();
+      const geometry = await page.locator(menu).evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        const buttonNode = document.querySelector(node.id === "locationDropdown" ? "#locationToggle" : "#selectBtn");
+        const buttonRect = buttonNode.getBoundingClientRect();
+        return {
+          menuVisible: !node.hidden,
+          menuBottom: rect.bottom,
+          viewportHeight: window.innerHeight,
+          menuPosition: getComputedStyle(node).position,
+          buttonPosition: getComputedStyle(buttonNode).position,
+          buttonTop: buttonRect.top,
+          buttonLeft: buttonRect.left
+        };
+      });
+      if (!geometry.menuVisible || geometry.menuPosition !== "fixed" || geometry.menuBottom < geometry.viewportHeight - 24) {
+        throw new Error("Map filter dropdown does not extend to the bottom of the viewport: " + JSON.stringify(geometry));
+      }
+      if (mobile && (geometry.buttonPosition !== "fixed" || geometry.buttonTop > 20 || geometry.buttonLeft > 20)) {
+        throw new Error("Mobile map filter button is not fixed at the top-left: " + JSON.stringify(geometry));
+      }
+      await page.locator(button).click();
+    }
+
     if (mobile) {
       await page.locator("#headerDetails > summary").click();
       const topPanelScroll = await page.locator("#topsheet").evaluate(node => {
