@@ -189,3 +189,15 @@ Corrected `scripts/frontend_live_smoke.mjs` to assert the observed one-area resu
 ## 2026-12-13 | Requested map-first frontend layout implemented; visual verification pending
 
 After the user reported that the live site still showed a black map and the requested compact area/detail experience was absent, source inspection confirmed the detail sheet remained full-width and habitat polygon fill opacity was only 0.01. Updated `web/index.html` in commits [550df16](https://github.com/markeetox/LUPITA/commit/550df16bdfda811e408317a7af14de933d8ccb31) and [1884eca](https://github.com/markeetox/LUPITA/commit/1884eca0ead228ef2ceede662630a8df24b5261c). The changes add a light map canvas and a 12-second Positron-to-OSM fallback, constrain and compact the top controls, use a right-side desktop detail drawer and smaller mobile bottom drawer, make habitat polygons visible with translucent fill and dashed species-colored outlines, and label the selected place as an area in the fish preview. No model/scoring/species/source/export behavior changed. **The new visual implementation is not yet verified on the live deployment**: prior smoke run #49158059161 predates these commits. The user must manually trigger the live smoke test after deployment; inspect screenshots for visual acceptance. See [frontend implementation report](FRONTEND_MAP_FIRST_LAYOUT_IMPLEMENTATION_2026-12-13.md).
+
+
+## 2026-12-13 | Expanded Playwright coverage for responsive drawers and map-area search
+
+Updated `scripts/frontend_live_smoke.mjs` to verify:
+- Desktop habitat detail drawer is approximately half the viewport width.
+- Mobile detail drawer is inset, approximately 88% viewport width, and preserves top/bottom map margins.
+- The top control panel spans the viewport and neither the document nor panel creates horizontal overflow.
+- **What is in here?** rejects zoom levels below 7, then completes a zoom-8 South Florida viewport search and renders the map-area results heading. A legitimate zero-match result remains acceptable.
+- Desktop and mobile save dedicated `*-area-search.png` screenshots.
+
+Commit: [1b8e45c](https://github.com/markeetox/LUPITA/commit/1b8e45cef7552a760fe492c70b30433e9fb4e7e0). Documentation commits: README [44bf7de](https://github.com/markeetox/LUPITA/commit/44bf7de2a67ff4195e40387584d404103d7782c4); project status [74c44b9](https://github.com/markeetox/LUPITA/commit/74c44b998e3ef9dc1c703f8a01d31ae28977880d). No frontend application, model, scoring, source data, or export behavior changed. Live browser validation is pending; user must manually dispatch the workflow after deployment.
