@@ -301,3 +301,6 @@ Application commit: [da4ec9d](https://github.com/markeetox/LUPITA/commit/da4ec9d
 
 
 Responsive polish follow-up: [8d53304](https://github.com/markeetox/LUPITA/commit/8d533040ab61f79e41fa0d080cd6d12fa3411a21) anchors the location menu to the viewport on small screens, right-aligns the fish menu, reserves space for the panel toggle, constrains long selected labels, and adds the initial collapsed accessibility state to the fish picker.
+
+
+Smoke-test alignment: [7dac6b8](https://github.com/markeetox/LUPITA/commit/7dac6b826f4e0b660d2f27f677ad983e81adda26) updates the mobile overflow assertion for the compact header, which intentionally allows visible overflow for anchored dropdowns rather than requiring the former tall, vertically scrolling panel.
