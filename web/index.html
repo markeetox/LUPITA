@@ -391,7 +391,20 @@
   .header-details .panel-grid { padding:12px 2px 5px; grid-template-columns:minmax(0,1.2fr) minmax(180px,.8fr); gap:14px 22px; }
   .header-details .nearby-conditions,.header-details .opportunity-panel { margin-top:8px; }
   .area-search-results { position:fixed; top:calc(env(safe-area-inset-top,0px) + 112px); left:18px; z-index:55; width:min(520px,calc(100vw - 36px)); max-height:min(48vh,420px); overflow:auto; border:1px solid var(--line); border-top:2px solid var(--accent); border-radius:10px; background:rgba(8,15,19,.97); box-shadow:0 18px 44px rgba(0,0,0,.42); }
-  .floating-alerts { position:fixed; z-index:45; top:calc(env(safe-area-inset-top,0px) + 150px); right:16px; width:min(390px,calc(100vw - 32px)); display:grid; gap:8px; pointer-events:none; }
+  .area-search-results { position:fixed; left:10px; right:10px; bottom:calc(env(safe-area-inset-bottom,0px) + 10px); top:auto; z-index:10003; width:auto; max-height:min(58vh,560px); overflow:auto; padding:12px; border:1px solid var(--line); border-top:2px solid var(--accent); border-radius:10px; background:rgba(8,15,19,.98); box-shadow:0 18px 44px rgba(0,0,0,.65); }
+  .area-search-head { display:flex; align-items:center; justify-content:space-between; gap:12px; position:sticky; top:-12px; z-index:1; margin:-12px -12px 8px; padding:10px 12px; background:rgba(8,15,19,.98); border-bottom:1px solid var(--line); }
+  .area-search-head h3 { margin:0; color:var(--accent); font-size:16px; text-transform:uppercase; letter-spacing:.8px; }
+  .area-search-close { flex:none; width:30px; height:30px; border:1px solid var(--line); border-radius:6px; background:rgba(255,255,255,.07); color:var(--text); font-size:22px; line-height:1; cursor:pointer; }
+  .area-search-fixed { position:fixed; left:108px; top:calc(env(safe-area-inset-top,0px) + 10px); z-index:10001; min-height:40px; display:inline-flex; align-items:center; gap:7px; padding:0 11px; border:1px solid var(--accent); border-radius:8px; background:rgba(8,15,19,.96); color:var(--text); font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.4px; box-shadow:0 4px 16px rgba(0,0,0,.55); cursor:pointer; }
+  .area-search-fixed svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; }
+  .area-search-fixed.scanning span::after { content:'…'; }
+  .floating-pickers .tab { position:fixed; top:calc(env(safe-area-inset-top,0px) + 10px); right:10px; z-index:10002; }
+  .floating-alerts { position:fixed; z-index:10000; top:calc(env(safe-area-inset-top,0px) + 60px); left:0; right:0; width:100%; display:grid; gap:0; pointer-events:none; transition:top .34s cubic-bezier(.2,.8,.2,1); }
+  .floating-alert { border-radius:0; border-left:0; border-right:0; padding:9px 14px; box-shadow:0 8px 24px rgba(0,0,0,.4); }
+  body.panel-open .floating-alerts { top:var(--panel-alert-top,160px); }
+  .floating-alerts:empty { display:none; }
+  @media (max-width:760px) { .area-search-fixed { left:108px; max-width:calc(100vw - 220px); } .area-search-fixed span { white-space:nowrap; } .area-search-results { left:8px; right:8px; max-height:min(62vh,560px); } }
+
   .floating-alert { display:grid; grid-template-columns:24px 1fr 28px; align-items:start; gap:9px; padding:11px 12px; border:1px solid rgba(245,158,11,.55); border-left:4px solid #f59e0b; border-radius:10px; color:var(--text); background:rgba(12,17,20,.96); box-shadow:0 12px 32px rgba(0,0,0,.35); backdrop-filter:blur(12px); pointer-events:auto; }
   .floating-alert.critical { border-color:rgba(239,68,68,.65); border-left-color:#ef4444; }
   .floating-alert-icon { color:#fbbf24; font-size:19px; line-height:1; }
@@ -552,6 +565,8 @@
       <div id="checklist" class="checklist"></div>
     </div>
   </div>
+  <button id="areaSearchBtn" class="header-action area-search-fixed" type="button" title="Refresh species in the visible map area"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/></svg><span>What’s in here?</span></button>
+  <button id="topTab" class="tab" type="button" aria-expanded="true" aria-label="Slide up panel"><svg width="18" height="11" viewBox="0 0 18 11" aria-hidden="true"><path d="M2 9l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 
 <section id="topsheet" class="topsheet" aria-label="Lupita map controls">
@@ -561,12 +576,7 @@
         <h1>Lupita</h1>
         <div class="top-subtitle">Oceanographic & Biological Fish Habitat Model</div>
       </div>
-      <div class="header-controls">
-        <button id="areaSearchBtn" class="header-action" type="button" title="Find species in the visible map area">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/></svg>
-          <span>What is in here?</span>
-        </button>
-      </div>
+
     </div>
 
     <select id="regionSelect" class="region-select-native" aria-label="Selected region">
@@ -601,8 +611,6 @@
       </div>
     </div>
 
-    <div class="area-search-results" id="areaSearchResults" hidden aria-live="polite"></div>
-
     <details class="header-details" id="headerDetails">
       <summary>Conditions, predictions & map layers</summary>
       <div class="panel-grid">
@@ -634,10 +642,7 @@
     </details>
   </div>
 </section>
-<button id="topTab" class="tab" type="button" aria-expanded="true" aria-label="Slide up panel">
-  <svg width="18" height="11" viewBox="0 0 18 11" aria-hidden="true"><path d="M2 9l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</button>
-
+<div id="areaSearchResults" class="area-search-results" hidden aria-live="polite"></div>
 <div id="floatingAlerts" class="floating-alerts" aria-live="polite" aria-atomic="false"></div>
 
 <section id="sheet" class="sheet" aria-hidden="true" aria-label="Details">
@@ -1122,9 +1127,11 @@ function spotHTML(id) {
             <h2>${esc(sp.name)}</h2>
             <small>${esc(sp.sci)}</small>
             <div class="score-badge-row">
-              <div class="score-badge">
-                <b>${Math.round(s.score * 100)}%</b>
-                <span>Model confidence: ${esc(s.confidence)}</span><small>Habitat match, not catch probability</small>
+              <div class="score-badge confidence-badge">
+                <span class="confidence-label">Model confidence</span>
+                <b>${esc(s.confidence || "Not reported")}</b>
+                <small>${(() => { const coverage = s.environmental_data_coverage ?? s.data_coverage; return coverage != null && Number.isFinite(Number(coverage)) ? Math.round(Number(coverage) * 100) + "% of active environmental inputs available" : "Environmental input coverage not reported"; })()}</small>
+                <small class="confidence-caveat">Habitat suitability is not catch probability.</small>
               </div>
             </div>
           </div>
@@ -1705,6 +1712,13 @@ function bindHandlers() {
 map.on("style.load", addData);
 map.on("moveend", renderNearbyConditions);
 map.on("moveend", renderOpportunityPanel);
+let areaSearchRefreshTimer = null;
+map.on("moveend", () => {
+  if (!areaSearchResults.hidden) {
+    window.clearTimeout(areaSearchRefreshTimer);
+    areaSearchRefreshTimer = window.setTimeout(() => findSpeciesInCurrentArea(), 260);
+  }
+});
 
 /* ---------------- panel ---------------- */
 function ago(iso) {
@@ -1866,6 +1880,8 @@ if (nolaModeBtn) {
 }
 function setTop(open, save) {
   topSheet.classList.toggle("closed", !open);
+  document.body.classList.toggle("panel-open", open);
+  document.body.style.setProperty("--panel-alert-top", (topSheet.offsetHeight + 8) + "px");
   topTab.setAttribute("aria-expanded", String(open));
   topTab.setAttribute("aria-label", open ? "Slide up panel" : "Slide down panel");
   document.getElementById("topBody").setAttribute("aria-hidden", String(!open));
@@ -2091,7 +2107,7 @@ function renderAreaSearchResults(modelGroups, surveyGroups, bounds, failures) {
   ).join("");
   const totalModeled = modelGroups.reduce((sum, group) => sum + group.count, 0);
   const totalSurvey = surveyGroups.reduce((sum, group) => sum + group.count, 0);
-  let html = '<h3>In this map area</h3>';
+  let html = '<div class="area-search-head"><h3>In this map area</h3><button type="button" class="area-search-close" aria-label="Close area results">×</button></div>';
   html += '<p>' + modelGroups.length + ' species · ' + totalModeled + ' modeled habitat areas found in the visible map bounds.</p>';
   html += modelRows || '<p>No modeled habitat areas found for this viewport in the published snapshot.</p>';
   if (FWC_FISH_EVIDENCE) {
@@ -2105,6 +2121,7 @@ function renderAreaSearchResults(modelGroups, surveyGroups, bounds, failures) {
   html += '<p>Area test uses prediction-point coordinates inside the visible map bounds. Pan or zoom, then run again to refresh.</p>';
   areaSearchResults.hidden = false;
   areaSearchResults.innerHTML = html;
+  areaSearchResults.querySelector(".area-search-close").addEventListener("click", () => { areaSearchResults.hidden = true; });
   areaSearchResults.querySelectorAll("[data-area-species]").forEach(button => {
     button.addEventListener("click", () => {
       const id = button.dataset.areaSpecies;
@@ -2134,7 +2151,8 @@ async function findSpeciesInCurrentArea() {
   const bounds = map.getBounds();
   const sequence = ++AREA_SEARCH_SEQUENCE;
   areaSearchBtn.disabled = true;
-  areaSearchBtn.textContent = "Scanning this area…";
+  areaSearchBtn.classList.add("scanning");
+  areaSearchBtn.setAttribute("aria-busy", "true");
   renderAreaSearchMessage("Checking published habitat areas and available survey evidence in the visible map bounds.");
 
   try {
@@ -2194,7 +2212,8 @@ async function findSpeciesInCurrentArea() {
   } finally {
     if (sequence === AREA_SEARCH_SEQUENCE) {
       areaSearchBtn.disabled = false;
-      areaSearchBtn.textContent = "What is in here?";
+      areaSearchBtn.classList.remove("scanning");
+      areaSearchBtn.removeAttribute("aria-busy");
     }
   }
 }
