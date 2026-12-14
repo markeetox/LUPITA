@@ -75,6 +75,23 @@ async function runViewport(name, viewport, mobile = false) {
     }, { timeout: 10000 });
     const detailText = await page.locator("#sheetBody").innerText();
     if (!detailText.toLowerCase().includes("spanish mackerel")) throw new Error("Opportunity card did not open its species detail sheet");
+    const detailLayout = await page.locator("#sheet").evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      return {
+        x: rect.x, y: rect.y, width: rect.width, height: rect.height,
+        viewportWidth: window.innerWidth, viewportHeight: window.innerHeight
+      };
+    });
+    if (mobile) {
+      if (detailLayout.width < viewport.width * 0.80 || detailLayout.width > viewport.width * 0.93) {
+        throw new Error("Mobile detail drawer width is outside the expected 80-93% range: " + JSON.stringify(detailLayout));
+      }
+      if (detailLayout.y < viewport.height * 0.06 || detailLayout.y + detailLayout.height > viewport.height * 0.94) {
+        throw new Error("Mobile detail drawer does not preserve top/bottom map margins: " + JSON.stringify(detailLayout));
+      }
+    } else if (detailLayout.width < viewport.width * 0.45 || detailLayout.width > viewport.width * 0.52) {
+      throw new Error("Desktop detail drawer is not approximately half-width: " + JSON.stringify(detailLayout));
+    }
     await page.screenshot({ path: path.join(outputDir, name + "-area-detail.png"), fullPage: false });
     await page.locator("#sheetClose").click();
 
@@ -88,19 +105,57 @@ async function runViewport(name, viewport, mobile = false) {
       return text.includes("gopher rockfish") && text.includes("1 area today");
     }, { timeout: 30000 });
 
-    // Confirm the mobile control sheet can scroll within the viewport.
+    // Verify the area finder enforces its local-zoom threshold before querying.
+    await page.locator("#areaSearchBtn").click();
+    await page.waitForFunction(() => {
+      const results = document.querySelector("#areaSearchResults");
+      return results && !results.hidden && results.innerText.includes("Zoom in closer");
+    }, { timeout: 10000 });
+
+    // Search a South Florida viewport at a supported zoom. The result may legitimately
+    // contain zero areas; this test verifies the query completes and reports its scope.
+    await page.evaluate(() => map.jumpTo({ center: [-80.2, 25.7], zoom: 8 }));
+    await page.waitForFunction(() => map.getZoom() >= 7 && map.isStyleLoaded(), { timeout: 15000 });
+    await page.locator("#areaSearchBtn").click();
+    await page.waitForFunction(() => {
+      const button = document.querySelector("#areaSearchBtn");
+      const results = document.querySelector("#areaSearchResults");
+      return button && !button.disabled && results && !results.hidden;
+    }, { timeout: 90000 });
+    const areaSearchText = await page.locator("#areaSearchResults").innerText();
+    if (!areaSearchText.includes("In this map area")) {
+      throw new Error("Area finder did not render its map-area result heading: " + areaSearchText.slice(0, 500));
+    }
+    const modeledSpeciesResults = await page.locator("#areaSearchResults [data-area-species]").count();
+    await page.screenshot({ path: path.join(outputDir, name + "-area-search.png"), fullPage: false });
+
+    // Confirm the top panel spans the viewport and neither it nor the page creates
+    // horizontal scrolling at desktop or mobile sizes.
     const layout = await page.evaluate(() => {
       const sheet = document.querySelector("#topsheet");
       const style = getComputedStyle(sheet);
+      const rect = sheet.getBoundingClientRect();
       return {
+        viewportWidth: window.innerWidth,
         viewportHeight: window.innerHeight,
-        sheetHeight: sheet.getBoundingClientRect().height,
+        topSheetX: rect.x,
+        topSheetWidth: rect.width,
+        documentScrollWidth: document.documentElement.scrollWidth,
+        topSheetScrollWidth: sheet.scrollWidth,
+        topSheetClientWidth: sheet.clientWidth,
+        sheetHeight: rect.height,
         maxHeight: style.maxHeight,
         overflowY: style.overflowY,
         scrollHeight: sheet.scrollHeight,
         clientHeight: sheet.clientHeight
       };
     });
+    if (layout.topSheetWidth < layout.viewportWidth - 2) {
+      throw new Error("Top control panel is not full width: " + JSON.stringify(layout));
+    }
+    if (layout.documentScrollWidth > layout.viewportWidth + 1 || layout.topSheetScrollWidth > layout.topSheetClientWidth + 1) {
+      throw new Error("Unexpected horizontal overflow: " + JSON.stringify(layout));
+    }
     if (mobile) {
       if (layout.sheetHeight > viewport.height * 0.9) throw new Error("Mobile control sheet exceeds 90% of viewport");
       if (!["auto", "scroll"].includes(layout.overflowY)) throw new Error("Mobile control sheet is not vertically scrollable: " + layout.overflowY);
