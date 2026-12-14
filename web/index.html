@@ -179,7 +179,7 @@
   .fish-preview-close { align-self: flex-start; color: #a9c3c2; font-size: 20px; padding: 0 2px; }
   @media (max-width: 600px) { .fish-preview { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); } .fish-preview img { width: 54px; height: 44px; } }
 
-  .tab { position: fixed; top: 14px; right: 16px; width: 44px; height: 44px; padding: 0; z-index: 30;
+  .tab { position: fixed; top: 14px; right: 16px; width: 44px; height: 44px; padding: 0; z-index: 10002;
     display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--accent);
     background: rgba(14, 15, 19, 0.96); border: 2px solid var(--accent); border-radius: 4px;
     box-shadow: 0 4px 16px rgba(0,0,0,0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
@@ -488,7 +488,7 @@
       touch-action: pan-y;
     }
     .topsheet.closed { overflow: hidden; }
-    .tab { position: fixed; z-index: 10000; }
+     .tab { position: fixed; z-index: 10002; }
     .floating-pickers .icon-dropdown {
       top: calc(env(safe-area-inset-top, 0px) + 56px);
       bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
