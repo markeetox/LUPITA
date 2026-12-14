@@ -395,18 +395,19 @@
   .area-search-head { display:flex; align-items:center; justify-content:space-between; gap:12px; position:sticky; top:-12px; z-index:1; margin:-12px -12px 8px; padding:10px 12px; background:rgba(8,15,19,.98); border-bottom:1px solid var(--line); }
   .area-search-head h3 { margin:0; color:var(--accent); font-size:16px; text-transform:uppercase; letter-spacing:.8px; }
   .area-search-close { flex:none; width:30px; height:30px; border:1px solid var(--line); border-radius:6px; background:rgba(255,255,255,.07); color:var(--text); font-size:22px; line-height:1; cursor:pointer; }
-  .area-search-fixed { position:fixed; left:108px; top:calc(env(safe-area-inset-top,0px) + 10px); z-index:10001; min-height:40px; display:inline-flex; align-items:center; gap:7px; padding:0 11px; border:1px solid var(--accent); border-radius:8px; background:rgba(8,15,19,.96); color:var(--text); font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.4px; box-shadow:0 4px 16px rgba(0,0,0,.55); cursor:pointer; }
-  .area-search-fixed svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; }
-  .area-search-fixed.scanning span::after { content:'…'; }
+  .area-search-fixed { border:1px solid rgba(255,102,0,.75); border-radius:8px; background:rgba(8,15,19,.96); color:var(--accent); box-shadow:0 5px 18px rgba(0,0,0,.4); cursor:pointer; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  .area-search-fixed svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; }
   .floating-pickers > button { pointer-events:auto; }
-  .floating-pickers .tab { position:static; flex:none; width:40px; height:40px; z-index:10002; }
+  .floating-pickers .tab,
+  .floating-pickers .icon-picker,
+  .floating-pickers .area-search-fixed { position:static; flex:none; width:40px; min-width:40px; height:40px; min-height:40px; padding:0; display:inline-flex; align-items:center; justify-content:center; z-index:10002; }
   body.panel-open .floating-pickers .tab svg { transform:rotate(0deg); }
   body:not(.panel-open) .floating-pickers .tab svg { transform:rotate(180deg); }
   .floating-alerts { position:fixed; z-index:10000; top:calc(env(safe-area-inset-top,0px) + 60px); left:0; right:0; width:100%; display:grid; gap:0; pointer-events:none; transition:top .34s cubic-bezier(.2,.8,.2,1); }
   .floating-alert { border-radius:0; border-left:0; border-right:0; padding:9px 14px; box-shadow:0 8px 24px rgba(0,0,0,.4); }
   body.panel-open .floating-alerts { top:var(--panel-alert-top,160px); }
   .floating-alerts:empty { display:none; }
-  @media (max-width:760px) { .area-search-fixed { left:108px; max-width:calc(100vw - 220px); } .area-search-fixed span { white-space:nowrap; } .area-search-results { left:8px; right:8px; max-height:min(62vh,560px); } }
+  @media (max-width:760px) { .area-search-results { left:8px; right:8px; max-height:min(62vh,560px); } }
 
   .floating-alert { display:grid; grid-template-columns:24px 1fr 28px; align-items:start; gap:9px; padding:11px 12px; border:1px solid rgba(245,158,11,.55); border-left:4px solid #f59e0b; border-radius:10px; color:var(--text); background:rgba(12,17,20,.96); box-shadow:0 12px 32px rgba(0,0,0,.35); backdrop-filter:blur(12px); pointer-events:auto; }
   .floating-alert.critical { border-color:rgba(239,68,68,.65); border-left-color:#ef4444; }
@@ -456,8 +457,8 @@
     top: calc(env(safe-area-inset-top, 0px) + 10px);
     left: 10px;
     display: flex;
-    align-items: flex-start;
-    gap: 7px;
+    align-items: center;
+    gap: 8px;
     pointer-events: none;
   }
   .floating-pickers .header-picker { position: static; pointer-events: auto; }
@@ -544,6 +545,7 @@
 <button id="fishPreview" class="fish-preview" type="button" aria-label="Open fish details"><img id="fishPreviewImage" alt="" src="fish/placeholder.png"><span class="fish-preview-copy"><strong id="fishPreviewName">Fish</strong><small id="fishPreviewHint">Tap to explore this habitat match</small></span><span class="fish-preview-arrow" aria-hidden="true">›</span><span class="fish-preview-close" aria-hidden="true">×</span></button>
 
 <div id="floatingPickers" class="floating-pickers" aria-label="Map filters">
+  <button id="topTab" class="tab" type="button" aria-expanded="true" aria-label="Slide up panel" title="Slide controls up or down"><svg width="18" height="11" viewBox="0 0 18 11" aria-hidden="true"><path d="M2 9l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="header-picker" id="locationPicker">
     <button id="locationToggle" class="icon-picker" type="button" aria-label="Choose location" aria-expanded="false" title="Choose location">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
@@ -568,8 +570,9 @@
       <div id="checklist" class="checklist"></div>
     </div>
   </div>
-  <button id="areaSearchBtn" class="header-action area-search-fixed" type="button" title="Refresh species in the visible map area"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/></svg><span>What’s in here?</span></button>
-  <button id="topTab" class="tab" type="button" aria-expanded="true" aria-label="Slide up panel"><svg width="18" height="11" viewBox="0 0 18 11" aria-hidden="true"><path d="M2 9l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="areaSearchBtn" class="header-action area-search-fixed" type="button" aria-label="Find species in the visible map area" title="Find species in this area">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+  </button>
 </div>
 
 <section id="topsheet" class="topsheet" aria-label="Lupita map controls">
