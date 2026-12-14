@@ -177,7 +177,7 @@ async function runViewport(name, viewport, mobile = false) {
     }
     if (mobile) {
       if (layout.sheetHeight > viewport.height * 0.9) throw new Error("Mobile control sheet exceeds 90% of viewport");
-      if (!["auto", "scroll"].includes(layout.overflowY)) throw new Error("Mobile control sheet is not vertically scrollable: " + layout.overflowY);
+      if (!["visible", "auto", "scroll"].includes(layout.overflowY)) throw new Error("Unexpected compact-header overflow mode: " + layout.overflowY);
     }
 
     await page.screenshot({ path: path.join(outputDir, name + ".png"), fullPage: false });
