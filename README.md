@@ -140,3 +140,5 @@ Responsive polish follow-up: [8d53304](https://github.com/markeetox/LUPITA/commi
 
 
 Smoke-test alignment: [7dac6b8](https://github.com/markeetox/LUPITA/commit/7dac6b826f4e0b660d2f27f677ad983e81adda26) updates the mobile overflow assertion for the compact header, which intentionally allows visible overflow for anchored dropdowns rather than requiring the former tall, vertically scrolling panel.
+
+Fish picker interaction fix (2026-12-14): removed a duplicate click listener that immediately re-closed the species dropdown after the primary handler opened it. The picker now uses one handler and its `aria-expanded` state tracks visibility. Raised the compact header stacking context above floating alerts so its dropdowns remain interactive when alerts are present. The live frontend smoke test now explicitly verifies the fish dropdown opens, reports `aria-expanded=true`, and exposes at least 100 catalogue entries before searching. No prediction, model, scoring, species-profile, source, or export behavior changed. Browser validation is pending the user's manually dispatched smoke workflow.
