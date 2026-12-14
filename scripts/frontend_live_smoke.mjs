@@ -61,6 +61,7 @@ async function runViewport(name, viewport, mobile = false) {
     if (await spanishRows.count() !== 1) throw new Error("Species dropdown search did not isolate Spanish mackerel");
     await spanishRows.click();
     await page.locator("#speciesSearch").fill("");
+    await page.locator("#selectBtn").click(); // Close the species menu before testing panel scrolling.
 
     if (mobile) {
       await page.locator("#headerDetails > summary").click();
