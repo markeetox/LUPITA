@@ -175,18 +175,26 @@ async function runViewport(name, viewport, mobile = false) {
       return text.includes("gopher rockfish") && text.includes("1 area today");
     }, { timeout: 30000 });
 
-    // Fixed map toolbar now groups filters, area finder, and panel toggle.
+    // Fixed map toolbar order: panel toggle, location, fish, area finder.
+    // All four controls share one row and identical button dimensions; area finder is icon-only.
     const toolbar = await page.evaluate(() => {
       const picker = document.querySelector("#floatingPickers");
-      const finder = document.querySelector("#areaSearchBtn");
+      const ids = Array.from(picker.children).map(node => node.id);
+      const nodes = ["#topTab", "#locationToggle", "#selectBtn", "#areaSearchBtn"].map(sel => document.querySelector(sel));
+      const rects = nodes.map(node => { const r = node.getBoundingClientRect(); return { top:r.top, left:r.left, width:r.width, height:r.height, position:getComputedStyle(node).position }; });
       const toggle = document.querySelector("#topTab");
-      const rect = node => { const r = node.getBoundingClientRect(); return { top:r.top, left:r.left, position:getComputedStyle(node).position }; };
-      return { finderInsideToolbar: picker.contains(finder), toggleInsideToolbar: picker.contains(toggle),
-        finder:rect(finder), toggle:rect(toggle), panelToggleZ:Number(getComputedStyle(toggle).zIndex) };
+      const toggleTransform = getComputedStyle(toggle.querySelector("svg")).transform;
+      const panelOpen = document.body.classList.contains("panel-open");
+      return { ids, expectedIds:["topTab","locationPicker","fishMultiSelect","areaSearchBtn"], rects,
+        finderIconOnly:!!document.querySelector("#areaSearchBtn svg") && !document.querySelector("#areaSearchBtn span"),
+        panelToggleZ:Number(getComputedStyle(toggle).zIndex), panelOpen, toggleTransform,
+        toggleRotationCorrect:panelOpen ? toggleTransform === "matrix(1, 0, 0, 1, 0, 0)" : toggleTransform === "matrix(-1, 0, 0, -1, 0, 0)" };
     });
-    if (!toolbar.finderInsideToolbar || !toolbar.toggleInsideToolbar || toolbar.finder.position !== "fixed" ||
-        toolbar.toggle.position !== "static" || toolbar.panelToggleZ < 10000) {
-      throw new Error("Fixed map toolbar layout is incorrect: " + JSON.stringify(toolbar));
+    const sameRow = toolbar.rects.every(r => Math.abs(r.top - toolbar.rects[0].top) < 1);
+    const sameSize = toolbar.rects.every(r => Math.abs(r.width - 40) < 1 && Math.abs(r.height - 40) < 1);
+    const ordered = JSON.stringify(toolbar.ids) === JSON.stringify(toolbar.expectedIds);
+    if (!ordered || !sameRow || !sameSize || !toolbar.finderIconOnly || toolbar.panelToggleZ < 10000 || !toolbar.toggleRotationCorrect) {
+      throw new Error("Fixed map toolbar layout/order/rotation is incorrect: " + JSON.stringify(toolbar));
     }
 
     // Verify the area finder enforces its local-zoom threshold before querying.
