@@ -1,3 +1,15 @@
+## 2026-12-14 | Confidence-first species detail and fixed map toolbar
+
+Updated the species detail hero to present the model's reported confidence rating as the primary signal. Environmental input coverage is shown secondarily as the percentage of active inputs available at that area; when coverage is absent it is explicitly labeled not reported. The habitat-suitability caveat remains visible: this is not catch probability.
+
+Moved **What's in here?** into the persistent upper-left map toolbar beside the location/species controls and panel toggle. The area-results panel now sits at the bottom of the viewport, includes a close button, and automatically reruns against the current visible bounds after a pan/zoom settles while the results panel is open. The area-search button preserves its icon and uses an accessible busy state during scans.
+
+Moved warnings into a full-width strip immediately below the fixed toolbar. When the top control panel opens, the alert strip transitions down below the panel instead of overlapping it. The panel toggle now shares the fixed toolbar and retains its open/closed arrow state.
+
+Updated the live frontend smoke test to check toolbar membership/position, bottom alignment and close control for area results. Commits: application [12e65a4](https://github.com/markeetox/LUPITA/commit/12e65a40595f486144734557acd1b6acd130b27d), toolbar alignment [04b2cd3](https://github.com/markeetox/LUPITA/commit/04b2cd3f8f0f96225e3d2b86c7dd4f74516b3f80), smoke test [765f2bb](https://github.com/markeetox/LUPITA/commit/765f2bb746588d6ddb1f3e0b8c1ac32929d5b81b).
+
+No ecological model, scoring, thresholds, species profiles, source data, or `data`-branch exports changed. Browser validation is pending the user's manual dispatch of the Frontend live smoke test.
+
 ## 2026-12-13 | Current map-area species finder
 
 Added a **What is in here?** action to the top sliding panel. At zoom level 7 or closer, it checks the visible map bounds against published modeled habitat-area coordinates across species (using the API v1 detail index and cached species details where the v1 API is active). Results list species and counts of modeled areas; selecting a species loads its modeled areas into the existing map. Available FWC/FWRI positive-catch survey records are shown separately as historical evidence, never presented as current predictions. The search is limited to area-center points inside the viewport; it does not claim every species present in the water or detect fish. Partial API failures are disclosed in the results. No model, scoring, source data, or export behavior changed. Browser validation is pending.
