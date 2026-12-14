@@ -121,3 +121,7 @@ Keep production changes separate from research-only work. Do not promote candida
 - `web/`: MapLibre fishing map client with live species areas, contour-style habitat markers, buoy observations, closures, Gulf Stream context, source-freshness diagnostics, and factor-level explanations.
 - `.github/workflows/`: scheduled production refresh/export, lightweight PR validation, and manual-only source-acquisition workflows.
 - `requirements-research.txt`: optional GIS/research QA dependencies for tests and source analysis; not required by the production runtime.
+
+## Frontend live validation
+
+The manual [Frontend live smoke test](.github/workflows/frontend-live-smoke.yml) checks desktop and mobile behavior against the deployed public site. It covers species selection, opportunity cards, prediction-time context, map-pan refresh, detail-drawer sizing, the local-zoom gate and completion state of **What is in here?**, full-width top controls, and horizontal-overflow prevention. The workflow is manually dispatched so a deployment can be checked deliberately. Screenshot artifacts are required for visual acceptance; a successful automated run does not replace review of the rendered map and overlays.
