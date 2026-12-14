@@ -31,16 +31,28 @@ async function runViewport(name, viewport, mobile = false) {
     const response = await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
     if (!response || !response.ok()) throw new Error("Site navigation failed: " + (response && response.status()));
     // The species checklist is intentionally collapsed until its control is opened.
+    // The location control is icon-only and opens a searchable region list.
+    await page.locator("#locationToggle").click();
+    await page.locator("#regionSearch").fill("South Florida");
+    const southFloridaOption = page.locator("#regionOptions [data-region='south_fl']");
+    if (await southFloridaOption.count() !== 1) throw new Error("Searchable location picker did not return South Florida");
+    await southFloridaOption.click();
+    const initialRegion = await page.locator("#regionSelect").inputValue();
+    if (initialRegion !== "south_fl") throw new Error("Location picker did not apply the selected region");
+
+    // The fish control is also icon-only and its dropdown filters species as the user types.
     await page.locator("#selectBtn").click();
     await page.waitForSelector("#checklist input[type='checkbox']", { state: "visible", timeout: 60000 });
     await page.waitForFunction(() => {
       const box = document.querySelector("#checklist");
       return box && box.querySelectorAll("input[type='checkbox']").length >= 100;
     }, { timeout: 60000 });
-
     const speciesCount = await page.locator("#checklist input[type='checkbox']").count();
-    const initialRegion = await page.locator("#regionSelect").inputValue();
-    await page.locator("#checklist .check-item").filter({ hasText: "Spanish mackerel" }).click();
+    await page.locator("#speciesSearch").fill("Spanish mackerel");
+    const spanishRows = page.locator("#checklist .check-item:visible").filter({ hasText: "Spanish mackerel" });
+    if (await spanishRows.count() !== 1) throw new Error("Species dropdown search did not isolate Spanish mackerel");
+    await spanishRows.click();
+    await page.locator("#speciesSearch").fill("");
 
     await page.waitForFunction(() => {
       const root = document.querySelector("#opportunityContent");
@@ -139,6 +151,9 @@ async function runViewport(name, viewport, mobile = false) {
         viewportWidth: window.innerWidth,
         viewportHeight: window.innerHeight,
         topSheetX: rect.x,
+        floatingAlertsOutsideHeader: !sheet.contains(document.querySelector("#floatingAlerts")),
+        locationPickerCount: document.querySelectorAll("#locationToggle").length,
+        speciesPickerCount: document.querySelectorAll("#selectBtn").length,
         topSheetWidth: rect.width,
         documentScrollWidth: document.documentElement.scrollWidth,
         topSheetScrollWidth: sheet.scrollWidth,
@@ -153,6 +168,10 @@ async function runViewport(name, viewport, mobile = false) {
     if (layout.topSheetWidth < layout.viewportWidth - 2) {
       throw new Error("Top control panel is not full width: " + JSON.stringify(layout));
     }
+    if (!layout.floatingAlertsOutsideHeader || layout.locationPickerCount !== 1 || layout.speciesPickerCount !== 1) {
+      throw new Error("Header picker or floating-alert structure is incorrect: " + JSON.stringify(layout));
+    }
+    if (layout.sheetHeight > 260) throw new Error("Compact header is unexpectedly tall: " + JSON.stringify(layout));
     if (layout.documentScrollWidth > layout.viewportWidth + 1 || layout.topSheetScrollWidth > layout.topSheetClientWidth + 1) {
       throw new Error("Unexpected horizontal overflow: " + JSON.stringify(layout));
     }
