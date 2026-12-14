@@ -433,6 +433,44 @@
     .chip { font-size:8px; letter-spacing:0; }
   }
 
+  /* Mobile panels: keep every expanded surface reachable by touch scrolling. */
+  @media (max-width:760px) {
+    .topsheet {
+      max-height: min(68dvh, 620px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+    .topsheet.closed { overflow: hidden; }
+    .tab { position: fixed; z-index: 10000; }
+    .icon-dropdown { max-height: min(62dvh, 520px); }
+    .species-dropdown {
+      height: min(62dvh, 520px);
+      max-height: min(62dvh, 520px);
+      overflow: hidden;
+    }
+    .species-dropdown .checklist {
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: none;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .location-dropdown { max-height: min(62dvh, 520px); }
+    .region-options {
+      min-height: 0;
+      max-height: calc(min(62dvh, 520px) - 90px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .area-search-results, .health-content {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -1601,7 +1639,13 @@ function bindHandlers() {
     else if (f.layer.id === "buoys") { openSheet(buoyHTML(BUOYS[f.properties.idx]), f.geometry.coordinates); setSelected(null); }
     else if (f.layer.id === "stream-line") { openSheet(streamHTML(f.properties), e.lngLat); setSelected(null); }
     else if (f.layer.id === "closures-fill") { openSheet(closureHTML(f.properties), e.lngLat); setSelected(null); }
-    else if (f.layer.id.startsWith("spots-")) { showFishPreview(f.properties.spotId, f.geometry.coordinates); setSelected(f.properties.spotId); }
+    else if (f.layer.id.startsWith("spots-") || f.layer.id === "zones-fill") {
+      const spotId = f.properties.spotId;
+      if (spotId && SPOTS[spotId]) {
+        setSelected(spotId);
+        openSheet(spotHTML(spotId), e.lngLat);
+      }
+    }
     else { showFishPreview(f.properties.spotId, e.lngLat); setSelected(f.properties.spotId); }
   });
 }
@@ -1774,8 +1818,19 @@ function setTop(open, save) {
   document.getElementById("topBody").setAttribute("aria-hidden", String(!open));
   if (save !== false) store.set("fhm.panel", open ? "open" : "closed");
 }
-topTab.addEventListener("click", () => setTop(topSheet.classList.contains("closed")));
+topTab.addEventListener("click", event => {
+  event.stopPropagation();
+  setTop(topSheet.classList.contains("closed"));
+});
 setTop(store.get("fhm.panel") !== "closed", false);
+
+// On mobile, tapping the map, detail drawer, or any other surface dismisses
+// the expanded controls. The independent toggle remains available above all UI.
+document.addEventListener("click", event => {
+  if (!window.matchMedia("(max-width: 760px)").matches || topSheet.classList.contains("closed")) return;
+  if (topSheet.contains(event.target) || topTab.contains(event.target)) return;
+  setTop(false);
+});
 
 document.getElementById("streamToggle").checked = store.get("fhm.stream") !== "off";
 document.getElementById("streamToggle").addEventListener("change", e => {
