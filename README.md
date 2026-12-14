@@ -134,3 +134,6 @@ The map header now uses icon-only location and fish controls. Each opens a searc
 Local warnings are rendered in dismissible floating alerts outside the header. Current alert conditions include degraded/failed pipeline health, unavailable closure data, and active Nola Mode. Dismissal affects only the current page session and does not change source data, map layers, predictions, or warning state.
 
 Application commit: [da4ec9d](https://github.com/markeetox/LUPITA/commit/da4ec9d94d38f2d6e6d61d54a25675d447b71fca). Smoke coverage commit: [72a9c62](https://github.com/markeetox/LUPITA/commit/72a9c62ff2e259fdfd20f62ced212b8a0959f462). Browser validation is pending. No ecological model, scoring, source data, or export behavior changed.
+
+
+Responsive polish follow-up: [8d53304](https://github.com/markeetox/LUPITA/commit/8d533040ab61f79e41fa0d080cd6d12fa3411a21) anchors the location menu to the viewport on small screens, right-aligns the fish menu, reserves space for the panel toggle, constrains long selected labels, and adds the initial collapsed accessibility state to the fish picker.
