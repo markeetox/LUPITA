@@ -340,104 +340,208 @@
     .fish-preview { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
   }
 
+
+
+  /* Compact map-first control bar */
+  .topsheet { padding: calc(env(safe-area-inset-top, 0px) + 9px) 18px 9px; max-height: none; overflow: visible; background: rgba(10,15,19,.94); border-bottom: 1px solid rgba(255,102,0,.4); box-shadow: 0 10px 28px rgba(0,0,0,.28); }
+  .topsheet.closed { transform: translateY(-110%); }
+  .compact-header { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:0; padding:0; border:0; min-height:48px; }
+  .brand-block { display:flex; align-items:baseline; gap:12px; min-width:0; }
+  .topsheet .brand-block h1 { font-size:27px; line-height:1; letter-spacing:1.5px; flex:none; }
+  .topsheet .brand-block h1::before { width:6px; height:18px; }
+  .brand-block .top-subtitle { font-size:11px; letter-spacing:1px; white-space:nowrap; }
+  .header-controls { display:flex; align-items:center; gap:9px; min-width:0; }
+  .header-picker { position:relative; flex:none; }
+  .icon-picker { position:relative; width:42px; height:42px; display:grid; place-items:center; padding:9px; border:1px solid var(--line); border-radius:10px; color:var(--text); background:rgba(255,255,255,.045); cursor:pointer; transition:background .18s,border-color .18s,color .18s; }
+  .icon-picker:hover,.icon-picker[aria-expanded="true"] { color:var(--accent); border-color:var(--accent); background:rgba(255,102,0,.12); }
+  .icon-picker svg,.header-action svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .picker-count { position:absolute; top:-5px; right:-5px; min-width:18px; height:18px; padding:0 4px; display:grid; place-items:center; border-radius:10px; color:#111; background:var(--accent); font-size:11px; font-weight:800; }
+  .icon-dropdown { position:absolute; top:calc(100% + 10px); left:0; z-index:65; width:min(330px,calc(100vw - 24px)); max-height:min(65vh,480px); padding:10px; overflow:hidden; display:flex; flex-direction:column; gap:8px; border:1px solid var(--line); border-top:2px solid var(--accent); border-radius:12px; background:rgba(10,16,20,.98); box-shadow:0 18px 48px rgba(0,0,0,.5); }
+  .icon-dropdown[hidden] { display:none; }
+  .dropdown-search-label { color:var(--accent); font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:1px; }
+  .dropdown-search { width:100%; min-height:38px; padding:8px 11px; border:1px solid var(--line); border-radius:7px; outline:none; color:var(--text); background:#090f13; font-size:16px; }
+  .dropdown-search:focus { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-glow); }
+  .region-options { overflow-y:auto; display:grid; gap:3px; }
+  .region-option { width:100%; padding:9px 10px; border:0; border-radius:6px; color:var(--text); background:transparent; text-align:left; font-size:16px; cursor:pointer; }
+  .region-option:hover,.region-option[aria-current="true"] { color:var(--accent); background:rgba(255,102,0,.12); }
+  .region-select-native { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+  .species-dropdown { top:calc(100% + 10px); left:auto; right:0; width:min(360px,calc(100vw - 24px)); max-height:min(68vh,520px); padding:10px; border-radius:12px; }
+  .species-dropdown .dropdown-header { padding:3px 2px 9px; }
+  .species-dropdown .checklist { max-height:calc(min(68vh,520px) - 105px); }
+  .header-action { min-height:42px; display:flex; align-items:center; justify-content:center; gap:7px; padding:8px 12px; border:1px solid var(--accent); border-radius:9px; color:var(--accent); background:rgba(255,102,0,.10); font-size:14px; font-weight:800; cursor:pointer; white-space:nowrap; }
+  .header-action:hover:not(:disabled) { color:#111; background:var(--accent); }
+  .header-action:disabled { opacity:.55; cursor:wait; }
+  .header-action svg { width:18px; height:18px; }
+  .header-summary { display:flex; align-items:center; gap:12px; margin-top:8px; flex-wrap:wrap; }
+  .summary-item { display:flex; align-items:baseline; gap:5px; color:var(--muted); font-size:13px; line-height:1.2; }
+  .summary-item b { color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:.7px; }
+  .status-bar { flex:1; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0; padding:0; border:0; }
+  .chips { gap:5px; }
+  .chip { padding:3px 7px; font-size:11px; letter-spacing:.45px; }
+  .legend { min-width:145px; gap:6px; font-size:10px; letter-spacing:.4px; }
+  .legend i { height:6px; }
+  .header-details { margin-top:7px; border-top:1px solid rgba(255,255,255,.08); }
+  .header-details > summary { width:max-content; padding:4px 0 0; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.8px; cursor:pointer; list-style:none; }
+  .header-details > summary::-webkit-details-marker { display:none; }
+  .header-details > summary::before { content:"＋ "; color:var(--accent); }
+  .header-details[open] > summary::before { content:"− "; }
+  .header-details .panel-grid { padding:12px 2px 5px; grid-template-columns:minmax(0,1.2fr) minmax(180px,.8fr); gap:14px 22px; }
+  .header-details .nearby-conditions,.header-details .opportunity-panel { margin-top:8px; }
+  .area-search-results { position:fixed; top:calc(env(safe-area-inset-top,0px) + 112px); left:18px; z-index:55; width:min(520px,calc(100vw - 36px)); max-height:min(48vh,420px); overflow:auto; border:1px solid var(--line); border-top:2px solid var(--accent); border-radius:10px; background:rgba(8,15,19,.97); box-shadow:0 18px 44px rgba(0,0,0,.42); }
+  .floating-alerts { position:fixed; z-index:45; top:calc(env(safe-area-inset-top,0px) + 122px); right:16px; width:min(390px,calc(100vw - 32px)); display:grid; gap:8px; pointer-events:none; }
+  .floating-alert { display:grid; grid-template-columns:24px 1fr 28px; align-items:start; gap:9px; padding:11px 12px; border:1px solid rgba(245,158,11,.55); border-left:4px solid #f59e0b; border-radius:10px; color:var(--text); background:rgba(12,17,20,.96); box-shadow:0 12px 32px rgba(0,0,0,.35); backdrop-filter:blur(12px); pointer-events:auto; }
+  .floating-alert.critical { border-color:rgba(239,68,68,.65); border-left-color:#ef4444; }
+  .floating-alert-icon { color:#fbbf24; font-size:19px; line-height:1; }
+  .floating-alert.critical .floating-alert-icon { color:#f87171; }
+  .floating-alert-copy { display:grid; gap:2px; min-width:0; }
+  .floating-alert-copy b { font-size:13px; text-transform:uppercase; letter-spacing:.7px; }
+  .floating-alert-copy span { color:#d4dddc; font-size:14px; line-height:1.3; overflow-wrap:anywhere; }
+  .floating-alert-close { width:26px; height:26px; border:0; border-radius:6px; color:var(--muted); background:rgba(255,255,255,.07); font-size:19px; cursor:pointer; }
+  .floating-alert-close:hover { color:#fff; background:rgba(255,255,255,.16); }
+  @media (max-width:760px) {
+    .topsheet { padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px; }
+    .compact-header { gap:8px; align-items:center; }
+    .brand-block { display:block; }
+    .topsheet .brand-block h1 { font-size:22px; }
+    .brand-block .top-subtitle { display:none; }
+    .header-controls { gap:6px; }
+    .icon-picker { width:38px; height:38px; padding:8px; }
+    .header-action { width:38px; min-height:38px; padding:8px; }
+    .header-action span { display:none; }
+    .header-summary { gap:5px 9px; margin-top:7px; }
+    .summary-item { font-size:11px; }
+    .status-bar { flex-basis:100%; align-items:flex-start; flex-direction:column; }
+    .chips { width:100%; gap:4px; }
+    .chip { font-size:9px; padding:3px 5px; }
+    .legend { min-width:130px; width:130px; }
+    .header-details .panel-grid { grid-template-columns:1fr; }
+    .area-search-results { top:calc(env(safe-area-inset-top,0px) + 102px); left:10px; width:calc(100vw - 20px); max-height:40vh; }
+    .floating-alerts { top:calc(env(safe-area-inset-top,0px) + 112px); right:10px; width:calc(100vw - 20px); }
+  }
+  @media (max-width:420px) {
+    .header-controls { gap:4px; }
+    .icon-picker,.header-action { width:35px; min-height:35px; height:35px; }
+    .header-action svg { width:17px; height:17px; }
+    .header-summary { gap:4px 7px; }
+    .summary-item { font-size:10px; }
+    .chip { font-size:8px; letter-spacing:0; }
+  }
+
 </style>
 </head>
 <body>
 <div id="map"></div>
 <button id="fishPreview" class="fish-preview" type="button" aria-label="Open fish details"><img id="fishPreviewImage" alt="" src="fish/placeholder.png"><span class="fish-preview-copy"><strong id="fishPreviewName">Fish</strong><small id="fishPreviewHint">Tap to explore this habitat match</small></span><span class="fish-preview-arrow" aria-hidden="true">›</span><span class="fish-preview-close" aria-hidden="true">×</span></button>
 
-<section id="topsheet" class="topsheet" aria-label="Lupita habitat controls">
+<section id="topsheet" class="topsheet" aria-label="Lupita map controls">
   <div id="topBody">
-    <div class="top-header">
-      <div>
+    <div class="top-header compact-header">
+      <div class="brand-block">
         <h1>Lupita</h1>
         <div class="top-subtitle">Oceanographic & Biological Fish Habitat Model</div>
       </div>
-    </div>
-
-    <div class="area-search">
-      <button id="areaSearchBtn" class="area-search-btn" type="button">What is in here?</button>
-      <div id="areaSearchResults" class="area-search-results" hidden aria-live="polite"></div>
-    </div>
-
-    <div class="panel-grid">
-      <div class="ctrl-group">
-        <label for="regionSelect" class="lbl">Region</label>
-        <select id="regionSelect" class="select">
-          <option value="all">All Regions (East & West Coasts)</option>
-          <option value="pacific_west">Pacific Coast (Mexico to Canada)</option>
-          <option value="socal_baja">Southern California & Baja</option>
-          <option value="norcal_or">NorCal & Oregon</option>
-          <option value="pnw_canada">Pacific NW & Canada</option>
-          <option value="south_fl">South Florida & Florida Keys</option>
-          <option value="fl_se">US Southeast & Florida</option>
-          <option value="mid_ne">US Mid-Atlantic & Northeast</option>
-          <option value="canada">Atlantic Canada & North</option>
-          <option value="gulf_mex">Gulf of Mexico & Mexico</option>
-        </select>
-      </div>
-
-      <div class="ctrl-group">
-        <label class="lbl">Select fish (up to 5)</label>
-        <div class="multi-select" id="fishMultiSelect">
-          <button id="selectBtn" type="button" class="select-btn">Select species...</button>
-          <div id="dropdownMenu" class="dropdown-menu" hidden>
+      <div class="header-controls">
+        <div class="header-picker" id="locationPicker">
+          <button id="locationToggle" class="icon-picker" type="button" aria-label="Choose location" aria-expanded="false" title="Choose location">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </button>
+          <div id="locationDropdown" class="icon-dropdown location-dropdown" hidden>
+            <label class="dropdown-search-label" for="regionSearch">Choose a region</label>
+            <input id="regionSearch" class="dropdown-search" type="search" placeholder="Search locations..." autocomplete="off">
+            <div id="regionOptions" class="region-options"></div>
+          </div>
+        </div>
+        <div class="header-picker" id="fishMultiSelect">
+          <button id="selectBtn" class="icon-picker" type="button" aria-label="Choose fish species" aria-expanded="false" title="Choose fish species">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 8-6 12-3l5-3v12l-5-3c-4 3-9 2-12-3Z"/><circle cx="8.5" cy="11" r=".8"/></svg>
+            <span id="speciesPickerCount" class="picker-count" hidden></span>
+          </button>
+          <div id="dropdownMenu" class="dropdown-menu species-dropdown" hidden>
             <div class="dropdown-header">
               <span id="selectedCount">0 of 5 selected</span>
               <button id="clearBtn" type="button" class="clear-btn">Clear all</button>
             </div>
+            <input id="speciesSearch" class="dropdown-search" type="search" placeholder="Search fish species..." autocomplete="off">
             <div id="checklist" class="checklist"></div>
           </div>
         </div>
-      </div>
-
-      <div class="ctrl-group" id="predictionsGroup">
-        <label class="lbl">Target Predictions</label>
-        <div id="fishNote" class="note"></div>
-        <div id="seaRow" class="sea" hidden></div>
-        <div id="nearbyConditions" class="nearby-conditions" aria-live="polite">
-          <div class="nearby-head"><b>Nearby conditions</b><small>Closest stations to map center</small></div>
-          <div id="nearbyConditionsContent" class="nearby-empty">Waiting for published buoy observations…</div>
-        </div>
-        <div id="opportunityPanel" class="opportunity-panel" aria-live="polite">
-          <div class="opportunity-head"><b>Modeled opportunities</b><small>Top habitat matches in this region</small></div>
-          <div id="opportunityContent" class="nearby-empty">Select a species to load its modeled areas.</div>
-        </div>
-      </div>
-
-      <div class="ctrl-group toggles-group">
-        <label class="toggle"><input type="checkbox" id="closuresToggle" checked><i class="sw"></i><span>Show no-fishing areas</span></label>
-        <label class="toggle"><input type="checkbox" id="streamToggle" checked><i class="sw orange"></i><span>Show Gulf Stream edge</span></label>
-        <label class="toggle"><input type="checkbox" id="fwcStructuresToggle" checked><i class="sw amber"></i><span>FWC fishing structures</span></label>
-        <label class="toggle"><input type="checkbox" id="depAccessToggle"><i class="sw blue"></i><span>DEP public coastal access</span></label>
-        <label class="toggle"><input type="checkbox" id="fishEvidenceToggle"><i class="sw purple"></i><span>FWC fish survey records</span></label>
-        <div class="access-note">Research layers only. Public access is not fishing permission. FWC survey points are positive-catch records, not beach-access or recreational catch reports. Select fish to filter survey points.</div>
-        <div class="nola-mode-container">
-          <button id="nolaModeBtn" type="button" class="nola-btn" aria-pressed="false">Nola Mode</button>
-          <div class="nola-warning" id="nolaWarning" role="alert">only use this button if you are Nola</div>
-        </div>
+        <button id="areaSearchBtn" class="header-action" type="button" title="Find species in the visible map area">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/></svg>
+          <span>What is in here?</span>
+        </button>
       </div>
     </div>
 
-    <div class="status-bar">
-      <div class="chips">
-        <span id="status" class="chip">Loading...</span>
-        <span id="buoyStatus" class="chip">Buoys: loading...</span>
-        <span id="closuresStatus" class="chip">No-fishing areas: loading...</span>
-        <span id="coastalAccessStatus" class="chip">Coastal access layers: loading...</span>
-        <span id="fishEvidenceStatus" class="chip">Fish evidence: loading...</span>
-        <details id="healthDetails" class="health-details">
-          <summary id="healthSummary" class="chip warn">Data health: loading...</summary>
-          <div id="healthContent" class="health-content"><h3>System diagnostics</h3><p>Waiting for the latest published data report.</p></div>
-        </details>
+    <select id="regionSelect" class="region-select-native" aria-label="Selected region">
+      <option value="all">All Regions (East & West Coasts)</option>
+      <option value="pacific_west">Pacific Coast (Mexico to Canada)</option>
+      <option value="socal_baja">Southern California & Baja</option>
+      <option value="norcal_or">NorCal & Oregon</option>
+      <option value="pnw_canada">Pacific NW & Canada</option>
+      <option value="south_fl">South Florida & Florida Keys</option>
+      <option value="fl_se">US Southeast & Florida</option>
+      <option value="mid_ne">US Mid-Atlantic & Northeast</option>
+      <option value="canada">Atlantic Canada & North</option>
+      <option value="gulf_mex">Gulf of Mexico & Mexico</option>
+    </select>
+
+    <div class="header-summary" aria-live="polite">
+      <span id="regionSummary" class="summary-item"><b>Location</b><span>Loading…</span></span>
+      <span id="speciesSummary" class="summary-item"><b>Fish</b><span>No species selected</span></span>
+      <div class="status-bar">
+        <div class="chips">
+          <span id="status" class="chip">Loading...</span>
+          <span id="buoyStatus" class="chip">Buoys: loading...</span>
+          <span id="closuresStatus" class="chip">No-fishing areas: loading...</span>
+          <span id="coastalAccessStatus" class="chip">Coastal access layers: loading...</span>
+          <span id="fishEvidenceStatus" class="chip">Fish evidence: loading...</span>
+          <details id="healthDetails" class="health-details">
+            <summary id="healthSummary" class="chip warn">Data health: loading...</summary>
+            <div id="healthContent" class="health-content"><h3>System diagnostics</h3><p>Waiting for the latest published data report.</p></div>
+          </details>
+        </div>
+        <div class="legend" aria-hidden="true"><span>Lower match</span><i id="legendBar"></i><span>Higher match</span></div>
       </div>
-      <div class="legend" aria-hidden="true"><span>Lower match</span><i id="legendBar"></i><span>Higher match</span></div>
     </div>
+
+    <div class="area-search-results" id="areaSearchResults" hidden aria-live="polite"></div>
+
+    <details class="header-details" id="headerDetails">
+      <summary>Conditions, predictions & map layers</summary>
+      <div class="panel-grid">
+        <div class="ctrl-group" id="predictionsGroup">
+          <label class="lbl">Target predictions</label>
+          <div id="fishNote" class="note"></div>
+          <div id="seaRow" class="sea" hidden></div>
+          <div id="nearbyConditions" class="nearby-conditions" aria-live="polite">
+            <div class="nearby-head"><b>Nearby conditions</b><small>Closest stations to map center</small></div>
+            <div id="nearbyConditionsContent" class="nearby-empty">Waiting for published buoy observations…</div>
+          </div>
+          <div id="opportunityPanel" class="opportunity-panel" aria-live="polite">
+            <div class="opportunity-head"><b>Modeled opportunities</b><small>Top habitat matches in this region</small></div>
+            <div id="opportunityContent" class="nearby-empty">Select a species to load its modeled areas.</div>
+          </div>
+        </div>
+        <div class="ctrl-group toggles-group">
+          <label class="toggle"><input type="checkbox" id="closuresToggle" checked><i class="sw"></i><span>Show no-fishing areas</span></label>
+          <label class="toggle"><input type="checkbox" id="streamToggle" checked><i class="sw orange"></i><span>Show Gulf Stream edge</span></label>
+          <label class="toggle"><input type="checkbox" id="fwcStructuresToggle" checked><i class="sw amber"></i><span>FWC fishing structures</span></label>
+          <label class="toggle"><input type="checkbox" id="depAccessToggle"><i class="sw blue"></i><span>DEP public coastal access</span></label>
+          <label class="toggle"><input type="checkbox" id="fishEvidenceToggle"><i class="sw purple"></i><span>FWC fish survey records</span></label>
+          <div class="access-note">Research layers only. Public access is not fishing permission. FWC survey points are positive-catch records, not beach-access or recreational catch reports. Select fish to filter survey points.</div>
+          <div class="nola-mode-container">
+            <button id="nolaModeBtn" type="button" class="nola-btn" aria-pressed="false">Nola Mode</button>
+          </div>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 <button id="topTab" class="tab" type="button" aria-expanded="true" aria-label="Slide up panel">
   <svg width="18" height="11" viewBox="0 0 18 11" aria-hidden="true"><path d="M2 9l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
+
+<div id="floatingAlerts" class="floating-alerts" aria-live="polite" aria-atomic="false"></div>
 
 <section id="sheet" class="sheet" aria-hidden="true" aria-label="Details">
   <div id="grab" class="grab"></div>
@@ -752,6 +856,44 @@ function renderHealth() {
   const issueHtml = issues.length
     ? `<p class="health-caveat"><b>Why degraded:</b> ${issues.map(esc).join(" · ")}</p>`
     : "";
+function renderFloatingAlerts() {
+  const root = document.getElementById("floatingAlerts");
+  if (!root) return;
+  const alerts = [];
+  if (LATEST) {
+    const health = LATEST.pipeline_health || {};
+    const issues = [...(health.critical_issues || []), ...(health.optional_layer_issues || []), ...(health.freshness_issues || [])];
+    if (health.status === "failed" || health.status === "degraded" || issues.length) {
+      const id = "health:" + String(health.status || "unknown") + ":" + issues.join("|");
+      alerts.push({ id, level: health.status === "failed" ? "critical" : "warning",
+        title: health.status === "failed" ? "Data refresh failed" : "Data inputs need attention",
+        message: issues.length ? issues.slice(0, 2).join(" · ") : "The latest pipeline report is not fully healthy. Review data health for details." });
+    }
+  }
+  if (!CLOSURES || !CLOSURES.loaded) {
+    alerts.push({ id:"closures-unavailable", level:"warning", title:"No-fishing layer unavailable",
+      message:"Closure information could not be confirmed for this map session. Do not interpret missing overlay data as permission to fish." });
+  }
+  if (NOLA_MODE) {
+    alerts.push({ id:"nola-mode", level:"warning", title:"Nola Mode is active",
+      message:"All available species are selected. Only use this mode if you are Nola." });
+  }
+  const visible = alerts.filter(alert => !dismissedLocalAlerts.has(alert.id));
+  root.innerHTML = visible.map(alert => '<div class="floating-alert ' + alert.level + '" role="alert">' +
+    '<span class="floating-alert-icon" aria-hidden="true">⚠</span><div class="floating-alert-copy"><b>' + esc(alert.title) +
+    '</b><span>' + esc(alert.message) + '</span></div><button class="floating-alert-close" type="button" aria-label="Dismiss alert" data-dismiss-alert="' +
+    esc(alert.id) + '">×</button></div>').join("");
+  if (root.dataset.bound !== "true") {
+    root.addEventListener("click", event => {
+      const button = event.target.closest("[data-dismiss-alert]");
+      if (!button) return;
+      dismissedLocalAlerts.add(button.dataset.dismissAlert);
+      button.closest(".floating-alert").remove();
+    });
+    root.dataset.bound = "true";
+  }
+}
+
   content.innerHTML = `
     <h3>Published model snapshot</h3>
     <div class="health-metrics">
@@ -767,6 +909,7 @@ function renderHealth() {
     ${row("Reef structure", `${Number(reefs.artificial_reef_records || 0).toLocaleString()} artificial reef records · ${Number(reefs.natural_reef_polygons || 0).toLocaleString()} natural reef polygons`, reefs.status)}
     ${issueHtml}
     <p class="health-caveat">A fresh source can still have sparse spatial coverage. Current HF Radar vectors cover only the reported fraction of the local query grid. Habitat scores show environmental match, not catch probability. Missing or unmapped data is unknown, not zero.</p>`;
+  renderFloatingAlerts();
 }
 
 function clock(iso, hourOnly) {
@@ -1471,6 +1614,68 @@ const regionSelect = document.getElementById("regionSelect"), selectBtn = docume
 const dropdownMenu = document.getElementById("dropdownMenu"), checklist = document.getElementById("checklist");
 const selectedCount = document.getElementById("selectedCount"), clearBtn = document.getElementById("clearBtn");
 const fishNote = document.getElementById("fishNote");
+const locationToggle = document.getElementById("locationToggle");
+const locationDropdown = document.getElementById("locationDropdown");
+const regionSearch = document.getElementById("regionSearch");
+const regionOptions = document.getElementById("regionOptions");
+const speciesSearch = document.getElementById("speciesSearch");
+const speciesPickerCount = document.getElementById("speciesPickerCount");
+const dismissedLocalAlerts = new Set();
+
+function renderRegionOptions(filter = "") {
+  const query = filter.trim().toLowerCase();
+  regionOptions.innerHTML = [...regionSelect.options]
+    .filter(option => option.textContent.toLowerCase().includes(query))
+    .map(option => '<button type="button" class="region-option" data-region="' + esc(option.value) +
+      '" aria-current="' + String(option.value === REGION_FILTER) + '">' + esc(option.textContent) + '</button>')
+    .join("") || '<div class="nearby-empty">No matching locations.</div>';
+}
+function closeHeaderPickers() {
+  locationDropdown.hidden = true;
+  dropdownMenu.hidden = true;
+  locationToggle.setAttribute("aria-expanded", "false");
+  selectBtn.setAttribute("aria-expanded", "false");
+}
+locationToggle.addEventListener("click", event => {
+  event.stopPropagation();
+  const open = locationDropdown.hidden;
+  closeHeaderPickers();
+  if (open) {
+    locationDropdown.hidden = false;
+    locationToggle.setAttribute("aria-expanded", "true");
+    regionSearch.focus();
+  }
+});
+selectBtn.addEventListener("click", event => {
+  event.stopPropagation();
+  const open = dropdownMenu.hidden;
+  closeHeaderPickers();
+  if (open) {
+    dropdownMenu.hidden = false;
+    selectBtn.setAttribute("aria-expanded", "true");
+    speciesSearch.focus();
+  }
+});
+regionSearch.addEventListener("input", () => renderRegionOptions(regionSearch.value));
+regionOptions.addEventListener("click", event => {
+  const button = event.target.closest("[data-region]");
+  if (!button) return;
+  regionSelect.value = button.dataset.region;
+  regionSelect.dispatchEvent(new Event("change", { bubbles: true }));
+  renderRegionOptions(regionSearch.value);
+  closeHeaderPickers();
+});
+speciesSearch.addEventListener("input", () => {
+  const query = speciesSearch.value.trim().toLowerCase();
+  checklist.querySelectorAll(".check-item").forEach(item => {
+    item.hidden = !item.textContent.toLowerCase().includes(query);
+  });
+});
+document.addEventListener("click", event => {
+  if (!document.getElementById("locationPicker").contains(event.target) &&
+      !document.getElementById("fishMultiSelect").contains(event.target)) closeHeaderPickers();
+});
+renderRegionOptions();
 
 selectBtn.addEventListener("click", e => {
   e.stopPropagation();
@@ -1507,11 +1712,14 @@ function updateChecklistState() {
   selectedCount.textContent = NOLA_MODE
     ? `All ${SELECTED_SPECIES.length} selected (Nola Mode)`
     : `${SELECTED_SPECIES.length} of 5 selected`;
-  if (SELECTED_SPECIES.length === 0) selectBtn.textContent = "Select species...";
-  else if (NOLA_MODE && SELECTED_SPECIES.length === allIds.length) selectBtn.textContent = `All species (${allIds.length}) selected`;
-  else if (SELECTED_SPECIES.length === 1) selectBtn.textContent = (SPECIES[SELECTED_SPECIES[0]] || {}).name || SELECTED_SPECIES[0];
-  else selectBtn.textContent = `${SELECTED_SPECIES.length} species selected`;
-
+  const chosenNames = SELECTED_SPECIES.map(id => (SPECIES[id] || {}).name || id);
+  const speciesText = chosenNames.length ? chosenNames.join(", ") : "No species selected";
+  const speciesSummary = document.getElementById("speciesSummary");
+  if (speciesSummary) speciesSummary.innerHTML = "<b>Fish</b><span>" + esc(speciesText) + "</span>";
+  if (speciesPickerCount) {
+    speciesPickerCount.hidden = SELECTED_SPECIES.length === 0;
+    speciesPickerCount.textContent = SELECTED_SPECIES.length > 5 ? "5+" : String(SELECTED_SPECIES.length);
+  }
   const inputs = checklist.querySelectorAll("input[type='checkbox']");
   inputs.forEach(input => {
     const isChecked = SELECTED_SPECIES.includes(input.value);
@@ -1534,6 +1742,7 @@ function setNolaMode(enabled) {
     btn.classList.toggle("active", NOLA_MODE);
     btn.setAttribute("aria-pressed", String(NOLA_MODE));
   }
+  renderFloatingAlerts();
   const predGroup = document.getElementById("predictionsGroup");
   if (predGroup) {
     predGroup.style.display = NOLA_MODE ? "none" : "";
@@ -1642,6 +1851,10 @@ function renderNote() {
 }
 regionSelect.addEventListener("change", () => {
   REGION_FILTER = regionSelect.value;
+  const regionOption = regionSelect.options[regionSelect.selectedIndex];
+  const regionSummary = document.getElementById("regionSummary");
+  if (regionSummary) regionSummary.innerHTML = "<b>Location</b><span>" + esc(regionOption ? regionOption.textContent : REGION_FILTER) + "</span>";
+  renderRegionOptions(regionSearch.value);
   store.set("fhm.region", REGION_FILTER);
   renderPanel();
   renderNote();
@@ -1696,6 +1909,10 @@ function renderPanel() {
   renderOpportunityPanel();
   if (!REGIONS[REGION_FILTER]) REGION_FILTER = "all";
   regionSelect.value = REGION_FILTER;
+  const selectedRegionOption = regionSelect.options[regionSelect.selectedIndex];
+  const regionSummary = document.getElementById("regionSummary");
+  if (regionSummary) regionSummary.innerHTML = "<b>Location</b><span>" + esc(selectedRegionOption ? selectedRegionOption.textContent : REGION_FILTER) + "</span>";
+  renderRegionOptions(regionSearch.value);
 
   const catList = (CATALOG && CATALOG.species && CATALOG.species.length)
     ? CATALOG.species
@@ -1750,6 +1967,8 @@ function renderPanel() {
 /* ---------------- current map area species finder ---------------- */
 const areaSearchBtn = document.getElementById("areaSearchBtn");
 const areaSearchResults = document.getElementById("areaSearchResults");
+areaSearchBtn.addEventListener("click", event => event.stopPropagation());
+
 
 function renderAreaSearchMessage(message) {
   areaSearchResults.hidden = false;
