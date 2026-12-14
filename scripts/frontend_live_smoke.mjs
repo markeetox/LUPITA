@@ -62,6 +62,28 @@ async function runViewport(name, viewport, mobile = false) {
     await spanishRows.click();
     await page.locator("#speciesSearch").fill("");
 
+    if (mobile) {
+      await page.locator("#headerDetails > summary").click();
+      const topPanelScroll = await page.locator("#topsheet").evaluate(node => {
+        const style = getComputedStyle(node);
+        const before = node.scrollTop;
+        node.scrollTop = node.scrollHeight;
+        return {
+          overflowY: style.overflowY,
+          scrollHeight: node.scrollHeight,
+          clientHeight: node.clientHeight,
+          scrollTop: node.scrollTop,
+          canScroll: node.scrollHeight > node.clientHeight + 2,
+          previousScrollTop: before
+        };
+      });
+      if (!["auto", "scroll"].includes(topPanelScroll.overflowY) || !topPanelScroll.canScroll || topPanelScroll.scrollTop <= 0) {
+        throw new Error("Expanded mobile top panel is not touch-scrollable: " + JSON.stringify(topPanelScroll));
+      }
+      await page.locator("#topsheet").evaluate(node => { node.scrollTop = 0; });
+      await page.locator("#headerDetails > summary").click();
+    }
+
     await page.waitForFunction(() => {
       const root = document.querySelector("#opportunityContent");
       return root && root.querySelectorAll(".opportunity-card").length > 0;
@@ -149,6 +171,42 @@ async function runViewport(name, viewport, mobile = false) {
     const modeledSpeciesResults = await page.locator("#areaSearchResults [data-area-species]").count();
     await page.screenshot({ path: path.join(outputDir, name + "-area-search.png"), fullPage: false });
 
+    // A tap on a mapped fish area should open its full detail drawer immediately,
+    // rather than requiring the small preview card as an extra step.
+    await page.evaluate(() => map.jumpTo({ center: [-80.2, 25.7], zoom: 8 }));
+    await page.waitForTimeout(700);
+    const mapTarget = await page.evaluate(() => {
+      const layers = ["spots-contour-core", "spots-contour-mid", "spots-contour-outer"];
+      const features = map.queryRenderedFeatures({ layers: layers.filter(id => map.getLayer(id)) });
+      const feature = features.find(item => item.properties && item.properties.spotId);
+      if (!feature) return null;
+      const point = map.project(feature.geometry.coordinates);
+      return { x: point.x, y: point.y, spotId: feature.properties.spotId };
+    });
+    if (!mapTarget) throw new Error("No rendered fish-area marker was available for direct map-tap testing");
+    await page.mouse.click(mapTarget.x, mapTarget.y);
+    await page.waitForFunction(() => {
+      const sheet = document.querySelector("#sheet");
+      return sheet && sheet.classList.contains("open") &&
+        document.querySelector("#sheetBody").textContent.toLowerCase().includes("spanish mackerel");
+    }, { timeout: 10000 });
+    await page.locator("#sheetClose").click();
+
+    if (mobile) {
+      const toggleStyle = await page.locator("#topTab").evaluate(node => ({
+        zIndex: Number(getComputedStyle(node).zIndex),
+        visible: node.getBoundingClientRect().width > 0 && node.getBoundingClientRect().height > 0
+      }));
+      if (!toggleStyle.visible || toggleStyle.zIndex < 10000) {
+        throw new Error("Mobile top-panel toggle is not above the interface: " + JSON.stringify(toggleStyle));
+      }
+      // Outside taps close the panel; the floating toggle can reopen it.
+      await page.mouse.click(190, Math.round(viewport.height * 0.86));
+      await page.waitForFunction(() => document.querySelector("#topsheet").classList.contains("closed"), { timeout: 5000 });
+      await page.locator("#topTab").click();
+      await page.waitForFunction(() => !document.querySelector("#topsheet").classList.contains("closed"), { timeout: 5000 });
+    }
+
     // Confirm the top panel spans the viewport and neither it nor the page creates
     // horizontal scrolling at desktop or mobile sizes.
     const layout = await page.evaluate(() => {
@@ -200,6 +258,8 @@ async function runViewport(name, viewport, mobile = false) {
       measuredContextShown: true,
       mapPanRefreshesDistances: beforePan.some((value, index) => value !== afterPan[index]),
       cardOpensDetailSheet: true,
+      mapTapOpensFishDetailDirectly: true,
+      mobileTopPanelScrollsAndOutsideTapCloses: mobile,
       gopherRockfishOneAreaReported: true,
       layout
     });
