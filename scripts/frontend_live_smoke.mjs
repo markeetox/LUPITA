@@ -175,6 +175,20 @@ async function runViewport(name, viewport, mobile = false) {
       return text.includes("gopher rockfish") && text.includes("1 area today");
     }, { timeout: 30000 });
 
+    // Fixed map toolbar now groups filters, area finder, and panel toggle.
+    const toolbar = await page.evaluate(() => {
+      const picker = document.querySelector("#floatingPickers");
+      const finder = document.querySelector("#areaSearchBtn");
+      const toggle = document.querySelector("#topTab");
+      const rect = node => { const r = node.getBoundingClientRect(); return { top:r.top, left:r.left, position:getComputedStyle(node).position }; };
+      return { finderInsideToolbar: picker.contains(finder), toggleInsideToolbar: picker.contains(toggle),
+        finder:rect(finder), toggle:rect(toggle), panelToggleZ:Number(getComputedStyle(toggle).zIndex) };
+    });
+    if (!toolbar.finderInsideToolbar || !toolbar.toggleInsideToolbar || toolbar.finder.position !== "fixed" ||
+        toolbar.toggle.position !== "static" || toolbar.panelToggleZ < 10000) {
+      throw new Error("Fixed map toolbar layout is incorrect: " + JSON.stringify(toolbar));
+    }
+
     // Verify the area finder enforces its local-zoom threshold before querying.
     await page.locator("#areaSearchBtn").click();
     await page.waitForFunction(() => {
@@ -195,6 +209,14 @@ async function runViewport(name, viewport, mobile = false) {
     const areaSearchText = await page.locator("#areaSearchResults").innerText();
     if (!areaSearchText.includes("In this map area")) {
       throw new Error("Area finder did not render its map-area result heading: " + areaSearchText.slice(0, 500));
+    }
+    const areaPanel = await page.locator("#areaSearchResults").evaluate(node => {
+      const r=node.getBoundingClientRect();
+      return { bottom:r.bottom, viewportHeight:innerHeight, closeButton:!!node.querySelector(".area-search-close"),
+        position:getComputedStyle(node).position };
+    });
+    if (areaPanel.position !== "fixed" || areaPanel.viewportHeight-areaPanel.bottom > 18 || !areaPanel.closeButton) {
+      throw new Error("Area results are not bottom-aligned or closable: " + JSON.stringify(areaPanel));
     }
     const modeledSpeciesResults = await page.locator("#areaSearchResults [data-area-species]").count();
     await page.screenshot({ path: path.join(outputDir, name + "-area-search.png"), fullPage: false });
