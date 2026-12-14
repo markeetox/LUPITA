@@ -42,12 +42,20 @@ async function runViewport(name, viewport, mobile = false) {
 
     // The fish control is also icon-only and its dropdown filters species as the user types.
     await page.locator("#selectBtn").click();
+    await page.waitForFunction(() => {
+      const button = document.querySelector("#selectBtn");
+      const menu = document.querySelector("#dropdownMenu");
+      const search = document.querySelector("#speciesSearch");
+      return button && button.getAttribute("aria-expanded") === "true" &&
+        menu && !menu.hidden && search && getComputedStyle(search).visibility !== "hidden";
+    }, { timeout: 10000 });
     await page.waitForSelector("#checklist input[type='checkbox']", { state: "visible", timeout: 60000 });
     await page.waitForFunction(() => {
       const box = document.querySelector("#checklist");
       return box && box.querySelectorAll("input[type='checkbox']").length >= 100;
     }, { timeout: 60000 });
     const speciesCount = await page.locator("#checklist input[type='checkbox']").count();
+    if (speciesCount < 100) throw new Error("Species catalogue did not populate at least 100 entries: " + speciesCount);
     await page.locator("#speciesSearch").fill("Spanish mackerel");
     const spanishRows = page.locator("#checklist .check-item:visible").filter({ hasText: "Spanish mackerel" });
     if (await spanishRows.count() !== 1) throw new Error("Species dropdown search did not isolate Spanish mackerel");
