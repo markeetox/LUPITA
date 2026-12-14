@@ -201,3 +201,16 @@ Updated `scripts/frontend_live_smoke.mjs` to verify:
 - Desktop and mobile save dedicated `*-area-search.png` screenshots.
 
 Commit: [1b8e45c](https://github.com/markeetox/LUPITA/commit/1b8e45cef7552a760fe492c70b30433e9fb4e7e0). Documentation commits: README [44bf7de](https://github.com/markeetox/LUPITA/commit/44bf7de2a67ff4195e40387584d404103d7782c4); project status [74c44b9](https://github.com/markeetox/LUPITA/commit/74c44b998e3ef9dc1c703f8a01d31ae28977880d). No frontend application, model, scoring, source data, or export behavior changed. Live browser validation is pending; user must manually dispatch the workflow after deployment.
+
+
+## 2026-12-14 | Searchable icon pickers, compact header, and floating local alerts
+
+Updated `web/index.html`:
+- Replaced the visible region select and species button text with icon-only location and fish controls.
+- Added a searchable location dropdown while preserving the existing region filter and map-fit behavior.
+- Added species search to the existing checklist, preserving the five-species selection cap and Nola Mode.
+- Reorganized the header into a compact summary/status strip; detailed conditions, opportunities, and map-layer controls remain available under a collapsed disclosure.
+- Kept the current-area species finder in the top row.
+- Moved pipeline-health, unavailable-closure-layer, and Nola Mode warnings into dismissible floating alerts outside the header. Dismissal is session-only and presentation-only.
+
+Application commit: [da4ec9d](https://github.com/markeetox/LUPITA/commit/da4ec9d94d38f2d6e6d61d54a25675d447b71fca). Browser smoke test update: [72a9c62](https://github.com/markeetox/LUPITA/commit/72a9c62ff2e259fdfd20f62ced212b8a0959f462). Smoke checks now exercise region search, species search, and compact-header/floating-alert structure. Live browser validation is pending; no model/scoring/source/export changes were made.
