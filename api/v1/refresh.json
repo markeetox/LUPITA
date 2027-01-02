@@ -1,0 +1,26 @@
+{
+  "api_version": 1,
+  "generated_utc": "2027-01-02T09:00:37.060946+00:00",
+  "status": "degraded",
+  "prediction_refreshed": true,
+  "prediction_snapshot": {
+    "status": "refreshed",
+    "generated_utc": "2027-01-02T09:00:37.060946+00:00",
+    "source": "current_refresh"
+  },
+  "critical_issues": [],
+  "optional_layer_issues": [
+    "chlorophyll: failed",
+    "currents: failed"
+  ],
+  "freshness_issues": [
+    "sst: delayed (48.0 hours old)",
+    "chlorophyll: unknown",
+    "currents: unknown"
+  ],
+  "errors": [
+    "layers chlorophyll: ERDDAP grid request failed: https://coastwatch.pfeg.noaa.gov/erddap: HTTPError: HTTP 404 for https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisVHNnoaa20chlaDaily.csv?chlor_a[(last)][(0.0)][(60):5:(15)][(-138):5:(-50)] (attempt 1/4); headers={'date': 'Sat, 02 Jan 2027 09:02:03 GMT', 'server': 'Apache', 'content-type': 'text/plain;charset=UTF-8'}; body='Error { code=404; message=\"Not Found: Currently unknown datasetID=nesdisVHNnoaa20chlaDaily\"; }'",
+    "layers currents primary: Request to https://upwell.pfeg.noaa.gov/erddap/griddap/ucsdHfrE2.csv?water_u[(last)][(24):1:(28.5)][(-83.5):1:(-78)],water_v[(last)][(24):1:(28.5)][(-83.5):1:(-78)],hdop[(last)][(24):1:(28.5)][(-83.5):1:(-78)],number_of_sites[(last)][(24):1:(28.5)][(-83.5):1:(-78)],number_of_radials[(last)][(24):1:(28.5)][(-83.5):1:(-78)] failed after 4/4 attempts: HTTPSConnectionPool(host='coastwatch.pfeg.noaa.gov', port=443): Max retries exceeded with url: /erddap/griddap/ucsdHfrE2.csv?water_u%5B(last)%5D%5B(24):1:(28.5)%5D%5B(-83.5):1:(-78)%5D%2Cwater_v%5B(last)%5D%5B(24):1:(28.5)%5D%5B(-83.5):1:(-78)%5D%2Chdop%5B(last)%5D%5B(24):1:(28.5)%5D%5B(-83.5):1:(-78)%5D%2Cnumber_of_sites%5B(last)%5D%5B(24):1:(28.5)%5D%5B(-83.5):1:(-78)%5D%2Cnumber_of_radials%5B(last)%5D%5B(24):1:(28.5)%5D%5B(-83.5):1:(-78)%5D (Caused by NewConnectionError(\"HTTPSConnection(host='coastwatch.pfeg.noaa.gov', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
+    "layers currents fallback: HTTP 404 for https://upwell.pfeg.noaa.gov/erddap/griddap/nesdisSSH1day.csv?ugos[(last)][(15):1:(60)][(-138):1:(-50)],vgos[(last)][(15):1:(60)][(-138):1:(-50)] (attempt 3/4); headers={'date': 'Sat, 02 Jan 2027 09:21:21 GMT', 'server': 'Apache', 'content-type': 'text/plain;charset=UTF-8'}; body='Error { code=404; message=\"Not Found: Currently unknown datasetID=nesdisSSH1day\"; }'"
+  ]
+}
